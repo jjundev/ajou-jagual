@@ -2557,4 +2557,58 @@ html[data-theme=dark] .app[data-kind=c-tree] {
   example.replaceChildren(summary, message);
 }());
 </script>
+<!-- ds-interactive:mst-concept-note:v1 -->
+<style>.mst-concept-note {
+  margin: 16px 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mst-concept-note h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mst-concept-note ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--ink-2);
+}
+.mst-concept-note li {
+  margin: 0;
+}
+.mst-concept-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .mst-concept-note {
+    margin: 12px 0 16px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+}
+</style>
+<script>(function () {
+  const pane = document.querySelector('#app .memory-pane');
+  if (!pane || pane.querySelector('.mst-concept-note')) return;
+  const note = document.createElement('section');
+  note.className = 'mst-concept-note';
+  note.setAttribute('aria-label', '신장 트리 확인 포인트');
+  note.innerHTML =
+    '<h3>신장 트리 확인 포인트</h3>' +
+    '<ul>' +
+    '<li><strong>고리(사이클)만 없으면 됩니다:</strong> 신장 트리는 한붓그리기(일렬 경로)일 필요가 없습니다. 한 정점에서 여러 갈래로 갈라져도 사이클 없이 모든 정점이 하나로 연결되면 신장 트리입니다.</li>' +
+    '<li><strong>|V|−1개 채택 시 즉시 종료:</strong> 간선 6개가 모이면 이미 모든 정점이 연결되므로 남은 간선은 검사하지 않습니다. 가중치가 동률이면 정렬 순서에 따라 다른 간선이 채택될 수 있지만 최소 총비용은 같습니다.</li>' +
+    '</ul>';
+  pane.append(note);
+}());
+</script>
 </body></html>
