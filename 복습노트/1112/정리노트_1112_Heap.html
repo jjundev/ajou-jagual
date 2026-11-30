@@ -595,7 +595,7 @@ typedef struct{
       <li>남은 노드를 다시 정렬해요: (10, 8, 12, 15) → (8, 10, 12, 15).</li>
       <li>노드가 하나 남을 때까지 2로 돌아가 반복해요.</li>
     </ol>
-    <p><b>"가장 작은 두 개를 꺼내고, 합을 다시 넣는다"를 반복하므로 매번 정렬하는 대신 <strong>최소 힙</strong>(min heap), 곧 우선순위 큐를 쓰면 딱 맞아요.</b> 그래서 이 예제가 "히프 응용 3"이에요. 아래 표의 힙 배열은 1번 칸부터 적었어요.</p>
+    <p><b>"가장 작은 두 개를 꺼내고, 합을 다시 넣는다"를 반복하므로 매번 정렬하는 대신 <strong>최소 힙</strong>(min heap), 곧 우선순위 큐를 쓰면 딱 맞아요.</b> 이때 <strong>최소 힙</strong>과 <strong>허프만 코딩 트리</strong>는 서로 다른 자료구조예요. 먼저 각 글자의 빈도를 담은 단말 노드 전체(4, 6, 8, 12, 15)를 최소 힙에 넣어 두고, 최소 힙은 매 단계 가장 작은 두 노드를 꺼내는 보조 도구로 쓰며, 허프만 코딩 트리는 그 꺼낸 노드들을 위로 묶어 가며 만드는 결과 이진 트리예요. 그래서 이 예제가 "히프 응용 3"이에요. 아래 표의 힙 배열은 1번 칸부터 적었어요.</p>
     <div class="table-wrap"><table>
       <tr><th style="white-space:nowrap">단계</th><th style="white-space:nowrap">꺼낸 두 값</th><th style="white-space:nowrap">새 노드</th><th style="white-space:nowrap">최소 힙 배열</th></tr>
       <tr><td>시작</td><td>없음</td><td>없음</td><td>[4, 6, 8, 12, 15]</td></tr>
@@ -646,7 +646,7 @@ typedef struct{
     <p class="panel-label">핵심 식</p>
     <ul class="eq-list"><li><span class="eq-name">etnis 합치는 순서</span>$$4+6=10,\quad 10+8=18,\quad 12+15=27,\quad 18+27=45$$</li></ul>
     <p class="panel-label">용어</p>
-    <dl class="terms"><dt>허프만 코딩 트리(Huffman coding tree)</dt><dd>빈도가 가장 작은 두 노드를 거듭 합쳐 만든 이진 트리. 루트는 전체 빈도 합이에요.</dd><dt>최소 힙(min heap)</dt><dd>가장 작은 값이 루트에 있는 힙. 트리를 만드는 동안 가장 작은 두 개를 꺼내는 데 써요.</dd><dt>완전 이진 트리</dt><dd>이 예제 트리는 마침 완전 이진 트리 + 부모 ≥ 자식(최대 힙 모양)이지만, 허프만 트리가 늘 그런 것은 아니에요(예: 빈도 1, 2, 4, 8). 힙이 꼭 필요한 곳은 가장 작은 둘을 꺼내는 과정이에요.</dd></dl>
+    <dl class="terms"><dt>허프만 코딩 트리(Huffman coding tree)</dt><dd>빈도가 가장 작은 두 노드를 거듭 합쳐 만든 이진 트리. 루트는 전체 빈도 합이에요.</dd><dt>최소 힙(min heap)</dt><dd>허프만 트리 자체가 아니라, 각 글자 단말 노드 전체(4, 6, 8, 12, 15)를 담아 두고 매 단계 가장 작은 두 노드를 꺼내는 도구예요.</dd><dt>완전 이진 트리</dt><dd>이 예제 트리는 마침 완전 이진 트리 + 부모 ≥ 자식(최대 힙 모양)이지만, 허프만 트리가 늘 그런 것은 아니에요(예: 빈도 1, 2, 4, 8). 힙이 꼭 필요한 곳은 가장 작은 둘을 꺼내는 과정이에요.</dd></dl>
   </div>
 </article>
 

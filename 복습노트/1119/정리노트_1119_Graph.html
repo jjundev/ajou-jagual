@@ -821,7 +821,7 @@ while (not is_empty(Q)) do
       <circle class="fig-ink" cx="230" cy="40" r="16"/><text class="fig-text" x="230" y="45" text-anchor="middle" font-size="13">3</text>
       <circle class="fig-ink" cx="230" cy="115" r="16"/><text class="fig-text" x="230" y="120" text-anchor="middle" font-size="13">4</text>
     </svg><figcaption>S10 p17 예제 그래프. 간선 (0,1), (0,2)로 이어진 덩어리와 간선 (3,4)로 이어진 덩어리, 두 트리로 된 forest예요.</figcaption></figure>
-    <p><b>슬라이드 코드는 그래프 탐색만 써요.</b> 아직 방문하지 않은 정점 i를 만나면 <code>count++;</code>로 성분 번호를 하나 올리고 <code>dfs_mat(g, i);</code>로 그 정점에서 DFS를 시작해요. 슬라이드 옆에 적힌 <code>visited[i]=count;</code>는 방문 표시로 1 대신 그 count 번호를 적는다는 뜻이에요.</p>
+    <p><b>앞선 DFS 주제에서는 <code>visited</code>에 방문 여부(0/1)만 적었지만, 여기서는 각 정점이 속한 성분 번호(1, 2, …)를 저장하는 용도로 바꿔 써요.</b> 처음에 <code>count = 0</code>이고 <code>visited</code>는 모두 0(미방문)인 상태에서 시작해, 슬라이드 코드는 그래프 탐색만 써서 아직 방문하지 않은 정점 i를 만날 때마다 <code>count++;</code>로 성분 번호를 하나 올리고 <code>dfs_mat(g, i);</code>로 그 정점에서 DFS를 시작해요. 슬라이드 옆에 적힌 <code>visited[i]=count;</code>는 방문 표시로 1 대신 그 count 번호를 적는다는 뜻이에요.</p>
 <pre><code class="language-c">void find_connected_component(GraphType *g)
 {
     int i;
@@ -884,7 +884,7 @@ while (not is_empty(Q)) do
   <div class="sum" hidden>
     <p class="sum-lead">연결 성분은 for 루프로 아직 방문하지 않은 정점을 만날 때마다 count를 올리고 DFS를 불러서 찾아요.</p>
     <p class="panel-label">용어</p>
-    <dl class="terms"><dt>연결 성분(connected component)</dt><dd>그래프에서 최대로 연결된 부분 그래프</dd><dt>forest</dt><dd>트리 여러 개로 된 그래프. 예제는 트리 두 개</dd><dt>count</dt><dd>지금까지 찾은 성분 수. 최종 값이 연결 성분의 개수</dd><dt>visited[i]=count;</dt><dd>방문 표시로 1 대신 성분 번호 count를 적는 수정</dd></dl>
+    <dl class="terms"><dt>연결 성분(connected component)</dt><dd>그래프에서 최대로 연결된 부분 그래프</dd><dt>forest</dt><dd>트리 여러 개로 된 그래프. 예제는 트리 두 개</dd><dt>count</dt><dd>지금까지 찾은 성분 수. 최종 값이 연결 성분의 개수</dd><dt>visited[i]=count;</dt><dd>기존 0/1 방문 태그 대신, 모두 0에서 시작해 각 정점이 속한 성분 번호 <code>count</code>를 기록하는 용도로 바꿔 써요.</dd></dl>
   </div>
 </article>
     </section>
