@@ -29,5 +29,6 @@
 
 ## 조각과 검사
 - 조각은 `data-trace`, `data-trace-sha`(정규 JSON 해시 앞 12자)로 도장이 찍힌다. id 는 `trace-<id>-s<n>`, `trace-<id>-k<n>`, `widget-trace-<id>`(재생기), `widget-trace-<id>-static-<n>`, `widget-trace-<id>-ui` 다.
+- `note` 타깃의 `<ol class="steps" id="trace-<id>-steps" ... hidden>`은 재생기 데이터와 마크다운 변환용이므로 HTML 화면에서는 숨겨진다. 위젯 안에서 이미 단계별 텍스트로 설명한 내용을 아래 본문에 `<ol>`이나 문단으로 중복 작성하지 않는다.
 - 재생기(`widget-trace-*`)는 팩의 위젯 0~2개 한도에 세지 않는다.
 - JSON 은 조립 때 `.pack/자료_복습팩/traces/` 로 복사된다. `check_html.py` 코드: `trace-missing`(JSON 없음), `trace-stale`(조각이 JSON 을 다시 render 한 결과와 다름. JSON 을 읽을 수 없거나 lint 에 실패해도 같다), `trace-required`(manifest `rules` 에 `trace-v1` 이 있는데 formal 의 5단계 이상 `ol.steps` 가 생성된 `div.trace-block` 안에 있지 않음. 손으로 쓴 `data-trace` 속성은 면제되지 않는다).

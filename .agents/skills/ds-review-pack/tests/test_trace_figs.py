@@ -180,7 +180,8 @@ class TestFragments(unittest.TestCase):
     def test_note_fragment_parts(self):
         h = trace_figs.render(self.t, "note")
         self.assertEqual(h.count("<svg id=\"trace-inorder-1105-s"), 14)
-        self.assertEqual(h.count(" hidden"), 13 + 1)  # 숨긴 단계 13 + widget-static
+        self.assertEqual(h.count(" hidden"), 13 + 2)  # 숨긴 단계 13 + widget-static + ol.steps
+        self.assertIn('<ol class="steps" id="trace-inorder-1105-steps" data-trace="inorder-1105" hidden>', h)
         self.assertEqual(re.findall(r"<li>(.*?)</li>", h), [s["text"] for s in self.t["steps"]])
         self.assertIn('data-trace-sha="' + trace_figs.trace_sha(self.t) + '"', h)
         self.assertEqual(h.count('id="widget-trace-inorder-1105-static-'), 4)

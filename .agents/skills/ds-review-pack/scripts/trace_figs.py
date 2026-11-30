@@ -552,7 +552,7 @@ def _render_note(trace: dict) -> str:
     rows = "".join(f'<tr><td>{i + 1}</td><td>{_esc(steps[i]["text"])}</td></tr>' for i in keys)
     out.append(f'<div class="table-wrap"><table><tr><th>단계</th><th>설명</th></tr>{rows}</table></div>')
     out.append('</div></div>')
-    out.append(f'<ol class="steps" id="trace-{tid}-steps" data-trace="{_esc(tid)}">'
+    out.append(f'<ol class="steps" id="trace-{tid}-steps" data-trace="{_esc(tid)}" hidden>'
                + "".join(f'<li>{_esc(s["text"])}</li>' for s in steps) + '</ol>')
     out.append('</div>')
     out.append(f'<!-- /trace {tid} -->')
