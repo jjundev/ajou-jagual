@@ -1,0 +1,113 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>합병 정렬 함수 <code>merge_sort(int list[], int left, int right)</code>가 호출될 때마다 함수 이름과 인수 <code>(left, right)</code>를 출력하도록 코드를 수정하고, 실제 출력 순서가 분할 정복 예측과 일치하는지 확인하는 문제예요.</p>
+  <ul>
+    <li><strong>핵심 동작</strong>: 매 단계 중앙 인덱스 <code>mid = (left + right) / 2</code>로 절반씩 나누고, 왼쪽 절반 <code>(left, mid)</code>을 바닥(<code>left == right</code>)까지 먼저 내려간 뒤 오른쪽 절반 <code>(mid + 1, right)</code>을 호출해요.</li>
+    <li><strong>퀵 정렬(P10)과의 차이</strong>: 합병 정렬은 데이터 값과 무관하게 항상 절반으로 균등 분할하므로, 원소 수 $n$만 정해지면 호출 순서가 100% 결정돼요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>‘<code>merge_sort</code> 호출 시 인수 출력’</td><td>S9 p19 <code>merge_sort</code> 재귀 구조 (<a href="정리노트_1130_Sorting.html#s1-merge-review">정리노트 5번</a>)</td><td>함수 진입부에 <code>printf</code>를 두면 이진 분할 트리의 전위 순회(preorder) 순서로 호출 구간이 출력돼요.</td></tr>
+        <tr><td>‘예측한 것처럼 출력되는지 확인’</td><td>균등 분할 <code>mid = (left + right) / 2</code> + 호출 수 $2n - 1$ </td><td> $n$개 원소를 1개 단위로 쪼개는 정이진 트리(full binary tree)이므로 총 호출 수는 항상 $2n - 1$회예요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p><code>merge_sort</code> 함수 진입 직후에 현재 구간 <code>(left, right)</code>를 출력하는 <code>printf</code> 한 줄을 추가해요.</p>
+  <pre><code class="language-c">printf("merge_sort(%d,%d)\n", left, right);</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <ol>
+      <li><strong>1단계 — 완성 함수 코드</strong>:</li>
+    </ol>
+    <pre><code class="language-c">void merge_sort(int list[], int left, int right)
+{
+    printf("merge_sort(%d,%d)\n", left, right);
+    if (left &lt; right) {
+        int mid = (left + right) / 2;
+        merge_sort(list, left, mid);
+        merge_sort(list, mid + 1, right);
+        merge(list, left, mid, right);
+    }
+}</code></pre>
+    <ol start="2">
+      <li><strong>2단계 — 원소 8개(<code>0..7</code>) 예측과 실제 출력 추적</strong>: <code>merge_sort(list, 0, 7)</code>을 호출하면 먼저 왼쪽 절반 <code>(0,3) → (0,1) → (0,0)</code>까지 바닥에 닿은 뒤 <code>(1,1)</code>로 올라오며 합병하고, 그다음 <code>(2,3)</code>을 처리한 뒤에야 오른쪽 절반 <code>(4,7)</code>으로 넘어가요.</li>
+    </ol>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>순번</th><th>호출 출력</th><th>분할/기저 동작</th><th>순번</th><th>호출 출력</th><th>분할/기저 동작</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>merge_sort(0,7)</code></td><td><code>mid=3</code> → (0,3), (4,7)</td><td>9</td><td><code>merge_sort(4,7)</code></td><td><code>mid=5</code> → (4,5), (6,7)</td></tr>
+          <tr><td>2</td><td><code>merge_sort(0,3)</code></td><td><code>mid=1</code> → (0,1), (2,3)</td><td>10</td><td><code>merge_sort(4,5)</code></td><td><code>mid=4</code> → (4,4), (5,5)</td></tr>
+          <tr><td>3</td><td><code>merge_sort(0,1)</code></td><td><code>mid=0</code> → (0,0), (1,1)</td><td>11</td><td><code>merge_sort(4,4)</code></td><td>기저(원소 1개) 반환</td></tr>
+          <tr><td>4</td><td><code>merge_sort(0,0)</code></td><td>기저(원소 1개) 반환</td><td>12</td><td><code>merge_sort(5,5)</code></td><td>기저(원소 1개) 반환</td></tr>
+          <tr><td>5</td><td><code>merge_sort(1,1)</code></td><td>기저(원소 1개) 반환</td><td>13</td><td><code>merge_sort(6,7)</code></td><td><code>mid=6</code> → (6,6), (7,7)</td></tr>
+          <tr><td>6</td><td><code>merge_sort(2,3)</code></td><td><code>mid=2</code> → (2,2), (3,3)</td><td>14</td><td><code>merge_sort(6,6)</code></td><td>기저(원소 1개) 반환</td></tr>
+          <tr><td>7</td><td><code>merge_sort(2,2)</code></td><td>기저(원소 1개) 반환</td><td>15</td><td><code>merge_sort(7,7)</code></td><td>기저(원소 1개) 반환</td></tr>
+          <tr><td>8</td><td><code>merge_sort(3,3)</code></td><td>기저(원소 1개) 반환</td><td>-</td><td>-</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>총 호출 횟수 공식 검산</strong>: 원소 $n$개일 때 리프(원소 1개 기저 호출)는 $n$개, 내부 노드(실제 <code>merge</code>가 일어나는 분할 호출)는 $n - 1$개이므로 전체 호출 수는 항상 $2n - 1$회예요. $n = 8$이면 $2(8) - 1 = 15$회, 경계값 $n = 1$이면 $2(1) - 1 = 1$회(<code>merge_sort(0,0)</code> 1번만 출력 후 종료)로 정확히 맞아요.</li>
+      <li><strong>빈 구간 발생 여부 확인</strong>: <code>left &lt; right</code>일 때 정수 나눗셈 <code>mid = (left + right) / 2</code>는 항상 <code>left &lt;= mid &lt; right</code>를 만족하므로, 퀵 정렬(P10)과 달리 <code>(0,-1)</code> 같은 빈 구간 호출이 절대 생기지 않아요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong>층별(BFS) 순서로 출력된다고 착각하는 실수</strong>: 그림에서는 8개→4개→2개→1개 층이 한꺼번에 그려져 <code>(0,7) → (0,3) → (4,7)</code> 순서로 찍힐 것 같지만, C 재귀 호출은 스택을 쓰는 깊이 우선(DFS)이므로 <code>(0,3)</code>의 하위 호출 7개가 모두 끝난 9번째에야 <code>(4,7)</code>이 출력돼요.</li>
+    <li><strong><code>printf</code>를 <code>merge()</code> 호출 뒤에 넣는 실수</strong>: <code>merge()</code> 뒤에 두면 호출 순서가 아니라 합병 완료(후위 순회) 순서인 <code>(0,1) → (2,3) → (0,3) → ... → (0,7)</code>로 바뀌어 문제 요구와 달라져요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li><code>merge_sort</code> 호출 순서를 예측할 때는 → 그림의 가로 층이 아니라, 분할 이진 트리를 <strong>전위 순회(루트→왼쪽 끝까지→오른쪽)</strong>로 읽는다.</li>
+    <li>출력 줄 수를 검산할 때는 → 원소 수 $n$에 대해 총 $2n - 1$줄(기저 $n$줄 + 분할 $n-1$줄)인지 확인한다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 개념</h4>
+    <p><code>merge_sort</code> 진입부에 <code>printf</code>를 두면 균등 분할 이진 트리의 전위 순회(왼쪽 바닥 우선) 순서로 총 $2n-1$회 출력돼요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>첫 줄</h4>
+    <p><code>merge_sort</code> 첫 줄에 <code>printf("merge_sort(%d,%d)\n", left, right);</code>를 추가해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>$n=8$에서 <code>(0,7)→(0,3)→(0,1)→(0,0)→(1,1)→(2,3)...</code>처럼 왼쪽 절반을 끝까지 처리한 뒤 9번째에 <code>(4,7)</code>로 넘어가요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p>호출 수 $2n-1=15$회($n=1$일 때 1회), <code>left &lt;= mid &lt; right</code>이므로 빈 구간 호출이 전혀 없음을 확인했어요.</p>
+  </div>
+</div>

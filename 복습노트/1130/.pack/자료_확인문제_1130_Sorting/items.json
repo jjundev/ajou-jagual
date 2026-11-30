@@ -1,0 +1,460 @@
+{
+  "items": [
+    {
+      "id": "q1",
+      "objective": "o1",
+      "format": "mcq",
+      "title": "최단 경로와 MST의 차이",
+      "stem_html": "<p>최소 비용 신장 트리(MST)와 구별되는 최단 경로 문제의 목적과 결과 형태로 알맞은 것은 무엇일까요?</p>",
+      "hint": "모든 정점을 싸게 잇는 트리를 만드는지, 한 정점에서 각 목적지까지의 거리를 구하는지 비교해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "시작 정점 없이 전체 간선 가중치 합이 최소인 트리를 구해요.",
+          "why": "전체 간선 가중치 합이 최소인 트리를 구하는 것은 Kruskal처럼 시작 정점이 필요 없는 MST의 목적이에요.",
+          "misconception": "최단 경로를 MST의 목적·결과와 혼동함",
+          "source": "stt:1절"
+        },
+        {
+          "id": "B",
+          "text": "시작 정점에서 각 목적지 정점까지의 최소 가중치 합을 distance 배열로 구해요.",
+          "why": "최단 경로 문제는 시작 정점 v에서 각 정점까지의 최소 비용 경로 길이를 구해 distance 배열(거리 벡터)로 나타내요."
+        },
+        {
+          "id": "C",
+          "text": "간선 개수가 가장 적은 신장 트리를 만들어 그래프의 연결 여부만 판별해요.",
+          "why": "가중치 그래프의 최단 경로는 간선 개수가 아니라 간선 가중치 합을 최소화하며, 신장 트리를 만드는 문제가 아니에요.",
+          "misconception": "가중치 합 최소화와 최소 간선 신장 트리 혼동",
+          "source": "note:s0-sp-vs-mst"
+        },
+        {
+          "id": "D",
+          "text": "두 정점을 잇는 직접 간선이 있으면 경유 경로보다 항상 그 간선을 결과로 택해요.",
+          "why": "직접 간선 가중치보다 다른 정점을 거쳐 가는 가중치 합이 더 작으면 경유 경로의 길이를 최단 거리로 선택해요.",
+          "misconception": "직접 간선 가중치만 보고 경유 경로를 놓침",
+          "source": "stt:1절"
+        }
+      ],
+      "answer": "B",
+      "compute": null
+    },
+    {
+      "id": "q2",
+      "objective": "o2",
+      "format": "mcq",
+      "title": "가중치 행렬과 집합 S의 역할",
+      "stem_html": "<p>Dijkstra 알고리즘에서 가중치 인접 행렬, 집합 <code>S</code>, <code>distance</code> 배열에 대한 설명으로 옳은 것은 무엇일까요?</p>",
+      "hint": "간선이 없는 자리의 표기와 집합 S에 정점이 들어갈 때 어떤 상태가 되는지 떠올려 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "가중치 인접 행렬에서 직접 연결되지 않은 두 정점 사이는 0으로 적어요.",
+          "why": "0은 자기 자신으로 가는 대각선 칸에 적고, 직접 연결이 없는 칸에는 무한대(INF)나 음수가 없을 때 -1을 적어요.",
+          "misconception": "비인접 칸을 자기 자신과 같은 0으로 착각함",
+          "source": "note:s0-sp-vs-mst"
+        },
+        {
+          "id": "B",
+          "text": "집합 S에는 아직 최단 경로가 확정되지 않은 미방문 정점들을 모아 둬요.",
+          "why": "집합 S는 시작 정점 v로부터 최단 경로가 이미 발견되어 확정된 정점들의 집합이고, 초기값은 {v}예요.",
+          "misconception": "집합 S를 미확정 정점 집합으로 반대로 이해함",
+          "source": "stt:1절"
+        },
+        {
+          "id": "C",
+          "text": "distance 배열은 인접 행렬의 시작 정점 행을 복사한 뒤 끝까지 바뀌지 않아요.",
+          "why": "distance 배열은 S의 정점들을 거쳐 가는 더 짧은 경로가 나올 때마다 계속 갱신하며 유지하는 배열이에요.",
+          "misconception": "distance 배열이 초기화 이후 고정된다고 봄",
+          "source": "stt:1절"
+        },
+        {
+          "id": "D",
+          "text": "distance 배열은 집합 S의 정점들만 거쳐 각 정점에 이르는 현재 최단 거리를 기록해요.",
+          "why": "집합 S는 최단 경로가 확정된 정점 집합이고, distance 배열은 S 안의 정점만 경유해 각 정점까지 가는 현재 최단 거리를 유지해요."
+        }
+      ],
+      "answer": "D",
+      "compute": null
+    },
+    {
+      "id": "q3",
+      "objective": "o3",
+      "format": "mcq",
+      "title": "누적 거리와 단일 간선 비교",
+      "stem_html": "<p>새 정점 <code>u</code>를 확정한 뒤 이웃 정점 <code>w</code>를 고려할 때, Prim 알고리즘과 구별되는 Dijkstra 알고리즘의 비교 기준은 무엇일까요?</p>",
+      "hint": "Prim은 트리 밖으로 뻗는 간선 하나만 보지만 Dijkstra는 어디서부터의 거리를 더하는지 생각해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "시작 정점에서 u까지의 누적 거리 distance[u]에 weight[u][w]를 더한 값으로 비교해요.",
+          "why": "Dijkstra는 시작 정점 v에서 u까지의 누적 거리 distance[u]에 간선 가중치 weight[u][w]를 더한 값을 기존 distance[w]와 비교해요."
+        },
+        {
+          "id": "B",
+          "text": "현재 집합 S에서 정점 w로 나가는 단일 간선 가중치 weight[u][w]만 비교해요.",
+          "why": "단일 간선 가중치 weight[u][w]만 비교해 최소 간선을 고르는 방식은 MST를 구하는 Prim 알고리즘이에요.",
+          "misconception": "Dijkstra를 Prim의 단일 간선 가중치 비교와 혼동함",
+          "source": "bank:2017-final-kdh-q4"
+        },
+        {
+          "id": "C",
+          "text": "직접 간선보다 경유 간선 수가 많아지면 가중치 합이 작아도 경유를 택하지 않아요.",
+          "why": "Dijkstra는 거치는 간선 개수가 늘어나더라도 가중치 합이 더 작으면 경유 경로로 거리를 갱신해요.",
+          "misconception": "간선 개수가 많으면 경로 비용도 크다고 착각함",
+          "source": "stt:2절"
+        },
+        {
+          "id": "D",
+          "text": "집합 S 밖에서 가중치가 가장 큰 간선을 골라 다음 정점 u로 먼저 확정해요.",
+          "why": "Dijkstra는 매 단계 집합 S 밖에서 distance가 가장 작은 정점 u를 골라 확정하고 거리를 줄여 나가요.",
+          "misconception": "최소 누적 거리 선택 기준을 최대 가중치로 반대로 봄",
+          "source": "note:s0-dijkstra-rule"
+        }
+      ],
+      "answer": "A",
+      "compute": null
+    },
+    {
+      "id": "q4",
+      "objective": "o4",
+      "format": "mcq",
+      "title": "의사코드 갱신 범위와 가중치 조건",
+      "stem_html": "<p><code>shortest_path(G, v)</code> 의사코드에서 정점 <code>u</code>를 집합 <code>S</code>에 추가한 뒤 거리를 갱신하는 대상과 간선 가중치 조건으로 옳은 것은 무엇일까요?</p>",
+      "hint": "집합 S에 이미 들어온 정점의 최단 거리는 확정되어 바뀌지 않는다는 성질을 떠올려 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "u에 인접하고 이미 집합 S에 속한 정점 z를 대상으로 하며 음수 가중치도 허용돼요.",
+          "why": "슬라이드 원문에 'S에 있는 각 정점 z'라고 적힌 부분은 오타이며, S에 들어온 정점은 확정되어 다시 갱신하지 않고 음수 가중치도 허용되지 않아요.",
+          "misconception": "슬라이드 오타 그대로 S 안의 정점을 갱신한다고 봄",
+          "source": "stt:2절"
+        },
+        {
+          "id": "B",
+          "text": "u에 인접하고 집합 S에 없는 정점 z를 갱신하지만, 음수 가중치가 있어도 결과는 같아요.",
+          "why": "간선에 음수 가중치가 있으면 이미 S에 확정된 정점도 나중에 다른 경로를 거쳐 더 짧아질 수 있어 알고리즘이 성립하지 않아요.",
+          "misconception": "음수 가중치가 있어도 S 안 정점 거리가 불변이라고 여김",
+          "source": "note:s0-dijkstra-rule"
+        },
+        {
+          "id": "C",
+          "text": "u에 인접하고 집합 S에 없는 정점 z만 갱신하며, 모든 간선 가중치는 음수가 아니어야 해요.",
+          "why": "S에 속하지 않은 미확정 인접 정점 z만 갱신하며, 가중치가 0 이상이어야 S에 들어온 정점의 최단 거리가 다시 바뀌지 않아요."
+        },
+        {
+          "id": "D",
+          "text": "u와 직접 연결되지 않은 그래프의 모든 정점 z를 매번 검사해 거리를 새로 계산해요.",
+          "why": "u와 간선으로 직접 인접하면서 아직 집합 S에 들어가지 않은 정점 z에 대해서만 u를 경유하는 거리를 비교해요.",
+          "misconception": "인접 조건 없이 전체 정점을 갱신 대상으로 봄",
+          "source": "bank:2017-final2-q5"
+        }
+      ],
+      "answer": "C",
+      "compute": null
+    },
+    {
+      "id": "q5",
+      "objective": "o5",
+      "format": "mcq",
+      "title": "미확정 정점 선택과 거리 유지",
+      "stem_html": "<p>Dijkstra 알고리즘의 각 단계에서 다음 확정 정점을 고르고 이웃의 <code>distance</code> 값을 갱신하거나 유지하는 이유로 알맞은 것은 무엇일까요?</p>",
+      "hint": "S 밖에서 어떤 정점을 먼저 고르는지와 경유 거리가 기존 값보다 클 때 어떻게 처리하는지 비교해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "S 밖에서 distance가 가장 큰 정점을 고르고, 경유 거리가 크면 큰 값으로 덮어써요.",
+          "why": "최단 거리를 구하므로 S 밖에서 distance가 가장 작은 정점을 고르고, 경유 거리가 기존 값보다 더 작을 때만 바꿔요.",
+          "misconception": "최소 선택·갱신 기준을 최댓값으로 반대로 이해함",
+          "source": "note:s0-dijkstra-trace"
+        },
+        {
+          "id": "B",
+          "text": "S 밖에서 distance가 가장 작은 정점을 확정하고, 경유 거리가 기존 값보다 작을 때만 갱신해요.",
+          "why": "매 단계 미확정 정점 중 distance가 최소인 정점을 S에 확정하고, distance[u] + weight[u][w] < distance[w]일 때만 갱신하며 크거나 같으면 유지해요."
+        },
+        {
+          "id": "C",
+          "text": "번호가 작은 미확정 정점을 우선 확정하고, 이웃 정점은 기존 값과 무관하게 새 거리로 바꿔요.",
+          "why": "정점 번호가 아니라 distance 최솟값 기준으로 확정하며, 2단계의 정점 5처럼 5+6=11이 기존 10보다 크면 기존 값을 유지해야 해요.",
+          "misconception": "기존 distance와 비교 없이 경유 거리로 무조건 덮어씀",
+          "source": "stt:2절"
+        },
+        {
+          "id": "D",
+          "text": "이미 S에 들어온 정점이라도 더 짧은 경유 경로가 보이면 distance를 다시 줄여 나가요.",
+          "why": "한 번 집합 S에 들어가 최단 경로가 확정된 정점은 다시 건드리지 않고, 아직 S에 없는 인접 정점의 거리만 갱신해요.",
+          "misconception": "S에 확정된 정점의 distance도 이후 단계에서 바뀔 수 있다고 봄",
+          "source": "bank:2019-final-q7"
+        }
+      ],
+      "answer": "B",
+      "compute": null
+    },
+    {
+      "id": "q6",
+      "objective": "o6",
+      "format": "mcq",
+      "title": "시작 정점과 경로 복원",
+      "stem_html": "<p>Dijkstra 알고리즘을 마친 뒤 얻은 최종 <code>distance</code> 배열만으로 실제 최단 경로의 정점 순서를 알 수 없는 이유는 무엇일까요?</p>",
+      "hint": "distance 배열 각 칸에 실제로 어떤 값이 저장되는지 생각해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "시작 정점에 따라 정해지는 최단 거리 합계만 저장되고 거친 직전 정점은 기록되지 않기 때문이에요.",
+          "why": "distance 배열에는 시작 정점으로부터의 최단 거리 숫자만 남으므로, 실제 경로를 복원하려면 갱신할 때 어느 정점이나 간선을 타고 왔는지 따로 기록해야 해요."
+        },
+        {
+          "id": "B",
+          "text": "시작 정점이 바뀌어도 distance 배열은 항상 같아서 어느 정점에서 출발했는지 구분되지 않기 때문이에요.",
+          "why": "Kruskal과 달리 Dijkstra는 시작 정점을 반드시 지정해야 하며, 시작 정점이 달라지면 distance 배열 전체가 완전히 달라져요.",
+          "misconception": "Dijkstra 결과가 시작 정점과 무관하게 일정하다고 착각함",
+          "source": "stt:2절"
+        },
+        {
+          "id": "C",
+          "text": "distance 배열에는 집합 S에 정점이 추가된 순서 번호만 저장되어 실제 간선 길이가 빠지기 때문이에요.",
+          "why": "집합 S의 추가 순서와 달리 distance 배열에는 각 정점까지의 최단 거리 값(가중치 합)이 저장돼요.",
+          "misconception": "distance 배열을 집합 S의 확정 순서 기록으로 혼동함",
+          "source": "bank:2016-final-ljw-q8"
+        },
+        {
+          "id": "D",
+          "text": "최종 distance 배열에는 마지막에 확정된 정점 하나까지의 거리만 남고 앞선 값은 지워지기 때문이에요.",
+          "why": "알고리즘이 끝나면 최종 distance 배열에는 시작 정점으로부터 그래프 내 모든 정점까지의 최단 거리 값이 모두 남아 있어요.",
+          "misconception": "단계가 진행되면 이전 정점의 distance가 사라진다고 봄",
+          "source": "note:s0-dijkstra-trace"
+        }
+      ],
+      "answer": "A",
+      "compute": null
+    },
+    {
+      "id": "q7",
+      "objective": "o7",
+      "format": "mcq",
+      "title": "퀵 정렬과 합병 정렬 비교",
+      "stem_html": "<p>합병 정렬과 비교했을 때, 퀵 정렬의 분할 방식과 실제 정렬이 일어나는 시점으로 옳은 것은 무엇일까요?</p>",
+      "hint": "두 정렬이 절반으로 나누는지 피벗으로 나누는지, 내려갈 때 정렬하는지 올라올 때 정렬하는지 비교해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "배열을 절반씩 균등 분할하며, 내려갈 때 정렬 없이 바닥에서 올라오며 합병할 때 정렬해요.",
+          "why": "배열을 절반씩 균등 분할하고 바닥에서 올라오면서 merge로 정렬하는 것은 합병 정렬의 동작 방식이에요.",
+          "misconception": "퀵 정렬을 합병 정렬의 균등 분할·병합 시점과 혼동함",
+          "source": "stt:4절"
+        },
+        {
+          "id": "B",
+          "text": "피벗을 기준으로 비균등 분할한 뒤, 바닥까지 내려갔다가 올라오며 두 부분 배열을 다시 합병해요.",
+          "why": "퀵 정렬은 내려가는 partition 단계에서 피벗의 최종 자리를 확정하므로 올라오며 합병하는 단계가 필요 없어요.",
+          "misconception": "퀵 정렬도 바닥에서 올라올 때 별도 합병 단계가 있다고 봄",
+          "source": "note:s2-quick-overview"
+        },
+        {
+          "id": "C",
+          "text": "배열을 항상 절반씩 균등 분할하면서 내려가는 단계마다 맨 앞 원소를 바로 확정해요.",
+          "why": "퀵 정렬은 피벗보다 작은 값과 큰 값의 개수에 따라 양쪽 크기가 달라지므로 균등 분할이 아니라 비균등 분할을 해요.",
+          "misconception": "퀵 정렬이 피벗 기준으로도 항상 균등 분할된다고 착각함",
+          "source": "stt:4절"
+        },
+        {
+          "id": "D",
+          "text": "피벗을 기준으로 비균등 분할하며, 내려가는 partition 단계에서 피벗의 자리를 확정해 정렬해요.",
+          "why": "퀵 정렬은 피벗을 기준으로 작은 값과 큰 값으로 비균등 분할하고, 내려갈 때 partition으로 피벗 위치를 바로 확정해요."
+        }
+      ],
+      "answer": "D",
+      "compute": null
+    },
+    {
+      "id": "q8",
+      "objective": "o8",
+      "format": "mcq",
+      "title": "quick_sort의 재귀 범위",
+      "stem_html": "<p>다음 <code>quick_sort</code> 코드에서 <code>partition</code>이 반환한 <code>q</code>를 빼고 <code>left</code>부터 <code>q-1</code>, <code>q+1</code>부터 <code>right</code> 구간만 재귀 호출하는 이유는 무엇일까요?</p><pre><code>if (left &lt; right) {\n    int q = partition(list, left, right);\n    quick_sort(list, left, q - 1);\n    quick_sort(list, q + 1, right);\n}</code></pre>",
+      "hint": "partition이 끝났을 때 q번 자리에 놓인 원소가 앞으로 움직일 일이 있는지 생각해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "q번 칸의 피벗 값은 임시로 빼 둔 것이어서 모든 재귀가 끝난 뒤 마지막에 다시 끼워 넣기 때문이에요.",
+          "why": "피벗은 임시로 빼 두는 것이 아니라 partition이 끝날 때 이미 전체 배열에서의 자기 최종 위치 q에 놓여요.",
+          "misconception": "피벗 q가 아직 최종 위치가 아니라 나중에 합쳐진다고 봄",
+          "source": "note:s2-quick-overview"
+        },
+        {
+          "id": "B",
+          "text": "q번 칸까지 포함해 호출해도 되지만 재귀 호출 횟수를 절반으로 줄이기 위해 편의상 뺀 거예요.",
+          "why": "q번 위치는 이미 확정되어 더 옮길 필요가 없으며, q를 포함해 호출하면 이미 확정된 피벗을 불필요하게 다시 분할하거나 무한 재귀 위험이 생겨요.",
+          "misconception": "피벗 q를 재귀 구간에 포함해도 정렬 결과가 같다고 여김",
+          "source": "stt:4절"
+        },
+        {
+          "id": "C",
+          "text": "partition으로 피벗이 최종 위치 q에 확정되었고 왼쪽엔 작은 값, 오른쪽엔 큰 값만 있기 때문이에요.",
+          "why": "q번 자리의 피벗은 이후 절대 위치가 바뀌지 않으며, q 왼쪽은 피벗 이하, 오른쪽은 피벗 이상인 값들로 나뉘어 양쪽만 따로 정렬하면 돼요."
+        },
+        {
+          "id": "D",
+          "text": "partition을 호출할 때 q번 원소가 배열에서 삭제되어 양쪽 부분 배열만 남기 때문이에요.",
+          "why": "피벗 원소가 삭제되는 것이 아니라 배열의 q번 인덱스에 그대로 자리 잡은 채 다음 분할 대상에서만 제외돼요.",
+          "misconception": "피벗이 재귀에서 제외되는 것을 원소 삭제로 오해함",
+          "source": "bank:2016-final-ljw-q2"
+        }
+      ],
+      "answer": "C",
+      "compute": null
+    },
+    {
+      "id": "q9",
+      "objective": "o9",
+      "format": "mcq",
+      "title": "partition의 low와 high 조건",
+      "stem_html": "<p><code>partition</code> 함수에서 <code>pivot = list[left]</code>로 둘 때, <code>low</code>와 <code>high</code>의 초기값 설정과 이동 조건에 대한 설명으로 옳은 것은 무엇일까요?</p><pre><code>low = left;\nhigh = right + 1;\ndo {\n    do low++;  while (low &lt;= right &amp;&amp; list[low] &lt; pivot);\n    do high--; while (high &gt;= left &amp;&amp; list[high] &gt; pivot);\n    if (low &lt; high) SWAP(list[low], list[high], temp);\n} while (low &lt; high);</code></pre>",
+      "hint": "안쪽 루프가 do-while이라서 조건을 검사하기 전에 low++와 high--가 먼저 한 번 실행된다는 점을 확인하세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "do-while이 먼저 한 칸씩 옮기므로 left와 right+1로 두고, low는 피벗 미만, high는 피벗 초과일 때 통과해요.",
+          "why": "do-while이 low++와 high--를 먼저 실행해 실제 첫 비교가 left+1과 right에서 시작되며, low는 list[low] < pivot일 때, high는 list[high] > pivot일 때 통과하고 피벗과 같으면 멈춰요."
+        },
+        {
+          "id": "B",
+          "text": "low=left+1, high=right로 두어야 첫 비교가 left+1과 right에서 시작되어 빠지는 원소가 없어요.",
+          "why": "do-while은 증감을 먼저 수행하므로 low=left+1, high=right로 두면 첫 비교 때 left+2와 right-1로 건너뛰어 left+1과 right를 검사하지 못해요.",
+          "misconception": "do-while의 선증감 구조를 놓쳐 초기값을 left+1, right로 착각함",
+          "source": "note:s2-partition-code"
+        },
+        {
+          "id": "C",
+          "text": "low는 피벗보다 크면 통과하고, high는 피벗보다 작으면 통과하며, 같은 값도 지나가요.",
+          "why": "low는 작은 값을 왼쪽에 두기 위해 pivot 미만일 때 통과하고, high는 큰 값을 오른쪽에 두기 위해 pivot 초과일 때 통과하며 같은 값에서는 멈춰요.",
+          "misconception": "low와 high의 통과 부등호 방향을 반대로 헷갈림",
+          "source": "stt:4절"
+        },
+        {
+          "id": "D",
+          "text": "매 회전마다 low와 high는 반드시 같은 칸 수만큼 이동한 뒤 멈추어 잘못 놓인 값을 맞바꿔요.",
+          "why": "각자 조건을 만족하지 않는 원소를 만날 때까지 독립적으로 이동하므로, 한 회전에서 low와 high가 움직이는 칸 수는 서로 다를 수 있어요.",
+          "misconception": "한 회전에서 low와 high가 동일한 보폭으로 움직인다고 봄",
+          "source": "note:s2-partition-code"
+        }
+      ],
+      "answer": "A",
+      "compute": null
+    },
+    {
+      "id": "q10",
+      "objective": "o10",
+      "format": "mcq",
+      "title": "교차 후 피벗 교환 대상",
+      "stem_html": "<p><code>partition</code>에서 <code>low</code>와 <code>high</code>가 교차해 루프를 빠져나온 뒤, 맨 앞 피벗 <code>list[left]</code>를 <code>list[low]</code>가 아니라 <code>list[high]</code>와 바꾸고 <code>high</code>를 반환하는 이유는 무엇일까요?</p>",
+      "hint": "교차한 시점에 list[high]와 list[low] 중 어느 쪽이 피벗보다 작은 값들의 구간의 끝에 서 있는지 따져 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "피벗을 맨 앞 left에 두었으므로 교차 뒤에는 list[low]가 피벗보다 작은 쪽 끝이기 때문이에요.",
+          "why": "교차 뒤 list[low]는 피벗 이상인 구간의 첫 원소를 가리키므로, 맨 앞 피벗과 바꾸면 큰 값이 왼쪽 끝으로 넘어가는 문제가 생겨요.",
+          "misconception": "맨 앞 피벗이면 교차 후 low와 교환해야 한다고 착각함",
+          "source": "stt:4절"
+        },
+        {
+          "id": "B",
+          "text": "교차 직후 high는 항상 left를 가리켜서 list[left]와 바꾸면 이동 횟수가 0이 되기 때문이에요.",
+          "why": "high가 left가 되는 경우는 피벗이 구간의 최솟값일 때뿐이며, 일반적인 배열에서는 피벗보다 작은 원소 중 가장 오른쪽 칸을 가리켜요.",
+          "misconception": "high가 항상 맨 앞 인덱스 left로 돌아온다고 일반화함",
+          "source": "note:s2-quick-trace"
+        },
+        {
+          "id": "C",
+          "text": "list[high]는 항상 피벗보다 큰 값을 가리키므로 피벗을 오른쪽 구간 끝으로 보내기 위해서예요.",
+          "why": "high는 list[high] > pivot인 동안 왼쪽으로 지나오다가 피벗 이하인 값을 만나 멈추므로, high는 피벗보다 큰 값이 아니라 작거나 같은 값이에요.",
+          "misconception": "high가 멈춘 값의 대소 방향을 반대로 이해함",
+          "source": "bank:2015-ljw-q5"
+        },
+        {
+          "id": "D",
+          "text": "교차 시점의 high가 피벗보다 작거나 같은 구간의 마지막 원소를 가리키기 때문이에요.",
+          "why": "교차 후에는 high < low가 되며 high는 피벗 이하 원소들이 모인 왼쪽 구간의 맨 끝 칸이므로, 맨 앞 피벗과 바꾸면 작은 값과 큰 값이 정확히 갈려요."
+        }
+      ],
+      "answer": "D",
+      "compute": null
+    },
+    {
+      "id": "q11",
+      "objective": "o11",
+      "format": "mcq",
+      "title": "극단적 피벗의 분할 결과",
+      "stem_html": "<p>맨 왼쪽 원소를 피벗으로 잡는 <code>partition</code>에서 피벗이 부분 배열의 최솟값일 때와 최댓값일 때의 동작을 알맞게 구별한 것은 무엇일까요?</p>",
+      "hint": "최솟값 피벗일 때 high가 어디까지 내려오는지와 최댓값 피벗일 때 low와 high가 어디서 멈추는지 떠올려 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "최솟값 피벗이면 high가 멈춘 뒤 교환 없이 종료되고, 최댓값 피벗이면 배열 중앙으로 이동해요.",
+          "why": "최솟값 피벗이면 움직이지 않은 것처럼 보이지만 실제로는 high==left에서 자기 자신과 교환이 일어나고, 최댓값 피벗은 중앙이 아니라 맨 오른쪽 끝으로 가요.",
+          "misconception": "최솟값 피벗에서 위치가 안 변해 교환 자체가 안 일어난다고 봄",
+          "source": "stt:4절"
+        },
+        {
+          "id": "B",
+          "text": "최솟값 피벗이면 오른쪽이 비는 분할이 되고, 최댓값 피벗이면 피벗이 자기 자신과 교환돼요.",
+          "why": "최솟값 피벗이면 왼쪽이 비고 자기 자신(left)과 교환되며, 최댓값 피벗이면 high가 right에 멈춰 맨 끝 원소와 교환되고 오른쪽이 비어요.",
+          "misconception": "최솟값 피벗과 최댓값 피벗의 분할 결과를 서로 반대로 헷갈림",
+          "source": "note:s2-quick-trace"
+        },
+        {
+          "id": "C",
+          "text": "최솟값 피벗이면 high=left에서 자기 자신과 교환해 왼쪽이 비고, 최댓값 피벗이면 끝 원소와 교환해 오른쪽이 비어요.",
+          "why": "수업의 [1, 3, 2, 4]처럼 피벗이 최솟값이면 high가 left까지 내려와 자기 자신과 교환하며 왼쪽이 0개가 되고, [9, 6, 8, 7]처럼 최댓값이면 맨 끝 원소와 교환돼 오른쪽이 0개가 돼요."
+        },
+        {
+          "id": "D",
+          "text": "피벗이 최솟값이나 최댓값이어도 한 번의 partition을 거치면 양쪽 부분 배열 크기가 같게 나뉘어요.",
+          "why": "피벗이 구간의 최솟값이나 최댓값이면 한쪽 부분 배열의 원소가 0개가 되는 극단적인 불균등 분할이 일어나요.",
+          "misconception": "어떤 피벗을 잡아도 분할 후 부분 배열 크기가 비슷해진다고 봄",
+          "source": "note:s2-quick-trace"
+        }
+      ],
+      "answer": "C",
+      "compute": null
+    },
+    {
+      "id": "q12",
+      "objective": "o12",
+      "format": "mcq",
+      "title": "바닥 도달과 정렬 완료",
+      "stem_html": "<p>퀵 정렬에서 모든 부분 배열이 원소 1개 이하인 바닥(<code>left &gt;= right</code>)에 도달하면 별도의 합병 과정 없이 바로 정렬이 끝나는 이유는 무엇일까요?</p>",
+      "hint": "내려오는 과정에서 피벗들과 나머지 원소들의 상대 순서가 이미 어떻게 정해졌는지 생각해 보세요.",
+      "options": [
+        {
+          "id": "A",
+          "text": "바닥에 닿은 뒤 재귀가 복귀할 때마다 퀵 정렬 내부의 merge 함수가 자동으로 실행되기 때문이에요.",
+          "why": "merge 함수로 올라오며 합치는 것은 합병 정렬이며, 퀵 정렬은 합병 함수 없이 내려가면서 정렬을 끝내요.",
+          "misconception": "퀵 정렬에도 올라오면서 합치는 merge 과정이 있다고 혼동함",
+          "source": "stt:4절"
+        },
+        {
+          "id": "B",
+          "text": "내려오면서 피벗들이 최종 자리에 고정되고 양쪽 대소 관계도 이미 나뉘어 남은 1개 원소도 제자리에 있기 때문이에요.",
+          "why": "각 단계의 partition에서 피벗이 최종 위치에 확정되고 작은 값은 왼쪽, 큰 값은 오른쪽에 배치되므로, 원소 1개 이하에 닿는 순간 전체 배열이 이미 정렬돼요."
+        },
+        {
+          "id": "C",
+          "text": "원소 1개 이하 구간에서는 배열이 거꾸로 놓여 있어도 크기 비교를 생략해 정렬된 것으로 간주하기 때문이에요.",
+          "why": "원소가 1개 남았을 때 정렬이 끝나는 것은 비교를 건너뛰어서가 아니라, 앞선 partition들이 좌우 상대 순서를 이미 맞추어 제자리에 남았기 때문이에요.",
+          "misconception": "바닥 도달이 단순히 비교를 멈추는 생략 규칙이라고 오해함",
+          "source": "note:s2-quick-trace"
+        },
+        {
+          "id": "D",
+          "text": "각 부분 배열의 끝 원소들이 바닥에 닿을 때마다 자동으로 오름차순 삽입 정렬을 수행하기 때문이에요.",
+          "why": "표준 퀵 정렬은 바닥에 도달했을 때 별도의 보조 정렬을 돌리지 않고 그대로 반환하며 이미 전체 정렬이 완료돼 있어요.",
+          "misconception": "바닥에 닿을 때 다른 기본 정렬로 마무리한다고 착각함",
+          "source": "bank:2017-final-kdh-q2"
+        }
+      ],
+      "answer": "B",
+      "compute": null
+    }
+  ]
+}

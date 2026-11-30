@@ -1,0 +1,117 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>2~50 사이의 난수 50개가 담긴 배열 <code>list</code>에서 <strong>가장 작은 소수부터 차례로 더해 합이 50 미만(<code>&lt; 50</code>)이 되는 가장 큰 합</strong>을 출력하도록 C 코드의 빈칸 두 곳을 채우는 문제예요.</p>
+  <ul>
+    <li><strong>입력 범위</strong>: <code>rand() % 49 + 2</code>이므로 모든 원소는 2 이상 50 이하 정수(중복 난수 가능)</li>
+    <li><strong>종료/누적 조건</strong>: 합이 50을 넘지 않는(원문 명시 <code>&lt; 50</code>) 최대 합이므로 <code>sum + list[i] &lt; 50</code>일 때만 더해요.</li>
+    <li><strong>원문 오기 주석</strong>: 주어진 <code>for (i = 0; i &lt; MAX_SIZE i++)</code>에는 <code>MAX_SIZE</code> 뒤 세미콜론(<code>;</code>)이 빠져 있어, 실제 컴파일 시에는 <code>i &lt; MAX_SIZE;</code>로 고쳐야 해요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>‘가장 작은 소수부터 차례로’ + <code>MAX_SIZE = 50</code></td><td>오름차순 선택 정렬 (<a href="정리노트_1130_Sorting.html#s1-sort-criteria">정리노트 4번</a>)</td><td>원소가 50개로 작아 단순 $O(n^2)$ 정렬이 구현하기 쉽고, 미리 오름차순으로 두면 앞에서부터 읽는 것만으로 작은 수 순서가 보장돼요.</td></tr>
+        <tr><td>‘소수(prime number) 판별’</td><td>약수 검사 루프(<code>2</code> ~ <code>list[i]-1</code> 또는 <code>j*j &lt;= list[i]</code>)</td><td>나누어떨어지는 <code>j</code>가 하나라도 있으면 <code>prime_flag = 0</code>으로 표시해 합성수를 걸러내요.</td></tr>
+        <tr><td>‘합이 50(&lt; 50)을 넘지 않는 가장 큰 합’</td><td>사전 검사 누적(<code>if (sum + list[i] &lt; 50)</code>)</td><td>먼저 더한 뒤 되돌리지 않고, 더했을 때 50 미만인지 미리 확인해 안전하게 누적해요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p>첫 번째 빈칸(<code>int list[MAX_SIZE];</code> 바로 아래)에 정렬·소수 판별·합 누적에 필요한 변수를 선언해요.</p>
+  <pre><code class="language-c">int j, smaller, temp, sum = 0, prime_flag;</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <ol>
+      <li><strong>1단계 — 오름차순 선택 정렬</strong>: 인덱스 <code>i = 0</code>부터 <code>MAX_SIZE - 2</code>까지 뒤쪽 구간에서 가장 작은 원소의 인덱스 <code>smaller</code>를 찾아 <code>list[i]</code>와 교환해요.</li>
+      <li><strong>2단계 — 앞쪽부터 소수 판별</strong>: 모든 원소가 2 이상이므로 <code>prime_flag = 1</code>로 시작해 <code>j = 2</code>부터 <code>j &lt; list[i]</code>(또는 <code>j * j &lt;= list[i]</code>)까지 <code>list[i] % j == 0</code>이면 <code>prime_flag = 0; break;</code>로 합성수를 걸러내요.</li>
+      <li><strong>3단계 — 50 미만 조건으로 누적 후 출력</strong>: <code>prime_flag == 1</code>일 때 <code>sum + list[i] &lt; 50</code>이면 <code>sum += list[i];</code>로 더해요. 오름차순이므로 한 번 <code>sum + list[i] &gt;= 50</code>이 되면 뒤의 더 큰 소수도 모두 50 이상이 되어 사실상 더 이상 더해지지 않아요(<code>else break;</code>를 넣어도 결과는 같아요).</li>
+    </ol>
+    <p>두 번째 빈칸에 들어갈 완성 코드는 다음과 같아요.</p>
+    <pre><code class="language-c">/* 1. 오름차순 선택 정렬 */
+for (i = 0; i &lt; MAX_SIZE - 1; i++) {
+    smaller = i;
+    for (j = i + 1; j &lt; MAX_SIZE; j++)
+        if (list[j] &lt; list[smaller]) smaller = j;
+    temp = list[i];
+    list[i] = list[smaller];
+    list[smaller] = temp;
+}
+
+/* 2. 작은 소수부터 합이 50 미만일 때만 누적 */
+for (i = 0; i &lt; MAX_SIZE; i++) {
+    prime_flag = 1;
+    for (j = 2; j &lt; list[i]; j++)
+        if (list[i] % j == 0) {
+            prime_flag = 0;
+            break;
+        }
+    if (prime_flag == 1) {
+        if (sum + list[i] &lt; 50)
+            sum = sum + list[i];
+        else
+            break;
+    }
+}
+printf("sum:%d\n", sum);
+return 0;</code></pre>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>경계값 1 — 합이 정확히 50이 되는 경우</strong>: 정렬된 소수가 <code>[2, 2, 3, 5, 7, 7, 11, 13]</code>이면 $2+2+3+5+7+7+11 = 37$이고, 다음 <code>13</code>을 더하면 $37 + 13 = 50$이에요. 조건이 <code>&lt; 50</code>이므로 <code>37 + 13 &lt; 50</code>이 거짓이 되어 <code>37</code>을 출력해요.</li>
+      <li><strong>경계값 2 — 최솟값 2와 합성수만 있는 경우</strong>: <code>list[i] == 2</code>이면 안쪽 루프 <code>j = 2; j &lt; 2</code>가 0번 돌아 <code>prime_flag == 1</code>(소수)로 올바르게 판정돼요. 소수가 하나도 없는 배열(예: <code>[4, 6, 8, 9, 10]</code>)이면 <code>sum = 0</code>을 출력해요.</li>
+      <li><strong>범위 안전성</strong>: <code>rand() % 49 + 2</code>의 치역은 $[0, 48] + 2 = [2, 50]$이므로 1이나 0이 들어오지 않아 <code>prime_flag = 1</code> 초기화가 안전해요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong><code>if (sum &lt; 50) sum += list[i];</code>로 검사하는 실수</strong>: 더하기 전의 <code>sum</code>만 보면 마지막 소수를 더한 뒤 50을 넘어 버려요. 예를 들어 <code>sum = 41</code>일 때 다음 소수 <code>17</code>을 더해 <code>58</code>이 출력되는 반례가 생겨요. 반드시 <code>sum + list[i] &lt; 50</code>으로 검사해야 해요.</li>
+    <li><strong><code>prime_flag</code>를 바깥 <code>for</code> 루프 안에서 초기화하지 않는 실수</strong>: 한 번 합성수를 만나 <code>prime_flag = 0</code>이 된 뒤 다음 원소에서 1로 되돌리지 않으면 그 뒤 모든 소수가 무시돼 <code>sum = 0</code>이 나와요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>‘작은/큰 원소부터 차례로 조건 누적’ 문제를 보면 → 먼저 오름차순/내림차순 정렬부터 쓰고, 그다음 1회 순회로 조건을 적용한다.</li>
+    <li>누적 상한 조건(<code>&lt; K</code> 또는 <code>&lt;= K</code>)이 나오면 → <code>sum &lt; K</code>가 아니라 <code>sum + x &lt; K</code>로 사전 검사한다.</li>
+    <li>소수 판별 루프를 썼으면 → <code>x = 2</code>, <code>x = 4</code>, <code>x = 9</code> 세 값을 손으로 넣어 플래그가 맞는지 확인한다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 개념</h4>
+    <p>작은 배열(50개)은 오름차순 선택 정렬 후 앞에서부터 소수를 판별하며 <code>sum + list[i] &lt; 50</code>으로 사전 검사해 누적해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>첫 줄</h4>
+    <p>첫 빈칸에 <code>int j, smaller, temp, sum = 0, prime_flag;</code>를 선언해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>원소마다 <code>prime_flag = 1</code>을 다시 초기화하고, <code>sum &lt; 50</code>이 아닌 <code>sum + list[i] &lt; 50</code>일 때만 더해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p><code>x=2</code>는 소수 통과, <code>37+13=50</code>은 <code>&lt; 50</code> 위반으로 제외, 합성수만 있으면 0을 출력해요.</p>
+  </div>
+</div>

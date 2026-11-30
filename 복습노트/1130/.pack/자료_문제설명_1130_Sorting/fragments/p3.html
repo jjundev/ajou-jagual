@@ -1,0 +1,104 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>7개 정점(<code>A~G</code>) 무방향 가중치 그래프에서 정점 <code>A</code>로부터 Dijkstra를 수행할 때, <strong>5번째 정점이 집합 $S$에 들어가고 인접 정점을 갱신한 직후</strong>(6번째 정점이 들어가기 전)의 <code>distance</code> 배열을 구하는 문제예요.</p>
+  <ul>
+    <li><strong>핵심 제약</strong>: 끝까지 다 구하는 것이 아니라 <strong>5번째 정점 확정 직후</strong>에 멈춰야 해요.</li>
+    <li><strong>숨은 함정</strong>: 답안 표에는 <code>A~F</code> 6칸만 있지만 그래프에는 정점 <code>G</code>가 있으므로, $S$의 순서를 셀 때 <code>G</code>를 반드시 포함해야 해요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>‘1번째부터 5번째 정점까지 $S$에 추가’</td><td>Dijkstra 반복 불변식 (<a href="정리노트_1130_Sorting.html#s0-dijkstra-rule">정리노트 2번</a>)</td><td>1번째 정점은 시작 정점 <code>A</code>이며, 매 단계 새 정점 $u$를 $S$에 넣은 직후 $u$의 미확정 이웃만 완화해요.</td></tr>
+        <tr><td>‘6번째 정점 추가 전의 <code>distance</code>’</td><td>단계별 중간 상태 추적 (<a href="정리노트_1130_Sorting.html#s0-dijkstra-trace">정리노트 3번</a>)</td><td>아직 $S$에 들어가지 않은 정점의 거리는 6번째 정점을 거치며 더 줄어들 수 있어 정확한 정지 시점이 중요해요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p>1번째 정점 <code>A</code>를 $S = \{A\}$에 넣고, <code>A</code>와 직접 연결된 <code>B</code>(4)와 <code>F</code>(9)만 초기화해요. 표에 없는 <code>G</code> 열도 계산 표에는 꼭 함께 그려요.</p>
+  <pre><code>1번째 확정: A(0), S = {A}
+distance: A=0, B=4, C=∞, D=∞, E=∞, F=9, G=∞</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <p><code>G</code>를 포함한 7개 정점을 모두 추적하며 5번째 정점이 확정되고 갱신이 끝나는 순간 멈춰요.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>순서</th><th>확정 정점</th><th>집합 $S$</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>(G)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1번째</td><td>A (0)</td><td>{A}</td><td>0</td><td><b>4</b></td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td>9</td><td> $\infty$ </td></tr>
+          <tr><td>2번째</td><td>B (4)</td><td>{A, B}</td><td>0</td><td>4</td><td>9</td><td> $\infty$ </td><td> $\infty$ </td><td>9</td><td><b>7</b></td></tr>
+          <tr><td>3번째</td><td>G (7)</td><td>{A, B, G}</td><td>0</td><td>4</td><td><b>8</b></td><td>12</td><td> $\infty$ </td><td>9</td><td>7</td></tr>
+          <tr><td>4번째</td><td>C (8)</td><td>{A, B, G, C}</td><td>0</td><td>4</td><td>8</td><td>12</td><td> $\infty$ </td><td><b>9</b></td><td>7</td></tr>
+          <tr><td>5번째</td><td>F (9)</td><td>{A, B, G, C, F}</td><td>0</td><td>4</td><td>8</td><td>12</td><td>17</td><td>9</td><td>7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol>
+      <li><strong>2번째 확정(B, 4)</strong>: <code>B–G</code>(3)로 $G = 4 + 3 = 7$, <code>B–C</code>(5)로 $C = 4 + 5 = 9$, <code>B–F</code>(9)는 $4 + 9 = 13 \gt 9$라 F는 9 유지.</li>
+      <li><strong>3번째 확정(G, 7)</strong>: <code>G–C</code>(1)로 $C = \min(9,\ 7 + 1) = 8$ 갱신! <code>G–D</code>(5)로 $D = 7 + 5 = 12$, <code>G–F</code>(8)는 $7 + 8 = 15 \gt 9$라 F는 9 유지.</li>
+      <li><strong>4번째 확정(C, 8)</strong>: <code>C–D</code>(8)는 $8 + 8 = 16 \gt 12$라 D는 12 유지.</li>
+      <li><strong>5번째 확정(F, 9)</strong>: <code>F–D</code>(6)는 $9 + 6 = 15 \gt 12$라 D는 12 유지, <code>F–E</code>(8)로 $E = 9 + 8 = 17$로 처음 유한 값이 기록돼요. 여기서 6번째 정점 <code>D</code>(12)를 넣기 전에 멈춰요.</li>
+    </ol>
+    <p><strong>완성 답</strong>: $S = \{A, B, G, C, F\}$, 표의 <code>distance</code> 배열 <code>A=0, B=4, C=8, D=12, E=17, F=9</code> (표 밖 <code>G=7</code>).</p>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>정지 시점 교차검산(6번째 단계 비교)</strong>: 만약 6번째 정점 <code>D</code>(12)까지 넣으면 <code>D–E</code>(3) 때문에 $E = \min(17,\ 12 + 3) = 15$로 바뀌어요. 즉 <code>E = 17</code>은 5번째 정점 <code>F</code> 직후에만 나타나는 값이고, <code>E = 15</code>가 나왔다면 6번째 정점까지 지나친 거예요.</li>
+      <li><strong>집합 크기 확인</strong>: $|S| = |\{A, B, G, C, F\}| = 5$이고, 남은 미확정 정점은 <code>D</code>(12)와 <code>E</code>(17) 2개로 총 7개 정점이 정확히 나뉘어요.</li>
+      <li><strong>G 경유 경로 검산</strong>: <code>C</code> $= \text{A–B–G–C} = 4 + 3 + 1 = 8$로 직접 간선 경로 <code>A–B–C</code>($4 + 5 = 9$)보다 1 짧아요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong>최종 최단 거리인 <code>E = 15</code>를 적어 버리는 실수</strong>: 문제를 끝까지 풀어 최종 배열을 쓰면 6번째 정점 <code>D</code>(12)를 거친 $12 + 3 = 15$가 들어가요. 문제는 6번째 정점이 들어가기 전을 묻므로 <code>E = 17</code>이어야 해요.</li>
+    <li><strong>표에 <code>G</code> 칸이 없다고 <code>G</code>를 건너뛰는 실수</strong>: <code>G</code>를 빼먹으면 <code>A–B–G–C</code>(8)와 <code>A–B–G–D</code>(12)를 놓쳐 <code>C=9, D=15</code>로 완전히 다른 답이 나와요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>문제에 ‘$k$번째 정점 추가 직후’가 나오면 → 1번째 정점이 시작 정점인지 확인하고, 단계 열에 <code>1번째, 2번째, ..., k번째</code> 번호를 붙여 정확히 $k$행에서 멈춘다.</li>
+    <li>답안 표의 열 수와 그래프 정점 수가 다르면 → 연습장 추적 표에는 누락된 정점 열(<code>G</code>)을 반드시 추가한 뒤, 마지막에 요구된 열만 옮겨 적는다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 개념</h4>
+    <p>Dijkstra 중간 상태 문제는 1번째(시작 정점)부터 $k$번째 확정·갱신 직후에서 정확히 멈추는 것이 핵심이에요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>첫 줄</h4>
+    <p>표 밖 정점 <code>G</code>를 포함한 7열 추적표를 만들고 1번째 <code>A(0)</code>, <code>B=4, F=9</code>로 시작해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>$S=\{A, B, G, C, F\}$까지 5개를 넣으면 <code>F</code>에서 <code>E=17</code>이 기록되며, 6번째 <code>D(12)</code>를 넣기 전이므로 17에서 멈춰요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p>6번째 <code>D</code>를 넣으면 <code>E</code>가 15로 바뀌므로 <code>E=17</code>이 5단계 정지 시점의 정확한 값이에요.</p>
+  </div>
+</div>

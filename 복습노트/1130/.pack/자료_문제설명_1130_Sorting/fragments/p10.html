@@ -1,0 +1,108 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p><code>quick_sort(int list[], int left, int right)</code>가 호출될 때마다 <code>quick_sort(0,99)</code>처럼 함수 이름과 현재 구간 인수 <code>(left, right)</code>를 화면에 출력하도록 코드를 작성하는 문제예요.</p>
+  <ul>
+    <li><strong>출력 형식</strong>: <code>quick_sort(left,right)</code> (쉼표 뒤 공백 없이 줄바꿈 출력)</li>
+    <li><strong>출력 위치 선택</strong>: 함수 맨 첫 줄에 두면 빈 구간(<code>left &gt;= right</code>) 호출까지 모두 추적되고, <code>if (left &lt; right)</code> 안쪽에 두면 실제 분할이 일어나는 유효 구간(원소 2개 이상)만 출력돼요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>‘<code>quick_sort()</code>가 호출될 때마다 출력’</td><td>S9 p24 <code>quick_sort</code> 재귀 구조 (<a href="정리노트_1130_Sorting.html#s2-quick-overview">정리노트 6번</a>)</td><td>함수 진입부에서 <code>printf</code>를 실행하면 재귀 호출 트리(전위 순회 순서)가 그대로 콘솔에 찍혀요.</td></tr>
+        <tr><td>‘<code>(0,99) → (0,50) → (0,25) → ... → (0,1)</code>’</td><td>왼쪽 부분 배열 우선 깊이 탐색 (<a href="정리노트_1130_Sorting.html#s2-quick-trace">정리노트 8번</a>)</td><td><code>quick_sort(list, left, q - 1)</code>을 먼저 호출하므로 왼쪽 구간을 바닥까지 내려간 뒤 오른쪽 구간으로 넘어가요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p><code>quick_sort</code> 함수 본문 진입 직후에 현재 <code>left</code>와 <code>right</code>를 출력하는 <code>printf</code> 한 줄을 넣어요.</p>
+  <pre><code class="language-c">printf("quick_sort(%d,%d)\n", left, right);</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <ol>
+      <li><strong>1단계 — 추적 출력 삽입</strong>: 문제 문구(“함수가 호출될 때마다”)에 충실하게 <code>quick_sort()</code> 첫 줄에 <code>printf("quick_sort(%d,%d)\n", left, right);</code>를 배치해요. (만약 원문 예시처럼 <code>quick_sort(0,1)</code> 등 원소가 2개 이상인 유효 구간만 보고 싶다면 <code>if (left &lt; right)</code> 블록 첫 줄로 옮기면 돼요.)</li>
+      <li><strong>2단계 — 완성 함수 코드</strong>:</li>
+    </ol>
+    <pre><code class="language-c">void quick_sort(int list[], int left, int right)
+{
+    printf("quick_sort(%d,%d)\n", left, right);
+    if (left &lt; right) {
+        int q = partition(list, left, right);
+        quick_sort(list, left, q - 1);
+        quick_sort(list, q + 1, right);
+    }
+}</code></pre>
+    <ol start="3">
+      <li><strong>3단계 — 수업 예제 추적 비교</strong>: S9 p27 배열 <code>[5, 3, 8, 4, 9, 1, 6, 2, 7]</code>(인덱스 <code>0..8</code>)을 실행하면 첫 피벗 <code>5</code>가 <code>q = 4</code>에 확정되고, 왼쪽 구간 <code>(0,3)</code>을 끝까지 내려간 뒤 오른쪽 구간 <code>(5,8)</code>을 호출해요.</li>
+    </ol>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th><code>printf</code> 위치</th><th>호출 횟수</th><th>출력 순서 (S9 p27 예제 <code>[5,3,8,4,9,1,6,2,7]</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>함수 첫 줄 (모든 호출)</td><td>11회</td><td><code>(0,8) → (0,3) → (0,-1) → (1,3) → (1,1) → (3,3) → (5,8) → (5,7) → (5,5) → (7,7) → (9,8)</code></td></tr>
+          <tr><td><code>if (left &lt; right)</code> 내부 (유효 구간)</td><td>5회</td><td><code>(0,8) → (0,3) → (1,3) → (5,8) → (5,7)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>호출 수 관계식 검산</strong>: <code>if (left &lt; right)</code>가 참이 되어 <code>partition</code>을 실행한 횟수가 $k = 5$회이면, 각 분할이 정확히 2개의 자식 재귀 호출을 만들므로 전체 호출 횟수는 항상 $2k + 1 = 2(5) + 1 = 11$회예요. 위 표의 11회와 정확히 일치해요.</li>
+      <li><strong>기저 조건(base case) 확인</strong>: <code>(0,-1)</code>이나 <code>(9,8)</code>처럼 <code>left &gt; right</code>(빈 구간)이거나 <code>(1,1)</code>처럼 <code>left == right</code>(원소 1개)인 호출은 <code>if (left &lt; right)</code>가 거짓이므로 추가 재귀 없이 즉시 반환돼요.</li>
+      <li><strong>출력 형식 일치</strong>: <code>"quick_sort(%d,%d)\n"</code>은 원문 예시 <code>quick_sort(0,99)</code>와 공백·괄호·쉼표까지 정확히 같아요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong><code>printf</code>를 두 재귀 호출 뒤(후위 위치)에 두는 실수</strong>: <code>quick_sort(list, q + 1, right);</code> 아래에 <code>printf</code>를 두면 <code>(0,1)</code>부터 역순으로 찍히고 가장 큰 구간 <code>(0,99)</code>가 맨 마지막에 출력되어, 예시의 호출 순서와 완전히 반대가 돼요.</li>
+    <li><strong>피벗 인덱스 <code>q</code>를 빼지 않고 <code>quick_sort(list, left, q)</code>로 쓰는 실수</strong>: 피벗이 <code>q = right</code>에 놓일 때 같은 구간이 무한 재귀 호출되어 스택 오버플로우가 발생해요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>‘함수가 호출될 때마다 인수를 출력하라’를 보면 → 재귀 호출보다 앞인 함수 진입부(전위 위치)에 <code>printf</code>를 넣는다.</li>
+    <li>추적 결과를 손으로 검산할 때 → 분할 횟수 $k$에 대해 전체 호출 수가 $2k + 1$인지, 왼쪽 서브트리가 모두 끝난 뒤 오른쪽이 시작되는지 확인한다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 개념</h4>
+    <p><code>quick_sort</code> 진입부(전위 위치)에 <code>printf</code>를 넣으면 왼쪽 부분 배열 우선의 재귀 호출 순서가 그대로 출력돼요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>첫 줄</h4>
+    <p><code>quick_sort</code> 첫 줄에 <code>printf("quick_sort(%d,%d)\n", left, right);</code>를 추가해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>함수 첫 줄이면 기저 호출(<code>left &gt;= right</code>)까지 모두, <code>if (left &lt; right)</code> 안쪽이면 유효 분할 구간만 출력돼요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p>분할 5회 기준 전체 호출 $2(5)+1=11$회, 출력 서식 <code>quick_sort(%d,%d)</code>가 예시와 정확히 일치해요.</p>
+  </div>
+</div>

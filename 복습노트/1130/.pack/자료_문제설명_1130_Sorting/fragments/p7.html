@@ -1,0 +1,113 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>1~10000 사이의 난수 100개가 담긴 배열 <code>list</code>에서 <strong>5번째로 큰 소수</strong>를 찾아 출력하도록 C 코드를 완성하는 문제예요.</p>
+  <ul>
+    <li><strong>입력 범위 함정</strong>: <code>rand() % 10000 + 1</code>은 <code>1</code>을 포함하지만, 1은 소수가 아니므로 반드시 제외(<code>list[i] &gt;= 2</code>)해야 해요.</li>
+    <li><strong>출력 시점</strong>: 큰 수부터 소수를 세어 <code>prime_count == 5</code>가 되는 순간 해당 값을 출력하고 반복을 멈춰요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>‘5번째로 큰 소수’ + <code>MAX_SIZE = 100</code></td><td>내림차순 선택 정렬 (<a href="정리노트_1130_Sorting.html#s1-sort-criteria">정리노트 4번</a>)</td><td>100개 배열을 내림차순으로 정렬해 두면 인덱스 0부터 차례로 읽는 것만으로 큰 수 순서가 보장돼요.</td></tr>
+        <tr><td>‘1~10000 사이 소수 판별’</td><td><code>list[i] &gt;= 2</code> 검사 + $O(\sqrt{m})$ 약수 루프(<code>j * j &lt;= list[i]</code>)</td><td>1을 제외하고 $\sqrt{10000} = 100$까지만 나눠 보면 합성수를 빠르게 걸러낼 수 있어요.</td></tr>
+        <tr><td>‘5번째로 큰 소수 출력’</td><td>카운터 <code>prime_count</code> + <code>if (prime_count == 5) break;</code></td><td>조건을 만족하는 소수를 만날 때마다 1씩 세어 정확히 5번째에서 출력·종료해요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p><code>int list[MAX_SIZE];</code> 바로 아래에 내림차순 선택 정렬과 소수 개수 세기에 쓸 변수를 선언해요.</p>
+  <pre><code class="language-c">int j, most, temp, prime_flag, prime_count = 0;</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <ol>
+      <li><strong>1단계 — 내림차순 선택 정렬</strong>: 각 자리 <code>i</code>마다 뒤쪽 구간에서 가장 큰 값의 인덱스 <code>most</code>를 찾아(<code>list[j] &gt; list[most]</code>) <code>list[i]</code>와 교환해요.</li>
+      <li><strong>2단계 — 1을 제외한 소수 판별</strong>: <code>prime_flag = (list[i] &gt;= 2);</code>로 초기화해 <code>1</code>은 처음부터 0(소수 아님)이 되게 해요. 그다음 <code>j = 2</code>부터 <code>j * j &lt;= list[i]</code>까지 나누어떨어지면 <code>prime_flag = 0; break;</code>로 중단해요.</li>
+      <li><strong>3단계 — 5번째 소수 출력 후 종료</strong>: <code>prime_flag</code>가 1이면 <code>prime_count++</code>를 하고, <code>prime_count == 5</code>가 되는 순간 <code>list[i]</code>를 출력하고 <code>break;</code>로 반복을 빠져나가요.</li>
+    </ol>
+    <p>난수 생성 <code>for</code> 문 뒤, <code>return 0;</code> 앞에 삽입할 완성 코드는 다음과 같아요.</p>
+    <pre><code class="language-c">/* 1. 내림차순 선택 정렬 */
+for (i = 0; i &lt; MAX_SIZE - 1; i++) {
+    most = i;
+    for (j = i + 1; j &lt; MAX_SIZE; j++)
+        if (list[j] &gt; list[most]) most = j;
+    temp = list[i];
+    list[i] = list[most];
+    list[most] = temp;
+}
+
+/* 2. 큰 수부터 소수를 세어 5번째 출력 */
+for (i = 0; i &lt; MAX_SIZE; i++) {
+    prime_flag = (list[i] &gt;= 2);
+    for (j = 2; j * j &lt;= list[i]; j++)
+        if (list[i] % j == 0) {
+            prime_flag = 0;
+            break;
+        }
+    if (prime_flag) prime_count++;
+    if (prime_count == 5) {
+        printf("5번째 큰 소수:%d\n", list[i]);
+        break;
+    }
+}</code></pre>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>경계값 1 — <code>1</code> 제외와 <code>2</code> 포함</strong>: 배열이 <code>[13, 11, 7, 5, 2, 1]</code>일 때 <code>2</code>는 <code>2 &gt;= 2</code> 참이고 <code>2*2 &lt;= 2</code> 거짓이므로 5번째 소수(<code>2</code>)로 출력돼요. 반면 <code>[11, 7, 5, 2, 1]</code>이면 소수가 4개뿐이고 <code>1</code>은 <code>prime_flag = 0</code>으로 걸러져 잘못 출력되지 않아요.</li>
+      <li><strong>경계값 2 — 완전제곱수 검사</strong>: <code>list[i] == 9</code>일 때 <code>j = 3</code>에서 <code>3 * 3 &lt;= 9</code>가 참이므로 <code>9 % 3 == 0</code>을 잡아내요(<code>&lt;</code>로 쓰면 9, 25, 49를 소수로 오판해요).</li>
+      <li><strong>종료 시점 검증</strong>: <code>[13, 11, 7, 5, 3, 2, 1]</code>에서 <code>prime_count</code>가 1(13)→2(11)→3(7)→4(5)→5(3)이 되는 즉시 <code>3</code>을 출력하고 <code>break</code>로 멈춰요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong><code>prime_flag = 1;</code>로만 초기화해 <code>1</code>을 소수로 세는 실수</strong>: <code>rand() % 10000 + 1</code>은 1을 만들 수 있어요. <code>prime_flag = 1</code>로 두면 <code>j = 2</code> 루프가 0번 돌아 1이 소수로 통과해 버리므로, 소수가 4개뿐인 배열에서 1이 5번째 소수로 출력되는 반례가 생겨요.</li>
+    <li><strong>약수 루프 조건을 <code>j * j &lt; list[i]</code>로 쓰는 실수</strong>: 등호(<code>=</code>)를 빼면 <code>4, 9, 25, 49, 121</code> 같은 소수의 제곱수를 약수 검사하지 못해 소수로 잘못 세게 돼요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li><code>rand() % N + 1</code> 범위를 보면 → 소수 판별 첫 줄에 <code>list[i] &gt;= 2</code>로 1을 먼저 제외한다.</li>
+    <li>제곱근 최적화 루프를 쓸 때는 → <code>j * j &lt;= x</code>에 등호가 들어가 있는지 <code>x = 4, 9</code>로 바로 확인한다.</li>
+    <li>‘$k$번째 큰 원소’를 묻는 문제면 → 내림차순 비교(<code>&gt;</code>)와 <code>count == k</code> 직후 <code>break;</code>가 짝을 이루는지 점검한다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 개념</h4>
+    <p>내림차순 선택 정렬 후 큰 수부터 <code>list[i] &gt;= 2</code>와 <code>j * j &lt;= list[i]</code>로 소수를 판별해 5번째에서 출력·종료해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>첫 줄</h4>
+    <p><code>int j, most, temp, prime_flag, prime_count = 0;</code>을 선언해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>난수 범위에 1이 포함되므로 <code>prime_flag = (list[i] &gt;= 2)</code>로 1을 걸러내고, <code>prime_count == 5</code>에서 즉시 <code>break</code>해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p><code>1</code> 제외, <code>2</code> 포함, 완전제곱수 <code>9</code> 합성수 판별, <code>[13,11,7,5,3,2,1]</code>의 5번째 소수 <code>3</code> 출력을 확인했어요.</p>
+  </div>
+</div>

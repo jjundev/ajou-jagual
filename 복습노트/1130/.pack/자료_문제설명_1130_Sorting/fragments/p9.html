@@ -1,0 +1,112 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>배열 <code>[5, 7, 4, 9, 8, 5, 6, 3]</code>(인덱스 <code>0..7</code>)에 수업의 퀵 정렬 <code>partition</code> 함수를 1회 수행한 뒤, (a) 결과 배열, (b) 키 비교 횟수, (c) 피벗 위치의 불변 여부와 이유, (d) 다음 순환 호출 두 개를 구하는 문제예요.</p>
+  <ul>
+    <li><strong>피벗·포인터 기준</strong>: S9 p26 <code>partition</code> 기준 <code>pivot = list[left] = 5</code>, <code>low = left = 0</code>, <code>high = right + 1 = 8</code>.</li>
+    <li><strong>중복 값 주의</strong>: 인덱스 5에도 피벗과 같은 값 <code>5</code>가 들어 있으며, 엄격 부등호(<code>&lt;</code>, <code>&gt;</code>) 조건 때문에 포인터가 <code>5</code>에서 멈춰요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>(a) ‘첫 번째 분할 결과’</td><td>S9 p26 <code>partition</code>의 <code>do-while</code> 루프 (<a href="정리노트_1130_Sorting.html#s2-partition-code">정리노트 7번</a>)</td><td><code>low</code>는 <code>list[low] &lt; pivot</code>, <code>high</code>는 <code>list[high] &gt; pivot</code>일 때만 전진하고, 교차 후 <code>SWAP(list[left], list[high])</code>로 피벗을 확정해요.</td></tr>
+        <tr><td>(b) ‘비교 연산 횟수’</td><td>키 비교 <code>list[low] &lt; pivot</code>, <code>list[high] &gt; pivot</code> 카운트</td><td><code>do-while</code>이므로 <code>low++</code> 또는 <code>high--</code> 직후 조건식이 참이든 거짓이든 원소와 피벗을 1회씩 비교해요.</td></tr>
+        <tr><td>(c)(d) ‘피벗 위치 불변’·‘다음 순환 호출’</td><td><code>quick_sort(list, left, q-1)</code>, <code>quick_sort(list, q+1, right)</code> (<a href="정리노트_1130_Sorting.html#s2-quick-overview">정리노트 6번</a>)</td><td>반환된 피벗 인덱스 <code>q</code>를 양쪽 재귀 구간에서 제외하므로 피벗은 최종 자리에 고정돼요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p><code>left = 0, right = 7</code>에서 <code>pivot = list[0] = 5</code>, <code>low = 0</code>, <code>high = 8</code>로 두고 첫 번째 <code>do-while</code> 회전의 <code>low++</code>(인덱스 1)과 <code>high--</code>(인덱스 7)부터 검사해요.</p>
+  <pre><code>초기: [5, 7, 4, 9, 8, 5, 6, 3], pivot = 5, low = 0, high = 8</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="a">
+    <p><strong>(a) 1차 <code>partition</code> 단계별 추적</strong></p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>회전</th><th><code>low</code> 이동(비교)</th><th><code>high</code> 이동(비교)</th><th>판정·교환</th><th>배열 상태</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1회전</td><td>0→1: <code>7 &lt; 5</code> 거짓 (1)</td><td>8→7: <code>3 &gt; 5</code> 거짓 (2)</td><td><code>low(1) &lt; high(7)</code> → <code>7 ↔ 3</code></td><td>[5, <b>3</b>, 4, 9, 8, 5, 6, <b>7</b>]</td></tr>
+          <tr><td>2회전</td><td>1→2: <code>4 &lt; 5</code> 참 (3)<br>2→3: <code>9 &lt; 5</code> 거짓 (4)</td><td>7→6: <code>6 &gt; 5</code> 참 (5)<br>6→5: <code>5 &gt; 5</code> 거짓 (6)</td><td><code>low(3) &lt; high(5)</code> → <code>9 ↔ 5</code></td><td>[5, 3, 4, <b>5</b>, 8, <b>9</b>, 6, 7]</td></tr>
+          <tr><td>3회전</td><td>3→4: <code>8 &lt; 5</code> 거짓 (7)</td><td>5→4: <code>8 &gt; 5</code> 참 (8)<br>4→3: <code>5 &gt; 5</code> 거짓 (9)</td><td><code>low(4) &gt; high(3)</code> 교차 → 루프 종료</td><td>[5, 3, 4, 5, 8, 9, 6, 7]</td></tr>
+          <tr><td>마무리</td><td>-</td><td>-</td><td><code>SWAP(list[0], list[3])</code> (5 ↔ 5)</td><td>[5, 3, 4, <b>5</b>, 8, 9, 6, 7]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>(a) 완성 답</strong>: <code>[5, 3, 4, 5, 8, 9, 6, 7]</code> (피벗 <code>5</code>가 인덱스 <code>q = 3</code>에 확정).</p>
+  </div>
+  <div data-subpart="b">
+    <p><strong>(b) 비교 연산 횟수</strong>: 위 표의 괄호 번호 (1)~(9)처럼 <code>list[low] &lt; pivot</code> 비교 4회(인덱스 1, 2, 3, 4)와 <code>list[high] &gt; pivot</code> 비교 5회(인덱스 7, 6, 5, 4, 3)를 합쳐 총 <strong>9번</strong>이에요(<code>low=4</code>와 <code>high=4</code>에서 인덱스 4의 값 <code>8</code>이 한 번씩, 교차 직전 <code>high=3</code>의 값 <code>5</code>가 한 번 더 비교돼요).</p>
+  </div>
+  <div data-subpart="c">
+    <p><strong>(c) 피벗 위치 변경 여부와 이유</strong>: <strong>변경되지 않아요.</strong> 분할이 끝나면 피벗 왼쪽 구간(<code>0..2</code>)의 모든 원소는 피벗 이하($\le 5$)이고 오른쪽 구간(<code>4..7</code>)의 모든 원소는 피벗 이상($\ge 5$)이라는 분할 불변식이 성립해요. 이어지는 재귀 호출이 피벗 인덱스 <code>q = 3</code>을 제외하고 <code>[0..2]</code>와 <code>[4..7]</code>만 정렬하므로 인덱스 3의 피벗은 최종 정렬 위치에 영구 고정돼요.</p>
+  </div>
+  <div data-subpart="d">
+    <p><strong>(d) 다음 순환 호출</strong>: <code>partition</code>이 <code>high = 3</code>을 반환하므로, <code>quick_sort(list, left, q - 1)</code>과 <code>quick_sort(list, q + 1, right)</code>에 <code>left = 0, q = 3, right = 7</code>을 대입한 <strong><code>quick_sort(list, 0, 2)</code>와 <code>quick_sort(list, 4, 7)</code></strong>가 차례로 호출돼요.</p>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="a">
+    <p><strong>(a) 분할 불변식·원소 보존 검산</strong>: 결과 <code>[5, 3, 4 | 5 | 8, 9, 6, 7]</code>에서 왼쪽 <code>{5, 3, 4}</code>는 모두 $\le 5$, 오른쪽 <code>{8, 9, 6, 7}</code>은 모두 $\ge 5$이고, 원래 배열의 멀티셋 <code>{3, 4, 5, 5, 6, 7, 8, 9}</code>(8개)가 그대로 보존됐어요.</p>
+  </div>
+  <div data-subpart="b">
+    <p><strong>(b) 포인터 이동 횟수 검산</strong>: <code>low</code>는 0→4로 총 4칸 이동해 4번 비교했고, <code>high</code>는 8→3으로 총 5칸 이동해 5번 비교했어요. <code>do-while</code>은 매 1칸 이동마다 정확히 1회 키 비교를 수행하므로 $4 + 5 = 9$번이 정확히 일치해요.</p>
+  </div>
+  <div data-subpart="c">
+    <p><strong>(c) 최종 정렬 결과 대조</strong>: 전체 배열을 오름차순 정렬하면 <code>[3, 4, 5, 5, 6, 7, 8, 9]</code>이며, 인덱스 3의 값은 여전히 <code>5</code>로 한 번도 바뀌지 않아요.</p>
+  </div>
+  <div data-subpart="d">
+    <p><strong>(d) 구간 분할 합 검산</strong>: <code>[0..2]</code>(3개) + 피벗 <code>[3]</code>(1개) + <code>[4..7]</code>(4개) $= 8$개로 누락이나 겹침이 없어요.</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong>중복 값 <code>5</code>를 <code>list[high] &gt;= pivot</code>으로 통과시켜 버리는 실수</strong>: S9 p26 코드는 <code>list[high] &gt; pivot</code>(엄격 부등호)이므로 2회전에서 <code>high = 5</code>의 값 <code>5</code>를 만나면 반드시 멈춰야 해요. <code>&gt;=</code>로 착각하면 <code>high</code>가 인덱스 2까지 내려가 배열과 비교 횟수가 모두 달라져요.</li>
+    <li><strong>비교 횟수를 무조건 $n - 1 = 7$번으로 암기해 적는 실수</strong>: Hoare형 양방향 <code>do-while</code> 분할은 <code>low</code>와 <code>high</code>가 교차할 때 인덱스 4와 3을 추가로 검사하므로 $n + 1 = 9$번(이 배열 기준 4+5=9번) 비교해요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>S9 p26 <code>partition</code> 추적 문제를 보면 → <code>low = left</code>, <code>high = right + 1</code>, 엄격 부등호 <code>&lt; pivot</code> / <code>&gt; pivot</code>부터 종이 맨 위에 적는다.</li>
+    <li>비교 횟수를 물으면 → 루프 종료 후 <code>(최종 low - 초기 low) + (초기 high - 최종 high)</code>로 이동 칸 수 합을 검산한다.</li>
+    <li>다음 재귀 호출을 적을 때는 → 반환값 <code>q</code>를 빼고 <code>(left, q-1)</code>과 <code>(q+1, right)</code>인지 확인한다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 개념</h4>
+    <p>S9 p26 <code>partition</code>은 엄격 부등호(<code>&lt;</code>, <code>&gt;</code>)로 양쪽 포인터를 좁히고, 교차 후 <code>list[left]</code>와 <code>list[high]</code>를 교환해 피벗 위치 <code>q</code>를 확정해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>첫 줄</h4>
+    <p><code>pivot=5, low=0, high=8</code>에서 <code>low++</code>(1), <code>high--</code>(7)부터 비교해요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>(a) <code>[5,3,4,5,8,9,6,7]</code>(<code>q=3</code>), (b) <code>low</code> 4회 + <code>high</code> 5회 = 9번, (c) 피벗은 다음 재귀에서 제외되어 불변, (d) <code>(0,2)</code>와 <code>(4,7)</code> 호출.</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p>왼쪽 $\le 5$, 오른쪽 $\ge 5$ 불변식과 포인터 이동 합 $4+5=9$, 구간 크기 $3+1+4=8$이 모두 일치해요.</p>
+  </div>
+</div>
