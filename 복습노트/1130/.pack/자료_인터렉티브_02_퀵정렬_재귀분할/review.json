@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "462930e588c32d9515dd692db179ca6896497f1387f4622ef7281dab289b0fce",
+    "evidence/browser.json": "f7bd27bb1e09769627be253acf03b6712c569af19e32cde09a8505b5ea21249b",
+    "evidence/content.md": "939245de02420267bf78994a376c5c96b55d29eb9199abe8a5908149dad204ad",
+    "evidence/independent.py": "4346808e985a417586151ed320b715b0763d3799bb95da996a9479d924c82596",
+    "evidence/independent.txt": "09d6379ef2235b29abe55d2db436d8352c51504d9fcd5f685ae0d3b3cf092984",
+    "evidence/observe.c": "1b355707e2a2d70d9a67addec3a6abc5619d99db7afad30c98d20cf1482a7c73",
+    "evidence/schema.json": "e7757cc205c0266683c77294b49216f66cbf9ea0777a84626e3a1d9d85eaf67d",
+    "evidence/theme.json": "a131f1c69bec0c29e11008e23e5ba38b79b440fab2de7f1ba435f5e1fd546981",
+    "preview.html": "0697da907771c13d30f3577e9818c4e52d3a065db15913ac2e95cc2f4de71d89",
+    "scenario.cjs": "4c1625439f525439899abdaf3a1a1327cd52939bb48b112379597ea44d503e81",
+    "source.c": "0d02ba7a7aaffcb815fdf6f95624bd328bd8db881962d87a66063af1a60929a8",
+    "source.json": "88adf69a95eacfb913ea3e63fd41617f6b2ac82e3cd851296dd09285b75acf3f",
+    "trace.json": "d0cb6d39f9a88c9c2e53b4b93eff93c888e662708d015c3ef0045454e0259509"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "강의 예제(S9 p27), 이미 정렬된 최악 사례(S9 p29), 균등 분할 사례를 엔진에서 실행하고 최종 정렬 배열 [1..9]을 검산했다."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "S9 p24 quick_sort 원문과 p26 partition 교환, p27 전체 추적(자기 자신 교환·불균등 분할·바닥 반환)을 1130 정리노트와 대조했다."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.txt",
+      "notes": "gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only로 C11 문법을 검증했고(Windows WinLibs ld .rsrc 충돌로 compiler_unavailable 기록), 독립 Python 오라클과 전 사례 교환·피벗 위치 q·최종 배열을 대조했다."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인에서 화면 너비 9종×2테마(18조합, 10,404 스냅샷), 헤더 여백, 우측 패널, 375x812 첫 화면 및 테마 전환을 확인하고 데스크톱·모바일 캡처를 시각 검토했다."
+    }
+  },
+  "reviewed_preview_sha256": "e17b296273952f00499e84ae8e85439683144eb9f815cdd4b9e2102e2e0754c4"
+}
