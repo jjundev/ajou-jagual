@@ -1045,17 +1045,13 @@ if left &lt; right
     int pivot, temp;
     int low, high;
     low = left;
-    high = right+1;
+    high = right + 1;
     pivot = list[left];
     do {
-        do
-            low++;
-        while(low&lt;=right &amp;&amp; list[low]&lt;pivot);
-        do
-            high--;
-        while(high&gt;=left &amp;&amp; list[high]&gt;pivot);
-        if(low&lt;high) SWAP(list[low], list[high], temp);
-    } while(low&lt;high);
+        do low++;  while (low &lt;= right &amp;&amp; list[low] &lt; pivot);
+        do high--; while (high &gt;= left &amp;&amp; list[high] &gt; pivot);
+        if (low &lt; high) SWAP(list[low], list[high], temp);
+    } while (low &lt; high);
     SWAP(list[left], list[high], temp);
     return high;
 }</code></pre>
