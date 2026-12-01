@@ -388,8 +388,8 @@
       <tr><td>큐</td><td>가장 먼저 들어온 데이터</td></tr>
       <tr><td>우선순위 큐</td><td>가장 우선순위가 높은 데이터</td></tr>
     </table></div>
-    <p><b>우선순위 큐를 구현하는 방법은 여러 가지지만 실제로는 거의 힙(heap)으로 정해져 있어요.</b> 원래 두 말이 같은 뜻은 아니에요. 그래도 지금은 "우선순위 큐는 힙이다"라고 해도 과언이 아니에요. 배열·연결 리스트·힙 구현의 비교는 <a href="../1109/정리노트_1109_Heap.html#s0-impl">1109 정리노트의 우선순위 큐 구현 방법</a>에 있어요.</p>
-    <p><b>힙은 엄청난 제약 조건이 붙은 트리 자료구조예요.</b> 이진 트리이면서 완전 이진 트리(complete binary tree)여야 해요. 위 레벨부터 꽉 차 있고, 마지막 레벨만 왼쪽부터 채워 가는 중이어도 돼요. 한쪽으로 치우친(skewed) 트리나 중간에 구멍이 난 트리는 힙이 아니에요.</p>
+    <p><b>우선순위 큐를 구현하는 방법은 여러 가지지만 실제로는 거의 힙(heap)으로 정해져 있어요.</b> 원래 두 말이 같은 뜻은 아니지만 실무에서는 사실상 같은 뜻으로 써요. 배열·연결 리스트·힙 구현의 비교는 <a href="../1109/정리노트_1109_Heap.html#s0-impl">1109 정리노트의 우선순위 큐 구현 방법</a>에 있어요.</p>
+    <p><b>힙은 엄격한 제약 조건이 붙은 트리 자료구조예요.</b> 이진 트리이면서 완전 이진 트리(complete binary tree)여야 해요. 위 레벨부터 꽉 차 있고, 마지막 레벨만 왼쪽부터 채워 가는 중이어도 돼요. 한쪽으로 치우친(skewed) 트리나 중간에 구멍이 난 트리는 힙이 아니에요.</p>
     <p><b>삽입·삭제로 힙 조건이 무너질 때마다 다시 힙을 구축해 매번 힙 상태를 유지해요.</b> 이 재구축은 트리의 높이에 비례하는 알고리즘이에요. 노드가 n개인 완전 이진 트리의 높이는 약 $\log_2 n$이라서 삽입·삭제가 $O(\log n)$이에요.</p>
     <details class="more"><summary>더 보기 · 메모리의 힙과 이름만 같아요</summary>
       <p><b>수업에서 프로그램 실행 중 동적으로 생겼다가 반환되는 메모리를 관리할 때 "힙"을 쓴다는 이야기가 나왔어요.</b> 이 동적 할당 메모리 영역(heap memory)은 힙 자료구조(우선순위 큐)와 이름만 같고 다른 개념이에요.</p>
@@ -484,9 +484,9 @@
 <!-- /trace huffman-1116 -->
 
     $$4+6=10,\quad 10+8=18,\quad 12+15=27,\quad 18+27=45$$
-    <p><b>방금 만든 노드와 무조건 묶지 말고, 남은 것 중 합이 가장 작은 두 개를 골라요.</b> 셋째 합치기에서 남은 것은 18, 12, 15예요. 방금 만든 18과 묶으면 18+12=30이지만 12+15=27이 더 작아서 12+15=27을 먼저 만들어요. 마지막은 18+27=45예요.</p>
+    <p><b>방금 만든 노드와 무조건 묶지 말고, 남은 것 중 합이 가장 작은 두 개를 골라요.</b> 셋째 합치기에서 남은 것은 18, 12, 15예요. 방금 만든 18과 묶으면 18+12=30이지만 12+15=27이 더 작아서 12+15=27을 먼저 만들어요.</p>
     <p><b>루트 값 45는 빈도의 총합이에요.</b> 아래에서부터 합을 올려 보내므로, 디렉토리 용량을 하위 폴더부터 더해 올라가는 것과 같아요.</p>
-    <p><b>완성된 트리는 힙 모양도 만족해요.</b> 45의 자식은 18과 27, 18의 자식은 10과 8, 27의 자식은 12와 15, 10의 자식은 4와 6이에요. 위 레벨이 꽉 차고 마지막 레벨이 왼쪽부터 채워진 완전 이진 트리이고, 합쳐서 올라갔으니 부모가 늘 자식보다 커요.</p>
+    <p><b>완성된 트리는 힙 모양도 만족해요.</b> 위 레벨이 꽉 차고 마지막 레벨이 왼쪽부터 채워진 완전 이진 트리이고, 두 자식을 합쳐 올려 보내므로 부모가 늘 자식보다 커요.</p>
     <figure class="figure"><svg id="fig-huffman-bits-1116" viewBox="0 0 480 290" role="img" aria-label="허프만 트리. 강조색 테두리 원은 합친 노드 45, 18, 27, 10이고, 기본색 테두리 원은 단말 노드 4, 6, 8, 12, 15예요. 가지마다 왼쪽에는 1, 오른쪽에는 0이 적혀 있고, 단말 아래에 글자와 코드 s 111, i 110, n 10, t 01, e 00이 있어요."><path class="fig-ink" d="M245 43.9L175 90.1M275.4 43.3L354.6 90.7M146.9 112.3L103.1 153.7M173.1 112.3L216.9 153.7M359.1 114.3L330.9 151.7M380.9 114.3L409.1 151.7M80.7 181.4L59.3 216.6M99.3 181.4L120.7 216.6"/><text class="fig-text" x="198" y="65" font-size="14" text-anchor="middle">1</text><text class="fig-text" x="327" y="65" font-size="14" text-anchor="middle">0</text><text class="fig-text" x="113" y="131" font-size="14" text-anchor="middle">1</text><text class="fig-text" x="207" y="131" font-size="14" text-anchor="middle">0</text><text class="fig-text" x="333" y="131" font-size="14" text-anchor="middle">1</text><text class="fig-text" x="407" y="131" font-size="14" text-anchor="middle">0</text><text class="fig-text" x="58" y="197" font-size="14" text-anchor="middle">1</text><text class="fig-text" x="122" y="197" font-size="14" text-anchor="middle">0</text><circle class="fig-accent" cx="260" cy="34" r="18"/><text class="fig-text" x="260" y="39" font-size="14" text-anchor="middle">45</text><circle class="fig-accent" cx="160" cy="100" r="18"/><text class="fig-text" x="160" y="105" font-size="14" text-anchor="middle">18</text><circle class="fig-accent" cx="370" cy="100" r="18"/><text class="fig-text" x="370" y="105" font-size="14" text-anchor="middle">27</text><circle class="fig-accent" cx="90" cy="166" r="18"/><text class="fig-text" x="90" y="171" font-size="14" text-anchor="middle">10</text><circle class="fig-ink" cx="230" cy="166" r="18"/><text class="fig-text" x="230" y="171" font-size="14" text-anchor="middle">8</text><text class="fig-muted" x="230" y="201" font-size="13" text-anchor="middle">n 10</text><circle class="fig-ink" cx="320" cy="166" r="18"/><text class="fig-text" x="320" y="171" font-size="14" text-anchor="middle">12</text><text class="fig-muted" x="320" y="201" font-size="13" text-anchor="middle">t 01</text><circle class="fig-ink" cx="420" cy="166" r="18"/><text class="fig-text" x="420" y="171" font-size="14" text-anchor="middle">15</text><text class="fig-muted" x="420" y="201" font-size="13" text-anchor="middle">e 00</text><circle class="fig-ink" cx="50" cy="232" r="18"/><text class="fig-text" x="50" y="237" font-size="14" text-anchor="middle">4</text><text class="fig-muted" x="50" y="267" font-size="13" text-anchor="middle">s 111</text><circle class="fig-ink" cx="130" cy="232" r="18"/><text class="fig-text" x="130" y="237" font-size="14" text-anchor="middle">6</text><text class="fig-muted" x="130" y="267" font-size="13" text-anchor="middle">i 110</text></svg><figcaption>루트에서 단말까지 가지의 비트를 차례로 이으면 그 글자의 코드가 돼요.</figcaption></figure>
     <p><b>가지에 비트를 붙이고 루트에서 단말까지 이으면 비트 코드(bit code)가 돼요.</b> 왼쪽과 오른쪽 중 어디에 0을 줄지는 코딩하기 나름이에요. 슬라이드(S8 p19)는 왼쪽 가지에 1, 오른쪽 가지에 0을 줬어요.</p>
     <p><b>글자별 비트 수를 구하려면 글자 하나의 코드 길이에 원문에서 그 글자가 나온 횟수(빈도)를 곱해요.</b> 예를 들어 <code>e</code>가 나올 때마다 <code>00</code>을 붙여요. <code>00</code>은 2비트이고 <code>e</code>가 15번 나오므로, <code>e</code>를 모두 바꿔 쓰는 데 2 × 15 = 30비트가 들어요.</p>
@@ -532,7 +532,7 @@
     <figure class="figure"><svg id="fig-graph-towns" viewBox="0 0 470 230" role="img" aria-label="서울, 강릉, 수원, 제천, 대구가 적힌 테두리 원 다섯 개. 서울–강릉–제천–수원–서울을 잇는 강조색 선 네 개가 한 바퀴 고리를 이루고, 제천과 대구는 기본색 선 하나로 이어져 있음."><path class="fig-accent" d="M106.0,55.0 L304.0,55.0"/><path class="fig-accent" d="M87.6,79.9 L112.4,160.1"/><path class="fig-accent" d="M145.2,178.7 L234.8,156.3"/><path class="fig-accent" d="M275.4,129.1 L314.6,75.9"/><path class="fig-ink" d="M284.8,157.8 L395.2,192.2"/><circle class="fig-ink" cx="80" cy="55" r="26"/><text class="fig-text" x="80" y="60" text-anchor="middle" style="font-size:13px">서울</text><circle class="fig-ink" cx="330" cy="55" r="26"/><text class="fig-text" x="330" y="60" text-anchor="middle" style="font-size:13px">강릉</text><circle class="fig-ink" cx="120" cy="185" r="26"/><text class="fig-text" x="120" y="190" text-anchor="middle" style="font-size:13px">수원</text><circle class="fig-ink" cx="260" cy="150" r="26"/><text class="fig-text" x="260" y="155" text-anchor="middle" style="font-size:13px">제천</text><circle class="fig-ink" cx="420" cy="200" r="26"/><text class="fig-text" x="420" y="205" text-anchor="middle" style="font-size:13px">대구</text></svg><figcaption>길을 따라 한 바퀴 돌아 처음 마을로 돌아올 수도 있어요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
-    <p><b>그래프(graph)는 연결되어 있는 객체 간의 관계를 표현하는 자료구조예요(S10 p2).</b> 슬라이드는 그래프를 아주 일반적인 자료구조라고 소개해요.</p>
+    <p><b>그래프(graph)는 연결되어 있는 객체 간의 관계를 표현하는 자료구조예요(S10 p2).</b> 슬라이드는 그래프를 일반적인 자료구조라고 소개해요.</p>
     <p><b>트리도 객체 사이의 관계를 표현하지만, 상하 관계·포함 관계만 모델링할 수 있어요.</b> "서울에서 수원까지 3,000원"처럼 관계에 거리·시간·요금 같은 값(웨이트, weight)을 붙이는 일상적인 관계는 그래프로 표현해요.</p>
     <p>그래프의 예(S10 p2):</p>
     <ul>
@@ -581,7 +581,7 @@
       </tbody>
     </table></div>
     <figure class="figure"><svg id="fig-euler-konigsberg" viewBox="0 0 420 250" role="img" aria-label="테두리 원 정점 C, A, B가 왼쪽에 위아래로, D가 오른쪽에 있음. A–C 사이 굽은 간선 c, d, A–B 사이 굽은 간선 a, b, A–D 곧은 간선 e, C–D 곧은 간선 g, B–D 곧은 간선 f. 간선은 모두 기본색 선."><path class="fig-ink" d="M60.1,49.9 Q35,82.5 60.1,115.1"/><text class="fig-muted" x="39" y="87.5" text-anchor="middle" style="font-size:13px">c</text><path class="fig-ink" d="M79.9,49.9 Q105,82.5 79.9,115.1"/><text class="fig-muted" x="101" y="87.5" text-anchor="middle" style="font-size:13px">d</text><path class="fig-ink" d="M60.1,134.9 Q35,167.5 60.1,200.1"/><text class="fig-muted" x="39" y="172.5" text-anchor="middle" style="font-size:13px">a</text><path class="fig-ink" d="M79.9,134.9 Q105,167.5 79.9,200.1"/><text class="fig-muted" x="101" y="172.5" text-anchor="middle" style="font-size:13px">b</text><path class="fig-ink" d="M84.0,125.0 L326.0,125.0"/><text class="fig-muted" x="205" y="117" text-anchor="middle" style="font-size:13px">e</text><path class="fig-ink" d="M83.4,44.2 L326.6,120.8"/><text class="fig-muted" x="205" y="70" text-anchor="middle" style="font-size:13px">g</text><path class="fig-ink" d="M83.4,205.8 L326.6,129.2"/><text class="fig-muted" x="205" y="192" text-anchor="middle" style="font-size:13px">f</text><circle class="fig-ink" cx="70" cy="40" r="14"/><text class="fig-text" x="70" y="45" text-anchor="middle" style="font-size:13px">C</text><circle class="fig-ink" cx="70" cy="125" r="14"/><text class="fig-text" x="70" y="130" text-anchor="middle" style="font-size:13px">A</text><circle class="fig-ink" cx="70" cy="210" r="14"/><text class="fig-text" x="70" y="215" text-anchor="middle" style="font-size:13px">B</text><circle class="fig-ink" cx="340" cy="125" r="14"/><text class="fig-text" x="340" y="130" text-anchor="middle" style="font-size:13px">D</text></svg><figcaption>쾨니히스베르크 다리의 그래프 표현: 정점 4개, 간선 7개.</figcaption></figure>
-    <p><b>이 문제는 한붓그리기와 같은 문제예요.</b> 슬라이드는 "오일러 경로: 정점에 연결된 간선의 개수가 짝수이면 존재"라고 정리해요. 어떤 정점을 지나갈 때마다 들어오는 간선 하나와 나가는 간선 하나를 짝으로 쓰므로, 간선 개수가 홀수인 정점이 있으면 아무리 해도 출발점으로 돌아오는 길을 찾을 수 없어요. 쾨니히스베르크 그래프에는 간선이 홀수 개 연결된 정점이 있어서 그런 길이 없어요.</p>
+    <p><b>이 문제는 한붓그리기와 같은 문제예요.</b> 슬라이드는 "오일러 경로: 정점에 연결된 간선의 개수가 짝수이면 존재"라고 정리해요. 어떤 정점을 지나갈 때마다 들어오는 간선 하나와 나가는 간선 하나를 짝으로 쓰므로, 간선 개수가 홀수인 정점이 있으면 출발점으로 돌아오는 길을 찾을 수 없어요. 쾨니히스베르크 그래프는 네 정점 모두 간선 개수가 홀수(A는 5개, B·C·D는 각 3개)라서 그런 길이 없어요.</p>
     <p><b>엄밀히는 출발점으로 돌아오는 길은 오일러 회로(Euler circuit)이고, 그래프가 이어져 있으면서 모든 정점의 차수(정점에 연결된 간선 수)가 짝수일 때 존재해요.</b> 출발점과 끝점이 달라도 되는 오일러 경로(Euler path)는 홀수 차수 정점이 0개 또는 2개일 때 존재해요.</p>
     <p><b>정점과 간선은 트리에서 쓰던 말과 같아요.</b> 트리에서도 간선을 엣지(edge)라고 불렀고, 노드(node)는 버텍스(vertex)라고도 해요.</p>
     <details class="more"><summary>더 보기 · 연도 메모</summary>
@@ -864,7 +864,7 @@
 <p><b>인접 행렬은 간선이 있는 칸에 1, 없는 칸에 0을 적어요.</b> 정점이 n개면 n행 n열의 2차원 배열 <code>M</code>을 두고, 슬라이드의 규칙대로 채워요.</p>
 <pre><code class="language-c">if (간선 (i, j)가 그래프에 존재)   M[i][j] = 1,
 그렇지 않으면                      M[i][j] = 0</code></pre>
-<p><b>행 번호가 출발 정점, 열 번호가 도착 정점이에요.</b> 간선 (a, b)가 있으면 a행 b열 칸을 1로 표시해요. 즉 간선 (i, j)가 있을 때 <code>M[i][j] = 1</code>이에요.</p>
+<p><b>행 번호가 출발 정점, 열 번호가 도착 정점이에요.</b> 예를 들어 간선 (a, b)가 있으면 a행 b열 칸인 <code>M[a][b]</code>를 1로 표시해요.</p>
 <p><b>대각선 칸은 강의 예시에서 모두 0이에요.</b> 대각선 칸 <code>M[i][i]</code>는 정점 i에서 자기 자신으로 돌아오는 간선(self-loop)을 뜻해요. 이런 간선도 그릴 수는 있지만 G1, G2, G3에는 없어요.</p>
 <p><b>무방향 그래프의 인접 행렬은 대각선을 기준으로 대칭(symmetric)이에요.</b> 무방향 간선은 $(i, j) = (j, i)$라서 간선 하나가 i행 j열과 j행 i열을 함께 1로 만들어요. 그래서 무방향이면 언제나 $M[i][j] = M[j][i]$예요. 대각선 아래(또는 위)만 채운 뒤 대각선을 따라 꺾어 접으면 나머지 절반이 채워져요. 슬라이드는 이 대각선 아래 부분을 노란색으로 칠해 두었어요.</p>
 <p>G1은 대각선 아래부터 네 단계로 채워요.</p>
@@ -874,7 +874,6 @@
 <div class="table-wrap"><table style="width:auto"><tr><th>G1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><th>1</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th>2</th><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>3</th><td>1</td><td>0</td><td>1</td><td>0</td></tr></table></div>
 <div class="table-wrap"><table style="width:auto"><tr><th>G2</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>0</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>1</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>2</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>3</th><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
 <div class="table-wrap"><table style="width:auto"><tr><th>G3 (방향)</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0</td><td>1</td><td>0</td></tr><tr><th>1</th><td>1</td><td>0</td><td>1</td></tr><tr><th>2</th><td>0</td><td>0</td><td>0</td></tr></table></div>
-<p><b>G1과 G2의 표는 대각선 기준으로 대칭이고, G3의 표는 대칭이 아니에요.</b> G3에서 <code>M[1][2]</code>와 <code>M[2][1]</code>이 서로 달라요.</p>
 <div class="widget" id="widget-adjmat"><h4>직접 해 보기: 간선을 넣고 빼며 행렬·리스트 보기</h4>
 <p class="widget-help">행렬 칸이나 간선 버튼을 누르면 그래프 그림, 인접 행렬, 인접 리스트가 함께 바뀌고, 무방향·방향 버튼으로 대칭이 지켜지는지 비교할 수 있어요.</p>
 <div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -898,7 +897,7 @@
 <div class="table-wrap"><table><tr><th>설정</th><th>간선 수</th><th>행렬 대칭</th><th>리스트 노드 총수</th><th>인접 리스트</th></tr><tr><td>강의 G1 (무방향)</td><td>5</td><td>예</td><td>10</td><td>0: 1 → 2 → 3 → NULL / 1: 0 → 2 → NULL / 2: 0 → 1 → 3 → NULL / 3: 0 → 2 → NULL</td></tr><tr><td>강의 G2 (무방향)</td><td>2</td><td>예</td><td>4</td><td>0: 1 → 2 → NULL / 1: 0 → NULL / 2: 0 → NULL / 3: NULL</td></tr><tr><td>강의 G3 (방향)</td><td>3</td><td>아니요</td><td>3</td><td>0: 1 → NULL / 1: 0 → 2 → NULL / 2: NULL</td></tr><tr><td>G1을 방향으로 바꾸고 3행 2열만 0으로</td><td>9</td><td>아니요</td><td>9</td><td>0: 1 → 2 → 3 → NULL / 1: 0 → 2 → NULL / 2: 0 → 1 → 3 → NULL / 3: 0 → NULL</td></tr></table></div>
 </div>
 </div>
-<p><b>위젯에서 무방향일 때 칸 하나를 누르면 대각선 건너편 칸도 함께 바뀌어요.</b> 방향으로 바꾸고 누르면 그 칸만 바뀌어서 빨간 테두리 칸이 생기고 대칭이 깨져요. 리스트 노드 총수는 행렬에서 1인 칸의 개수와 같아요.</p>
+<p><b>인접 행렬에서 1인 칸의 개수는 인접 리스트의 노드 총수와 같아요.</b> 무방향 간선 하나는 대칭인 두 칸을 1로 만들어 리스트 노드도 2개 늘어나고, 방향 간선 하나는 한 칸만 1로 만들어 노드도 1개 늘어나요.</p>
 <details class="more"><summary>더 보기 · 자기 자신으로 가는 간선의 쓰임</summary>
 <p><b>자기 자신으로 가는 간선은 다른 과목에서도 볼 수 있어요.</b> 교수님은 논리회로의 상태 머신(state machine)에서 입력이 와도 제자리 상태에 머물며 타이밍을 맞추는 경우를 예로 들었어요. 슬라이드 밖의 곁가지이고, 이번 예시 그래프에는 이런 간선이 없어서 대각선은 모두 0이에요.</p>
 </details>
@@ -941,7 +940,7 @@
 </div>
 <div class="layer prof"><span class="layer-title">교수님 말씀</span>
 <blockquote>“어레이로 표현하는 방법과 링크드 리스트로 표현하는 방법. 그냥 늘 똑같아요.”</blockquote>
-<p>지금까지 배운 자료구조처럼 그래프도 배열(인접 행렬)과 연결 리스트(인접 리스트), 두 가지로 표현한다는 뜻이에요. 인접 리스트는 헤드 노드에 인접한 정점 노드를 동적으로 할당해 이어 붙이면 된다고 설명했어요.</p>
+<p>지금까지 배운 자료구조처럼 그래프도 배열(인접 행렬)과 연결 리스트(인접 리스트), 두 가지로 표현한다는 뜻이에요.</p>
 </div>
 <div class="sum" hidden>
 <p class="sum-lead">인접 리스트는 정점마다 헤드 노드를 두고, 그 정점에 인접한 정점들을 연결 리스트로 이어 NULL로 끝내요.</p>
@@ -979,7 +978,7 @@
         <tr><td>BFS</td><td>한 번에 깊이 내려가지 않고, 찾을 범위를 다 본 뒤 한 단계 내려가 다시 다 봄</td><td>전체를 고르게 조금씩 파 나가기</td></tr>
       </tbody>
     </table></div>
-    <p><b>DFS는 미로를 탐색하는 방법과 비슷해요.</b> 한 방향으로 더 갈 수 없을 때까지 가다가, 막히면 가장 가까운 갈림길로 돌아와 그곳에서 다른 방향으로 다시 탐색해요. 이 그림을 보고 떠올려야 할 자료구조는 스택이에요. 지나온 갈림길 중 가장 최근 것으로 먼저 돌아가기 때문이에요.</p>
+    <p><b>DFS에서 떠올려야 할 자료구조는 스택이에요.</b> 미로처럼 끝까지 갔다가 막히면 지나온 갈림길 중 가장 최근 곳으로 먼저 돌아가야 하기 때문이에요.</p>
     <figure class="figure"><svg id="fig-search-maze" viewBox="0 0 360 160" role="img" aria-label="미로에서 DFS. 시작점에서 강조색 선으로 오른쪽으로 끝까지 가서 막히고, 점선을 따라 갈림길로 돌아온 뒤 강조색 선으로 아래 방향으로 다시 간다.">
       <path class="fig-accent" d="M20 40 L300 40 M290 33 L302 40 L290 47" style="fill:none"/>
       <line class="fig-danger" x1="315" y1="20" x2="315" y2="60" style="fill:none"/>
@@ -990,7 +989,7 @@
       <text class="fig-text" x="152" y="148" font-size="13">갈림길에서 다른 방향</text>
       <text class="fig-muted" x="190" y="62" font-size="12">되돌아오기</text>
     </svg><figcaption>강조색 선으로 끝까지 가다가 막히면 점선을 따라 가장 가까운 갈림길로 돌아와 다른 방향으로 가요.</figcaption></figure>
-    <p><b>BFS는 가까운 정점부터 넓게 봐요.</b> 한 번에 드릴다운하지 않고 찾고자 하는 범위를 다 탐색한 뒤, 한 단계 내려가서 다시 다 탐색해요.</p>
+    <p><b>BFS는 한 곳을 깊게 파는 드릴다운 대신 가까운 정점부터 넓게 봐요.</b> 현재 깊이의 정점을 모두 확인한 뒤에야 다음 깊이로 내려가요.</p>
   </div>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <p>유전이나 보석을 찾는 탐사로 비유했어요. 같은 지도를 그려 놓고도 한 곳을 바닥이 보일 때까지 1m씩 파 내려가는 사람(DFS)이 있고, 전체를 10cm씩 고르게 파 나가는 사람(BFS)이 있어요.</p>
@@ -1034,7 +1033,7 @@
         if (u가 아직 방문되지 않았으면)
             then depth_first_search(u)</code></pre>
     <p><b>방문 표시는 정점 수만큼의 배열에 해요.</b> 정점이 5개면 5칸 배열을 만들어 모두 0으로 초기화하고, 정점을 방문하면 그 인덱스 값을 0에서 1로 바꿔요. 이렇게 참·거짓(boolean) 값을 바꿔 표시하는 것을 태깅(tagging)이라고 해요.</p>
-    <p><b><code>for all u ∈ (v에 인접한 정점)</code>은 인접 정점 집합의 원소 u마다 한 번씩 반복한다는 뜻이에요.</b> 각 u에 대해 배열 값이 0이면 아직 방문하지 않은 정점이므로, DFS 안에서 다시 DFS를 호출해요. 즉 재귀(recursive)로 들어가요. 배열 값이 1이면 이미 방문한 정점이라 호출하지 않아요.</p>
+    <p><b><code>for all u ∈ (v에 인접한 정점)</code>은 인접 정점 집합의 원소 u마다 한 번씩 반복한다는 뜻이에요.</b> 각 u에 대해 배열 값이 0이면 아직 방문하지 않은 정점이므로 DFS 안에서 자기 자신을 재귀(recursive)로 다시 호출해요. 배열 값이 1이면 이미 방문한 정점이라 호출하지 않아요.</p>
     <p><b>슬라이드 예시 그래프는 정점 0–4와 간선 7개예요.</b> 간선은 (0,1), (0,2), (0,4), (1,2), (2,3), (2,4), (3,4)이고, 0의 인접 정점은 $\{1, 2, 4\}$예요.</p>
     <figure class="figure"><svg id="fig-dfs-first" viewBox="0 0 320 200" role="img" aria-label="정점 0부터 4까지의 그래프. 방문한 정점 0은 강조색 테두리, 나머지는 기본 테두리다. 0에서 1로 강조색 선 화살표가 첫 재귀 호출을 나타낸다.">
       <line class="fig-ink" x1="140" y1="58" x2="140" y2="142" style="fill:none"/>

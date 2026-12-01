@@ -465,12 +465,10 @@
     </svg><figcaption>강조색 테두리 칸이 빈칸이에요. 3번과 5~7번을 비워 둔 채로 8번에 D가 들어가요.</figcaption></figure>
     <p>배열만 보고 트리를 다시 그리는 순서예요.</p>
     <ol class="steps">
-      <li>1번 A → 루트</li>
-      <li>2번 B → $\lfloor 2/2 \rfloor = 1$, A의 왼쪽 자식</li>
+      <li>1번 A → 루트, 2번 B → $\lfloor 2/2 \rfloor = 1$(A의 왼쪽 자식)</li>
       <li>3번 빈칸 → 통과(A의 오른쪽 자식은 NULL)</li>
-      <li>4번 C → $\lfloor 4/2 \rfloor = 2$, B의 왼쪽 자식</li>
-      <li>5, 6, 7번 빈칸 → 통과</li>
-      <li>8번 D → $\lfloor 8/2 \rfloor = 4$, C의 왼쪽 자식</li>
+      <li>4번 C → $\lfloor 4/2 \rfloor = 2$(B의 왼쪽 자식), 5~7번 빈칸 → 통과</li>
+      <li>8번 D → $\lfloor 8/2 \rfloor = 4$(C의 왼쪽 자식)</li>
     </ol>
     <ul>
       <li><b>빈칸을 당기지 않아요.</b> 자리가 번호로 고정돼 있어서, 빈칸을 당겨 채우면 8번 노드가 5번 자리로 가 버려요. 그러면 부모·자식 관계가 틀어져요.</li>
@@ -479,7 +477,6 @@
     <p><b>이렇게 자리를 고정해 두는 이유는 부모와 자식을 쉽게 찾기 위해서예요.</b> 선형 자료구조는 인덱스를 따라가면(스택은 top에서 bottom, 큐는 front에서 rear) 언젠가 모든 데이터를 만나요. 트리는 왼쪽으로 내려가면 오른쪽 데이터를 못 만날 수도 있어서, 어느 갈래로 가는지가 중요해요.</p>
   </div>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
-    <p>배열을 보고 트리 그림을 되살리는 연습을 강조하셨어요.</p>
     <blockquote>"요 array만 보고서도 … 트리 그림을 그려 봐라, 그럼 그릴 수 있어야 돼요."</blockquote>
     <blockquote>"3번은 없으니까 통과, 4번에 C, 5, 6, 7 통과, 그다음에 8번에 D"</blockquote>
     <p>"0번은 왜 안 써요?"라는 질문을 스스로 던지고, 루트를 1번으로 가정하기 때문이라고 답하셨어요.</p>
@@ -536,12 +533,12 @@
     struct TreeNode *left, *right;
 } TreeNode;</code></pre>
     <ul>
-      <li><code>data</code>는 노드의 값, <code>left</code>는 왼쪽 자식, <code>right</code>는 오른쪽 자식을 가리켜요. 교수님은 링크가 두 개라 "더블 링크", llink·rlink라고도 부르셨는데, 슬라이드 코드의 필드 이름은 <code>left</code>, <code>right</code>예요.</li>
+      <li>교수님은 링크가 두 개라 "더블 링크", llink·rlink라고도 부르셨지만, 슬라이드 코드의 필드 이름은 <code>left</code>, <code>right</code>예요.</li>
       <li>인덱스가 없어요. 루트에서 시작해 조건에 따라 <code>left</code>나 <code>right</code>를 따라 내려가요.</li>
       <li>자식이 없으면 그 링크는 <code>NULL</code>이에요.</li>
     </ul>
     <p><b>완전 이진 트리 예(S7 p8 (a))에서는 A의 <code>left</code>가 B, <code>right</code>가 C예요.</b> B는 D와 E를 가리키고, C는 <code>left</code>로 F를 가리키며 <code>right</code>는 NULL이에요. D, E, F는 양쪽 다 NULL이에요.</p>
-    <p><strong>경사 이진 트리</strong>(skewed tree) 예(S7 p8 (b)): <code>left</code> 링크만 A → B → C → D로 이어지고, <code>right</code>는 계속 NULL이에요.</p>
+    <p><strong>경사 이진 트리</strong>(skewed tree) 예(S7 p8 (b))예요.</p>
     <figure class="figure"><svg id="fig-link-skewed" viewBox="0 0 520 210" role="img" aria-label="left, data, right 세 칸으로 나뉜 테두리 상자 A, B, C, D가 왼쪽 아래로 계단처럼 놓여 있다. 각 상자의 left 칸에서 다음 상자로 화살표가 이어지고, right 칸에는 모두 NULL이 적혀 있으며 D는 left 칸도 NULL이다.">
       <text class="fig-muted" x="330" y="14" text-anchor="middle" font-size="12">left · data · right</text>
       <rect class="fig-ink" x="270" y="20" width="120" height="30"/><line class="fig-ink" x1="310" y1="20" x2="310" y2="50"/><line class="fig-ink" x1="350" y1="20" x2="350" y2="50"/>
@@ -555,7 +552,7 @@
       <line class="fig-accent" x1="290" y1="35" x2="252" y2="64"/><path class="fig-accent" d="M248 67 L252 57 L258 64"/>
       <line class="fig-accent" x1="210" y1="85" x2="172" y2="114"/><path class="fig-accent" d="M168 117 L172 107 L178 114"/>
       <line class="fig-accent" x1="130" y1="135" x2="92" y2="164"/><path class="fig-accent" d="M88 167 L92 157 L98 164"/>
-    </svg><figcaption>경사 이진 트리는 left 링크만 이어지고 right 칸은 모두 NULL이에요.</figcaption></figure>
+    </svg><figcaption>경사 이진 트리는 <code>left</code> 링크만 A → B → C → D로 이어지고 <code>right</code> 칸은 모두 NULL이에요.</figcaption></figure>
     <p><b>왜 높이가 중요할까요?</b> 트리는 부모와 자식을 따라 루트로 올라가거나 리프로 내려가는 과정을 빠르게 하려고 만든 자료구조예요.</p>
     <ul>
       <li>데이터가 4개뿐인 높이 4 경사 이진 트리는 최악의 경우 4번을 따라가야 찾아요.</li>
@@ -675,18 +672,15 @@
     <figure class="figure"><svg id="fig-s1-toc-eli5" viewBox="0 0 520 205" role="img" aria-label="책 상자 아래 1장·2장 상자, 각 장 아래 절 상자 두 개가 선으로 이어진 그림. 들르는 순서 번호는 책 1, 1장 2, 1장 1절 3, 1장 2절 4, 2장 5, 2장 1절 6, 2장 2절 7"><line class="fig-ink" x1="260" y1="48" x2="140" y2="84"/><line class="fig-ink" x1="260" y1="48" x2="380" y2="84"/><line class="fig-ink" x1="140" y1="116" x2="80" y2="154"/><line class="fig-ink" x1="140" y1="116" x2="200" y2="154"/><line class="fig-ink" x1="380" y1="116" x2="320" y2="154"/><line class="fig-ink" x1="380" y1="116" x2="440" y2="154"/><rect class="fig-ink" x="220" y="16" width="80" height="32" rx="4"/><text class="fig-text" x="260" y="36.6" text-anchor="middle" style="font-size:13px">책</text><text class="fig-text" x="208" y="37" text-anchor="middle" style="font-size:14px;font-weight:700">1</text><rect class="fig-ink" x="100" y="84" width="80" height="32" rx="4"/><text class="fig-text" x="140" y="104.6" text-anchor="middle" style="font-size:13px">1장</text><text class="fig-text" x="88" y="105" text-anchor="middle" style="font-size:14px;font-weight:700">2</text><rect class="fig-ink" x="340" y="84" width="80" height="32" rx="4"/><text class="fig-text" x="380" y="104.6" text-anchor="middle" style="font-size:13px">2장</text><text class="fig-text" x="328" y="105" text-anchor="middle" style="font-size:14px;font-weight:700">5</text><rect class="fig-ink" x="40" y="154" width="80" height="32" rx="4"/><text class="fig-text" x="80" y="174.6" text-anchor="middle" style="font-size:13px">1장 1절</text><text class="fig-text" x="80" y="202" text-anchor="middle" style="font-size:14px;font-weight:700">3</text><rect class="fig-ink" x="160" y="154" width="80" height="32" rx="4"/><text class="fig-text" x="200" y="174.6" text-anchor="middle" style="font-size:13px">1장 2절</text><text class="fig-text" x="200" y="202" text-anchor="middle" style="font-size:14px;font-weight:700">4</text><rect class="fig-ink" x="280" y="154" width="80" height="32" rx="4"/><text class="fig-text" x="320" y="174.6" text-anchor="middle" style="font-size:13px">2장 1절</text><text class="fig-text" x="320" y="202" text-anchor="middle" style="font-size:14px;font-weight:700">6</text><rect class="fig-ink" x="400" y="154" width="80" height="32" rx="4"/><text class="fig-text" x="440" y="174.6" text-anchor="middle" style="font-size:13px">2장 2절</text><text class="fig-text" x="440" y="202" text-anchor="middle" style="font-size:14px;font-weight:700">7</text></svg><figcaption>번호 순서대로 읽으면 책 목차가 그대로 나와요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
-    <p><b><strong>전위 순회</strong>(preorder traversal, VLR)는 루트를 먼저 방문하는 순회예요.</b> 루트, 왼쪽 서브트리, 오른쪽 서브트리 순으로 방문해요. 응용 분야는 구조화된 문서 출력이고, 예는 책의 <strong>목차</strong>예요.</p>
+    <p><b><strong>전위 순회</strong>(preorder traversal, VLR)는 루트, 왼쪽 서브트리, 오른쪽 서브트리 순으로 방문해요.</b> 응용 분야는 구조화된 문서 출력이고, 대표 예는 책의 <strong>목차</strong>예요.</p>
     <figure class="figure"><svg id="fig-s1-toc" viewBox="0 0 680 235" role="img" aria-label="강의록 S7 p10의 목차 트리. 자료구조 아래 1, 2, 3장 상자, 그 아래 절 상자들이 선으로 이어져 있고 상자 옆 숫자가 전위 순회 방문 순서 1부터 11"><line class="fig-ink" x1="340" y1="45" x2="120" y2="80"/><line class="fig-ink" x1="340" y1="45" x2="340" y2="80"/><line class="fig-ink" x1="340" y1="45" x2="560" y2="80"/><line class="fig-ink" x1="120" y1="120" x2="70" y2="165"/><line class="fig-ink" x1="120" y1="120" x2="170" y2="165"/><line class="fig-ink" x1="340" y1="120" x2="260" y2="165"/><line class="fig-ink" x1="340" y1="120" x2="340" y2="165"/><line class="fig-ink" x1="340" y1="120" x2="420" y2="165"/><line class="fig-ink" x1="560" y1="120" x2="510" y2="165"/><line class="fig-ink" x1="560" y1="120" x2="610" y2="165"/><rect class="fig-ink" x="290" y="15" width="100" height="30" rx="4"/><text class="fig-text" x="340" y="34.2" text-anchor="middle" style="font-size:12px">자료구조</text><text class="fig-text" x="278" y="35" text-anchor="middle" style="font-size:14px;font-weight:700">1</text><rect class="fig-ink" x="45" y="80" width="150" height="40" rx="4"/><text class="fig-text" x="120" y="97.2" text-anchor="middle" style="font-size:12px">1. 자료구조와</text><text class="fig-text" x="120" y="111.2" text-anchor="middle" style="font-size:12px">알고리즘이란?</text><text class="fig-text" x="33" y="105" text-anchor="middle" style="font-size:14px;font-weight:700">2</text><rect class="fig-ink" x="265" y="80" width="150" height="40" rx="4"/><text class="fig-text" x="340" y="97.2" text-anchor="middle" style="font-size:12px">2. 기초적인</text><text class="fig-text" x="340" y="111.2" text-anchor="middle" style="font-size:12px">자료구조</text><text class="fig-text" x="253" y="105" text-anchor="middle" style="font-size:14px;font-weight:700">5</text><rect class="fig-ink" x="485" y="80" width="150" height="40" rx="4"/><text class="fig-text" x="560" y="104.2" text-anchor="middle" style="font-size:12px">3. 고급자료구조</text><text class="fig-text" x="473" y="105" text-anchor="middle" style="font-size:14px;font-weight:700">9</text><rect class="fig-ink" x="32" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="70" y="183.9" text-anchor="middle" style="font-size:11px">1.1 자료구조</text><text class="fig-text" x="70" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">3</text><rect class="fig-ink" x="132" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="170" y="183.9" text-anchor="middle" style="font-size:11px">1.2 알고리즘</text><text class="fig-text" x="170" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">4</text><rect class="fig-ink" x="222" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="260" y="184.2" text-anchor="middle" style="font-size:12px">2.1 스택</text><text class="fig-text" x="260" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">6</text><rect class="fig-ink" x="302" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="340" y="184.2" text-anchor="middle" style="font-size:12px">2.2 큐</text><text class="fig-text" x="340" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">7</text><rect class="fig-ink" x="382" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="420" y="184.2" text-anchor="middle" style="font-size:12px">2.3 리스트</text><text class="fig-text" x="420" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">8</text><rect class="fig-ink" x="472" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="510" y="184.2" text-anchor="middle" style="font-size:12px">3.1 트리</text><text class="fig-text" x="510" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">10</text><rect class="fig-ink" x="572" y="165" width="76" height="30" rx="4"/><text class="fig-text" x="610" y="184.2" text-anchor="middle" style="font-size:12px">3.2 그래프</text><text class="fig-text" x="610" y="214" text-anchor="middle" style="font-size:14px;font-weight:700">11</text></svg><figcaption>강의록 S7 p10의 목차 트리예요. 숫자는 전위 순회로 방문하는 순서예요.</figcaption></figure>
     <p><b>이 목차 트리는 자식이 셋인 노드가 있어서 이진 트리는 아니에요.</b> 이진 트리로 바꿔 생각하는 방법도 있다고만 언급했어요.</p>
     <p>추적(번호 = 방문 순서):</p>
     <ol class="steps">
-      <li>자료구조(V) 방문 → 1</li>
-      <li>L로 재귀: "1. 자료구조와 알고리즘이란?"(V) 방문 → 2. 끝나지 않고 다시 L로 재귀</li>
-      <li>1.1 자료구조 방문 → 3. L은 NULL, R도 NULL. 바닥을 쳤으니 돌아옴</li>
-      <li>1.2 알고리즘 → 4</li>
-      <li>"2. 기초적인 자료구조" → 5. 아직 6번은 못 가요. 다시 L로 재귀</li>
-      <li>2.1 스택 → 6, 2.2 큐 → 7, 2.3 리스트 → 8</li>
-      <li>"3. 고급자료구조" → 9, 3.1 트리 → 10, 3.2 그래프 → 11</li>
+      <li>루트 자료구조(V) 방문 → 1, 곧바로 L로 재귀해 "1. 자료구조와 알고리즘이란?"(V) 방문 → 2</li>
+      <li>멈추지 않고 다시 L로 내려가 1.1 자료구조 방문 → 3. L·R이 모두 NULL이라 바닥을 치고 돌아옴</li>
+      <li>형제 1.2 알고리즘 방문 → 4. 1장 서브트리가 끝나 루트로 복귀</li>
+      <li>같은 규칙으로 "2. 기초적인 자료구조"(5) → 자식 2.1~2.3(6~8), "3. 고급자료구조"(9) → 자식 3.1~3.2(10~11) 순으로 끝남</li>
     </ol>
     <p><b>V를 방문한 다음 L이나 R로 가는 순간 무조건 재귀로 내려가고 NULL로 바닥을 쳐야 올라와요.</b> 그래서 "VLR이니까 2, 3, 4가 한 번에 찍힌다"고 생각하면 안 되고, 순서대로 찍으면 공부할 챕터 순서가 나와요.</p>
     <p>슬라이드 코드(S7 p10):</p>
@@ -751,14 +745,10 @@ void preorder( TreeNode *root ){
     <figure class="figure"><svg id="fig-s1-expr-in" viewBox="0 0 480 230" role="img" aria-label="수식 a*b + c/d 트리. 루트 +, 왼쪽 *, 오른쪽 /, *의 자식 a·b, /의 자식 c·d가 모두 테두리 원이고, 옆 숫자는 중위 순회 방문 순서 a 1, * 2, b 3, + 4, c 5, / 6, d 7"><line class="fig-ink" x1="222.7" y1="50.1" x2="137.3" y2="99.9"/><line class="fig-ink" x1="257.3" y1="50.1" x2="342.7" y2="99.9"/><line class="fig-ink" x1="107" y1="125.2" x2="73" y2="164.8"/><line class="fig-ink" x1="133" y1="125.2" x2="167" y2="164.8"/><line class="fig-ink" x1="347" y1="125.2" x2="313" y2="164.8"/><line class="fig-ink" x1="373" y1="125.2" x2="407" y2="164.8"/><circle class="fig-ink" cx="240" cy="40" r="20"/><text class="fig-text" x="240" y="45" text-anchor="middle" style="font-size:15px">+</text><text class="fig-text" x="210" y="22" text-anchor="middle" style="font-size:14px;font-weight:700">4</text><circle class="fig-ink" cx="120" cy="110" r="20"/><text class="fig-text" x="120" y="115" text-anchor="middle" style="font-size:15px">*</text><text class="fig-text" x="90" y="92" text-anchor="middle" style="font-size:14px;font-weight:700">2</text><circle class="fig-ink" cx="360" cy="110" r="20"/><text class="fig-text" x="360" y="115" text-anchor="middle" style="font-size:15px">/</text><text class="fig-text" x="390" y="92" text-anchor="middle" style="font-size:14px;font-weight:700">6</text><circle class="fig-ink" cx="60" cy="180" r="20"/><text class="fig-text" x="60" y="185" text-anchor="middle" style="font-size:15px">a</text><text class="fig-text" x="30" y="162" text-anchor="middle" style="font-size:14px;font-weight:700">1</text><circle class="fig-ink" cx="180" cy="180" r="20"/><text class="fig-text" x="180" y="185" text-anchor="middle" style="font-size:15px">b</text><text class="fig-text" x="210" y="162" text-anchor="middle" style="font-size:14px;font-weight:700">3</text><circle class="fig-ink" cx="300" cy="180" r="20"/><text class="fig-text" x="300" y="185" text-anchor="middle" style="font-size:15px">c</text><text class="fig-text" x="270" y="162" text-anchor="middle" style="font-size:14px;font-weight:700">5</text><circle class="fig-ink" cx="420" cy="180" r="20"/><text class="fig-text" x="420" y="185" text-anchor="middle" style="font-size:15px">d</text><text class="fig-text" x="450" y="162" text-anchor="middle" style="font-size:14px;font-weight:700">7</text><text class="fig-text" x="240" y="222" text-anchor="middle" style="font-size:15px">a * b + c / d</text></svg><figcaption>강의록 S7 p11의 수식 트리예요. 숫자는 중위 순회로 방문하는 순서예요.</figcaption></figure>
     <p>추적(기억은 프로그래머가 아니라 내부 스택이 해요):</p>
     <ol class="steps">
-      <li><code>+</code>(V)를 내부 스택에 기억하고 L로 내려가요</li>
-      <li><code>*</code>를 기억하고 L로 내려가요</li>
-      <li>a에서 다시 L로 가면 NULL. 올라와서 a 출력 → 1</li>
-      <li>a의 R도 NULL. 바닥을 치고 올라오면 LVR 한 세트 완성</li>
-      <li><code>*</code> 출력 → 2</li>
-      <li>R로 가서 b의 L은 NULL, b 출력 → 3, b의 R은 NULL</li>
-      <li><code>+</code> 출력 → 4</li>
-      <li>오른쪽 서브트리: <code>/</code>를 기억하고 L로. c → 5, <code>/</code> → 6, d → 7</li>
+      <li>루트 <code>+</code>와 왼쪽 자식 <code>*</code>는 출력하지 않고 내부 스택에 쌓아 둔 채 계속 L로 내려가요</li>
+      <li>a의 L이 NULL이라 바닥을 치고 돌아와 a 출력(1), a의 R도 NULL이라 LVR 한 세트를 마치고 복귀해요</li>
+      <li>되돌아온 <code>*</code> 출력(2) → R로 내려가 b의 L·R 바닥을 거쳐 b 출력(3) → 다시 올라와 <code>+</code> 출력(4)</li>
+      <li>오른쪽 서브트리도 같은 순서로 <code>/</code>를 쌓고 L로 내려가 c(5) → <code>/</code>(6) → d(7) 순으로 끝나요</li>
     </ol>
     <p><b>출력은 <code>a * b + c / d</code>예요.</b> 중위 순회를 하면 우리에게 익숙한 중위 표기법으로 출력돼요.</p>
     <p>슬라이드 코드(S7 p11):</p>
@@ -807,7 +797,7 @@ void inorder( TreeNode *root ){
     <figure class="figure"><svg id="fig-s1-post-eli5" viewBox="0 0 480 205" role="img" aria-label="큰 상자 아래 상자 둘, 오른쪽 상자 아래 작은 상자 둘이 선으로 이어진 테두리 상자 그림. 재는 순서 번호는 왼쪽 상자 1, 작은 상자 2와 3, 오른쪽 상자 4, 큰 상자 5"><line class="fig-ink" x1="240" y1="49" x2="120" y2="85"/><line class="fig-ink" x1="240" y1="49" x2="360" y2="85"/><line class="fig-ink" x1="360" y1="119" x2="290" y2="155"/><line class="fig-ink" x1="360" y1="119" x2="430" y2="155"/><rect class="fig-ink" x="195" y="15" width="90" height="34" rx="4"/><text class="fig-text" x="240" y="36.6" text-anchor="middle" style="font-size:13px">큰 상자</text><text class="fig-text" x="183" y="37" text-anchor="middle" style="font-size:14px;font-weight:700">5</text><rect class="fig-ink" x="75" y="85" width="90" height="34" rx="4"/><text class="fig-text" x="120" y="106.6" text-anchor="middle" style="font-size:13px">상자</text><text class="fig-text" x="63" y="107" text-anchor="middle" style="font-size:14px;font-weight:700">1</text><rect class="fig-ink" x="315" y="85" width="90" height="34" rx="4"/><text class="fig-text" x="360" y="106.6" text-anchor="middle" style="font-size:13px">상자</text><text class="fig-text" x="303" y="107" text-anchor="middle" style="font-size:14px;font-weight:700">4</text><rect class="fig-ink" x="245" y="155" width="90" height="34" rx="4"/><text class="fig-text" x="290" y="176.6" text-anchor="middle" style="font-size:13px">작은 상자</text><text class="fig-text" x="233" y="177" text-anchor="middle" style="font-size:14px;font-weight:700">2</text><rect class="fig-ink" x="385" y="155" width="90" height="34" rx="4"/><text class="fig-text" x="430" y="176.6" text-anchor="middle" style="font-size:13px">작은 상자</text><text class="fig-text" x="430" y="202" text-anchor="middle" style="font-size:14px;font-weight:700">3</text></svg><figcaption>아래 상자부터 번호 순서대로 재고, 맨 위 큰 상자는 마지막에 재요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
-    <p><b><strong>후위 순회</strong>(postorder traversal, LRV)는 왼쪽 서브트리, 오른쪽 서브트리, 루트 순으로 방문해요.</b> 루트 V를 맨 나중에 방문해요. 예는 <strong>디렉토리 용량</strong> 계산이에요.</p>
+    <p><b><strong>후위 순회</strong>(postorder traversal, LRV)는 왼쪽 서브트리, 오른쪽 서브트리, 루트(V) 순으로 방문해요.</b> 대표 예는 <strong>디렉토리 용량</strong> 계산이에요.</p>
     <ul>
       <li>탐색기의 디렉토리는 트리 구조예요. C: 안에 Program Files 같은 폴더가 묶이고, 그 안에 또 묶이는 계층·포함 관계가 맨 위 루트까지 이어져요.</li>
       <li>폴더 하나만 봐서는 그 폴더의 전체 용량을 알 수 없어요. 속성에서 보이는 용량도 LRV 순으로 방문하면서 값을 기억해야 나오는 값이에요.</li>
@@ -818,8 +808,7 @@ void inorder( TreeNode *root ){
       <li>나의 문서에서 L로: 음악. 음악의 L은 NULL, R도 NULL. 그다음 V에서 음악 방문 → 1 (50KB)</li>
       <li>나의 문서의 R로: 그림. 그림의 L로 내려가 정지영상 방문 → 2 (50 + 200 = 250KB)</li>
       <li>그림의 R로: 동영상 방문 → 3 (250 + 500 = 750KB)<sup>*</sup></li>
-      <li>그림의 두 자식이 끝났으니 그림 방문 → 4 (750 + 100 = 850KB)</li>
-      <li>나의 문서의 L, R이 모두 끝났으니 나의 문서 방문 → 5. 총량 850KB를 출력해요</li>
+      <li>그림의 L·R이 끝나 그림 방문 → 4 (750 + 100 = 850KB), 이어 나의 문서의 L·R도 끝나 루트 방문 → 5 (총량 850KB 출력)</li>
     </ol>
     <p>슬라이드 코드(S7 p12):</p>
 <pre><code class="language-c">// 후위 순회
@@ -865,18 +854,7 @@ void postorder( TreeNode *root ){
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
     <p><b><strong>레벨 순회</strong>(level-order traversal)는 배열 표현법에서 매긴 번호 1, 2, 3, … 순서대로 방문해요.</b> 위에서 아래로, 같은 레벨에서는 왼쪽에서 오른쪽으로 가요. <strong>큐</strong>(queue)를 사용한 순회예요.</p>
     <p>"왜 자꾸 내려갔다 올라왔다 재귀로만 해야 하나, 이미 매겨 놓은 자리 번호대로 방문할 수는 없을까"라는 물음에서 나온 방법이에요.</p>
-    <p>큐 추적(수식 a*b + c/d 트리):</p>
-    <ol class="steps">
-      <li>루트 <code>+</code>를 큐에 넣음 → 큐 [+]</li>
-      <li><code>+</code>를 꺼내 방문, 자식 <code>*</code>, <code>/</code>를 넣음 → [* /]</li>
-      <li><code>*</code>를 꺼내 방문, a, b를 넣음 → [/ a b]</li>
-      <li><code>/</code>를 꺼내 방문, c, d를 넣음 → [a b c d]</li>
-      <li>a 꺼내 방문 → [b c d]</li>
-      <li>b 꺼내 방문 → [c d]</li>
-      <li>c 꺼내 방문 → [d]</li>
-      <li>d 꺼내 방문 → []</li>
-    </ol>
-    <p>방문 순서는 <code>+ * / a b c d</code>예요.</p>
+    <p><b>큐에 루트를 먼저 넣고, 큐가 빌 때까지 앞에서 하나 꺼내 방문한 뒤 그 노드의 왼쪽·오른쪽 자식을 차례로 큐 뒤에 넣어요.</b> 수식 a*b + c/d 트리에서는 처음에 큐가 [+]에서 출발해 <code>+</code>를 꺼내며 자식 <code>*</code>, <code>/</code>를 뒤에 넣고([* /]), 자식이 없는 리프(a~d)는 꺼내 방문만 하고 아무것도 넣지 않아 최종 방문 순서는 <code>+ * / a b c d</code>가 돼요.</p>
     <div class="widget" id="widget-levelq"><h4>직접 해 보기: 큐로 레벨 순회하기</h4>
       <p class="widget-help">"다음"을 누를 때마다 큐 앞에서 노드 하나를 꺼내 방문하고, 그 자식을 큐 뒤에 넣는 과정이 보여요.</p>
       <div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -901,7 +879,6 @@ void postorder( TreeNode *root ){
       <li>큐를 쓰는 순간 선형 자료구조이고 순차 탐색(sequential search)이 돼요. 그래서 이득이 없어요. 그래도 편하면 쓸 수 있다는 것을 보여 주는 방법이에요.</li>
       <li>여기서 "이득이 없다"는 타깃을 찾을 때 후보를 줄이지 못한다는 뜻이에요. 순회 자체는 전위·중위·후위와 똑같이 모든 노드를 한 번씩 방문해요.</li>
     </ul>
-    <p>이것으로 순회 방법 네 가지(전위, 중위, 후위, 레벨)를 모두 봤어요.</p>
   </div>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <blockquote>이거 표준 순회 방법이 아닙니다. 왜냐면 트리의 장점을 살리기가 어렵습니다.</blockquote>
@@ -951,11 +928,9 @@ void postorder( TreeNode *root ){
     </ul>
     <p>수업에서 짚은 추적은 다음과 같아요.</p>
     <ol class="steps">
-      <li>a + b 전위(VLR): V <code>+</code> → L a → R b, 결과 + a b</li>
-      <li>(a &lt; b) or (c &lt; d) 중위(LVR): L(a &lt; b) → V <code>or</code> → R(c &lt; d)</li>
-      <li>a - (b × c) 후위(LRV), L: a</li>
-      <li>R 서브트리로 내려가 L: b, R: c, V: ×</li>
-      <li>마지막으로 루트 V: -, 결과 a b c × -</li>
+      <li>a + b 전위(VLR): 루트 <code>+</code>를 먼저 찍고 L(a) → R(b) 순이라 + a b예요</li>
+      <li>(a &lt; b) or (c &lt; d) 중위(LVR): 왼쪽 서브트리(a &lt; b)를 끝낸 뒤 루트 <code>or</code>, 마지막에 오른쪽 서브트리(c &lt; d)로 가요</li>
+      <li>a - (b × c) 후위(LRV): L(a)을 먼저 찍고, R 서브트리로 내려가 b → c → ×를 마친 뒤 마지막에 루트 <code>-</code>를 찍어 a b c × -가 돼요</li>
     </ol>
     <p>스택 단원에서 본 전위·중위·후위 표기법과 같은 구조이고, 이 내용은 그 단원의 연장선이에요.</p>
   </div>
@@ -1006,13 +981,9 @@ if exp = NULL
     </ul>
     <p><b>슬라이드 그림은 루트 <code>+</code>, 왼쪽 자식 곱하기(슬라이드에는 <code>*</code>), 오른쪽 자식 <code>×</code>이고, 단말 노드는 3, 2, 5, 6이에요.</b> 노드 옆 번호가 방문 순서예요.</p>
     <ol class="steps">
-      <li>1번: 단말 3 → 3</li>
-      <li>2번: 단말 2 → 2</li>
-      <li>3번: 곱하기 노드, x = 3, y = 2, <code>(x op y)</code> = 3 × 2 = 6</li>
-      <li>4번: 단말 5 → 5</li>
-      <li>5번: 단말 6 → 6</li>
-      <li>6번: × 노드, x = 5, y = 6 → 30</li>
-      <li>7번: + 루트, x = 6, y = 30 → 36</li>
+      <li>왼쪽 서브트리: 단말 3(1번)과 2(2번)가 자기 값을 반환하면, 곱하기 노드(3번)가 x = 3, y = 2로 <code>(x op y)</code> = 3 × 2 = 6을 반환해요</li>
+      <li>오른쪽 서브트리: 단말 5(4번)와 6(5번)이 값을 반환하면, × 노드(6번)가 x = 5, y = 6으로 5 × 6 = 30을 반환해요</li>
+      <li>루트 +(7번): 왼쪽 결과 x = 6과 오른쪽 결과 y = 30을 더해 전체 값 36을 반환해요</li>
     </ol>
     <p><b>수업에서는 1~3번(x = 3, y = 2를 받아 그 노드의 연산자를 적용하는 단계)까지 짚었어요.</b> 연산자가 ×면 6, +면 5가 돼요.</p>
     <details class="more"><summary>더 보기 · 수업 중 연산자 표현 정정</summary>
@@ -1171,7 +1142,7 @@ if exp = NULL
 </article>
     </section>
   </main>
-  <footer>출처: 이정원 교수님 강의록(Software_7 Tree p7–18) · 수업 녹음 전사(1102). 전사에 시각 정보가 없어 인용은 Part 기준이에요.</footer>
+  <footer>출처: 이정원 교수님 강의록(Software_7 Tree p7–18) · 수업 녹음 전사(1102).</footer>
     </div>
     <aside class="panel panel-right" id="panel-right" aria-labelledby="panel-right-title">
       <div class="panel-resize" data-side="right" role="separator" aria-orientation="vertical" aria-controls="panel-right" aria-label="오른쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 자동 너비" tabindex="0"></div>

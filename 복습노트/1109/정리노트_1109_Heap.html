@@ -437,7 +437,7 @@
 <ul><li>배열을 이용한 우선순위 큐</li><li>연결 리스트를 이용한 우선순위 큐</li><li>히프(heap)를 이용한 우선순위 큐</li></ul>
 <div class="table-wrap"><table><thead><tr><th>표현 방법</th><th>삽입</th><th>삭제</th></tr></thead><tbody><tr><td>순서 없는 배열</td><td>$O(1)$</td><td>$O(n)$</td></tr><tr><td>순서 없는 연결 리스트</td><td>$O(1)$</td><td>$O(n)$</td></tr><tr><td>정렬된 배열</td><td>$O(n)$</td><td>$O(1)$</td></tr><tr><td>정렬된 연결 리스트</td><td>$O(n)$</td><td>$O(1)$</td></tr><tr><td>히프</td><td>$O(\log n)$</td><td>$O(\log n)$</td></tr></tbody></table></div>
 <h4>순서 없는 배열·연결 리스트</h4>
-<p><b>삽입은 맨 끝 빈칸에 넣으면 되므로 $O(1)$이에요.</b> 삭제는 우선순위가 가장 높은 요소, 곧 제일 크거나 작은 요소를 전부 훑어 찾아야 하므로 $O(n)$이에요. 교수님은 이 방식을 아무렇게나 때려 넣는 서랍에 빗댔어요. 칸막이로 정리된 서랍은 넣을 때 고민하지만 꺼낼 때 빨라요.</p>
+<p><b>삽입은 맨 끝 빈칸에 넣으면 되므로 $O(1)$이에요.</b> 삭제는 우선순위가 가장 높은 요소, 곧 제일 크거나 작은 요소를 전부 훑어 찾아야 하므로 $O(n)$이에요.</p>
 <h4>정렬된 배열·연결 리스트</h4>
 <p><b>삽입은 들어갈 자리를 찾아 나가야 하므로 $O(n)$이에요.</b> 슬라이드 그림의 배열처럼 작은 값이 우선이라 앞에 두는 정렬된 배열 [2, 5, 7, 10, 12]에 우선순위 1이 들어오는 경우를 따라가 봐요.</p>
 <ol class="steps"><li>1과 12 비교 → 12를 한 칸 뒤로: [2, 5, 7, 10, _, 12]</li><li>1과 10 비교 → 10을 뒤로: [2, 5, 7, _, 10, 12]</li><li>1과 7 비교 → 7을 뒤로: [2, 5, _, 7, 10, 12]</li><li>1과 5 비교 → 5를 뒤로: [2, _, 5, 7, 10, 12]</li><li>1과 2 비교 → 2를 뒤로, 맨 앞에 1: [1, 2, 5, 7, 10, 12]</li></ol>
@@ -475,7 +475,7 @@
     <p>힙은 두 조건을 함께 만족해야 해요.</p>
     <ol class="steps">
       <li>모양 조건: 완전 이진 트리예요. 마지막 레벨 바로 위 레벨까지는 꽉 차 있고, 마지막 레벨은 왼쪽부터 채워져요.</li>
-      <li>값 조건: 모든 부모·자식 쌍이 위 부등식을 만족해요.</li>
+      <li>값 조건: 모든 부모·자식 쌍이 위 부등식을 만족해요. 형제끼리의 좌우 크기는 따지지 않아요.</li>
     </ol>
     <p><b>완전 이진 트리는 포화 이진 트리(full binary tree)와 달라요.</b> 포화 이진 트리는 단말 노드(leaf node)까지 모든 레벨이 꽉 찬 트리예요. 완전 이진 트리는 마지막 레벨이 덜 차도 되지만, 왼쪽부터 빈틈없이 채워야 해요. 두 트리의 구분은 <a href="../1029/정리노트_1029_Tree.html#s2-kinds">1029 포화·완전·기타 이진 트리</a>에서 자세히 다뤘어요.</p>
     <p><b>같은 값을 허용해요.</b> 이진 탐색 트리(BST)는 키를 유일(unique)하게 두기로 했지만, 힙은 키가 겹쳐도 돼요.</p>
@@ -740,6 +740,7 @@ while i ≤ heap_size do
     i ← CHILD(largest); // left_child of largest
 
 return item;</code></pre>
+    <p><b>코드는 <code>i ← 2</code>(루트의 왼쪽 자식)에서 출발해 자식끼리 먼저 비교한 뒤 부모와 견줘요.</b> <code>A[i]</code>와 <code>A[i+1]</code> 중 큰 쪽을 <code>largest</code>로 고르고, 부모 <code>A[PARENT(largest)]</code>가 더 크면 <code>break</code>로 멈추며 아니면 교환하고 <code>i ← CHILD(largest)</code>로 한 층 내려가요.</p>
     <p><b>비교 연산자에 =를 넣어도 되냐는 질문에는 괜찮다고 했어요.</b> 다만 등호를 어디에 두느냐에 따라 같은 값이 있을 때 결과가 조금 달라져요. 슬라이드 조건은 부모와 <code>largest</code>가 같으면 교환해요.</p>
     <p><b>주의: 오른쪽 자식이 없을 때(<code>i == heap_size</code>) 슬라이드 조건은 else로 빠져 <code>largest ← i+1</code>이 힙 밖의 칸을 가리켜요.</b> 교수님은 칠판에서 오른쪽 자식이 없으면 왼쪽 자식과만 비교했어요.</p>
     <details class="more"><summary>더 보기 · 코드 줄별 풀이</summary>
@@ -818,25 +819,8 @@ return item;</code></pre>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
     <p><b>힙 정렬(heap sort)은 정렬할 n개의 요소를 최대 히프에 삽입한 뒤, 한 번에 하나씩 삭제하며 꺼내는 정렬이에요(S8 p14).</b> 순차 비교 대신 힙의 $O(\log n)$을 가져다 쓰겠다는 뜻이에요.</p>
-    <p><b>칠판 예제: 데이터 1, 23, 7, 8, 20을 차례로 최대 힙에 삽입해요(배열은 1번부터).</b> 삽입은 <a href="#s2-upheap">삽입과 upheap</a>, 삭제는 <a href="#s2-downheap">삭제와 downheap</a>과 같아요.</p>
-    <div class="table-wrap"><table>
-      <tr><th style="white-space:nowrap">삽입</th><th style="white-space:nowrap">동작</th><th style="white-space:nowrap">힙 배열</th></tr>
-      <tr><td>1</td><td>빈 트리에 삽입. 하나뿐이라 만족(NULL은 항상 만족)</td><td>[1]</td></tr>
-      <tr><td>23</td><td>말단(1의 왼쪽)에 앉힘 → 1 &lt; 23이라 교환</td><td>[23, 1]</td></tr>
-      <tr><td>7</td><td>말단에 앉힘 → 23보다 작아 정지</td><td>[23, 1, 7]</td></tr>
-      <tr><td>8</td><td>1의 왼쪽 자식에 앉힘 → 1과 교환 → 23과 비교해 정지</td><td>[23, 8, 7, 1]</td></tr>
-      <tr><td>20</td><td>8의 오른쪽 자식에 앉힘 → 8과 교환 → 23과 비교해 정지</td><td>[23, 20, 7, 1, 8]</td></tr>
-    </table></div>
-    <p>이어서 루트를 하나씩 꺼내요.</p>
-    <div class="table-wrap"><table>
-      <tr><th style="white-space:nowrap">단계</th><th style="white-space:nowrap">꺼낸 값</th><th style="white-space:nowrap">동작</th><th style="white-space:nowrap">힙 배열</th></tr>
-      <tr><td>1</td><td>23</td><td>말단 8을 루트로 → 자식 20·7 중 큰 20과 교환 → 자식 1(오른쪽 없음)보다 커서 정지</td><td>[20, 8, 7, 1]</td></tr>
-      <tr><td>2</td><td>20</td><td>말단 1을 루트로 → 자식 8·7 중 큰 8과 교환 → 자식이 없어 끝</td><td>[8, 1, 7]</td></tr>
-      <tr><td>3</td><td>8</td><td>말단 7을 루트로 → 자식 1보다 커서 끝</td><td>[7, 1]</td></tr>
-      <tr><td>4</td><td>7</td><td>말단 1을 루트로, 하나 남음</td><td>[1]</td></tr>
-      <tr><td>5</td><td>1</td><td>마지막 하나를 꺼냄</td><td>[]</td></tr>
-    </table></div>
-    <p>꺼낸 순서는 23, 20, 8, 7, 1로 내림차순 정렬이 돼요.</p>
+    <p><b>칠판 예제: 빈 최대 힙(배열 1번부터)에 1, 23, 7, 8, 20을 차례로 삽입해요.</b> 첫 값 1은 하나뿐이라 그대로 만족하고, 다음 23은 말단 2번에 앉힌 뒤 부모 1보다 커서 교환해 <code>[23, 1]</code>이 돼요. 이후에도 말단에 앉힌 뒤 부모보다 크면 올라가고(8은 1과, 20은 8과 교환), 루트 23보다 작으면 멈춰 최종 힙은 <code>[23, 20, 7, 1, 8]</code>이에요(<a href="#s2-upheap">삽입과 upheap</a>).</p>
+    <p><b>이어서 루트를 하나씩 꺼내면 23, 20, 8, 7, 1의 내림차순으로 정렬돼요.</b> 첫 삭제에서 루트 23을 꺼내고 말단 8을 루트로 올린 뒤 두 자식 20·7 중 큰 20과 교환하면, 남은 외동 자식 1(오른쪽 없음)보다 8이 커서 <code>[20, 8, 7, 1]</code>에서 멈춰요. 같은 방식으로 말단을 올려 큰 자식과 바꾸는 과정을 힙이 빌 때까지 반복해요(<a href="#s2-downheap">삭제와 downheap</a>).</p>
     <div class="widget" id="widget-heapsort"><h4>직접 해 보기: 1, 23, 7, 8, 20 넣고 꺼내기</h4>
       <p class="widget-help">"다음"을 누를 때마다 한 단계씩 넣기(말단에 앉힘, 부모와 교환)와 꺼내기(말단을 루트로, 큰 자식과 교환)가 진행되고, 트리·배열 칸·꺼낸 값이 함께 바뀌어요.</p>
       <div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -860,8 +844,26 @@ return item;</code></pre>
       <li>예제에서 단계가 5개라 5번 돌았듯이 바깥 반복은 n번 돌고, 그 안의 upheap·downheap이 각각 $O(\log n)$이에요. 그래서 n개를 하나씩 넣는 데 $n\log n$, 꺼내는 데 $n\log n$이 걸려요.</li>
       <li>넣기와 꺼내기는 동시가 아니라 차례로 하므로 더해요. $2n\log n \Rightarrow O(n\log n)$이에요.</li>
       <li><strong>버블 정렬</strong>(bubble sort)은 n번 도는 반복 안에서 최댓값이 자기 자리를 찾아가는 데 또 n이 걸려 $O(n^2)$이에요. 힙 정렬은 이를 $O(n\log n)$으로 개선해요.</li>
-      <li>$n\log n$도 아주 좋은 복잡도예요. $n^2$은 위로 치솟지만 $\log$가 붙으면 증가가 꺾여요. $n^2$ 알고리즘을 $n\log n$으로 바꾸면 논문을 낼 만한 성능 개선이에요.</li>
+      <li>$n\log n$도 좋은 복잡도예요. $n^2$은 위로 치솟지만 $\log$가 붙으면 증가가 꺾여요. $n^2$ 알고리즘을 $n\log n$으로 바꾸면 논문을 낼 만한 성능 개선이에요.</li>
     </ul>
+    <details class="more"><summary>더 보기 · 칠판 예제 단계별 표</summary>
+      <div class="table-wrap"><table>
+        <tr><th style="white-space:nowrap">삽입</th><th style="white-space:nowrap">동작</th><th style="white-space:nowrap">힙 배열</th></tr>
+        <tr><td>1</td><td>빈 트리에 삽입. 하나뿐이라 만족(NULL은 항상 만족)</td><td>[1]</td></tr>
+        <tr><td>23</td><td>말단(1의 왼쪽)에 앉힘 → 1 &lt; 23이라 교환</td><td>[23, 1]</td></tr>
+        <tr><td>7</td><td>말단에 앉힘 → 23보다 작아 정지</td><td>[23, 1, 7]</td></tr>
+        <tr><td>8</td><td>1의 왼쪽 자식에 앉힘 → 1과 교환 → 23과 비교해 정지</td><td>[23, 8, 7, 1]</td></tr>
+        <tr><td>20</td><td>8의 오른쪽 자식에 앉힘 → 8과 교환 → 23과 비교해 정지</td><td>[23, 20, 7, 1, 8]</td></tr>
+      </table></div>
+      <div class="table-wrap"><table>
+        <tr><th style="white-space:nowrap">단계</th><th style="white-space:nowrap">꺼낸 값</th><th style="white-space:nowrap">동작</th><th style="white-space:nowrap">힙 배열</th></tr>
+        <tr><td>1</td><td>23</td><td>말단 8을 루트로 → 자식 20·7 중 큰 20과 교환 → 자식 1(오른쪽 없음)보다 커서 정지</td><td>[20, 8, 7, 1]</td></tr>
+        <tr><td>2</td><td>20</td><td>말단 1을 루트로 → 자식 8·7 중 큰 8과 교환 → 자식이 없어 끝</td><td>[8, 1, 7]</td></tr>
+        <tr><td>3</td><td>8</td><td>말단 7을 루트로 → 자식 1보다 커서 끝</td><td>[7, 1]</td></tr>
+        <tr><td>4</td><td>7</td><td>말단 1을 루트로, 하나 남음</td><td>[1]</td></tr>
+        <tr><td>5</td><td>1</td><td>마지막 하나를 꺼냄</td><td>[]</td></tr>
+      </table></div>
+    </details>
   </div>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <ul>

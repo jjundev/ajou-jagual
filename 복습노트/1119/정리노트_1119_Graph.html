@@ -429,9 +429,8 @@
 </div>
 <div class="layer prof"><span class="layer-title">교수님 말씀</span>
 <blockquote>“작은 번호를 먼저 방문하겠다고 결심하는 순간, 무조건 왼쪽 자식에 작은 번호가 오게 해야 돼요.”</blockquote>
-<p>호출 트리를 그릴 때 순서가 중요하다는 뜻이에요. 왼쪽 자식이 오른쪽보다 항상 먼저 처리돼요.</p>
 <blockquote>“여러분들 여기에서 숫자 거꾸로 쓰면 안 됩니다.”</blockquote>
-<p>컴퓨터는 무조건 기계적으로 처리해요. 앞의 것을 먼저 할지 뒤의 것을 먼저 할지 고르는 선택이 없다고 설명했어요.</p>
+<p>컴퓨터는 정해진 순서대로 기계적으로 처리해 앞뒤를 고르지 않는다는 맥락에서 강조했어요.</p>
 </div>
 <div class="sum" hidden>
 <p class="sum-lead">DFS는 시작 정점에서 왼쪽 자식(작은 번호)부터 끝까지 내려갔다가, 바닥을 치면 한 단계씩 돌아오며 남은 간선을 봐요.</p>
@@ -504,8 +503,7 @@ void dfs_list(GraphType *g, int v)
 }</code></pre>
 <p><b>visited는 노드 수만큼의 배열이고, 방문했다는 태그 역할을 해요.</b> 처음에는 모두 FALSE이고, <code>visited[v] = TRUE;</code>로 v에 방문 태그를 달아요(TRUE는 1).</p>
 <p><b><code>printf("%d ", v);</code>는 방문 순서를 결과로 보려고 넣은 줄이에요.</b> 방문 표시 직후에 찍으므로 출력 순서가 곧 방문 순서예요.</p>
-<p><b><code>for(w=0; w&lt;g-&gt;n; w++)</code>는 w를 0부터 n-1까지 돌려요.</b> 노드가 5개면 w는 0에서 시작해 4에서 끝나고, 그동안 <code>adj_mat[v][w]</code>를 하나씩 봐요.</p>
-<p><b><code>if( g-&gt;adj_mat[v][w] &amp;&amp; !visited[w] )</code> 하나가 두 가지를 함께 검사해요.</b> <code>adj_mat[v][w]</code>가 1이면 v와 w 사이에 간선이 있고, <code>!visited[w]</code>가 참이면 w는 아직 방문 전이에요. 의사코드의 "u가 아직 방문되지 않았으면"을 이 if 안에 합쳐 넣은 거예요.</p>
+<p><b><code>for</code> 루프가 v행의 <code>w = 0</code>부터 <code>n-1</code>까지 훑으며 <code>if( g-&gt;adj_mat[v][w] &amp;&amp; !visited[w] )</code>로 두 조건을 함께 검사해요.</b> <code>adj_mat[v][w]</code>가 1이면 v와 w 사이에 간선이 있고, <code>!visited[w]</code>가 참이면 w는 아직 방문 전이라 재귀 호출로 내려가요. 의사코드의 "u가 아직 방문되지 않았으면"을 이 if 안에 합쳐 넣은 거예요.</p>
 <p><b>예제 그래프의 인접 행렬은 간선 (u,w)가 있으면 u행 w열과 w행 u열이 1이에요.</b> 간선이 (0,1), (0,2), (0,4), (1,2), (2,3), (2,4), (3,4)이므로 다음과 같아요.</p>
 <div class="table-wrap"><table><tr><th>adj_mat</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>0</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>1</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><th>2</th><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><th>3</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th>4</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></table></div>
 <p><b><code>dfs_mat(g, 0)</code> 안에서 if 조건은 w마다 이렇게 판정돼요.</b> 들어가자마자 <code>visited[0]</code>이 TRUE가 되므로 시작 visited는 [1, 0, 0, 0, 0]이에요. w=1에서 부른 <code>dfs_mat(g, 1)</code>이 돌아올 때는 0–4가 모두 방문된 상태라 visited가 [1, 1, 1, 1, 1]이에요.</p>
@@ -517,7 +515,7 @@ void dfs_list(GraphType *g, int v)
 </details>
 </div>
 <div class="layer prof"><span class="layer-title">교수님 말씀</span>
-<p>그래프도 지금까지의 자료구조처럼 배열로도, 연결 리스트로도 구현할 수 있다고 했어요. visited는 방문하면 1로 바꾸는 태그이고, printf는 방문 순서를 보려고 넣은 것이라고 짚었어요. dfs_list는 자료구조만 리스트로 바꾼 것이라 따로 길게 설명하지 않았어요.</p>
+<p>그래프도 지금까지의 자료구조처럼 배열로도, 연결 리스트로도 구현할 수 있다고 했어요. dfs_list는 자료구조만 리스트로 바꾼 것이라 따로 길게 설명하지 않았어요.</p>
 </div>
 <div class="sum" hidden>
 <p class="sum-lead">dfs_mat은 인접 행렬의 v행을 0부터 n-1까지 훑고, dfs_list는 v의 인접 리스트를 링크를 따라 훑으며, 방문 전인 인접 정점마다 자기 자신을 다시 호출해요.</p>
@@ -574,7 +572,7 @@ void dfs_list(GraphType *g, int v)
 </div>
 <!-- /trace s1-bfs -->
 
-    <p><b>방문 순서는 0, 1, 2, 4, 3이에요.</b> 0에서 1, 2, 4를 넣으면 레벨 1의 정점이 모두 큐에 들어가요. 1을 꺼내면 인접 정점 0, 2가 이미 방문되어 넣을 것이 없고, 큐는 [2, 4]가 돼요. 2를 꺼내면 인접 정점 0, 1, 3, 4 중 4도 이미 방문되었으므로 3만 방문해요. 즉 3은 2에서 방문돼요.</p>
+    <p><b>방문 순서는 0, 1, 2, 4, 3이고, 3은 4가 아니라 2에서 방문돼요.</b> 0의 인접 정점 1, 2, 4가 먼저 큐에 들어가고, 1을 꺼냈을 때는 인접 정점 0, 2가 이미 방문되어 넣을 것이 없어요. 다음으로 꺼낸 2의 인접 정점 중 4는 이미 방문 상태라 미방문인 3만 방문해요.</p>
     <figure class="figure"><svg id="fig-bfs-levels" viewBox="0 0 470 230" role="img" aria-label="정점 0부터 4까지의 예제 그래프. 간선 (0,1), (0,2), (0,4), (2,3)은 굵은 강조색 선이고 나머지 간선 (1,2), (2,4), (3,4)는 가는 선이다. 정점은 모두 테두리 동그라미이고, 오른쪽에 레벨 0은 0, 레벨 1은 1, 2, 4, 레벨 2는 3이라고 적혀 있다.">
       <line class="fig-ink" x1="73.5" y1="121.9" x2="126.5" y2="168.1" style="fill:none;stroke-width:1.5"/>
       <line class="fig-ink" x1="156.2" y1="172.2" x2="269.8" y2="117.8" style="fill:none;stroke-width:1.5"/>
@@ -597,7 +595,7 @@ void dfs_list(GraphType *g, int v)
       <text class="fig-muted" x="330" y="110" font-size="13">레벨 1: 1, 2, 4</text>
       <text class="fig-muted" x="330" y="150" font-size="13">레벨 2: 3</text>
     </svg><figcaption>굵은 강조색 선이 BFS가 방문에 쓴 간선 (0,1), (0,2), (0,4), (2,3)이에요.</figcaption></figure>
-    <p><b>BFS가 방문에 쓴 간선은 (0,1), (0,2), (0,4), (2,3)이에요.</b> 0에서 한 간선으로 갈 수 있는 1, 2, 4가 레벨 1이고, 거기서 한 간선 더 가야 하는 3이 레벨 2예요.</p>
+    <p><b>레벨은 시작 정점 0에서 몇 간선 떨어졌는지에 따라 갈려요.</b> 0과 바로 이어진 1, 2, 4가 레벨 1이고, 2에서 한 간선 더 나아가 처음 방문되는 3이 레벨 2예요.</p>
     <details class="more"><summary>더 보기 · 칠판 추적과 슬라이드 그림</summary>
       <p><b>교수님은 0을 큐에 넣었다 꺼내는 첫 단계를 생략하고, "0에서 1, 2, 4를 방문해 큐에 넣는다"부터 설명했어요.</b> 그래서 칠판 추적은 다섯 줄이에요.</p>
       <div class="table-wrap"><table>
@@ -658,14 +656,7 @@ while (not is_empty(Q)) do
         if (u가 아직 방문되지 않았으면)
             then u를 큐에 삽입;
                  u를 방문되었다고 표시;</code></pre>
-    <p><b>의사코드의 흐름은 네 단계예요.</b></p>
-    <ol class="steps">
-      <li>시작 정점 v를 방문 표시하고 큐 Q에 삽입</li>
-      <li>Q가 비어 있지 않은 동안 Q에서 정점 w를 삭제</li>
-      <li>w의 인접 정점 u마다, 아직 방문하지 않았으면 큐에 삽입하고 방문 표시</li>
-      <li>Q가 비면 while이 끝나고 탐색도 끝남</li>
-    </ol>
-    <p><b>DFS와 크게 다른 부분은 인접 정점을 처리하는 방식이에요.</b> DFS는 미방문 인접 정점(child) 하나가 판명되면 바로 그 정점으로 내려가 방문 경로로 표시해요(<a href="#s0-dfs-code">dfs_mat과 dfs_list</a>). BFS는 w의 미방문 인접 정점을 한꺼번에 방문 표시해 큐에 넣고, 나중에 큐에서 꺼낼 때 그 정점으로 이동해요.</p>
+    <p><b>DFS와 크게 다른 부분은 인접 정점을 처리하는 방식이에요.</b> DFS는 미방문 인접 정점(child) 하나가 판명되면 바로 그 정점으로 내려가 방문 경로로 표시해요(<a href="#s0-dfs-code">dfs_mat과 dfs_list</a>). BFS는 w의 미방문 인접 정점을 한꺼번에 방문 표시해 큐에 넣고, 큐가 빌 때까지 하나씩 꺼내며 이동해요.</p>
     <p><b>슬라이드의 <code>bfs_mat</code>은 이 의사코드를 인접 행렬로 옮긴 코드예요.</b> 수업에서는 의사코드만 읽었고, 이 코드는 한 줄씩 설명하지 않았어요.</p>
 <pre><code class="language-c">void bfs_mat(GraphType *g, int v)
 {
@@ -685,7 +676,7 @@ while (not is_empty(Q)) do
         }
     }
 }</code></pre>
-    <p><b>코드는 의사코드와 줄마다 대응해요.</b> <code>enqueue(&amp;q, v);</code>가 "큐 Q에 정점 v를 삽입", <code>while(!is_empty(&amp;q)){</code>가 "while (not is_empty(Q))", <code>v = dequeue(&amp;q);</code>가 "Q에서 정점 w를 삭제"예요. 의사코드의 "u가 아직 방문되지 않았으면"은 for 안의 if 조건 <code>!visited[w]</code>에 들어 있어요. 꺼낸 정점을 새 변수 대신 매개변수 v에 다시 담는다는 점만 달라요.</p>
+    <p><b>코드는 의사코드의 구조를 그대로 따르되, 꺼낸 정점을 새 변수 대신 매개변수 v에 다시 담아요.</b> <code>enqueue(&amp;q, v);</code>로 시작 정점을 넣고 <code>while(!is_empty(&amp;q)){</code> 안에서 <code>v = dequeue(&amp;q);</code>로 꺼낸 뒤, <code>for</code> 루프의 <code>if</code>에서 간선 존재와 <code>!visited[w]</code>를 함께 검사해요.</p>
     <p><b>정점을 방문 표시하는 순간 <code>printf</code>로 출력하므로, 출력이 곧 방문 순서예요.</b> 예제 그래프에서 <code>bfs_mat(g, 0)</code>은 0 1 2 4 3을 출력해요(<a href="#s1-bfs-trace">큐로 BFS 따라가기</a>).</p>
     <details class="more"><summary>더 보기 · 슬라이드 표기 메모</summary>
       <p><b>슬라이드 의사코드 첫 줄은 <code>readth_first_search(v)</code>로 적혀 있는데, 앞 글자 b가 빠진 오타예요.</b> 이 노트에는 <code>breadth_first_search(v)</code>로 바로잡아 실었어요.</p>
@@ -694,7 +685,7 @@ while (not is_empty(Q)) do
   </div>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <blockquote>BFS 알고리즘을 보면 전부 while이나 for 루프로 구성이 되어 있죠.</blockquote>
-    <p>큐에 v를 넣고, 비어 있지 않은 동안 w를 삭제해 가며, w의 인접 정점 u 중 방문되지 않은 것을 큐에 넣고 방문 표시한다고 의사코드를 읽었어요. 이 부분이 DFS와 굉장히 다르다고 했어요.</p>
+    <p>수업에서는 의사코드를 따라가며, w의 미방문 인접 정점을 한꺼번에 큐에 넣고 방문 표시하는 부분이 DFS와 크게 다르다고 강조했어요.</p>
   </div>
   <div class="sum" hidden>
     <p class="sum-lead">BFS는 큐에 시작 정점을 넣고, 큐가 빌 때까지 정점을 꺼내 미방문 인접 정점을 방문 표시하고 큐에 넣는 while·for 루프예요.</p>
@@ -734,8 +725,7 @@ while (not is_empty(Q)) do
     </svg><figcaption>어느 쪽으로 가도 들른 곳은 다시 가지 않아서, 길이 빙 돌아 제자리로 오지 않아요.</figcaption></figure>
   </div>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
-    <p><b>DFS는 깊이로 드릴다운하고, BFS는 가까운 정점의 너비를 다 본 뒤 한 단계씩 깊이 들어가요.</b> DFS는 재귀 호출이 쓰는 스택을, BFS는 직접 설계한 큐를 써요.</p>
-    <p><b>예제 그래프에서 DFS 방문 순서는 0, 1, 2, 3, 4이고 BFS 방문 순서는 0, 1, 2, 4, 3이에요.</b> 같은 그래프인데 방문에 쓴 간선이 달라요. DFS는 (0,1), (1,2), (2,3), (3,4)를, BFS는 (0,1), (0,2), (0,4), (2,3)을 써요.</p>
+    <p><b>같은 예제 그래프를 0에서 탐색해도 DFS와 BFS는 쓰는 자료구조와 방문에 쓰는 간선이 달라요.</b> DFS는 재귀 호출 스택으로 깊이로 드릴다운하고, BFS는 직접 설계한 큐로 가까운 정점부터 레벨별로 훑어요.</p>
 <div class="widget" id="widget-dfsbfs"><h4>직접 해 보기: DFS와 BFS를 한 단계씩</h4>
   <p class="widget-help">DFS나 BFS를 고르고 다음을 누르면, 호출 스택이나 큐가 바뀌고 방문한 정점과 방문에 쓴 간선이 그래프에 칠해져요.</p>
   <div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -869,7 +859,6 @@ while (not is_empty(Q)) do
 
     <p><b>각 칸의 값은 그 정점을 처음 표시한 DFS가 시작될 때의 count예요.</b> 대표로 정점 4를 보면, 입력 간선 중 4와 이어진 것은 (3,4)뿐이에요. i = 3에서 visited[3]이 0이라 count가 1에서 2로 올라가고, dfs_mat(g, 3)이 간선 (3,4)를 따라 dfs_mat(g, 4)를 불러요. 그 순간 count가 2라서 visited[4] = 2가 돼요. 정점 1과 2는 i = 0에서 시작한 DFS(count = 1)가 간선 (0,1), (0,2)를 따라 닿으므로 1을 받아요.</p>
     <p><b>최종 visited는 1, 1, 1, 2, 2이고 count는 2예요.</b> 연결 성분이 두 개, 곧 서로 연결되지 않은 그래프가 두 개라는 뜻이에요. 성분이 하나 더 있으면 count가 3까지 올라가 세 개의 partition을 뜻해요.</p>
-    <p><b>원래 DFS와 달라진 것은 count 변수 하나뿐이에요.</b> 방문 여부(0/1) 대신 count 번호를 적게 했을 뿐, 다른 알고리즘을 쓰지 않았어요.</p>
     <details class="more"><summary>더 보기 · 슬라이드 코드 메모</summary>
       <p><b>슬라이드 코드는 <code>count</code>와 <code>visited</code>를 함수 안에서 선언하지 않아요.</b> <code>find_connected_component</code>와 <code>dfs_mat</code>가 같은 count 값을 읽어야 하므로 둘 다 함수 밖에 둔 전역 변수로 보는 것이 맞아요. visited는 처음에 모두 0(FALSE)으로 초기화되어 있어야 해요.</p>
     </details>
@@ -877,7 +866,6 @@ while (not is_empty(Q)) do
 <p class="interactive-note" data-ds-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%EC%97%B0%EA%B2%B0%EC%84%B1%EB%B6%84%EC%B0%BE%EA%B8%B0.html"><a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%EC%97%B0%EA%B2%B0%EC%84%B1%EB%B6%84%EC%B0%BE%EA%B8%B0.html" target="_self">연결 성분 찾기</a>에서 간선 하나를 추가하거나 제거하고, 어떤 i에서 count가 올라가는지 확인해 보세요.</p>
 
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
-    <p>그래프 탐색은 printf만큼 기본적인 함수인데 C가 제공하지 않으니, 연결 성분 찾기 같은 기본 연산을 탐색으로 만들어 본다고 하셨어요.</p>
     <blockquote>여기에 다른 알고리즘이 있어요? 없어요. 그냥 for loop로 depth-first search 불렀을 뿐이에요.</blockquote>
     <blockquote>연결 성분 찾기도 단순히 depth-first search 알고리즘만 써도 알 수 있다는 뜻이에요.</blockquote>
   </div>
@@ -955,8 +943,7 @@ while (not is_empty(Q)) do
 <text class="fig-muted" x="247" y="340" text-anchor="middle" font-size="12">다른 순서로 찾은 트리</text>
 
     </svg><figcaption>(a) 연결 그래프와 그 신장 트리 가운데 세 개예요. 세 트리 모두 정점 5개를 간선 4개로 잇고, 사이클이 없어요.</figcaption></figure>
-    <p><b>세 트리는 찾는 방법이 달라요.</b> 첫째는 깊이 우선 탐색(DFS), 둘째는 너비 우선 탐색(BFS)으로 찾은 트리이고, 셋째는 DFS도 BFS도 아닌 다른 순서로 퍼져 나간 트리예요.</p>
-    <p><b>신장 트리는 주로 DFS로 찾아요.</b> BFS로도 찾을 수 있지만 DFS가 거의 일반적이에요. DFS에서 방문하며 지나간 간선들이 곧 트리가 되기 때문이에요. 강의록의 의사코드는 DFS에 "간선 표시" 한 줄을 더한 것이에요.</p>
+    <p><b>신장 트리는 DFS나 BFS뿐 아니라 다른 순서로도 찾을 수 있지만, 주로 깊이 우선 탐색(DFS)을 써요.</b> 위 그림처럼 같은 그래프에서 탐색 순서에 따라 서로 다른 신장 트리가 나오며, DFS에서 방문하며 지나간 간선들이 곧 트리가 돼요. 강의록의 의사코드는 DFS에 "간선 표시" 한 줄을 더한 것이에요.</p>
 <pre><code class="language-c">depth_first_search(v)
 v를방문되었다고표시;
 for all u ∈(v에인접한정점) do
@@ -977,7 +964,7 @@ depth_first_search(u)</code></pre>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <p>도로 건설에 빗댔어요. 0에서 4까지 모든 길을 만들고 지름길까지 두면 좋겠지만 돈이 없으니, 다섯 정점을 연결만 하면 신장 트리 모양이 된다고 했어요. 사이클이 없어야 하는 이유도 도로로 설명했어요.</p>
     <blockquote>간 데 또 가게 도로를 만들 필요는 없죠.</blockquote>
-    <p>신장 트리, 이어지는 MST, 최단 경로 알고리즘은 대학원 연구 곳곳에 들어간다고 했어요. 이 부분에서 그래프를 왜 배우는지가 밝혀진다고도 했어요.</p>
+    <p>신장 트리, 이어지는 MST, 최단 경로 알고리즘은 대학원 연구 곳곳에 들어간다고 했어요.</p>
     <blockquote>그래프를 왜 배워야 되는지 여기에서 밝혀집니다.</blockquote>
     <p>이 부분을 "어렵겠네"가 아니라 "오, 드디어 재밌겠네" 하고 보라고 당부했어요. 그런 선입견이 중요하다고 했어요.</p>
   </div>
@@ -1009,7 +996,7 @@ depth_first_search(u)</code></pre>
   <div class="layer formal"><span class="layer-title">정확히 말하면</span>
     <p><b>최소 비용 신장 트리(MST: minimum spanning tree)는 네트워크의 모든 정점을 가장 적은 수의 간선과 비용으로 연결하는 신장 트리예요.</b> 그냥 연결만 하고 싶으면 <a href="#s3-spanning">신장 트리</a>를 찾고, 최소 비용으로 연결하고 싶으면 앞에 minimum을 붙인 MST 알고리즘을 써요.</p>
     <p><b>비용은 간선에 붙인 가중치로 나타내요.</b> 그래프를 정의할 때 간선과 노드에 값을 줄 수 있다고 했어요. 지금까지는 노드 번호만 썼지만, 이제는 비용을 표현해야 하므로 간선에 14, 22 같은 가중치 레이블을 붙여요.</p>
-    <p><b>간선에 비용(가중치)이 붙은 그래프를 가중치 그래프(weighted graph)라고 해요.</b> 수업에서는 간선에 14, 22 같은 값(비용) 레이블을 붙인다고만 했고, 이 이름은 그 개념을 부르는 용어로 정리해 둔 것이에요.</p>
+    <p><b>간선에 비용(가중치)이 붙은 그래프를 가중치 그래프(weighted graph)라고 해요.</b> 수업에서는 가중치 레이블을 붙인다고만 설명했고, 이 이름은 그 개념을 부르는 용어로 정리해 둔 것이에요.</p>
     <p><b>MST는 경로를 찾고 끝나는 문제가 아니에요.</b> 고른 간선의 가중치를 계속 누적하고, 다른 선택과 비교할 수 있어야 해요. 신장 트리의 비용은 그 트리에 남긴 간선 가중치의 합이에요.</p>
     <p><b>수업의 1,000원·10,000원 예를 세 정점으로 늘려 보면 이래요.</b> 간선 가중치가 (0,1)=1,000, (1,2)=1,000, (0,2)=10,000이에요. 세 정점을 잇는 신장 트리는 간선 2개를 남기므로, 셋 중 하나를 빼는 세 가지가 있어요.</p>
     <div class="table-wrap"><table>
