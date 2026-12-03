@@ -343,7 +343,7 @@ S4 p47 · 추가 근거 p44,45,46,25 · Software_4_List.pdf. 1008에 재강조�
 
 #### 왜 이렇게 푸는지 함께 따라가요
 
-(a) `position = 2`는 현재 `C`의 자리이므로 바로 앞인 인덱스 `1`의 `B`를 찾아 `insert_node(&(list->head), B, N)`을 호출하고, 결과는 `A -> B -> N -> C`(`length = 4`)가 돼요. `position = 0`이면 `get_node_at(list, -1) = NULL`이므로 `insert_node(&(list->head), NULL, N)`을 호출해 `N`이 새 `head`가 돼요.
+(a) `position = 2`는 현재 `C`의 자리이므로 바로 앞인 인덱스 `1`의 `B`를 찾아 `insert_node(&(list->head), B, N)`을 호출하고, 결과는 `A -> B -> N -> C`(`length = 4`)가 돼요. `position = 0`이면 `get_node_at(list, -1) = NULL`이므로 `insert_node(&(list->head), NULL, N)`을 호출해 `N -> A -> B -> C -> NULL`이 되고 `length = 4`가 돼요.
 
 (b) 만약 `get_node_at(list, position)`을 호출하면 `position = 2`에서 `C`가 선행 노드가 되어 `C` 뒤에 들어가므로 한 칸 뒤로 밀려요. `length` 필드를 유지하므로 길이 조회는 `O(1)`이고, 선행 노드를 찾는 탐색 때문에 삽입의 최악 시간 복잡도는 `O(n)`(링크 갱신 자체는 `O(1)`)이에요.
 
@@ -375,7 +375,7 @@ S4 p47 · 추가 근거 p44,45,46,25 · Software_4_List.pdf. 1008에 재강조�
 
 #### 핵심 답
 
-(a) `position = 2`: `p = B`, `A -> B -> N -> C`(`length = 4`); `position = 0`: `p = NULL`, `N`이 새 `head` (b) `position` 그대로 전달 시 한 칸 뒤 삽입, 길이 조회 `O(1)`, 탐색 포함 삽입 `O(n)`
+(a) `position = 2`: `p = B`, `A -> B -> N -> C`(`length = 4`); `position = 0`: `p = NULL`, `N -> A -> B -> C -> NULL`(`length = 4`) (b) `position` 그대로 전달 시 한 칸 뒤 삽입, 길이 조회 `O(1)`, 탐색 포함 삽입 `O(n)`
 
 #### 조건·구분과 확인
 

@@ -210,7 +210,7 @@
       "terms": [
         "위치 인자를 선행 노드로 바꾸기"
       ],
-      "answer": "위치 2의 선행 노드는 B이며 insert_node(&(list->head),B,N)을 호출합니다. 결과는 A→B→N→C, length=4입니다. 위치 0에서는 get_node_at(-1)=NULL이므로 N이 새 head가 됩니다. position을 그대로 쓰면 C 뒤에 넣어 한 칸 늦어집니다. length를 저장하므로 길이 조회는 O(1)입니다. 위치 변환을 위한 탐색은 최악 O(n)이고 삽입의 링크 변경 자체는 O(1)입니다.",
+      "answer": "위치 2의 선행 노드는 B이며 insert_node(&(list->head),B,N)을 호출합니다. 결과는 A→B→N→C, length=4입니다. 위치 0에서는 get_node_at(-1)=NULL이므로 결과는 N→A→B→C→NULL, length=4입니다. position을 그대로 쓰면 C 뒤에 넣어 한 칸 늦어집니다. length를 저장하므로 길이 조회는 O(1)입니다. 위치 변환을 위한 탐색은 최악 O(n)이고 삽입의 링크 변경 자체는 O(1)입니다.",
       "lecture_ref": {
         "path": "자료구조_강의록_2026/Software_4_List.pdf",
         "pdf_page": 47,
@@ -239,7 +239,7 @@
         "anchor": "s0-adapter",
         "title": "위치 인자를 선행 노드로 바꾸기",
         "prompt": "ListType은 head와 length를 함께 보관해요. A→B→C→NULL,length=3인 리스트에서 위치2에 N을 넣는 add가 get_node_at(list,position-1)를 호출한 뒤 기존 insert_node를 재사용합니다. 반환되는 선행 노드, 함수에 넘기는 세 인자와 결과를 쓰세요. 위치0 삽입에서는 선행 노드와 head가 어떻게 되는지, position을 그대로 get_node_at에 넘기면 생기는 위치 오류, length를 따로 저장하는 이점과 탐색을 포함한 최악 비용도 설명하세요.",
-        "answer": "위치 2의 선행 노드는 B이며 insert_node(&(list->head),B,N)을 호출합니다. 결과는 A→B→N→C, length=4입니다. 위치 0에서는 get_node_at(-1)=NULL이므로 N이 새 head가 됩니다. position을 그대로 쓰면 C 뒤에 넣어 한 칸 늦어집니다. length를 저장하므로 길이 조회는 O(1)입니다. 위치 변환을 위한 탐색은 최악 O(n)이고 삽입의 링크 변경 자체는 O(1)입니다.",
+        "answer": "위치 2의 선행 노드는 B이며 insert_node(&(list->head),B,N)을 호출합니다. 결과는 A→B→N→C, length=4입니다. 위치 0에서는 get_node_at(-1)=NULL이므로 결과는 N→A→B→C→NULL, length=4입니다. position을 그대로 쓰면 C 뒤에 넣어 한 칸 늦어집니다. length를 저장하므로 길이 조회는 O(1)입니다. 위치 변환을 위한 탐색은 최악 O(n)이고 삽입의 링크 변경 자체는 O(1)입니다.",
         "steps": [
           "위치 2는 현재 C의 자리이므로 바로 앞의 인덱스 1에 있는 B를 찾아야 해요.",
           "기존 insert_node가 요구하는 것은 위치 정수가 아닌 선행 노드의 주소예요.",

@@ -74,7 +74,11 @@ def test_list_before_prose_keeps_original_order():
     assert split_lecture_problem(blocks) == ('', ''.join(b.html for b in blocks))
 
 def test_all_lecture_cards_lossless_and_badge_free():
-    n = 0
+    from review_inventory import collect_reviews
+    expected = {(row['range'], card['id']) for row in collect_reviews(REPO)
+                for card in row['cards'] if card['source_kind'] == 'lecture-code'}
+    assert expected
+    checked = set()
     for src in discover_reviews(REPO, 'all'):
         for c in read_pack(src).cards:
             if c.kind != '강의 코드': continue
@@ -84,8 +88,8 @@ def test_all_lecture_cards_lossless_and_badge_free():
             # 조건이 질문 뒤에 있으면 조건 쪽으로 올라가므로 순서 무관 비교
             assert sorted(squash(cond + ask)) == sorted(squash(''.join(b.html for b in prose if 'class="badge"' not in b.html))), c.id
             assert '강의 예제 기반' not in cond + ask
-            n += 1
-    assert n == 47
+            checked.add((src.parent.name, c.id))
+    assert checked == expected
 
 def payload(range_, mode='problems'):
     pack = read_pack(review_paths(REPO / '복습노트' / range_)[0])

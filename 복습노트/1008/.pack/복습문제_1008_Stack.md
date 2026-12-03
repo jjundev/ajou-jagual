@@ -241,10 +241,10 @@ S4 p47 · 추가 근거 p44,45,46,25 · Software_4_List.pdf. 1008에 재강조�
 
 <details><summary>풀이 보기</summary>
 
-- (a) `position = 2`는 현재 `C`의 자리이므로 바로 앞인 인덱스 `1`의 노드 `B`가 선행 노드 `p`가 돼요. 따라서 `insert_node(&(list->head), B, N)`을 호출해 `A -> B -> N -> C -> NULL`(`length = 4`)이 돼요. 반면 `position = 0`에서는 `get_node_at(list, -1) = NULL`이므로 `insert_node(&(list->head), NULL, N)`을 호출해 `N`이 새 `head`가 돼요.
+- (a) `position = 2`는 현재 `C`의 자리이므로 바로 앞인 인덱스 `1`의 노드 `B`가 선행 노드 `p`가 돼요. 따라서 `insert_node(&(list->head), B, N)`을 호출해 `A -> B -> N -> C -> NULL`(`length = 4`)이 돼요. 반면 `position = 0`에서는 `get_node_at(list, -1) = NULL`이므로 `insert_node(&(list->head), NULL, N)`을 호출해 `N -> A -> B -> C -> NULL`이 되고 `length = 4`가 돼요.
 - (b) `position - 1` 대신 `position`을 그대로 넘기면 `position = 2`에서 `C`가 선행 노드로 선택되어 `C` 뒤에 들어가므로 목표 위치보다 한 칸 뒤에 삽입돼요. `length`를 저장하므로 길이 조회는 `O(1)`이고, 선행 노드 탐색은 최악 `O(n)`, 포인터 연결 변경 자체는 `O(1)`이에요.
 
-**정답:** (a) `position = 2`: `p = B`, `insert_node(&(list->head), B, N)` 호출, 결과 `A -> B -> N -> C`(`length = 4`); `position = 0`: `p = NULL`, `insert_node(&(list->head), NULL, N)` 호출로 `N`이 새 `head`가 된다. (b) `position`을 그대로 넘기면 `C` 뒤에 삽입되어 한 칸 뒤로 밀린다. 길이 조회는 `O(1)`, 선행 노드 탐색을 포함한 삽입은 최악 `O(n)`(링크 갱신 자체는 `O(1)`)이다.
+**정답:** (a) `position = 2`: `p = B`, `insert_node(&(list->head), B, N)` 호출, 결과 `A -> B -> N -> C`(`length = 4`); `position = 0`: `p = NULL`, `insert_node(&(list->head), NULL, N)` 호출로 `N -> A -> B -> C -> NULL`이 되고 `length = 4`가 된다. (b) `position`을 그대로 넘기면 `C` 뒤에 삽입되어 한 칸 뒤로 밀린다. 길이 조회는 `O(1)`, 선행 노드 탐색을 포함한 삽입은 최악 `O(n)`(링크 갱신 자체는 `O(1)`)이다.
 
 `position`번째 노드를 선행 노드라고 혼동하지 않아요. `head` 필드의 주소와 `head`가 가리키는 첫 노드의 주소도 구분해요.
 

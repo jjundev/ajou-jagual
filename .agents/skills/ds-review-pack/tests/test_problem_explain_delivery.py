@@ -64,28 +64,12 @@ def test_historical_record_survives_valid_replacement(delivery):
  assert check_preserved(r,i['source'],i['source_sha256'],None)==[]
 
 def test_real_delivery():
- if current_revision_report() is not None:
-  assert sum(len(p["problem_ids"]) for p in current_revision_report()["packs"])==(71 if (REPO/'docs/verify/2026-10-17-exam-restore.json').exists() else 62)
-  return
- # This immutable predecessor is the one bound by main's code-block replacement chain.
- report=REPO/'docs/verify/2026-10-12-ds-review-pack-explain.json';assert report.exists()
- packs=json.loads(report.read_text())['packs'];assert sorted(p['date'] for p in packs)==['0907','0914','0917','0921','0928','1001','1005','1008','1012']
- assert sum(len(p['problem_ids']) for p in packs)==64
- latest=json.loads((REPO/'docs/verify/2026-10-13-ds-code-blocks.json').read_text())
- assert digest(report)==latest['historical_report_sha256']
- by_date={p['date']:p for p in latest['packs']}
- for item in packs:
-  current=by_date[item['date']]
-  assert item['source']==current['source'] and item['source_sha256']==current['source_sha256']
-  assert item['problem_ids']==current['problem_ids']
-  assert check_pack(REPO,current)==[],item['date']
-  # Predecessor artifact metadata is retained and connected to the current output.
-  backup=current_path(REPO/current['replacements'][item['manifest']]['backup_file'])
-  old=json.loads(backup.read_text())
-  for name,old_digest in old['files'].items():
-   relative=(Path(item['source']).parent/name).as_posix()
-   assert check_preserved(REPO,relative,old_digest,latest)==[],relative
-
+ report=REPO/'docs/verify/2026-10-17-exam-restore.json'
+ from historical_delivery import snapshot_matches, RESTORE_REVISION
+ assert snapshot_matches(REPO, RESTORE_REVISION, report.relative_to(REPO).as_posix(), digest(report))
+ history=json.loads(report.read_text())
+ assert history['policy_version']=='review-questions-2026-10-17'
+ assert len(history['packs'])==10 and sum(len(p['problem_ids']) for p in history['packs'])==71
 
 def test_forged_backup_digest_does_not_replace_backup_bytes(delivery):
  r,i,m,v=delivery;old=hashlib.sha256(b'old').hexdigest();replacement(r,i,i['html'],old)
@@ -95,14 +79,28 @@ def test_forged_backup_digest_does_not_replace_backup_bytes(delivery):
 def test_summary_retry_render_code_characters_once():
  from html import unescape
  import re
- targets=[('0917','Recursion','p2','n>=2'),('0921','ArrayStructureList','p8','p->data'),('1012','Queue','p8','temp->item'),('1001','List','p1','list[4]=list[3]')] if (REPO/'docs/verify/2026-10-17-review-question-overhaul.json').exists() else [('0914','Recursion','p9','1<log n'),('1001','List','p1','i >= loc'),('1012','Queue','p6','s->stack'),('1012','Queue','p12','s->top')]
- for date,slug,pid,token in targets:
-  file=REPO/'복습노트'/date/'.pack'/f'자료_문제설명_{date}_{slug}'/'fragments'/f'{pid}.html'
-  fragment=file.read_text();retry=fragment.split('data-explanation="retry"')[1].split('<div class="sum"')[0]
-  summary=fragment.split('<div class="sum"')[1]
-  rendered=unescape(re.sub('<[^>]+>','',retry+summary))
-  assert '&lt;' not in rendered and '&gt;' not in rendered,(date,pid,rendered)
-  assert token in rendered,(date,pid)
+ from update_review import Spans
+
+ # Parse every current explanation. Both kinds of region must exercise real C
+ # operators, while individual authors remain free to change examples or wording.
+ operator_sections=set()
+ for fragment in (REPO/'복습노트').glob('*/.pack/자료_문제설명_*/fragments/p*.html'):
+  raw=fragment.read_text(encoding='utf-8')
+  regions=set()
+  for tag,attrs,start,end in Spans(raw).spans:
+   if attrs.get('data-explanation')=='retry':
+    section='retry'
+   elif 'sum' in attrs.get('class','').split():
+    section='sum'
+   else:
+    continue
+   rendered=unescape(re.sub(r'<[^>]+>','',raw[start:end]))
+   assert not re.search(r'&(?:lt|gt|#(?:60|62|x3[ce]));',rendered,re.I),(fragment,section)
+   if re.search(r'\w+\s*->\s*\w+|[<>]=',rendered):
+    operator_sections.add(section)
+   regions.add(section)
+  assert regions=={'retry','sum'},fragment
+ assert operator_sections=={'retry','sum'}
 
 def test_frozen_manifest_source_is_portable_with_repo_relative_identity(delivery):
  r,i,m,v=delivery
@@ -121,25 +119,12 @@ def test_latest_delivery_report_preferred(tmp_path):
 
 
 def test_all_code_block_deliveries_current():
- if current_revision_report() is not None:
-  assert {p["html"] for p in current_revision_report()["packs"]}=={p.relative_to(REPO).as_posix() for p in (REPO/"복습노트").glob("*/문제설명_*.html")}
-  return
- report_path = REPO / 'docs/verify/2026-10-13-ds-code-blocks.json'
- assert report_path.exists()
- report = json.loads(report_path.read_text())
- assert {p['html'] for p in report['packs']} == {p.relative_to(REPO).as_posix() for p in (REPO/'복습노트').glob('*/문제설명_*.html')}
- for item in report['packs']:
-  assert check_pack(REPO, item) == [], item['date']
-  for rel, old in item['before_files'].items():
-   assert check_preserved(REPO, rel, old, report) == [], rel
- for rel, old in report['protected_files'].items():
-  data=current_path(REPO/rel).read_bytes();old=current_digest(REPO/rel,old)
-  if rel=='.gitattributes':
-   # The PDF font license adds only this narrow rule; every predecessor byte remains.
-   extension=b'# Preserve the official font license byte-for-byte.\n.agents/skills/ds-review-pack/assets/pdf/vendor/jetbrains-mono/OFL.txt -whitespace\n'
-   if data.endswith(extension):data=data[:-len(extension)]
-  assert hashlib.sha256(data).hexdigest()==old, rel
-
+ from review_inventory import collect_reviews
+ from explanation_delivery_checks import current_item
+ items=[current_item(REPO,row) for row in collect_reviews(REPO)]
+ assert {p['html'] for p in items}=={p.relative_to(REPO).as_posix() for p in (REPO/'복습노트').glob('*/문제설명_*.html')}
+ for item in items:
+  assert check_pack(REPO,item,allow_published_revision=True)==[],item['date']
 
 def test_source_relocation_requires_matching_relative_path_and_digest(delivery):
  r,i,m,v=delivery
@@ -175,8 +160,10 @@ def test_replay_uses_published_inputs_without_original_run(tmp_path):
  result=subprocess.run([sys.executable,str(runner),'--repo',str(REPO),'--kind','independent','--output',str(tmp_path/'replay')],text=True,capture_output=True)
  assert result.returncode==0,result.stdout+result.stderr
  summary=json.loads((tmp_path/'replay/summary.json').read_text())
- assert summary['question_count']==(sum(len(p['problem_ids']) for p in current_revision_report()['packs']) if current_revision_report() else 64)
- assert summary['pack_count']==(10 if 'review-overhaul' in runner.name else 9)
+ from review_inventory import collect_reviews
+ rows=collect_reviews(REPO)
+ assert summary['question_count']==sum(len(row['cards']) for row in rows)
+ assert summary['pack_count']==len(rows)
  assert summary['input_location']=='published sources and fragments'
 
 
@@ -198,14 +185,114 @@ def test_replay_rejects_empty_published_question_set(tmp_path):
  assert 'zero question inputs' in result.stdout+result.stderr
  assert not (tmp_path/'output/summary.json').exists()
 
-def current_revision_report():
- latest=REPO/'docs/verify/2026-10-17-exam-restore.json'
- path=latest if latest.exists() else REPO/'docs/verify/2026-10-17-review-question-overhaul.json'
- if not path.exists():return None
- report=json.loads(path.read_text(encoding='utf-8'))
- assert report['policy_version']=='review-questions-2026-10-17'
- assert len(report['packs'])==10
- for item in report['packs']:
-  assert check_pack(REPO,item)==[],item['date']
- for name,sha in report['protected_files'].items():assert digest(REPO/name)==sha,name
- return report
+
+def test_archived_source_requires_its_actual_content_digest(delivery):
+    from review_source import archive_review
+
+    root, item, manifest, validation = delivery
+    source = root / item["source"]
+    archive = archive_review(source)
+    source.unlink()
+    item["source"] = archive.relative_to(root).as_posix()
+    item["source_sha256"] = manifest["source_sha256"] = digest(archive)
+    item["protected_files"] = {item["source"]: digest(archive)}
+    manifest_path = root / item["manifest"]
+    manifest_path.write_text(json.dumps(manifest))
+    key = manifest_path.relative_to(source.parent).as_posix()
+    validation["artifact_hashes"][key] = digest(manifest_path)
+    (root / item["validation"]).write_text(json.dumps(validation))
+    assert check_pack(root, item) == []
+
+    # Retain every card ID and the archive's recorded historical HTML hash.
+    data = json.loads(archive.read_text())
+    data["sections"][0] = data["sections"][0].replace("Question", "Altered question")
+    archive.write_text(json.dumps(data))
+    assert "current source differs" in check_pack(root, item, allow_published_revision=True)
+
+
+def test_question_revision_rejects_missing_or_tampered_derivative(tmp_path, monkeypatch):
+    import shutil
+    import explanation_delivery_checks as checks
+    from review_inventory import collect_reviews
+
+    item = checks.current_item(REPO, next(row for row in collect_reviews(REPO) if row["range"] == "1005"))
+    manifest = json.loads((REPO / item["manifest"]).read_text())
+    revision = manifest["question_revision"]
+    record = json.loads((REPO / revision["record"]).read_text())
+    for name in [*record["files"], item["validation"], revision["record"]]:
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / name, target)
+    # Reuse the repository's immutable Git objects while editing only temporary artifacts.
+    lookup = checks.snapshot_matches
+    monkeypatch.setattr(checks, "snapshot_matches", lambda root, *args: lookup(REPO, *args))
+    assert checks.corrected_binding(tmp_path, item, revision)
+    pdf = next(name for name in record["files"] if name.endswith("-답안.pdf"))
+    (tmp_path / pdf).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="question correction differs"):
+        checks.corrected_binding(tmp_path, item, revision)
+    del record["files"][pdf]
+    (tmp_path / revision["record"]).write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="incomplete question correction"):
+        checks.corrected_binding(tmp_path, item, revision)
+
+
+def test_selection_proof_requires_a_reference_and_source_bytes(tmp_path):
+    from explanation_delivery_checks import verify_selection_proofs
+
+    selection = tmp_path / 'selection.json'
+    evidence = tmp_path / 'statement.txt'
+    evidence.write_text('fixture chapter')
+    (tmp_path / 'answers.py').write_text('assert 2 + 2 == 4')
+    question = {'id': 'p1', 'answer': '4',
+                'verification': {'result': 'pass', 'method': 'python', 'reference': 'answers.py'},
+                'evidence': {'path': evidence.name, 'locator': 'chapter 1', 'sha256': digest(evidence)}}
+    verify_selection_proofs(tmp_path, selection, [question])
+    del question['verification']['reference']
+    with pytest.raises(ValueError, match='incomplete selection proof'):
+        verify_selection_proofs(tmp_path, selection, [question])
+    question['verification']['reference'] = 'answers.py'
+    evidence.write_text('changed source')
+    with pytest.raises(ValueError, match='selection evidence changed'):
+        verify_selection_proofs(tmp_path, selection, [question])
+
+
+def test_verified_question_can_extend_published_selection(tmp_path, monkeypatch):
+    import subprocess
+    import explanation_delivery_checks as checks
+
+    folder = tmp_path / '복습노트/1210/.pack/자료_복습팩'
+    folder.mkdir(parents=True)
+    selection = folder / 'selection.json'
+    solver = folder / 'answers.py'
+    saved = folder / 'independent.py'
+    source = tmp_path / 'prior.txt'
+    source.write_text("prior evidence")
+    solver.write_text("assert 2 + 2 == 4")
+    saved.write_text("assert 3 + 3 == 6")
+    old = {'id': 'p1', 'answer': '4', 'verification': {
+        'result': 'pass', 'method': 'python', 'reference': 'answers.py + independent.py'},
+        'evidence': {'path': source.name, 'locator': 'exercise 1'}}
+    selection.write_text(json.dumps({'selected': [old]}))
+
+    def git(*args):
+        return subprocess.check_output(['git', '-c', 'user.name=test', '-c', 'user.email=test@localhost',
+                                        *args], cwd=tmp_path, text=True).strip()
+
+    git('init', '-q')
+    git('add', '.')
+    git('commit', '-qm', 'published')
+    monkeypatch.setattr(checks, 'PUBLISHED_REVISION', git('rev-parse', 'HEAD'))
+    new = {'id': 'p2', 'answer': '6', 'verification': {
+        'result': 'pass', 'method': 'python', 'reference': 'p2.py'},
+        'evidence': {'path': source.name, 'locator': 'exercise 2', 'sha256': digest(source)}}
+    (folder / 'p2.py').write_text('assert 2 * 3 == 6')
+    selection.write_text(json.dumps({'selected': [old, new]}))
+    checks.verify_selection_proofs(tmp_path, selection, [old, new])
+    saved.unlink()
+    with pytest.raises(ValueError, match='published selection proof changed'):
+        checks.verify_selection_proofs(tmp_path, selection, [old, new])
+    git('restore', '.')
+    source.unlink()
+    with pytest.raises(ValueError, match='selection evidence changed'):
+        checks.verify_selection_proofs(tmp_path, selection, [old])

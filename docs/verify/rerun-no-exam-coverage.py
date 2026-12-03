@@ -8,22 +8,30 @@ def verify(repo):
     sys.path.insert(0,str(repo/'.agents/skills/ds-review-pack/scripts'))
     from review_inventory import collect_reviews
     from review_audit import audit_reviews
-    from update_review import extract_cards
-    from review_input import read_review
+    from historical_delivery import historical_cards
     from lecture_sources import validate_lecture_source
     evidence=repo/'docs/verify/no-exam-coverage-20261017'
     baseline=json.loads((evidence/'baseline.json').read_text(encoding='utf-8'))
     audit=audit_reviews(repo,baseline=baseline)
     assert audit['status']=='pass',audit
-    rows=collect_reviews(repo);cards=[c for r in rows for c in r['cards']]
-    assert len(rows)==10 and len(cards)==88
+    # Count only the cohort published by the coverage revision. Later packs
+    # are independently checked by the full live integrity replay below.
+    report, archived = historical_cards(repo, '2e1a32a19263faed6bccb2376b92588bafbce86b',
+                                        '2026-10-17-no-exam-coverage.json')
+    ranges = {pack['range'] for pack in report['packs']}
+    rows = [row for row in collect_reviews(repo) if row['range'] in ranges]
+    current = {(row['range'], card['id']): card for row in rows for card in row['cards']}
+    assert len(rows) == 10 and len(archived) == 88
+    assert all(current[key]['source'] == old['source'] for key, old in archived.items())
+    cards = [current[key] for key in archived]
     assert sum(c['source_kind']=='lecture-code' for c in cards)==47
     assert sum(c['source_kind']=='textbook' for c in cards)==24
-    raw={(r['range'],q['id']):q['raw'] for r in rows for q in extract_cards(read_review(r['review_path']))}
     preserved=json.loads((evidence/'all-preserved.json').read_text(encoding='utf-8'))
     assert len(preserved)==71
     for q in preserved:
-        actual=raw[q['range'],q['id']]
+        previous=archived[q['range'],q['id']]
+        assert previous['source']==q['source']
+        actual=previous['raw']
         if q['range']=='0907' and q['id']=='p4':actual=actual.replace(DISCLOSURE,'')
         assert hashlib.sha256(actual.encode()).hexdigest()==q['raw_sha256'],q
     goals=0

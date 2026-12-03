@@ -4,7 +4,7 @@ from _util import REPO
 from pdf_cards import digest,read_pack
 from review_pdf import discover_reviews
 from review_source import problem_pdf_pages, source_file
-from pack_layout import current_path,current_digest
+from historical_delivery import RESTORE_REVISION, blob, protected_file_matches
 class DeliveryTests(unittest.TestCase):
  def test_existing_pack_pdf_coverage(self):
   import pymupdf
@@ -20,7 +20,8 @@ class DeliveryTests(unittest.TestCase):
      self.assertEqual(len(doc),len(r['probes']['problems' if name.endswith('-문제.pdf') else 'answers']['page_ids']))
      for p in doc:self.assertAlmostEqual(p.rect.width,1440,delta=.5);self.assertAlmostEqual(p.rect.height,810,delta=.5)
  def test_original_reviews_notes_and_figures_unchanged(self):
-  latest=REPO/'docs/verify/2026-10-17-exam-restore.json'
-  path=latest if latest.exists() else REPO/'docs/verify/2026-10-17-review-question-overhaul.json';self.assertTrue(path.exists())
+  path=REPO/'docs/verify/2026-10-17-exam-restore.json'
   report=json.loads(path.read_text())
-  for name,sha in report['protected_files'].items():self.assertEqual(digest(current_path(REPO/name)),current_digest(REPO/name,sha),name)
+  recorded=json.loads(blob(REPO, RESTORE_REVISION, path.relative_to(REPO).as_posix()))
+  self.assertEqual(report['protected_files'], recorded['protected_files'])
+  for name,sha in report['protected_files'].items():self.assertTrue(protected_file_matches(REPO, REPO, name, sha),name)
