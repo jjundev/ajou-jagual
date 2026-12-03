@@ -1,0 +1,95 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>코드 한 조각을 보고 정렬 이름과 장점·단점을 하나씩 쓰고, 최선·평균·최악 시간 복잡도가 모두 같은 정렬 두 쌍을 빈칸에 채우는 문제예요.</p>
+  <ul>
+    <li><strong>코드 단서</strong>: <code>key = list[i]</code>로 하나를 꺼내고, 안쪽 <code>for</code>가 <code>list[j+1] = list[j]</code>로 한 칸씩 오른쪽으로 밀어요.</li>
+    <li><strong>빈칸 단서</strong>: “기수 정렬 제외”라는 조건이 붙어 있으니, 세 칸이 모두 같은 줄을 비교표에서 찾되 기수 정렬 줄은 빼요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr></thead>
+      <tbody>
+        <tr><td><code>key</code>를 꺼내 왼쪽으로 밀며 자리 찾기</td><td>삽입 정렬(insertion sort) (<a href="../1126/정리노트_1126_Sorting.html#s0-insertion">1126 정리노트</a>)</td><td>왼쪽 구간이 늘 정렬돼 있고, 그 안에 <code>key</code>를 끼워 넣는 구조가 삽입 정렬의 정의예요.</td></tr>
+        <tr><td>안쪽 조건 <code>list[j]&gt;key</code></td><td>최선 비교 $n-1$, 최악 비교 $\frac{n(n-1)}{2}$ (<a href="../1126/정리노트_1126_Sorting.html#s0-insertion-cost">삽입 정렬 비용</a>)</td><td>이미 정렬되면 조건이 바로 거짓이라 패스마다 1번, 역순이면 왼쪽 전부와 비교해요. 장점·단점이 이 두 경우에서 나와요.</td></tr>
+        <tr><td>“최선, 평균, 최악이 동일”</td><td>정렬 비교표 (<a href="정리노트_1203_Sorting.html#s2-compare-table">정리노트 5번</a>)</td><td>입력 상태와 상관없이 일하는 양이 정해진 정렬만 세 칸이 같아요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p>작은 예 <code>{3, 1, 2}</code>에 코드를 한 패스 적용해 봐요.</p>
+  <pre><code>i=1: key=1, list[0]=3 &gt; 1 → 3을 오른쪽으로 → list[0]=1 → {1, 3, 2}
+i=2: key=2, list[1]=3 &gt; 2 → 밀기, list[0]=1 &gt; 2 거짓 → list[1]=2 → {1, 2, 3}</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <ol>
+      <li><strong>정렬 이름</strong>: 첫 줄 추적처럼 정렬된 왼쪽 구간에서 <code>key</code>보다 큰 값을 밀고 빈자리 <code>list[j+1]</code>에 넣으니 <strong>삽입 정렬</strong>이에요.</li>
+      <li><strong>장점</strong>: 이미(거의) 정렬된 입력이면 안쪽 조건이 바로 거짓이라 비교가 $n-1$번, 즉 $O(n)$이에요. 같은 키는 <code>&gt;</code>에서 멈춰 넘어가지 않으니 안정 정렬이기도 해요.</li>
+      <li><strong>단점</strong>: 역순 입력이면 비교가 $\frac{n(n-1)}{2}$번이라 평균·최악 $O(n^2)$이고, 레코드를 한 칸씩 옮기므로 레코드가 크면 이동 비용이 커요.</li>
+      <li><strong>빈칸</strong>: 비교표에서 세 칸이 같은 줄을 골라요.</li>
+    </ol>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>정렬</th><th>최선</th><th>평균</th><th>최악</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>삽입</td><td> $O(n)$ </td><td> $O(n^2)$ </td><td> $O(n^2)$ </td><td>다름</td></tr>
+          <tr><td><b>선택·버블</b></td><td> $O(n^2)$ </td><td> $O(n^2)$ </td><td> $O(n^2)$ </td><td><b>①</b></td></tr>
+          <tr><td>퀵</td><td> $O(n\log_2 n)$ </td><td> $O(n\log_2 n)$ </td><td> $O(n^2)$ </td><td>다름</td></tr>
+          <tr><td><b>히프·합병</b></td><td> $O(n\log_2 n)$ </td><td> $O(n\log_2 n)$ </td><td> $O(n\log_2 n)$ </td><td><b>②</b></td></tr>
+          <tr><td>기수</td><td> $O(dn)$ </td><td> $O(dn)$ </td><td> $O(dn)$ </td><td>조건으로 제외</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>완성 답</strong>: 1) 삽입 정렬 — 장점: 거의 정렬된 입력에서 $O(n)$(안정 정렬), 단점: 평균·최악 $O(n^2)$이고 레코드가 크면 이동이 많아요. 2) ① 선택 정렬과 버블 정렬, $O(n^2)$ ② 히프 정렬과 합병 정렬, $O(n\log n)$. 두 줄의 순서는 바뀌어도 같은 답이에요.</p>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>경계값</strong>: $n=1$이면 바깥 <code>for</code>가 한 번도 돌지 않아 비교 0번 $= n-1$이에요. 정렬된 $n=5$면 비교 $4$번, 역순 $n=5$면 $1+2+3+4 = 10 = \frac{5\cdot 4}{2}$번으로 두 공식이 맞아요.</li>
+      <li><strong>빈칸 교차검산</strong>: 선택 정렬은 입력과 상관없이 $\frac{n(n-1)}{2}$번 비교하고, 강의 S9 p12 버블 정렬도 조기 종료 없이 같은 횟수예요. 합병은 늘 $\log_2 n$개 패스, 히프는 삭제마다 높이 $\log_2 n$만큼 내려가서 세 경우가 같아요. 퀵(최악 $n^2$)과 삽입(최선 $n$)은 한 칸이 달라 빠져요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong>“두 원소를 바꾸니 버블 정렬”이라고 답하는 실수</strong>: 이 코드는 <code>SWAP</code> 없이 <code>key</code>를 따로 보관하고 한 방향으로 밀기만 해요. 버블 정렬이면 <code>list[j]</code>와 <code>list[j+1]</code>을 교환하고 바깥 범위가 줄어드는 모양이라 구조가 달라요.</li>
+    <li><strong>② 칸에 퀵 정렬을 넣는 실수</strong>: 퀵 정렬도 평균은 $O(n\log n)$이지만, 이미 정렬된 입력에서 최악 $O(n^2)$가 돼 세 칸이 같지 않아요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>코드에서 <code>key</code>를 따로 꺼내고 <code>list[j+1] = list[j]</code>로 미는 줄을 보면 → “삽입 정렬, 최선 $n-1$번 비교”부터 적는다.</li>
+    <li>“최선=평균=최악”을 물으면 → 비교표의 세 칸을 줄마다 동그라미 치고, 조건으로 빼라는 줄(기수)을 지운다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p><code>key</code>를 꺼내 왼쪽으로 밀어 넣는 코드는 삽입 정렬이에요. 정렬된 입력이면 $O(n)$이 장점, 평균·최악 $O(n^2)$와 큰 레코드 이동이 단점이에요.</p>
+  </div>
+  <div class="summary-group">
+    <h4>빈칸</h4>
+    <p>세 경우가 같은 정렬: 선택·버블 $O(n^2)$, 히프·합병 $O(n\log n)$ (기수 $O(dn)$은 제외).</p>
+  </div>
+  <div class="summary-group">
+    <h4>검산</h4>
+    <p>퀵은 최악, 삽입은 최선이 달라서 빠져요.</p>
+  </div>
+</div>

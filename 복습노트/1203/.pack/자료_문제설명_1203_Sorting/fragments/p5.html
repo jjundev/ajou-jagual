@@ -1,0 +1,106 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>세 상황마다 입력 상태·메모리·키 형태를 보고 알맞은 정렬을 고르고 근거와 대가를 쓰는 문제예요. 문제에 주어진 복잡도 목록(S9 p33 비교표에서 옮김)이 판단 근거예요.</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>소문항</th><th>결정 단서</th></tr></thead>
+      <tbody>
+        <tr><td>(a)</td><td>이미 정렬된 55명, 맨 앞이 아닌 곳의 이웃 두 쌍만 뒤바뀜</td></tr>
+        <tr><td>(b)</td><td>무작위 순서, 원래 크기만큼의 추가 메모리 없음</td></tr>
+        <tr><td>(c)</td><td>(i) 모두 4자리 사원 번호 (ii) 자릿수·소수점 위치가 제각각인 실수</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr></thead>
+      <tbody>
+        <tr><td>“거의 정렬된” 입력</td><td>삽입 정렬 최선 $O(n)$ vs 선택·버블 항상 $\frac{n(n-1)}{2}$ (<a href="정리노트_1203_Sorting.html#s2-choose">정리노트 6번</a>)</td><td>삽입 정렬만 입력이 정렬된 정도에 따라 비교 수가 줄어요.</td></tr>
+        <tr><td>“추가 메모리를 잡을 수 없음”</td><td>합병 정렬의 임시 배열 vs 퀵 정렬의 제자리 교환 (<a href="../1126/정리노트_1126_Sorting.html#s1-merge-join">1126 합병</a>)</td><td>메모리 제약이 합병 정렬을 바로 탈락시키고, 남는 퀵 정렬의 약점은 최악 $O(n^2)$예요.</td></tr>
+        <tr><td>“4자리 / 자릿수가 제각각”</td><td>기수 정렬 $O(dn)$과 키 길이 조건 (<a href="정리노트_1203_Sorting.html#s1-radix-idea">정리노트 3번</a>)</td><td>강의 S9 p30: 키들이 동일한 길이의 숫자나 문자열이어야 자리별 버킷이 맞아요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <p>(a)에서 $n=55$를 세 정렬의 비교 수 식에 대입해요.</p>
+  <pre><code>선택·버블: 55×54/2 = 1485번 (입력과 무관)
+삽입(완전 정렬): 55−1 = 54번</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="a">
+    <ol>
+      <li>삽입 정렬은 꺼낸 값보다 큰 값만 밀어요. 정렬된 자리에서는 비교 1번으로 끝나 기본 $54$번이에요.</li>
+      <li>뒤바뀐 쌍 <code>…, y, x, …</code>($x&lt;y$)에서 <code>x</code>를 꺼낼 때 <code>y</code>를 한 칸 밀고 그 앞 값과 한 번 더 비교해요. 쌍마다 비교 $+1$이라 $54+2 = 56$번이에요.</li>
+      <li>선택·버블 정렬(강의 S9 p12 버블 코드는 조기 종료 없음)은 입력과 상관없이 $1485$번이에요.</li>
+    </ol>
+    <p><strong>답</strong>: 삽입 정렬 — 거의 정렬된 입력에서 비교가 56번으로 최선 $O(n)$에 가까워요.</p>
+  </div>
+  <div data-subpart="b">
+    <ul>
+      <li>합병 정렬: 합병할 때 원래 크기만큼의 임시 배열이 필요 → 조건 위반이라 탈락.</li>
+      <li>퀵 정렬: 배열 안에서 교환만 하니 추가 배열 없이 정렬 가능 → 선택.</li>
+    </ul>
+    <p><strong>답</strong>: 퀵 정렬. 대가는 분할이 한쪽으로 쏠리면 최악 $O(n^2)$가 될 수 있다는 점이에요(합병은 늘 $O(n\log_2 n)$ 보장).</p>
+  </div>
+  <div data-subpart="c">
+    <ul>
+      <li>(i) 사원 번호는 모두 4자리라 같은 자리끼리 버킷에 나눌 수 있어요 → <strong>가능</strong>, $d=4$번 패스, $O(dn)$이에요.</li>
+      <li>(ii) 실수 측정값은 자릿수와 소수점 위치가 달라 “같은 자리”가 정해지지 않아요 → <strong>그대로는 쓸 수 없어요</strong>.</li>
+    </ul>
+    <p><strong>답</strong>: 필요한 조건은 키가 같은 길이의 숫자나 문자열이라는 것이고, 그때 시간 복잡도는 $O(dn)$이에요.</p>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="a">
+    <p>(a) 작은 예 <code>1 3 2 4 6 5</code>($n=6$, 맨 앞이 아닌 이웃 두 쌍)으로 세면 패스별 비교가 $1,2,1,1,2$이고 합이 $7 = (6-1)+2$예요. 같은 규칙이면 $n=55$는 $54+2=56$이고, 선택·버블 $1485$의 약 $\frac{1}{26}$이에요.</p>
+  </div>
+  <div data-subpart="b">
+    <p>(b) 추가 메모리 기준으로 소거하면 합병(크기 $n$ 임시 배열)만 탈락해요. 퀵 정렬의 최악 예는 P3처럼 이미 정렬된 입력인데, 이 상황은 무작위 순서라 평균 $O(n\log_2 n)$를 기대할 수 있어요.</p>
+  </div>
+  <div data-subpart="c">
+    <p>(c) (i) 사원 번호 $n$개면 패스 4번 × 매 패스 $n$개 분배 = $4n$번 작업으로 $O(dn)$과 맞아요. (ii) 예로 <code>3.14</code>와 <code>12.5</code>는 “첫째 자리”가 각각 3과 1이라 버킷 번호가 자리 값과 어긋나요.</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong>“평균이 빠른 퀵 정렬이 (a)에도 최고”라고 고르는 실수</strong>: 맨 왼쪽 피벗 퀵 정렬은 거의 정렬된 입력에서 분할이 쏠려 P3처럼 $O(n^2)$에 가까워져요. 55명이면 키 비교가 천 번을 훌쩍 넘어(완전히 정렬된 55개면 P3 공식으로 1593번) 56번인 삽입 정렬보다 훨씬 많아요.</li>
+    <li><strong>(b)에서 “합병 정렬은 최악도 $n\log n$이라 더 좋다”로 끝내는 실수</strong>: 문제의 제약은 시간보다 메모리예요. 임시 배열을 잡을 수 없으면 합병 정렬은 실행 자체가 안 돼요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>상황 문제를 보면 → 입력 상태, 메모리, 키 형태 중 어떤 단서가 있는지 먼저 밑줄 친다.</li>
+    <li>“거의 정렬”이면 → $n$을 넣어 삽입 정렬과 선택·버블의 비교 수를 숫자로 비교한다.</li>
+    <li>기수 정렬 적용 여부를 물으면 → 키 길이가 모두 같은지, $d$가 몇인지 적는다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>(a) 거의 정렬</h4>
+    <p>삽입 정렬: 비교 $54+2=56$번 vs 선택·버블 $1485$번.</p>
+  </div>
+  <div class="summary-group">
+    <h4>(b) 메모리 부족</h4>
+    <p>임시 배열이 필요한 합병 대신 제자리 퀵 정렬, 대가는 최악 $O(n^2)$.</p>
+  </div>
+  <div class="summary-group">
+    <h4>(c) 기수 정렬 조건</h4>
+    <p>키가 같은 길이여야 해요. (i) 4자리 사원 번호 가능($d=4$, $O(dn)$), (ii) 제각각인 실수는 그대로 불가.</p>
+  </div>
+</div>

@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "id": "s0-partition",
+ "title": "partition의 do-while 추적 (pivot = 4)",
+ "structures": [
+  {
+   "id": "arr",
+   "kind": "array",
+   "label": "list[0..6] + 오른쪽 빈칸 = 배열 밖 7",
+   "size": 8
+  }
+ ],
+ "steps": [
+  {
+   "text": "시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요.",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      8,
+      2,
+      7,
+      1,
+      6,
+      3
+     ],
+     "hi": [
+      0
+     ],
+     "ptr": {
+      "low": 0,
+      "high": 7
+     }
+    }
+   },
+   "key": true
+  },
+  {
+   "text": "low++ → 1(값 8 ≥ 4 정지). do가 먼저 low++를 하므로 첫 검사는 pivot 바로 옆 칸이에요.",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      8,
+      2,
+      7,
+      1,
+      6,
+      3
+     ],
+     "hi": [
+      1
+     ],
+     "ptr": {
+      "low": 1,
+      "high": 7
+     }
+    }
+   }
+  },
+  {
+   "text": "high-- → 6(값 3 ≤ 4 정지). high--가 먼저 실행되어 첫 검사는 마지막 원소 list[right]예요.",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      8,
+      2,
+      7,
+      1,
+      6,
+      3
+     ],
+     "hi": [
+      6
+     ],
+     "ptr": {
+      "low": 1,
+      "high": 6
+     }
+    }
+   }
+  },
+  {
+   "text": "low(1) < high(6)이므로 SWAP(list[1], list[6]) → [4, 3, 2, 7, 1, 6, 8].",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      7,
+      1,
+      6,
+      8
+     ],
+     "hi": [
+      1,
+      6
+     ],
+     "ptr": {
+      "low": 1,
+      "high": 6
+     }
+    }
+   },
+   "key": true
+  },
+  {
+   "text": "low++ → 2(값 2 < 4 통과) → 3(값 7 ≥ 4 정지).",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      7,
+      1,
+      6,
+      8
+     ],
+     "hi": [
+      3
+     ],
+     "ptr": {
+      "low": 3,
+      "high": 6
+     }
+    }
+   }
+  },
+  {
+   "text": "high-- → 5(값 6 > 4 통과) → 4(값 1 ≤ 4 정지).",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      7,
+      1,
+      6,
+      8
+     ],
+     "hi": [
+      4
+     ],
+     "ptr": {
+      "low": 3,
+      "high": 4
+     }
+    }
+   }
+  },
+  {
+   "text": "low(3) < high(4)이므로 SWAP(list[3], list[4]) → [4, 3, 2, 1, 7, 6, 8].",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      1,
+      7,
+      6,
+      8
+     ],
+     "hi": [
+      3,
+      4
+     ],
+     "ptr": {
+      "low": 3,
+      "high": 4
+     }
+    }
+   }
+  },
+  {
+   "text": "low++ → 4(값 7 ≥ 4 정지).",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      1,
+      7,
+      6,
+      8
+     ],
+     "hi": [
+      4
+     ],
+     "ptr": {
+      "low=high": 4
+     }
+    }
+   }
+  },
+  {
+   "text": "high-- → 3(값 1 ≤ 4 정지).",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      1,
+      7,
+      6,
+      8
+     ],
+     "hi": [
+      3
+     ],
+     "ptr": {
+      "low": 4,
+      "high": 3
+     }
+    }
+   }
+  },
+  {
+   "text": "low(4) < high(3)가 거짓(교차)이라 SWAP하지 않고, 바깥 do-while도 끝나요.",
+   "state": {
+    "arr": {
+     "values": [
+      4,
+      3,
+      2,
+      1,
+      7,
+      6,
+      8
+     ],
+     "hi": [],
+     "ptr": {
+      "low": 4,
+      "high": 3
+     }
+    }
+   },
+   "key": true
+  },
+  {
+   "text": "SWAP(list[0], list[3]) → [1, 3, 2, 4, 7, 6, 8]. pivot 값 4가 제자리 3에 놓이고 return high = 3.",
+   "state": {
+    "arr": {
+     "values": [
+      1,
+      3,
+      2,
+      4,
+      7,
+      6,
+      8
+     ],
+     "hi": [
+      3
+     ],
+     "ptr": {
+      "q=3": 3
+     }
+    }
+   },
+   "key": true
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+<div class="layer eli5" data-explanation="understand">
+  <h4>문제 이해하기</h4>
+  <p>세 자리 정수 10개를 버킷 10개(큐)로 1의 자리 → 10의 자리 → 100의 자리 순으로 기수 정렬하고, 패스마다 버킷과 리스트를 보여 주는 문제예요(교과서 12장 연습문제 12번).</p>
+  <ul>
+    <li><strong>입력</strong>: <code>123, 398, 210, 409, 528, 003, 513, 129, 220, 294</code> — <code>003</code>처럼 앞자리 0까지 적혀 있어 모든 키가 세 자리예요.</li>
+    <li><strong>규칙</strong>: 각 패스는 직전 리스트 순서대로 넣고 0번 버킷부터 꺼내요.</li>
+  </ul>
+</div>
+
+<div class="layer formal" data-explanation="recall">
+  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr></thead>
+      <tbody>
+        <tr><td>세 자리 수, 버킷 10개</td><td>LSD 기수 정렬, 패스 수 $d=3$, $O(dn)$ (<a href="정리노트_1203_Sorting.html#s1-radix-lsd">정리노트 4번</a>)</td><td>자릿수만큼 “버킷에 나누기 → 차례로 읽기”를 되풀이해요.</td></tr>
+        <tr><td>“먼저 넣은 수를 먼저 꺼내요”</td><td>큐 버킷의 순서 보존(안정성)</td><td>높은 자리가 같은 수들 사이에 앞 패스에서 정한 아래 자리 순서가 그대로 남아요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layer" data-explanation="start">
+  <h4>풀이의 첫 줄</h4>
+  <pre><code>수     : 123 398 210 409 528 003 513 129 220 294
+1의 자리:   3   8   0   9   8   3   3   9   0   4</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve">
+  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+  <div data-subpart="main">
+    <ol>
+      <li><strong>1의 자리 패스</strong>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead><tr><th>버킷</th><th>0</th><th>3</th><th>4</th><th>8</th><th>9</th></tr></thead>
+            <tbody><tr><td>내용</td><td>210, 220</td><td>123, 003, 513</td><td>294</td><td>398, 528</td><td>409, 129</td></tr></tbody>
+          </table>
+        </div>
+        <p>→ <code>210, 220, 123, 003, 513, 294, 398, 528, 409, 129</code></p>
+      </li>
+      <li><strong>10의 자리 패스</strong> (위 리스트 순서대로 넣어요)
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead><tr><th>버킷</th><th>0</th><th>1</th><th>2</th><th>9</th></tr></thead>
+            <tbody><tr><td>내용</td><td>003, 409</td><td>210, 513</td><td>220, 123, 528, 129</td><td>294, 398</td></tr></tbody>
+          </table>
+        </div>
+        <p>→ <code>003, 409, 210, 513, 220, 123, 528, 129, 294, 398</code></p>
+      </li>
+      <li><strong>100의 자리 패스</strong>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead><tr><th>버킷</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+            <tbody><tr><td>내용</td><td>003</td><td>123, 129</td><td>210, 220, 294</td><td>398</td><td>409</td><td>513, 528</td></tr></tbody>
+          </table>
+        </div>
+        <p>→ <b><code>003, 123, 129, 210, 220, 294, 398, 409, 513, 528</code></b></p>
+      </li>
+    </ol>
+    <p>같은 버킷 안 순서가 앞 패스 순서를 지켜서 <code>123, 129</code>나 <code>210, 220, 294</code>처럼 아래 자리까지 맞게 놓여요. <strong>완성 답</strong>은 3번째 패스의 리스트예요.</p>
+  </div>
+</div>
+
+<div class="layer formal" data-explanation="verify">
+  <h4>완성 답과 검산</h4>
+  <div data-subpart="main">
+    <ul>
+      <li><strong>개수 보존</strong>: 세 패스 모두 버킷 내용 합이 10개예요(1패스 $2+3+1+2+2$, 2패스 $2+2+4+2$, 3패스 $1+2+3+1+1+2$).</li>
+      <li><strong>패스별 불변식</strong>: 2패스 뒤 리스트의 아래 두 자리 <code>03, 09, 10, 13, 20, 23, 28, 29, 94, 98</code>이 오름차순이라, 3패스가 100의 자리만 맞추면 전체가 정렬돼요.</li>
+      <li><strong>최종 순서</strong>: 이웃끼리 $3&lt;123&lt;129&lt;210&lt;220&lt;294&lt;398&lt;409&lt;513&lt;528$로 모두 증가하고, 패스 수 $3 = d$예요.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>자주 하는 실수</h4>
+  <ul>
+    <li><strong>버킷 안을 그 자리에서 크기순으로 다시 정렬해 넣는 실수</strong>: 1패스 3번 버킷을 <code>003, 123, 513</code>로 바꿔 적으면 정답처럼 보여도 기수 정렬 규칙(넣은 순서 유지)을 어긴 것이고, 비교를 쓰는 순간 기수 정렬의 장점이 사라져요. 버킷 안은 <code>123, 003, 513</code>처럼 들어온 순서 그대로예요.</li>
+    <li><strong>100의 자리부터 패스를 도는 실수</strong>: 높은 자리부터 하면 마지막 1의 자리 패스가 최종 순서를 정해, 결과가 1의 자리가 0인 <code>210, 220</code>으로 시작하고 <code>003</code>은 그 뒤로 밀려요. 낮은 자리부터 해야 마지막 100의 자리 패스가 최종 순서를 정해요.</li>
+  </ul>
+</div>
+
+<div class="layer" data-explanation="retry">
+  <h4>다시 풀어볼 때 체크리스트</h4>
+  <ul>
+    <li>기수 정렬 단계 문제를 보면 → 패스마다 “자릿수 한 줄 → 버킷 표 → 꺼낸 리스트”의 3줄 세트를 적는다.</li>
+    <li>버킷을 채울 때 → 바로 위 줄 리스트를 왼쪽부터 손가락으로 짚으며 넣는다.</li>
+    <li>끝나면 → 패스마다 개수가 $n$개인지와 최종 리스트가 증가하는지 확인한다.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>패스 결과</h4>
+    <p>1의 자리 <code>210, 220, 123, 003, 513, 294, 398, 528, 409, 129</code> → 10의 자리 <code>003, 409, 210, 513, 220, 123, 528, 129, 294, 398</code> → 100의 자리 <code>003, 123, 129, 210, 220, 294, 398, 409, 513, 528</code>.</p>
+  </div>
+  <div class="summary-group">
+    <h4>핵심 판단</h4>
+    <p>큐 버킷이라 아래 자리 순서가 보존되고, 세 자리라 패스 3번($d=3$, $O(dn)$)이에요.</p>
+  </div>
+</div>

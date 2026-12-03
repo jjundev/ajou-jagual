@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>자료구조및알고리즘이해 정리노트 1203</title>
+  <meta name="description" content="이정원 교수님 자료구조및알고리즘이해 · 1203 수업 (Software_9 Sorting)">
+  <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('od-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="../_assets/problem-explain/v1/pretendard/pretendard.css">
+  <link rel="stylesheet" href="../_assets/problem-explain/v1/katex/katex.min.css">
+  <script defer src="../_assets/problem-explain/v1/katex/katex.min.js"></script>
+  <script defer src="../_assets/problem-explain/v1/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+  <style>
+    /* ---------- 토큰 ---------- */
+    :root {
+      color-scheme: light;
+      --bg: #ffffff; --surface: #f7f8fa; --ink: #111111; --ink-2: #6b7280; --line: #d9dee7;
+      --accent: #1677ff; --accent-ink: #1b64da; --btn-bg: #1b64da; --on-btn: #ffffff;
+      --warn: #b54708; --prof: #6941c6; --supp: #067647; --danger: #d92d20;
+      --font: 'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --fs-title: clamp(28px, 6vw, 36px); --fs-h3: clamp(26px, 5.4vw, 32px); --fs-layer: 19px; --fs-lead: 22px; --fs-body: 17px; --fs-sub: 15px; --fs-small: 14px; --fs-label: 13px; --fs-fig: 12px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+      --radius: 8px; --measure: 680px; --tap: 48px; --btn-min: 160px;
+      --dur: 220ms; --dur-exit: 150ms; --ease-out: cubic-bezier(.2, .8, .2, 1);
+      /* 예전 조각이 참조할 수 있는 이름 */
+      --surface-2: var(--surface); --accent-soft: var(--surface); --warn-soft: var(--surface);
+      --prof-soft: var(--surface); --supp-soft: var(--surface); --eli5: var(--accent-ink); --eli5-soft: var(--surface);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #17171c; --surface: #212128; --ink: #f2f4f6; --ink-2: #a3abb8; --line: #34353d;
+        --accent: #3182f6; --accent-ink: #6ea4ff; --btn-bg: #1b64da; --on-btn: #ffffff;
+        --warn: #f5a15c; --prof: #b69cff; --supp: #5fd39a; --danger: #ff6b61;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #17171c; --surface: #212128; --ink: #f2f4f6; --ink-2: #a3abb8; --line: #34353d;
+      --accent: #3182f6; --accent-ink: #6ea4ff; --btn-bg: #1b64da; --on-btn: #ffffff;
+      --warn: #f5a15c; --prof: #b69cff; --supp: #5fd39a; --danger: #ff6b61;
+    }
+
+    /* ---------- 기본 ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--fs-body); line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: var(--accent-ink); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [hidden] { display: none !important; }
+
+    /* ---------- 상단 바 ---------- */
+    .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: var(--measure); margin: 0 auto; padding: var(--s2) var(--s4); display: flex; align-items: center; gap: var(--s3); min-height: 56px; }
+    .brand { flex: 1 1 auto; min-width: 0; font-size: var(--fs-body); font-weight: 700; white-space: nowrap; }
+    .text-btn { flex: none; min-height: 44px; min-width: 44px; padding: 0 var(--s3); border: 0; border-radius: var(--radius);
+      background: transparent; color: var(--ink); font: 600 var(--fs-small)/1 var(--font); cursor: pointer; }
+    .bar { height: 2px; background: var(--line); overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+
+    /* ---------- 본문 ---------- */
+    main { flex: 1 0 auto; width: 100%; max-width: var(--measure); margin: 0 auto; padding: var(--s6) var(--s5) var(--s7); }
+    .hero h1 { font-size: var(--fs-title); line-height: 1.3; margin: 0 0 var(--s3); letter-spacing: -0.02em; }
+    .hero p { color: var(--ink-2); margin: 0; }
+    section { margin-top: var(--s7); }
+    section > h2 { font-size: 22px; line-height: 1.4; margin: 0 0 var(--s4); }
+    .topic { padding: var(--s6) 0; border-top: 1px solid var(--line); }
+    .topic h3 { margin: 0 0 var(--s2); font-size: var(--fs-h3); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+    .tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+    .tag { font-size: var(--fs-label); line-height: 1.5; padding: 2px var(--s2); border-radius: 6px; background: var(--surface); color: var(--ink-2); white-space: nowrap; }
+
+    /* 레이어: 배경 없이 라벨과 구분선으로 나눈다 */
+    .layer { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--line); }
+    .layer.eli5 { margin-top: 0; padding-top: 0; border-top: 0; }
+    .layer > :first-child { margin-top: 0; }
+    .layer > :last-child { margin-bottom: 0; }
+    .layer-title { display: block; font-size: var(--fs-layer); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); margin-bottom: var(--s3); }
+    .layer.eli5 .layer-title { color: var(--accent-ink); }
+    .layer.eli5 .lead { font-size: var(--fs-lead); font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; margin: 0 0 var(--s4); }
+    /* 정확히 말하면: 본문 크기 그대로, 굵은 첫머리만 진하게 */
+    .layer.formal b { font-weight: 700; color: var(--ink); }
+    /* 교수님 말씀 · 주의: 보조 정보는 한 단계 작게 */
+    .layer.prof, .layer.warn { font-size: var(--fs-sub); line-height: 1.7; }
+    .layer.prof blockquote { font-size: var(--fs-sub); }
+    .layer.prof .layer-title { color: var(--prof); }
+    .layer.warn { background: var(--surface); border-top: 0; border-radius: var(--radius); padding: var(--s4); }
+    .layer.warn .layer-title { color: var(--warn); font-size: var(--fs-body); }
+    .layer.supp .badge.supp { margin-bottom: var(--s2); }
+    .badge { display: inline-block; font-size: var(--fs-label); font-weight: 600; line-height: 1.5; padding: 2px var(--s2); border-radius: 6px; background: var(--surface); color: var(--ink-2); }
+    .badge.supp { color: var(--supp); }
+    /* layout-v2: 결론 상자 · 굵은 첫머리 · 곁가지 접기 */
+    .gist { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s2) var(--s4); margin: var(--s4) 0 var(--s5); padding: var(--s4); background: var(--surface); border-radius: var(--radius); }
+    .gist dt { font-size: var(--fs-label); font-weight: 700; line-height: 1.7; color: var(--accent-ink); padding-top: 3px; white-space: nowrap; }
+    .gist dd { margin: 0; font-size: var(--fs-body); font-weight: 600; line-height: 1.6; }
+    .layer.formal p > b:first-child { display: block; }
+    details.more { margin-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--fs-sub); line-height: 1.7; }
+    details.more + details.more { margin-top: 0; }
+    details.more > summary, details.layer > summary { cursor: pointer; padding: var(--s3) 0; font-size: var(--fs-sub); font-weight: 600; color: var(--ink-2); }
+    details.more[open] { padding-bottom: var(--s2); }
+    details.more[open] > summary { color: var(--ink); }
+    details.layer.supp { font-size: var(--fs-sub); line-height: 1.7; }
+    details.layer > summary .layer-title { display: inline; margin: 0; }
+    details.layer > summary .badge.supp { margin-bottom: 0; }
+    @media print { details.more > :not(summary), details.layer > :not(summary) { display: block; } }
+    blockquote { margin: var(--s3) 0; padding: 0 0 0 var(--s3); border-left: 2px solid var(--line); color: var(--ink-2); }
+    pre { margin: var(--s3) 0; padding: var(--s3) var(--s4); overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      font: var(--fs-small)/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; white-space: pre; word-break: normal; overflow-wrap: normal; tab-size: 4; }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; }
+    pre code { font-size: inherit; }
+    ol.steps { padding-left: 1.4em; }
+    ol.steps li { margin: var(--s2) 0; }
+
+    /* 그림 · 수식 · 표 */
+    .figure { margin: var(--s4) 0; text-align: center; }
+    .figure svg { width: 100%; height: auto; max-width: 560px; color: var(--ink); }
+    .figure figcaption { font-size: var(--fs-small); color: var(--ink-2); margin-top: var(--s1); }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: var(--s1) 0; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
+    th, td { border-bottom: 1px solid var(--line); padding: var(--s2); text-align: left; vertical-align: top; }
+    th { color: var(--ink-2); font-weight: 600; }
+    td:first-child, th:first-child { min-width: 6em; }
+
+    /* 위젯 */
+    .widget { background: var(--surface); border-radius: var(--radius); padding: var(--s4); margin: var(--s5) 0; }
+    .widget h4 { margin: 0 0 var(--s1); font-size: var(--fs-layer); line-height: 1.4; }
+    .widget-help { font-size: var(--fs-small); color: var(--ink-2); margin: 0 0 var(--s3); }
+    .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
+    .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
+    .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
+    .readout { font-size: var(--fs-small); margin-top: var(--s2); }
+    .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
+    .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
+    .sw.truth { background: var(--ink-2); } .sw.fit { background: var(--accent); } .sw.train { background: var(--accent); height: 10px; width: 10px; border-radius: 50%; }
+    .sw.test { background: var(--warn); height: 10px; width: 10px; border-radius: 50%; } .sw.like { background: var(--accent); } .sw.prior { background: var(--prof); } .sw.post { background: var(--supp); }
+    .axis { stroke: var(--line); stroke-width: 1.5; }
+    .tick { fill: var(--ink-2); font-size: 11px; }
+    .plot-truth { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .plot-fit { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+    .pt-train { fill: var(--accent); }
+    .pt-test { fill: var(--warn); }
+    .plot-like { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .plot-prior { fill: none; stroke: var(--prof); stroke-width: 2; stroke-dasharray: 6 4; }
+    .plot-post { fill: none; stroke: var(--supp); stroke-width: 3; }
+    .mark-ml { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .mark-map { stroke: var(--supp); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .fig-ink { stroke: currentColor; fill: none; stroke-width: 2; }
+    .fig-accent { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+    .fig-danger { stroke: var(--danger); fill: none; stroke-width: 2.5; }
+    .fig-dot { fill: var(--accent); }
+    .fig-text { fill: currentColor; font-size: 13px; font-family: inherit; }
+    .fig-muted { fill: var(--ink-2); font-size: var(--fs-fig); font-family: inherit; }
+
+    footer { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 var(--s5) var(--s6); color: var(--ink-2); font-size: var(--fs-small); }
+
+    /* ---------- 하단 이동 바 ---------- */
+    .pager { position: sticky; bottom: 0; z-index: 10; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+    .pager-inner { max-width: var(--measure); margin: 0 auto; padding: var(--s3) var(--s4); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); }
+    .pager-count { font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; min-width: 4em; }
+    .btn { min-height: var(--tap); min-width: var(--btn-min); padding: 0 var(--s6); border-radius: var(--radius); border: 0; font: 700 var(--fs-body)/1 var(--font); cursor: pointer; white-space: nowrap;
+      transition: background-color 150ms ease-out, opacity 150ms ease-out; }
+    .btn-ghost { justify-self: start; background: var(--surface); color: var(--ink); }
+    .btn-primary { justify-self: end; background: var(--btn-bg); color: var(--on-btn); }
+    .btn:disabled { opacity: .4; cursor: default; }
+    @media (hover: hover) {
+      .text-btn:hover, .btn-ghost:not(:disabled):hover { background: var(--line); }
+      .btn-primary:not(:disabled):hover { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, .14); }
+    }
+
+    /* ---------- 목차 시트 ---------- */
+    .sheet { width: min(100%, var(--measure)); max-width: 100%; max-height: 80dvh; margin: auto auto 0; padding: 0; border: 0;
+      border-radius: 16px 16px 0 0; background: var(--bg); color: var(--ink); }
+    .sheet::backdrop { background: rgba(0, 0, 0, .4); }
+    .sheet-inner { padding: var(--s4) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom)); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s2); }
+    .sheet-head h2 { margin: 0; font-size: var(--fs-lead); }
+    .toc { display: flex; flex-direction: column; }
+    .toc > a, .toc-group > a { display: block; padding: var(--s3) 0 var(--s1); font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); text-decoration: none; }
+    .toc-list { list-style: none; margin: 0 0 var(--s2); padding: 0; }
+    .toc-list a { display: flex; align-items: center; gap: var(--s3); min-height: var(--tap); padding: var(--s2) var(--s3); margin: 0 calc(-1 * var(--s3));
+      border-radius: var(--radius); color: var(--ink); text-decoration: none; line-height: 1.4; }
+    .toc-list a[aria-current="true"] { background: var(--surface); font-weight: 700; color: var(--accent-ink); }
+    .toc-list .toc-title { flex: 1 1 0; min-width: 0; }
+    @media (hover: hover) { .toc-list a:hover { background: var(--surface); } }
+
+    /* ---------- 한 화면에 하나씩 (JS가 켤 때만) ---------- */
+    html:not(.js) .pager, html:not(.js) #toc-open { display: none; }
+    html:not(.js) .sheet { display: block; position: static; width: 100%; max-height: none; margin: 0 auto; border-radius: 0; border-bottom: 1px solid var(--line); }
+    html:not(.js) .sheet-close { display: none; }
+    .js main > .hero:not(.is-current), .js main > section:not(.is-on), .js .screen:not(.is-current) { display: none; }
+    .js main > section { margin-top: 0; }
+    .js main > section > h2 { font-size: var(--fs-small); font-weight: 600; color: var(--accent-ink); margin: 0 0 var(--s2); }
+    .js .topic { padding: 0; border-top: 0; }
+    .js .hero { padding-top: 12vh; }
+    .js footer { display: none; }
+    .js body.at-end footer { display: block; }
+    .screen.enter-next { animation: enter-next var(--dur) var(--ease-out); }
+    .screen.enter-prev { animation: enter-prev var(--dur) var(--ease-out); }
+    @keyframes enter-next { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes enter-prev { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .screen.enter-next, .screen.enter-prev { animation: none; }
+      .bar > span, .btn { transition: none; }
+    }
+    @media (max-width: 480px) {
+      main { padding: var(--s5) var(--s4) var(--s6); }
+      footer { padding: 0 var(--s4) var(--s5); }
+      .btn { min-width: 120px; padding: 0 var(--s5); }
+    }
+    @media print {
+      .topbar, .pager, .sheet { display: none !important; }
+      .js main > .hero, .js main > section, .js .screen, .js footer { display: block !important; }
+    }
+
+    /* ---------- 좌우 패널 (drawer) ---------- */
+    :root { --panel-l: clamp(240px, 18vw, 320px); --panel-r-min: 320px; --panel-r-max: 720px; --scrollbar: 16px; --drawer-l: 304px; --drawer-r: 360px; --fs-panel: 16px; --scrim: rgba(0, 0, 0, .4); }
+    html { height: 100%; } body { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+    .topbar-inner { max-width: none; padding: var(--s2) var(--s3); gap: var(--s2); }
+    .panel-toggle { display: inline-flex; align-items: center; gap: var(--s1); padding: 0 var(--s2); }
+    .panel-toggle svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .panel-toggle .strip { fill: transparent; stroke: none; transition: fill 150ms ease-out; }
+    .panel-toggle[aria-expanded="true"] { color: var(--accent-ink); }
+    .panel-toggle[aria-expanded="true"] .strip { fill: currentColor; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+    .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle .i-sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+    }
+
+    .layout { display: grid; grid-template-columns: auto minmax(320px, 1fr) auto; min-height: 0; }
+    .content { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: var(--s4); }
+    .panel { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--bg); color: var(--ink); font-size: var(--fs-panel); line-height: 1.6; }
+    .panel-left { grid-column: 1; border-right: 1px solid var(--line); }
+    .content { grid-column: 2; }
+    .panel-right { grid-column: 3; border-left: 1px solid var(--line); }
+    .panel-inner { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s4) var(--s4) var(--s6); }
+    :root { --scroll: #c9d0db; --scroll-hover: #9aa3b2; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --scroll: #3f414b; --scroll-hover: #5b5e6a; } }
+    :root[data-theme="dark"] { --scroll: #3f414b; --scroll-hover: #5b5e6a; }
+    .content::-webkit-scrollbar, .panel-inner::-webkit-scrollbar { width: 8px; }
+    :is(pre, .table-wrap, .katex-display)::-webkit-scrollbar { height: 8px; }
+    :is(.content, .panel-inner, pre, .table-wrap, .katex-display)::-webkit-scrollbar-track { background: transparent; }
+    :is(.content, .panel-inner, .table-wrap, .katex-display)::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; border: 2px solid var(--bg); }
+    pre::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; border: 2px solid var(--surface); }
+    :is(.content, .panel-inner, pre, .table-wrap, .katex-display)::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+    @supports (scrollbar-color: auto) { :is(.content, .panel-inner, pre, .table-wrap, .katex-display) { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; } }
+    .panel-resize { display: none; }
+    .panel-head { display: flex; align-items: center; gap: var(--s2); min-height: 44px; margin-bottom: var(--s2); }
+    .panel-head h2 { flex: 1 1 0; min-width: 0; margin: 0; font-size: var(--fs-lead); line-height: 1.4; }
+    .panel-sub { margin: 0 0 var(--s4); font-size: var(--fs-layer); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+    .panel-empty { margin: 0; color: var(--ink-2); }
+    .panel-label { display: block; margin: var(--s5) 0 var(--s2); font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); }
+
+    /* 진행 상태 */
+    .panel-meta { margin: 0 0 var(--s2); font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .panel-meta b { color: var(--ink); }
+    .progress { height: 4px; margin-bottom: var(--s3); border-radius: 2px; background: var(--line); overflow: hidden; }
+    .progress > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+    .panel .toc-list a { margin: 0 calc(-1 * var(--s2)); padding: var(--s2); font-size: var(--fs-panel); }
+    .toc-mark { flex: none; display: block; width: 20px; height: 20px; color: var(--ink-2); }
+    .toc-mark svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .toc-mark.is-done { color: var(--accent-ink); }
+
+    /* 복습문제: 원문 · 힌트 · 풀이 */
+    .aid details:last-of-type { border-bottom: 1px solid var(--line); }
+    .aid details.original > summary { font-size: var(--fs-panel); }
+    .solved-btn { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: var(--tap); margin-top: var(--s5); padding: 0 var(--s4);
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: 700 var(--fs-panel)/1.2 var(--font); cursor: pointer; }
+    .solved-btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .solved-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
+
+    /* 정리노트: 페이지 요약 */
+    .sum-lead { margin: 0; font-size: var(--fs-body); font-weight: 700; line-height: 1.6; }
+    .eq-list { list-style: none; margin: 0; padding: 0; }
+    .eq-list li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+    .eq-list li:first-child { padding-top: 0; }
+    .eq-name { display: block; font-size: var(--fs-label); font-weight: 600; color: var(--ink-2); }
+    .eq-list .katex-display { margin: var(--s1) 0 0; text-align: left; }
+    .eq-list .katex-display > .katex { text-align: left; }
+    .terms { margin: 0; }
+    .terms dt { font-size: var(--fs-panel); font-weight: 700; margin-top: var(--s4); }
+    .terms dt:first-child { margin-top: 0; }
+    .terms dd { margin: var(--s1) 0 0; font-size: var(--fs-sub); line-height: 1.6; color: var(--ink-2); }
+    .flow { margin: 0; padding-left: 1.4em; font-size: var(--fs-sub); }
+    .flow li { margin: var(--s2) 0; }
+
+    @media (hover: hover) { .solved-btn:hover { background: var(--surface); } }
+
+    /* 넓은 화면: 본문 옆에 붙는 패널 */
+    @media (min-width: 1024px) {
+      .layout { --l: var(--panel-l-user, var(--panel-l)); }
+      .layout[data-left="closed"] { --l: 0px; }
+      .panel-left { width: var(--l); }
+      /* 기본값: 왼쪽 패널과 본문 폭을 뺀 나머지를 오른쪽 패널이 차지 → 본문 옆 빈 여백이 생기지 않는다 */
+      .panel-right { width: var(--panel-r-user, clamp(var(--panel-r-min), calc(100vw - var(--l) - var(--measure) - var(--scrollbar)), var(--panel-r-max))); }
+      .panel-resize { display: block; position: absolute; top: 0; bottom: 0; z-index: 2; width: 12px; padding: 0; border: 0; background: transparent; cursor: col-resize; touch-action: none; }
+      .panel-left .panel-resize { right: 0; }
+      .panel-right .panel-resize { left: 0; }
+      .panel-resize::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0; transition: opacity 150ms ease-out; }
+      .panel-left .panel-resize::after { right: 0; }
+      .panel-right .panel-resize::after { left: 0; }
+      .panel-resize:focus-visible { outline: none; }
+      .panel-resize:focus-visible::after, .is-resizing .panel-resize:active::after { opacity: 1; }
+      @media (hover: hover) { .panel-resize:hover::after { opacity: 1; } }
+      body.is-resizing { cursor: col-resize; user-select: none; }
+      .layout[data-left="closed"] .panel-left, .layout[data-right="closed"] .panel-right { display: none; }
+      .panel.is-shown { animation: panel-fade var(--dur) var(--ease-out); }
+      .scrim, .panel-close { display: none; }
+    }
+    @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 좁은 화면: 가장자리에서 밀려 나오는 drawer */
+    @media (max-width: 1023.98px) {
+      .panel { position: fixed; top: 0; bottom: 0; z-index: 40; visibility: hidden;
+        transition: transform var(--dur-exit) ease-in, visibility 0s linear var(--dur-exit); }
+      .panel-left { left: 0; width: min(var(--drawer-l), 88vw); transform: translateX(-100%); }
+      .panel-right { right: 0; width: min(var(--drawer-r), 88vw); transform: translateX(100%); }
+      .panel.is-open { visibility: visible; transform: none; transition: transform var(--dur) var(--ease-out); }
+      .panel-inner { padding-top: calc(var(--s3) + env(safe-area-inset-top)); padding-bottom: calc(var(--s6) + env(safe-area-inset-bottom)); }
+      .scrim { position: fixed; inset: 0; z-index: 35; background: var(--scrim); opacity: 0; visibility: hidden;
+        transition: opacity var(--dur-exit) ease-in, visibility 0s linear var(--dur-exit); }
+      .scrim.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease-out); }
+      html:not(.js) .panel-left { display: none; }
+    }
+    @media (max-width: 480px) { .panel-toggle { padding: 0 var(--s1); } }
+    html:not(.js) .panel-toggle, html:not(.js) .panel-right, html:not(.js) .scrim { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .panel, .panel.is-open, .scrim, .scrim.is-on, .progress > span, .panel-toggle .strip { transition: none; }
+      .panel.is-shown { animation: none; }
+      .panel-resize::after { transition: none; }
+    }
+    @media print {
+      body { display: block; height: auto; overflow: visible; }
+      .layout { display: block; }
+      .content { overflow: visible; }
+      .panel, .scrim { display: none !important; }
+    }
+  </style>
+</head>
+<body data-screens="article.topic" data-panels="note" data-range="1203">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="text-btn panel-toggle" id="toggle-left" type="button" aria-controls="panel-left" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="3" y="4" width="6" height="16" rx="1"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg><span>목차</span></button>
+      <strong class="brand">정리노트</strong>
+      <button class="text-btn theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="text-btn panel-toggle" id="toggle-right" type="button" aria-controls="panel-right" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="15" y="4" width="6" height="16" rx="1"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg><span>요약</span></button>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="pager-bar"></span></div>
+  </header>
+  <div class="layout" data-left="open" data-right="closed">
+    <aside class="panel panel-left" id="panel-left" aria-labelledby="panel-left-title">
+      <div class="panel-resize" data-side="left" role="separator" aria-orientation="vertical" aria-controls="panel-left" aria-label="왼쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 자동 너비" tabindex="0"></div>
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2 id="panel-left-title">목차</h2>
+          <button class="text-btn panel-close" type="button" data-panel-close>닫기</button>
+        </div>
+        <p class="panel-meta">읽은 토픽 <b id="progress-n">0</b> / <span id="progress-total">0</span></p>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        <nav class="toc" aria-label="목차"><a href="#s0">1 퀵 정렬</a><a href="#s1">2 기수 정렬</a><a href="#s2">3 정렬 비교</a><a href="#s3">4 요약 · 예고</a></nav>
+      </div>
+    </aside>
+    <div class="content">
+  <main>
+    <div class="hero">
+      <h1>퀵 정렬 분석과 기수 정렬 — 5살도 이해하는 정리노트</h1>
+      <p>이정원 교수님 자료구조및알고리즘이해 · 1203 수업 (Software_9 Sorting)</p>
+    </div>
+    <section id="s0"><h2>1. 퀵 정렬 코드와 복잡도 분석</h2>
+<article class="topic" id="s0-partition-dowhile"><h3>1. quick_sort와 partition의 do-while 구조</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p24–26</span></div>
+  <dl class="gist"><dt>결론</dt><dd>partition은 pivot을 제자리에 놓고 그 인덱스 high를 돌려주고, quick_sort는 그 양쪽 구간만 다시 정렬해요.</dd><dt>왜</dt><dd>안쪽 do-while이 비교보다 low++와 high--를 먼저 하므로, low는 left에서 오른쪽으로, high는 배열 밖 right+1에서 왼쪽으로 출발해요.</dd><dt>주의</dt><dd>low와 high의 SWAP은 low&lt;high, 즉 아직 교차하지 않았을 때만 일어나요.</dd></dl>
+  <div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">줄 맨 앞 친구를 기준으로 세우고, 양쪽 끝에서 두 친구가 가운데로 걸어와요.</p>
+    <figure class="figure"><svg id="fig-partition-walkers" viewBox="0 0 360 140" role="img" aria-label="일곱 칸 줄의 맨 앞 칸은 강조 테두리이고 위에 색칠된 점과 기준 표시가 있어요. 왼쪽 친구는 맨 앞 칸에서 오른쪽으로, 오른쪽 친구는 줄 끝 바깥의 점선 칸에서 왼쪽으로 걸어와요.">
+      <circle class="fig-dot" cx="40" cy="22" r="5"/>
+      <text class="fig-text" x="52" y="27" font-size="14" text-anchor="start">기준</text>
+      <text class="fig-muted" x="320" y="27" font-size="13" text-anchor="middle">줄 바깥</text>
+      <rect class="fig-accent" x="20" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="60" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="100" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="140" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="180" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="220" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="260" y="38" width="40" height="32"/>
+      <rect class="fig-ink" x="300" y="38" width="40" height="32" stroke-dasharray="4 3"/>
+      <path class="fig-ink" d="M40 92H118"/><path class="fig-ink" d="M110 86L118 92L110 98"/>
+      <path class="fig-ink" d="M320 92H242"/><path class="fig-ink" d="M250 86L242 92L250 98"/>
+      <text class="fig-text" x="20" y="122" font-size="14" text-anchor="start">왼쪽 친구</text>
+      <text class="fig-text" x="340" y="122" font-size="14" text-anchor="end">오른쪽 친구</text>
+    </svg><figcaption>오른쪽 친구는 첫걸음에 바로 줄 안으로 들어오니까 줄 바깥 한 칸에서 출발해요. 둘이 자리를 잘못 찾은 친구를 하나씩 만나면 서로 바꿔 줘요.</figcaption></figure>
+  </div>
+  <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <p><b>quick sort는 pivot(기준 원소)을 기준으로 리스트를 나눠요.</b> merge sort가 개수를 무조건 반으로 나누는 것과 다른 점이에요. 이 강의록은 구간의 가장 왼쪽 원소 <code>list[left]</code>를 pivot으로 써요. 그래서 실제 비교는 <code>left+1</code>부터 시작해요.</p>
+    <pre><code class="language-c">void quick_sort(int list[], int left, int right)
+{
+    if(left&lt;right){
+        int q=partition(list, left, right);
+        quick_sort(list, left, q-1);
+        quick_sort(list, q+1, right);
+    }
+}</code></pre>
+    <p><b>quick_sort는 정렬할 원소가 2개 이상일 때만(<code>left&lt;right</code>) partition을 불러요.</b> <code>int q=partition(list, left, right);</code>가 돌려주는 <code>q</code>는 pivot이 자리 잡은 인덱스예요. <code>q</code>는 이미 제자리이므로 빼고, <code>left..q-1</code>을 끝까지 정렬한 다음 <code>q+1..right</code>를 재귀 호출해요.</p>
+    <p><b>partition은 low를 left에, high를 배열 밖인 right+1에 두고 출발해요.</b> low는 오른쪽으로, high는 왼쪽으로 움직여요. <code>left</code>, <code>right</code>는 구간의 양 끝이고, <code>low</code>, <code>high</code>는 실제로 훑어 가는 임시 인덱스예요.</p>
+    <pre><code class="language-c">int partition(int list[], int left, int right)
+{
+    int pivot, temp;
+    int low,high;
+    low = left;
+    high = right+1;
+    pivot = list[left];
+    do {
+        do
+            low++;
+        while(low&lt;=right &amp;&amp;list[low]&lt;pivot);
+        do
+            high--;
+        while(high&gt;=left &amp;&amp; list[high]&gt;pivot);
+        if(low&lt;high) SWAP(list[low], list[high], temp);
+    } while(low&lt;high);
+    SWAP(list[left], list[high], temp);
+    return high;
+}</code></pre>
+    <p><b><code>low = left;</code>와 <code>high = right+1;</code>는 do-while 때문이에요.</b> do-while은 조건을 검사하기 전에 몸체를 한 번 먼저 실행해요. 그래서 <code>low++</code>, <code>high--</code>가 먼저 일어나고, 첫 검사 때 low는 pivot 바로 옆 <code>left+1</code>을, high는 마지막 원소 <code>right</code>를 가리켜요.</p>
+    <p><b>안쪽 두 do-while은 pivot 쪽에 맞지 않는 값을 만나면 멈춰요.</b> low는 <code>list[low]&lt;pivot</code>인 동안 지나가고, pivot과 같거나 큰 값에서 멈춰요. high는 <code>list[high]&gt;pivot</code>인 동안 지나가고, pivot과 같거나 작은 값에서 멈춰요. <code>low&lt;=right</code>, <code>high&gt;=left</code>는 인덱스가 구간 밖으로 나가지 않게 막아요.</p>
+    <p><b>두 인덱스가 멈춘 뒤 아직 교차하지 않았으면 두 값을 바꿔요.</b> 그 줄이 <code>if(low&lt;high) SWAP(list[low], list[high], temp);</code>예요. 바깥 do-while은 <code>low&lt;high</code>인 동안 이 과정을 되풀이해요.</p>
+    <p><b>교차하면 pivot을 high 자리로 옮기고 그 인덱스를 돌려줘요.</b> 교차한 뒤 high는 pivot 이하 값이 있는 칸이에요. <code>SWAP(list[left], list[high], temp);</code>로 그 값과 pivot을 바꾸면 pivot 왼쪽은 pivot 이하, 오른쪽은 pivot 이상이 돼요. 마지막 <code>return high;</code>가 quick_sort의 <code>q</code>가 돼요.</p>
+    <p><b>예제 <code>[4, 8, 2, 7, 1, 6, 3]</code>(left = 0, right = 6)으로 do-while이 먼저 움직이는 모습을 따라가요.</b> 처음에는 low = 0, high = 7(배열 밖)이고 아직 비교한 값이 없어요. 첫 연산은 <code>low++</code>로, low가 1이 된 뒤에야 8과 pivot 4를 비교해요. 각 단계에서 SWAP 여부는 멈춘 두 인덱스가 <code>low&lt;high</code>인지로 갈려요.</p>
+<div class="trace-block" data-trace="s0-partition" data-trace-sha="b9b9d2c91753" data-trace-target="note">
+<div class="widget" id="widget-trace-s0-partition"><h4>직접 해 보기: partition의 do-while 추적 (pivot = 4)</h4>
+<p class="widget-help">이전·다음을 누르면 한 단계씩 그림과 설명이 바뀌어요.</p>
+<div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn btn-ghost" id="trace-s0-partition-reset" type="button" style="justify-self:auto;min-width:0;padding:0 16px;border:1px solid var(--line)">처음부터</button><button class="btn btn-ghost" id="trace-s0-partition-prev" type="button" style="justify-self:auto;min-width:0;padding:0 16px;border:1px solid var(--line)">이전</button><button class="btn btn-primary" id="trace-s0-partition-next" type="button" style="justify-self:auto;min-width:0;padding:0 16px">다음</button></div>
+<svg id="trace-s0-partition-s1" viewBox="0 0 360 112" role="img" aria-label="시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요."><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-accent" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="40" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="320" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s2" viewBox="0 0 360 112" role="img" aria-label="low++ → 1(값 8 ≥ 4 정지). do가 먼저 low++를 하므로 첫 검사는 pivot 바로 옆 칸이에요." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-accent" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="80" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="320" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s3" viewBox="0 0 360 112" role="img" aria-label="high-- → 6(값 3 ≤ 4 정지). high--가 먼저 실행되어 첫 검사는 마지막 원소 list[right]예요." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-accent" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="80" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="280" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s4" viewBox="0 0 360 112" role="img" aria-label="low(1) &lt; high(6)이므로 SWAP(list[1], list[6]) → [4, 3, 2, 7, 1, 6, 8]." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-accent" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-accent" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="80" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="280" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s5" viewBox="0 0 360 112" role="img" aria-label="low++ → 2(값 2 &lt; 4 통과) → 3(값 7 ≥ 4 정지)." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-accent" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="280" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s6" viewBox="0 0 360 112" role="img" aria-label="high-- → 5(값 6 &gt; 4 통과) → 4(값 1 ≤ 4 정지)." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-accent" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="200" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s7" viewBox="0 0 360 112" role="img" aria-label="low(3) &lt; high(4)이므로 SWAP(list[3], list[4]) → [4, 3, 2, 1, 7, 6, 8]." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-accent" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-accent" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="200" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s8" viewBox="0 0 360 112" role="img" aria-label="low++ → 4(값 7 ≥ 4 정지)." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-accent" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="200" y="85" font-size="13" text-anchor="middle">low=high</text></svg>
+<svg id="trace-s0-partition-s9" viewBox="0 0 360 112" role="img" aria-label="high-- → 3(값 1 ≤ 4 정지)." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-accent" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="200" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s10" viewBox="0 0 360 112" role="img" aria-label="low(4) &lt; high(3)가 거짓(교차)이라 SWAP하지 않고, 바깥 do-while도 끝나요." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="200" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">high</text></svg>
+<svg id="trace-s0-partition-s11" viewBox="0 0 360 112" role="img" aria-label="SWAP(list[0], list[3]) → [1, 3, 2, 4, 7, 6, 8]. pivot 값 4가 제자리 3에 놓이고 return high = 3." hidden><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-accent" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">q=3</text></svg>
+<p class="readout"><b id="trace-s0-partition-n">1/11</b> <span id="trace-s0-partition-text" aria-live="polite">시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요.</span></p>
+<div class="widget-static" hidden>
+<figure class="figure"><svg id="widget-trace-s0-partition-static-1" viewBox="0 0 360 112" role="img" aria-label="시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요."><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-accent" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="40" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="320" y="85" font-size="13" text-anchor="middle">high</text></svg><figcaption>단계 1. 시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요.</figcaption></figure>
+<figure class="figure"><svg id="widget-trace-s0-partition-static-2" viewBox="0 0 360 112" role="img" aria-label="low(1) &lt; high(6)이므로 SWAP(list[1], list[6]) → [4, 3, 2, 7, 1, 6, 8]."><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-accent" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-accent" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="80" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="280" y="85" font-size="13" text-anchor="middle">high</text></svg><figcaption>단계 4. low(1) &lt; high(6)이므로 SWAP(list[1], list[6]) → [4, 3, 2, 7, 1, 6, 8].</figcaption></figure>
+<figure class="figure"><svg id="widget-trace-s0-partition-static-3" viewBox="0 0 360 112" role="img" aria-label="low(4) &lt; high(3)가 거짓(교차)이라 SWAP하지 않고, 바깥 do-while도 끝나요."><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-ink" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="200" y="85" font-size="13" text-anchor="middle">low</text><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">high</text></svg><figcaption>단계 10. low(4) &lt; high(3)가 거짓(교차)이라 SWAP하지 않고, 바깥 do-while도 끝나요.</figcaption></figure>
+<figure class="figure"><svg id="widget-trace-s0-partition-static-4" viewBox="0 0 360 112" role="img" aria-label="SWAP(list[0], list[3]) → [1, 3, 2, 4, 7, 6, 8]. pivot 값 4가 제자리 3에 놓이고 return high = 3."><text class="fig-muted" x="20" y="32" font-size="13" text-anchor="start">list[0..6] + 오른쪽 빈칸 = 배열 밖 7</text><rect class="fig-ink" x="20" y="38" width="40" height="32"/><text class="fig-text" x="40" y="58.5" font-size="13" text-anchor="middle">1</text><rect class="fig-ink" x="60" y="38" width="40" height="32"/><text class="fig-text" x="80" y="58.5" font-size="13" text-anchor="middle">3</text><rect class="fig-ink" x="100" y="38" width="40" height="32"/><text class="fig-text" x="120" y="58.5" font-size="13" text-anchor="middle">2</text><rect class="fig-accent" x="140" y="38" width="40" height="32"/><text class="fig-text" x="160" y="58.5" font-size="13" text-anchor="middle">4</text><rect class="fig-ink" x="180" y="38" width="40" height="32"/><text class="fig-text" x="200" y="58.5" font-size="13" text-anchor="middle">7</text><rect class="fig-ink" x="220" y="38" width="40" height="32"/><text class="fig-text" x="240" y="58.5" font-size="13" text-anchor="middle">6</text><rect class="fig-ink" x="260" y="38" width="40" height="32"/><text class="fig-text" x="280" y="58.5" font-size="13" text-anchor="middle">8</text><rect class="fig-ink" x="300" y="38" width="40" height="32"/><text class="fig-muted" x="160" y="85" font-size="13" text-anchor="middle">q=3</text></svg><figcaption>단계 11. SWAP(list[0], list[3]) → [1, 3, 2, 4, 7, 6, 8]. pivot 값 4가 제자리 3에 놓이고 return high = 3.</figcaption></figure>
+<div class="table-wrap"><table><tr><th>단계</th><th>설명</th></tr><tr><td>1</td><td>시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요.</td></tr><tr><td>4</td><td>low(1) &lt; high(6)이므로 SWAP(list[1], list[6]) → [4, 3, 2, 7, 1, 6, 8].</td></tr><tr><td>10</td><td>low(4) &lt; high(3)가 거짓(교차)이라 SWAP하지 않고, 바깥 do-while도 끝나요.</td></tr><tr><td>11</td><td>SWAP(list[0], list[3]) → [1, 3, 2, 4, 7, 6, 8]. pivot 값 4가 제자리 3에 놓이고 return high = 3.</td></tr></table></div>
+</div></div>
+<ol class="steps" id="trace-s0-partition-steps" data-trace="s0-partition" hidden><li>시작: low = left = 0, high = right+1 = 7(배열 밖 빈칸), pivot = list[0] = 4. 아직 아무것도 비교하지 않았어요.</li><li>low++ → 1(값 8 ≥ 4 정지). do가 먼저 low++를 하므로 첫 검사는 pivot 바로 옆 칸이에요.</li><li>high-- → 6(값 3 ≤ 4 정지). high--가 먼저 실행되어 첫 검사는 마지막 원소 list[right]예요.</li><li>low(1) &lt; high(6)이므로 SWAP(list[1], list[6]) → [4, 3, 2, 7, 1, 6, 8].</li><li>low++ → 2(값 2 &lt; 4 통과) → 3(값 7 ≥ 4 정지).</li><li>high-- → 5(값 6 &gt; 4 통과) → 4(값 1 ≤ 4 정지).</li><li>low(3) &lt; high(4)이므로 SWAP(list[3], list[4]) → [4, 3, 2, 1, 7, 6, 8].</li><li>low++ → 4(값 7 ≥ 4 정지).</li><li>high-- → 3(값 1 ≤ 4 정지).</li><li>low(4) &lt; high(3)가 거짓(교차)이라 SWAP하지 않고, 바깥 do-while도 끝나요.</li><li>SWAP(list[0], list[3]) → [1, 3, 2, 4, 7, 6, 8]. pivot 값 4가 제자리 3에 놓이고 return high = 3.</li></ol>
+</div>
+<!-- /trace s0-partition -->
+
+    <details class="more"><summary>더 보기 · 수업 중 정정과 지난 수업 범위</summary>
+      <p>수업 중 "교차했다면 스와핑"이라고 말했지만, 코드대로 low와 high의 SWAP은 교차하지 않았을 때(<code>low&lt;high</code>) 일어나요. 교차한 뒤에는 pivot인 <code>list[left]</code>와 <code>list[high]</code>를 바꿔요.</p>
+      <p>S9 p27의 퀵 정렬 전체 과정 그림은 지난 수업에서 다뤘어요.</p>
+    </details>
+  </div>
+  <div class="layer prof"><span class="layer-title">교수님 말씀</span>
+    <p>partition을 quick sort의 핵심으로 꼽으셨어요.</p>
+    <blockquote>quick sort의 가장 중요한 partition 함수거든요.</blockquote>
+    <p>pivot은 이 책처럼 맨 앞을 쓰거나 맨 뒤를 쓰는 경우가 보통이에요. 가운데를 pivot으로 쓰는 경우는 거의 못 봤다고 하셨어요.</p>
+    <p>배열 밖 인덱스 <code>right+1</code>을 high에 주는 방식은 직관성을 떨어뜨린다며 이 코드가 마음에 들지 않는다고 하셨어요. 이 코드는 프로그램 스타일일 뿐이니 do-while 대신 while로 짜도 된다고 하셨어요.</p>
+    <blockquote>이렇게 하는 순간 갑자기 직관성이 떨어집니다.</blockquote>
+    <blockquote>이렇게 안 하고 while로 돌려도 괜찮습니다.</blockquote>
+  </div>
+  <div class="sum" hidden>
+    <p class="sum-lead">partition은 pivot을 제자리에 놓고 그 인덱스 high를 돌려주고, quick_sort는 그 양쪽 구간만 다시 정렬해요.</p>
+    <p class="panel-label">용어</p>
+    <dl class="terms"><dt>피벗(pivot)</dt><dd>구간을 나누는 기준 원소, 이 강의록에서는 구간 맨 왼쪽 값 list[left]</dd><dt>low / high</dt><dd>low는 left에서 오른쪽으로, high는 right+1에서 왼쪽으로 움직이며 훑는 임시 인덱스</dd><dt>do-while</dt><dd>몸체를 먼저 한 번 실행하고 조건을 검사하는 반복문, 그래서 high가 right+1에서 출발</dd><dt>SWAP 조건</dt><dd>두 인덱스가 멈추고 low&lt;high(교차 전)일 때 두 값 교환, 교차 뒤에는 pivot과 list[high] 교환</dd></dl>
+  </div>
+</article>
+
+<article class="topic" id="s0-quick-analysis"><h3>2. 퀵 정렬의 최선과 최악</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p28–29</span></div>
+  <dl class="gist"><dt>결론</dt><dd>퀵 정렬은 고르게 나뉘면 총 비교가 $n\log_2 n$번이지만, 이미 정렬된 입력처럼 skew되면 $n^2$번이에요.</dd><dt>왜</dt><dd>패스마다 비교는 약 $n$번인데, 패스 수가 균등 분할이면 $\log_2 n$, 한쪽으로 치우치면 약 $n$이기 때문이에요.</dd><dt>언제</dt><dd>데이터가 어떻게 들어올지 모르면 교수님은 메모리가 충분할 때 merge sort를 고르고, 메모리가 부족하면 quick sort를 써요.</dd></dl>
+  <div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">여덟 명이 선 줄에서 기준이 가운데쯤 값이면 줄이 반씩 나뉘어 금방 끝나요.</p>
+    <figure class="figure"><svg id="fig-quick-skew" viewBox="0 0 360 184" role="img" aria-label="여덟 칸짜리 줄을 나누는 두 경우예요. 왼쪽은 긴 테두리 막대가 반, 다시 반으로 나뉘어 세 층에서 끝나요. 오른쪽은 막대가 층마다 한 칸씩만 짧아져 일곱 층까지 계단처럼 이어져요.">
+      <text class="fig-text" x="90" y="20" font-size="14" text-anchor="middle">반씩 나눌 때</text>
+      <rect class="fig-ink" x="20" y="34" width="140" height="14"/>
+      <rect class="fig-ink" x="20" y="58" width="68" height="14"/>
+      <rect class="fig-ink" x="92" y="58" width="68" height="14"/>
+      <rect class="fig-ink" x="20" y="82" width="32" height="14"/>
+      <rect class="fig-ink" x="56" y="82" width="32" height="14"/>
+      <rect class="fig-ink" x="92" y="82" width="32" height="14"/>
+      <rect class="fig-ink" x="128" y="82" width="32" height="14"/>
+      <text class="fig-text" x="90" y="124" font-size="14" text-anchor="middle">세 층이면 끝나요</text>
+      <text class="fig-text" x="270" y="20" font-size="14" text-anchor="middle">한 명씩 떼어 낼 때</text>
+      <rect class="fig-danger" x="190" y="34" width="160" height="12"/>
+      <rect class="fig-danger" x="208" y="52" width="142" height="12"/>
+      <rect class="fig-danger" x="226" y="70" width="124" height="12"/>
+      <rect class="fig-danger" x="244" y="88" width="106" height="12"/>
+      <rect class="fig-danger" x="262" y="106" width="88" height="12"/>
+      <rect class="fig-danger" x="280" y="124" width="70" height="12"/>
+      <rect class="fig-danger" x="298" y="142" width="52" height="12"/>
+      <text class="fig-text" x="270" y="176" font-size="14" text-anchor="middle">일곱 층까지 내려가요</text>
+    </svg><figcaption>같은 여덟 명이 이미 키 순서로 선 줄에서 맨 앞을 기준으로 잡으면 한 명씩만 떨어져 나가서 층이 훨씬 많아져요.</figcaption></figure>
+  </div>
+  <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <p><b>퀵 정렬의 비교 횟수는 pivot이 구간을 얼마나 고르게 나누느냐에 달려 있어요.</b> 비교 기준인 merge sort는 무조건 반씩 자르므로 최선·평균·최악이 모두 $O(n\log n)$이에요. 퀵 정렬은 partition이 low를 left에서 오른쪽으로, high를 right+1에서 왼쪽으로 움직여 pivot 자리를 정하므로, 그 자리가 어디냐에 따라 나뉘는 모양이 달라져요.</p>
+    <p><b>최상의 경우는 거의 균등한 두 리스트로 나뉠 때예요.</b> 분할이 full binary tree처럼 반씩 내려가므로 패스 수는 $\log_2 n$이에요(2개면 1, 4개면 2, 8개면 3). 패스 하나에서는 모든 원소가 pivot과 한 번씩 비교되므로 비교 횟수가 $n$이에요. 그래서 총 비교 횟수는 $n\log_2 n$이에요.</p>
+    <p><b>예를 들어 $n = 8$이면 패스 3개에 패스마다 8번 비교해서 총 24번이에요.</b> 패스 수 $\log_2 8 = 3$에 패스당 비교 $8$을 곱한 값이 $8\log_2 8 = 24$예요.</p>
+    <p><b>총 이동 횟수는 비교 횟수에 비해 적어요.</b> merge sort는 merge할 때 원소를 다른 배열에 복사했다가 되돌리므로 패스마다 $2n$번, 전체 $2n\log n$번 이동해요. quick sort는 제자리(in-place)에서 SWAP만 하므로, 움직이는 원소는 low와 high가 멈춘 자리의 값뿐이에요. 슬라이드의 "무시 가능"을 교수님은 "무시는 아니고 비슷하게"로 고쳐 말했지만, 결론은 이동 횟수가 많이 줄어든다는 것이었어요.</p>
+    <p><b>강의 예제가 예쁘게 반으로 나뉜 것은 작위적인 경우예요.</b> 가운데 크기의 값 5가 하필 맨 앞에 있어서 pivot이 되었기 때문이에요.</p>
+    <p><b>최악의 경우는 불균등한 리스트로 나뉠 때이고, 대표 예가 이미 정렬된 입력이에요.</b> <code>[1, 2, 3, 4, 5, 6, 7, 8, 9]</code>의 첫 partition(left = 0, right = 8)을 따라가면 다음과 같아요.</p>
+    <ol class="steps">
+      <li>시작: pivot = 1, low = 0, high = 9(배열 밖).</li>
+      <li><code>low++</code> → 1: 값 2 ≥ 1이라 바로 멈춰요.</li>
+      <li><code>high--</code> → 8, 7, …, 1은 모두 1보다 커서 통과하고, 0(값 1 ≤ 1)에서 멈춰요. high 쪽 키 비교(<code>list[high]&gt;pivot</code>)가 인덱스 8부터 0까지 9번이에요.</li>
+      <li>low(1) &lt; high(0)가 거짓이라 교환 없이 끝나요. <code>SWAP(list[0], list[0], temp)</code>로 pivot은 제자리 0에 남고 0을 돌려줘요.</li>
+    </ol>
+    <p><b>그래서 다음 분할은 pivot을 뺀 나머지 전부가 돼요.</b> 구간이 한 칸씩만 줄어들며 트리가 한쪽으로 skew돼요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>호출</th><th>pivot 자리 q</th><th>다음 구간</th><th>high 쪽 키 비교(<code>list[high]&gt;pivot</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><code>quick_sort(list, 0, 8)</code></td><td>0</td><td>1..8 (8개)</td><td>9</td></tr>
+        <tr><td><code>quick_sort(list, 1, 8)</code></td><td>1</td><td>2..8 (7개)</td><td>8</td></tr>
+        <tr><td><code>quick_sort(list, 2, 8)</code></td><td>2</td><td>3..8 (6개)</td><td>7</td></tr>
+        <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+        <tr><td><code>quick_sort(list, 7, 8)</code></td><td>7</td><td>8..8 (1개, 끝)</td><td>2</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>원소 9개에 partition이 8번 불리니 패스 수가 약 $n$이에요.</b> 구간 <code>left..8</code>에서 high는 인덱스 8부터 left까지 내려가며 칸마다 키 비교 <code>list[high]&gt;pivot</code>을 한 번씩 하므로 $9 - \text{left}$번이에요. high 쪽 키 비교만 더해도 $9 + 8 + \cdots + 2 = 44$번이에요. low 쪽도 호출마다 키 비교가 1번씩 있어요. 패스 수 $n$에 패스당 비교 $n$을 곱해 총 비교 횟수는 $n^2$, 즉 $O(n^2)$이에요.</p>
+    <p><b>이미 정렬된 데이터를 왜 정렬하냐고 물을 수 있지만, 알고리즘을 적용하는 시점에는 입력이 정렬돼 있는지 알 길이 없어요.</b> 그래서 무조건 정렬을 시작하고, 그 입력이 하필 정렬돼 있으면 최악이 돼요.</p>
+    <p><b>시간 복잡도는 계수를 떼고 최고차항만 남긴 근사예요.</b> 그래서 $O(n^2)$라도 실제로는 빠를 수 있고, $O(n\log n)$이라도 partition이 잘못 나뉘면 느려질 수 있어요. 거의 정렬돼 있고 한두 개만 자리가 바뀐 데이터에는 insertion sort가 좋아요. $O(n^2)$이지만 실제로는 그만큼 시간이 들지 않아요(온라인 동영상에서 다룬 내용).</p>
+    <p><b>대부분 오름차순으로 정렬된 데이터에는 quick sort를 쓰지 않는 게 좋아요.</b> 데이터가 랜덤하게 섞여 있으면 merge sort 대신 quick sort를 쓸 수도 있어요.</p>
+    <details class="more"><summary>더 보기 · 수업 예제와 정렬된 입력의 실행 확인</summary>
+      <p>S9 p26의 partition 코드를 그대로 C로 컴파일해 <code>[1, 2, 3, 4, 5, 6, 7, 8, 9]</code>를 quick_sort하면 partition이 8번 불리고, 매번 q가 구간의 왼쪽 끝(0, 1, …, 7)으로 나와요.</p>
+    </details>
+  </div>
+  <div class="layer prof"><span class="layer-title">교수님 말씀</span>
+    <p>교수님 본인은 merge sort만 쓴다고 하셨어요. 데이터가 어떻게 들어올지 모르는데, merge sort는 최선·평균·최악 모두 $n\log n$을 보장하기 때문이에요.</p>
+    <blockquote>데이터가 어떻게 들어올지 어떻게 알아.</blockquote>
+    <p>단, 메모리가 충분할 때 얘기라고 덧붙이셨어요.</p>
+    <blockquote>근데 충분하지 않으면 quick sort 써야 됩니다.</blockquote>
+  </div>
+  <div class="layer warn"><span class="layer-title">꼭 기억해요</span>
+    <blockquote>skew 되면 n log n이 아니라 n 제곱이 돼버립니다.</blockquote>
+    <blockquote>불균등한 리스트로 분할이 되는 경우에 퀵 정렬은 빠르지 않습니다.</blockquote>
+  </div>
+  <div class="sum" hidden>
+    <p class="sum-lead">퀵 정렬은 고르게 나뉘면 총 비교가 $n\log_2 n$번이지만, 이미 정렬된 입력처럼 skew되면 $n^2$번이에요.</p>
+    <p class="panel-label">핵심 식</p>
+    <ul class="eq-list"><li><span class="eq-name">최선: 패스 수 × 패스당 비교</span>$$\log_2 n \times n = n\log_2 n$$</li><li><span class="eq-name">최악: 패스 수 × 패스당 비교</span>$$n \times n = n^2$$</li><li><span class="eq-name">merge sort의 이동 횟수</span>$$2n\log n$$</li></ul>
+    <p class="panel-label">용어</p>
+    <dl class="terms"><dt>skew</dt><dd>pivot이 구간 끝에 남아 분할 트리가 한쪽으로만 길게 기운 모양</dd><dt>패스(pass)</dt><dd>분할 트리의 한 층, 층마다 원소들이 pivot과 약 n번 비교돼요</dd><dt>제자리(in-place)</dt><dd>다른 배열로 복사하지 않고 같은 배열 안에서 SWAP만 하는 방식, 그래서 이동이 적어요</dd></dl>
+  </div>
+</article>
+    </section>
+    <section id="s1"><h2>2. 비교하지 않는 기수 정렬</h2>
+<article class="topic" id="s1-radix-idea"><h3>3. 기수 정렬의 원리와 한계</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p30</span></div>
+        <dl class="gist"><dt>결론</dt><dd>기수 정렬은 레코드끼리 비교하지 않고, 키의 자릿값과 같은 번호의 버킷에 넣었다가 0번 버킷부터 꺼내서 정렬해요.</dd><dt>왜</dt><dd>비교를 하지 않으므로 비교 정렬의 이론적인 하한선 $O(n\log n)$에 묶이지 않고 $O(kn)$에 끝나요.</dd><dt>조건</dt><dd>키가 같은 길이의 숫자나 문자열이고 자릿수 $k$가 작을(대부분 4 이하) 때만 쓸 수 있어요.</dd></dl>
+        <div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">우체국에서 편지를 우편번호 칸에 던져 넣듯, 숫자를 자기 번호가 붙은 방에 넣었다가 0번 방부터 꺼내면 줄이 맞춰져요.</p>
+          <figure class="figure"><svg id="fig-radix-rooms" viewBox="0 0 330 196" style="max-width:440px" role="img" aria-label="위 줄의 8, 2, 7, 3, 5가 0부터 9까지 번호가 붙은 방 열 개 중 자기 번호 방에 하나씩 들어가고, 아래 줄에는 0번 방부터 꺼낸 2, 3, 5, 7, 8이 놓인 그림. 수가 든 방은 파란 테두리, 빈 방은 검은 테두리예요.">
+            <rect x="68.0" y="6" width="34" height="30" rx="4" class="fig-ink"/><text x="85" y="26.25" text-anchor="middle" class="fig-text" style="font-size:15px">8</text>
+            <rect x="108.0" y="6" width="34" height="30" rx="4" class="fig-ink"/><text x="125" y="26.25" text-anchor="middle" class="fig-text" style="font-size:15px">2</text>
+            <rect x="148.0" y="6" width="34" height="30" rx="4" class="fig-ink"/><text x="165" y="26.25" text-anchor="middle" class="fig-text" style="font-size:15px">7</text>
+            <rect x="188.0" y="6" width="34" height="30" rx="4" class="fig-ink"/><text x="205" y="26.25" text-anchor="middle" class="fig-text" style="font-size:15px">3</text>
+            <rect x="228.0" y="6" width="34" height="30" rx="4" class="fig-ink"/><text x="245" y="26.25" text-anchor="middle" class="fig-text" style="font-size:15px">5</text>
+            <path d="M165 42 L165 62" class="fig-ink"/><path d="M159 54 L165 62 L171 54" class="fig-ink"/>
+            <rect x="1.5" y="68" width="30" height="36" rx="4" class="fig-ink"/>
+            <text x="16.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">0번</text>
+            <rect x="34.5" y="68" width="30" height="36" rx="4" class="fig-ink"/>
+            <text x="49.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">1번</text>
+            <rect x="67.5" y="68" width="30" height="36" rx="4" class="fig-accent"/>
+            <text x="82.5" y="91" text-anchor="middle" class="fig-text" style="font-size:15px">2</text>
+            <text x="82.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">2번</text>
+            <rect x="100.5" y="68" width="30" height="36" rx="4" class="fig-accent"/>
+            <text x="115.5" y="91" text-anchor="middle" class="fig-text" style="font-size:15px">3</text>
+            <text x="115.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">3번</text>
+            <rect x="133.5" y="68" width="30" height="36" rx="4" class="fig-ink"/>
+            <text x="148.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">4번</text>
+            <rect x="166.5" y="68" width="30" height="36" rx="4" class="fig-accent"/>
+            <text x="181.5" y="91" text-anchor="middle" class="fig-text" style="font-size:15px">5</text>
+            <text x="181.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">5번</text>
+            <rect x="199.5" y="68" width="30" height="36" rx="4" class="fig-ink"/>
+            <text x="214.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">6번</text>
+            <rect x="232.5" y="68" width="30" height="36" rx="4" class="fig-accent"/>
+            <text x="247.5" y="91" text-anchor="middle" class="fig-text" style="font-size:15px">7</text>
+            <text x="247.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">7번</text>
+            <rect x="265.5" y="68" width="30" height="36" rx="4" class="fig-accent"/>
+            <text x="280.5" y="91" text-anchor="middle" class="fig-text" style="font-size:15px">8</text>
+            <text x="280.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">8번</text>
+            <rect x="298.5" y="68" width="30" height="36" rx="4" class="fig-ink"/>
+            <text x="313.5" y="122" text-anchor="middle" class="fig-muted" style="font-size:13px">9번</text>
+            <path d="M165 130 L165 152" class="fig-ink"/><path d="M159 144 L165 152 L171 144" class="fig-ink"/>
+            <rect x="68.0" y="160" width="34" height="30" rx="4" class="fig-ink"/><text x="85" y="180.25" text-anchor="middle" class="fig-text" style="font-size:15px">2</text>
+            <rect x="108.0" y="160" width="34" height="30" rx="4" class="fig-ink"/><text x="125" y="180.25" text-anchor="middle" class="fig-text" style="font-size:15px">3</text>
+            <rect x="148.0" y="160" width="34" height="30" rx="4" class="fig-ink"/><text x="165" y="180.25" text-anchor="middle" class="fig-text" style="font-size:15px">5</text>
+            <rect x="188.0" y="160" width="34" height="30" rx="4" class="fig-ink"/><text x="205" y="180.25" text-anchor="middle" class="fig-text" style="font-size:15px">7</text>
+            <rect x="228.0" y="160" width="34" height="30" rx="4" class="fig-ink"/><text x="245" y="180.25" text-anchor="middle" class="fig-text" style="font-size:15px">8</text>
+          </svg><figcaption>숫자끼리 서로 크기를 견주지 않고, 자기 번호 방에 들어갔다가 0번 방부터 차례로 나와요.</figcaption></figure>
+        </div>
+        <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+          <p><b>기수 정렬(radix sort)은 레코드끼리 비교하지 않고 정렬하는 방법이에요.</b> 지금까지 배운 선택·삽입·버블·쉘·합병·퀵·힙 정렬은 모두 두 레코드를 비교해서 누가 앞에 설지 정했어요. 기수 정렬은 키의 자릿값을 보고 그 값과 같은 번호의 버킷(bucket)에 넣기만 해요. 교수님 표현으로는 비교하는 상대가 다른 레코드가 아니라 미리 정해 둔 버킷이에요.</p>
+          <p><b>한 자리 수 (8, 2, 7, 3, 5)는 버킷에 한 번 넣고 꺼내면 정렬돼요.</b> 출발 상태는 입력 리스트와 비어 있는 0~9번 버킷 10개예요.</p>
+          <ol class="steps">
+            <li>8은 8번, 2는 2번, 7은 7번, 3은 3번, 5는 5번 버킷에 넣어요.</li>
+            <li>넣기가 끝나면 0번 버킷부터 9번 버킷까지 차례로 꺼내요.</li>
+            <li>꺼낸 순서가 곧 결과예요: 2, 3, 5, 7, 8.</li>
+          </ol>
+          <p><b>기수 정렬은 $O(n\log n)$이라는 이론적인 하한선을 깰 수 있어요.</b> 비교로 정렬하는 방법은 이 하한선보다 빨라질 수 없는데, 기수 정렬은 비교를 하지 않아요. 슬라이드는 이것을 "이론적인 하한선을 깰 수 있는 유일한 방법"이라고 적었어요.</p>
+          <p><b>시간복잡도는 자릿수 $k$를 남겨서 $O(kn)$이라고 써요.</b> 한 자리를 처리할 때 $n$개를 버킷에 넣는 데 $n$번, 꺼내 합치는 데 $n$번이 들어요. 두 반복은 중첩되지 않고 연달아 돌므로 한 자리에 $2n$번이에요. 이것을 자릿수 $k$만큼 되풀이하므로 $2kn$번이고, 계수 2를 떼면 $O(kn)$이에요. 이 한 자리 예는 $n = 5$, $k = 1$이라 넣기 5번과 꺼내기 5번, 합해서 $2 \cdot 1 \cdot 5 = 10$번이에요. 다른 계수와 달리 $k$를 떼지 않는 까닭은 키의 자릿수에 따라 시간이 달라지기 때문이에요. 슬라이드는 대부분 $k$가 4 이하라고 적었어요.</p>
+          <p><b>단점은 정렬할 수 있는 레코드의 타입이 한정된다는 점이에요.</b> 레코드의 키들이 같은 길이를 가지는 숫자나 문자열로 되어 있어야 해요. 또 $k$가 4 이하일 때만 쓸모가 있어서, 10의 자리나 100의 자리 정도까지만 쓰고 그보다 큰 수에는 쓰지 말라고 하셨어요. 너무 특수한 상황에서만 쓸 수 있으니 많이 쓰는 방법은 아니에요. 여러 자리 키를 다루는 방법은 <a href="#s1-radix-lsd">두 자리 기수 정렬과 버킷 큐</a>에서 이어져요.</p>
+        </div>
+        <div class="layer prof"><span class="layer-title">교수님 말씀</span>
+          <p>학생들을 키로 나눌 때 "140이야? 1번 방 들어가. 150이야? 2번 방" 하는 식으로, 들어오는 학생끼리는 비교하지 않고 방의 기준을 미리 정해 둔다고 하셨어요.</p>
+          <p>옛날 우체국 캐비닛(TV 프로그램 "생활의 달인")도 예로 드셨어요. 편지 봉투를 우편번호 칸으로 휙 던져 넣으면 칸 단위로는 이미 정렬돼 있어요. 칸 안의 정렬은 따로 해야 하고, 이것이 여러 자리를 다루는 방법으로 이어져요.</p>
+          <blockquote>"계수 떼어버리기로 해놓고서는 얘는 k를 왜 써요?"</blockquote>
+          <blockquote>"radix sort 만든 사람 진짜 거저먹은 것 같아"</blockquote>
+          <p>그만큼 방법이 단순하다는 뜻이에요.</p>
+        </div>
+        <div class="sum" hidden>
+          <p class="sum-lead">기수 정렬은 레코드끼리 비교하지 않고, 키의 자릿값과 같은 번호의 버킷에 넣었다가 0번 버킷부터 꺼내서 정렬해요.</p>
+          <p class="panel-label">핵심 식</p>
+          <ul class="eq-list"><li><span class="eq-name">기수 정렬 시간</span>$$O(kn)$$</li><li><span class="eq-name">비교 정렬의 이론적인 하한선</span>$$O(n\log n)$$</li></ul>
+          <p class="panel-label">용어</p>
+          <dl class="terms"><dt>기수 정렬(radix sort)</dt><dd>레코드끼리 비교하지 않고 자릿값으로 버킷에 나눠 넣었다 꺼내는 정렬</dd><dt>버킷(bucket)</dt><dd>자릿값 0~9처럼 번호가 붙은 칸, 같은 자릿값의 키가 들어가요</dd><dt>제약</dt><dd>키가 같은 길이의 숫자나 문자열이어야 하고, 자릿수 $k$가 작아야 해요</dd></dl>
+        </div>
+      </article>
+      <article class="topic" id="s1-radix-lsd"><h3>4. 두 자리 기수 정렬과 버킷 큐</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p31–32</span></div>
+        <dl class="gist"><dt>결론</dt><dd>두 자리 수는 LSD(1의 자리)에서 MSD(10의 자리) 쪽으로 자리를 옮기며 버킷에 넣고 0번부터 꺼내 합치기를 되풀이하면 정렬돼요.</dd><dt>왜</dt><dd>같은 버킷 안에서는 먼저 들어온 수가 먼저 나오므로, 앞 패스가 맞춘 낮은 자리 순서가 다음 패스에서도 유지돼요.</dd><dt>주의</dt><dd>버킷을 스택으로 만들면 같은 버킷 안의 순서가 뒤집혀 26, 28이 28, 26으로 깨지므로 버킷은 큐로 구현해요.</dd></dl>
+        <div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">끝자리로 한 번, 앞자리로 한 번 방에 나눠 담았다가 꺼내면 두 자리 수도 줄이 맞춰져요.</p>
+          <figure class="figure"><svg id="fig-radix-fifo" viewBox="0 0 340 140" style="max-width:440px" role="img" aria-label="2번 방이라고 적힌 긴 통 안에 72와 62가 있고, 왼쪽 화살표로 들어와 오른쪽 화살표로 나가는 그림. 출구 쪽 62는 파란 테두리예요. 아래에 들어온 순서 62, 72와 나가는 순서 62, 72가 적혀 있어요.">
+            <text x="170" y="26" text-anchor="middle" class="fig-text" style="font-size:15px">2번 방</text>
+            <rect x="95" y="36" width="150" height="54" rx="6" class="fig-ink"/>
+            <rect x="118" y="48" width="44" height="30" rx="4" class="fig-ink"/><text x="140" y="68.25" text-anchor="middle" class="fig-text" style="font-size:15px">72</text>
+            <rect x="178" y="48" width="44" height="30" rx="4" class="fig-accent"/><text x="200" y="68.25" text-anchor="middle" class="fig-text" style="font-size:15px">62</text>
+            <path d="M30 63 L88 63" class="fig-ink"/><path d="M80 57 L88 63 L80 69" class="fig-ink"/>
+            <path d="M252 63 L310 63" class="fig-ink"/><path d="M302 57 L310 63 L302 69" class="fig-ink"/>
+            <text x="10" y="118" class="fig-text" style="font-size:14px">들어온 순서: 62, 72</text>
+            <text x="330" y="118" text-anchor="end" class="fig-text" style="font-size:14px">나가는 순서: 62, 72</text>
+          </svg><figcaption>끝자리로 나눌 때 62와 72는 같은 2번 방에 들어가는데, 먼저 들어온 62가 먼저 나와야 해요.</figcaption></figure>
+        </div>
+        <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+          <p><b>두 자리 수는 낮은 자리부터 버킷에 나눠 담고, 순서대로 읽어 다시 높은 자리로 나눠 담아요.</b> <a href="#s1-radix-idea">기수 정렬의 원리와 한계</a>의 한 자리 예는 한 번 넣고 꺼내면 끝났지만, 두 자리 예 (28, 93, 39, 81, 62, 72, 38, 26)은 같은 0~9번 버킷 10개로 이 일을 두 번 해요. 출발 상태는 입력 순서 그대로의 리스트와 빈 버킷이고, 자리는 LSD(1의 자리)에서 MSD(10의 자리) 쪽으로 옮겨 가요. 10의 자리를 처리할 때도 새 버킷이 아니라 같은 10개를 비워서 다시 써요.</p>
+          <div class="widget" id="widget-radix"><h4>직접 해 보기: 두 자리 기수 정렬</h4>
+            <p class="widget-help">다음과 이전으로 수를 하나씩 버킷에 넣고 꺼내 합치는 과정을 따라가고, 버킷을 큐와 스택으로 바꿔 결과를 비교해요.</p>
+            <div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <button class="btn btn-ghost" id="radix-prev" type="button" style="justify-self:auto;min-width:0;padding:0 16px;border:1px solid var(--line)">이전</button>
+              <button class="btn btn-primary" id="radix-next" type="button" style="justify-self:auto;min-width:0;padding:0 16px">다음</button>
+            </div>
+            <div class="controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <button class="btn btn-primary" id="radix-mode-queue" type="button" aria-pressed="true" style="justify-self:auto;min-width:0;padding:0 16px;border:1px solid var(--line)">버킷: 큐</button>
+              <button class="btn btn-ghost" id="radix-mode-stack" type="button" aria-pressed="false" style="justify-self:auto;min-width:0;padding:0 16px;border:1px solid var(--line)">버킷: 스택</button>
+            </div>
+            <svg id="radix-plot" viewBox="0 0 320 200" style="display:block;max-width:440px;margin:0 auto" role="img" aria-label="현재 리스트 여덟 칸과 0번부터 9번까지 버킷 열 개. 방금 옮긴 수와 그 버킷은 파란 테두리, 지금 보는 자리 숫자는 파란 글자예요."></svg>
+            <p class="readout"><span id="radix-step">0 / 18</span> · <b id="radix-out"></b></p>
+            <p class="legend"><span><span class="sw fit"></span>파란 테두리: 방금 옮긴 수와 그 버킷</span><span>파란 숫자: 지금 나누는 자리</span><span>점선 칸: 이미 버킷으로 옮긴 수</span></p>
+            <div class="widget-static" hidden>
+              <figure class="figure"><svg id="widget-radix-static-1" viewBox="0 0 320 200" style="max-width:440px" role="img" aria-label="큐 · 1의 자리 넣기 끝: 현재 리스트 28, 93, 39, 81, 62, 72, 38, 26와 버킷 0~9의 상태"><text x="4" y="16" class="fig-muted" style="font-size:14px">현재 리스트</text><rect x="4" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="22" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">28</text><rect x="43" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="61" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">93</text><rect x="82" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="100" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">39</text><rect x="121" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="139" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">81</text><rect x="160" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="178" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">62</text><rect x="199" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="217" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">72</text><rect x="238" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="256" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">38</text><rect x="277" y="24" width="36" height="30" rx="4" class="fig-accent"/><text x="295" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">2<tspan class="fig-dot">6</tspan></text><text x="4" y="80" class="fig-muted" style="font-size:14px">버킷 0~9 (칸은 아래부터 넣은 순서)</text><rect x="1" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="16" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">0</text><rect x="33" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="36" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="48" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">81</text><text x="48" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">1</text><rect x="65" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="68" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="80" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">62</text><rect x="68" y="118" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="80" y="135" text-anchor="middle" class="fig-text" style="font-size:13px">72</text><text x="80" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">2</text><rect x="97" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="100" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="112" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">93</text><text x="112" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">3</text><rect x="129" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="144" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">4</text><rect x="161" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="176" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">5</text><rect x="193" y="88" width="30" height="84" rx="4" class="fig-accent"/><rect x="196" y="144" width="24" height="24" rx="3" class="fig-accent" style="stroke-width:1.5"/><text x="208" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">26</text><text x="208" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">6</text><rect x="225" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="240" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">7</text><rect x="257" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="260" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="272" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">28</text><rect x="260" y="118" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="272" y="135" text-anchor="middle" class="fig-text" style="font-size:13px">38</text><text x="272" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">8</text><rect x="289" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="292" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="304" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">39</text><text x="304" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">9</text></svg><figcaption>큐 · 1의 자리 넣기 끝</figcaption></figure>
+              <figure class="figure"><svg id="widget-radix-static-2" viewBox="0 0 320 200" style="max-width:440px" role="img" aria-label="큐 · 10의 자리 꺼내 합치기 끝: 현재 리스트 26, 28, 38, 39, 62, 72, 81, 93와 버킷 0~9의 상태"><text x="4" y="16" class="fig-muted" style="font-size:14px">현재 리스트</text><rect x="4" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="22" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">26</text><rect x="43" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="61" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">28</text><rect x="82" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="100" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">38</text><rect x="121" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="139" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">39</text><rect x="160" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="178" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">62</text><rect x="199" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="217" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">72</text><rect x="238" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="256" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">81</text><rect x="277" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="295" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">93</text><text x="4" y="80" class="fig-muted" style="font-size:14px">버킷 0~9 (칸은 아래부터 넣은 순서)</text><rect x="1" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="16" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">0</text><rect x="33" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="48" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">1</text><rect x="65" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="80" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">2</text><rect x="97" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="112" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">3</text><rect x="129" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="144" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">4</text><rect x="161" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="176" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">5</text><rect x="193" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="208" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">6</text><rect x="225" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="240" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">7</text><rect x="257" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="272" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">8</text><rect x="289" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="304" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">9</text></svg><figcaption>큐 · 10의 자리 꺼내 합치기 끝</figcaption></figure>
+              <figure class="figure"><svg id="widget-radix-static-3" viewBox="0 0 320 200" style="max-width:440px" role="img" aria-label="스택 · 10의 자리 넣기 끝: 현재 리스트 81, 72, 62, 93, 26, 38, 28, 39와 버킷 0~9의 상태"><text x="4" y="16" class="fig-muted" style="font-size:14px">현재 리스트</text><rect x="4" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="22" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">81</text><rect x="43" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="61" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">72</text><rect x="82" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="100" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">62</text><rect x="121" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="139" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">93</text><rect x="160" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="178" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">26</text><rect x="199" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="217" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">38</text><rect x="238" y="24" width="36" height="30" rx="4" class="fig-ink" style="stroke-dasharray:3 3;opacity:0.5"/><text x="256" y="44" text-anchor="middle" class="fig-muted" style="font-size:15px">28</text><rect x="277" y="24" width="36" height="30" rx="4" class="fig-accent"/><text x="295" y="44" text-anchor="middle" class="fig-text" style="font-size:15px"><tspan class="fig-dot">3</tspan>9</text><text x="4" y="80" class="fig-muted" style="font-size:14px">버킷 0~9 (칸은 아래부터 넣은 순서)</text><rect x="1" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="16" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">0</text><rect x="33" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="48" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">1</text><rect x="65" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="68" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="80" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">26</text><rect x="68" y="118" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="80" y="135" text-anchor="middle" class="fig-text" style="font-size:13px">28</text><text x="80" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">2</text><rect x="97" y="88" width="30" height="84" rx="4" class="fig-accent"/><rect x="100" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="112" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">38</text><rect x="100" y="118" width="24" height="24" rx="3" class="fig-accent" style="stroke-width:1.5"/><text x="112" y="135" text-anchor="middle" class="fig-text" style="font-size:13px">39</text><text x="112" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">3</text><rect x="129" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="144" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">4</text><rect x="161" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="176" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">5</text><rect x="193" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="196" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="208" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">62</text><text x="208" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">6</text><rect x="225" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="228" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="240" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">72</text><text x="240" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">7</text><rect x="257" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="260" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="272" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">81</text><text x="272" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">8</text><rect x="289" y="88" width="30" height="84" rx="4" class="fig-ink"/><rect x="292" y="144" width="24" height="24" rx="3" class="fig-ink" style="stroke-width:1.5"/><text x="304" y="161" text-anchor="middle" class="fig-text" style="font-size:13px">93</text><text x="304" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">9</text></svg><figcaption>스택 · 10의 자리 넣기 끝</figcaption></figure>
+              <figure class="figure"><svg id="widget-radix-static-4" viewBox="0 0 320 200" style="max-width:440px" role="img" aria-label="스택 · 10의 자리 꺼내 합치기 끝: 현재 리스트 28, 26, 39, 38, 62, 72, 81, 93와 버킷 0~9의 상태"><text x="4" y="16" class="fig-muted" style="font-size:14px">현재 리스트</text><rect x="4" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="22" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">28</text><rect x="43" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="61" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">26</text><rect x="82" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="100" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">39</text><rect x="121" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="139" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">38</text><rect x="160" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="178" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">62</text><rect x="199" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="217" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">72</text><rect x="238" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="256" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">81</text><rect x="277" y="24" width="36" height="30" rx="4" class="fig-ink"/><text x="295" y="44" text-anchor="middle" class="fig-text" style="font-size:15px">93</text><text x="4" y="80" class="fig-muted" style="font-size:14px">버킷 0~9 (칸은 아래부터 넣은 순서)</text><rect x="1" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="16" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">0</text><rect x="33" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="48" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">1</text><rect x="65" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="80" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">2</text><rect x="97" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="112" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">3</text><rect x="129" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="144" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">4</text><rect x="161" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="176" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">5</text><rect x="193" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="208" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">6</text><rect x="225" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="240" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">7</text><rect x="257" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="272" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">8</text><rect x="289" y="88" width="30" height="84" rx="4" class="fig-ink"/><text x="304" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">9</text></svg><figcaption>스택 · 10의 자리 꺼내 합치기 끝</figcaption></figure>
+              <div class="table-wrap"><table><tr><th>설정</th><th>결과</th></tr><tr><td>큐 · 1의 자리 넣기 끝</td><td>1의 자리 넣기: 26의 1의 자리는 6 → 6번 버킷 [26]</td></tr><tr><td>큐 · 10의 자리 꺼내 합치기 끝</td><td>10의 자리 꺼내 합치기: 0번 버킷부터 먼저 넣은 수부터 꺼내 26, 28, 38, 39, 62, 72, 81, 93 (끝: 정렬 완료)</td></tr><tr><td>스택 · 10의 자리 넣기 끝</td><td>10의 자리 넣기: 39의 10의 자리는 3 → 3번 버킷 [38, 39]</td></tr><tr><td>스택 · 10의 자리 꺼내 합치기 끝</td><td>10의 자리 꺼내 합치기: 0번 버킷부터 나중에 넣은 수부터 꺼내 28, 26, 39, 38, 62, 72, 81, 93 (끝: 28이 26보다 앞에 와서 정렬이 깨졌어요)</td></tr></table></div>
+            </div>
+          </div>
+          <p><b>1의 자리로 나누고 모은 리스트는 81, 62, 72, 93, 26, 28, 38, 39예요.</b> 62와 72는 1의 자리가 둘 다 2라서 함께 2번 버킷에 들어가고, 먼저 들어온 62가 앞에 서요. 이 리스트를 10의 자리로 나누면 26과 28이 함께 2번 버킷에 들어가는데, 1의 자리 패스에서 26이 이미 앞에 있었으므로 26이 먼저 들어가요. 0번 버킷부터 꺼내면 26, 28, 38, 39, 62, 72, 81, 93으로 정렬돼요.</p>
+          <p><b>두 자리 예의 총 작업은 $2kn = 2 \cdot 2 \cdot 8 = 32$번이에요.</b> 수가 $n = 8$개라 한 패스에 넣기 8번과 꺼내기 8번으로 16번이 들고, 자릿수 $k = 2$라 패스가 두 번이에요.</p>
+          <p><b>알고리즘은 자리 d를 LSD의 위치에서 MSD의 위치까지 하나씩 올리며 넣기와 합치기를 되풀이해요.</b> LSD는 least significant digit(가장 덜 중요한 자리), MSD는 most significant digit(가장 중요한 자리)예요. 1의 자리, 10의 자리, 100의 자리, 1000의 자리 순서이고, 이 순서는 지켜야 해요.</p>
+          <pre><code class="language-c">RadixSort(list, n):
+for d←LSD의 위치 to MSD의 위치 do
+{
+    d번째 자릿수에 따라 0번부터 9번 버킷에 집어놓는다.
+    버킷에서 숫자들을 순차적으로 읽어서 하나의 리스트로 합친다.
+    d++;
+}</code></pre>
+          <p><b>버킷은 큐로 구현해요.</b> 같은 버킷에 들어간 수는 들어온 순서대로(FIFO) 나가야 앞 패스가 만든 낮은 자리 순서가 지켜지기 때문이에요. 위젯에서 버킷을 스택으로 바꾸면 10의 자리 2번 버킷에 26, 28 순서로 들어갔다가 나중에 넣은 28이 먼저 나와 결과가 28, 26, 39, 38, 62, 72, 81, 93이 돼요.</p>
+          <p><b>버킷의 개수는 키의 표현 방법과 밀접해요.</b> 한 자리에 올 수 있는 값의 가짓수만큼 버킷이 필요해요.</p>
+          <div class="table-wrap"><table><tr><th>키 표현</th><th>한 자리의 값</th><th>버킷 수</th></tr><tr><td>이진법</td><td>0, 1</td><td>2개</td></tr><tr><td>십진법</td><td>0~9</td><td>10개</td></tr><tr><td>알파벳 문자</td><td>A~Z</td><td>26개</td></tr></table></div>
+          <details class="more"><summary>더 보기 · 슬라이드 그림 정정과 논리회로의 LSB·MSB</summary>
+            <p><b>S9 p31 그림은 오른쪽 버킷 번호의 마지막이 8로 두 번 적혀 있어요.</b> 수업에서 맨 아래 8을 9로 고치라고 하셨어요. 버킷은 0~9번 10개예요.</p>
+            <p><b>수업에서는 논리회로의 LSB·MSB(least/most significant bit)로 설명을 시작하셨어요.</b> 2의 보수에서 MSB는 부호 비트 쪽이에요. 기수 정렬은 bit가 아니라 digit 단위라서 슬라이드 표기는 LSD·MSD예요.</p>
+          </details>
+        </div>
+        <div class="layer prof"><span class="layer-title">교수님 말씀</span>
+          <p>어느 자리가 중요한지는 연봉으로 설명하셨어요. 연봉이 1억이면 맨 왼쪽의 1억 단위 숫자가 가장 중요하고, 그다음 천만 단위는 덜 중요해요. 기수 정렬은 이 중요도가 가장 낮은 자리(LSD)에서 시작해 가장 높은 자리(MSD)로 올라가요.</p>
+          <blockquote>"심플한데 기발하죠."</blockquote>
+        </div>
+        <div class="sum" hidden>
+          <p class="sum-lead">두 자리 수는 LSD(1의 자리)에서 MSD(10의 자리) 쪽으로 자리를 옮기며 버킷에 넣고 0번부터 꺼내 합치기를 되풀이하면 정렬돼요.</p>
+          <p class="panel-label">핵심 식</p>
+          <ul class="eq-list"><li><span class="eq-name">두 자리 예의 작업 수</span>$$2kn = 2 \cdot 2 \cdot 8 = 32$$</li></ul>
+          <p class="panel-label">용어</p>
+          <dl class="terms"><dt>LSD(least significant digit)</dt><dd>가장 덜 중요한 자리, 십진수에서는 1의 자리이고 정렬은 여기서 출발해요</dd><dt>MSD(most significant digit)</dt><dd>가장 중요한 자리, 두 자리 예에서는 10의 자리이고 마지막 패스가 다뤄요</dd><dt>버킷 큐(queue)</dt><dd>버킷은 큐로 구현해서 같은 버킷의 수가 들어온 순서대로 나와요</dd><dt>버킷 수</dt><dd>이진법 2개, 십진법 10개, 알파벳 26개</dd></dl>
+        </div>
+      </article>
+    </section>
+    <section id="s2"><h2>3. 정렬 알고리즘 비교와 선택</h2>
+<article class="topic" id="s2-compare-table"><h3>5. 여덟 정렬의 시간 복잡도 비교</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p33</span></div>
+  <dl class="gist"><dt>결론</dt><dd>여덟 정렬은 단순한 $O(n^2)$ 무리, $O(n^{1.5})$의 쉘 정렬, $O(n\log_2 n)$의 트리 구조 무리, $O(dn)$의 기수 정렬로 나뉘어요.</dd><dt>왜</dt><dd>삽입·선택·버블은 원소를 하나씩 비교하며 옮기고, 퀵·히프·합병은 리스트를 나누는 트리 구조(재귀 호출)로 처리하기 때문이에요.</dd><dt>주의</dt><dd>최악이 $O(n^2)$인 것은 단순한 세 정렬과 퀵 정렬이고, 히프 정렬과 합병 정렬은 최악도 $O(n\log_2 n)$이에요.</dd></dl>
+  <div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">줄 세우는 방법 여덟 가지는 걸리는 시간에 따라 몇 무리로 나뉘어요.</p>
+    <figure class="figure"><svg id="fig-sortgroups" viewBox="0 0 320 196" role="img" aria-label="테두리만 있는 막대 네 개: 단순한 세 방법이 가장 길고, 접어서 하는 방법, 반씩 나눠 하는 세 방법, 자리별로 나누는 방법 순으로 짧아져요">
+      <text class="fig-text" x="10" y="18" style="font-size:15px">단순한 세 방법</text>
+      <rect class="fig-danger" x="10" y="26" width="296" height="18" rx="4"/>
+      <text class="fig-text" x="10" y="66" style="font-size:15px">접어서 하는 방법</text>
+      <rect class="fig-ink" x="10" y="74" width="150" height="18" rx="4"/>
+      <text class="fig-text" x="10" y="114" style="font-size:15px">반씩 나눠 하는 세 방법</text>
+      <rect class="fig-accent" x="10" y="122" width="72" height="18" rx="4"/>
+      <text class="fig-text" x="10" y="162" style="font-size:15px">자리별로 나누는 방법</text>
+      <rect class="fig-accent" x="10" y="170" width="44" height="18" rx="4"/>
+    </svg><figcaption>막대가 길수록 많은 것을 줄 세울 때 오래 걸려요.</figcaption></figure>
+  </div>
+  <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <p><b>S9 p33 표는 여덟 정렬의 최선·평균·최악 시간 복잡도를 한곳에 모은 것이에요.</b> 값은 슬라이드 그대로 옮겼어요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>알고리즘</th><th>최선</th><th>평균</th><th>최악</th></tr></thead>
+      <tbody>
+        <tr><td>삽입 정렬</td><td>$O(n)$</td><td>$O(n^2)$</td><td>$O(n^2)$</td></tr>
+        <tr><td>선택 정렬</td><td>$O(n^2)$</td><td>$O(n^2)$</td><td>$O(n^2)$</td></tr>
+        <tr><td>버블 정렬</td><td>$O(n^2)$</td><td>$O(n^2)$</td><td>$O(n^2)$</td></tr>
+        <tr><td>쉘 정렬</td><td>$O(n)$</td><td>$O(n^{1.5})$</td><td>$O(n^{1.5})$</td></tr>
+        <tr><td>퀵 정렬</td><td>$O(n\log_2 n)$</td><td>$O(n\log_2 n)$</td><td>$O(n^2)$</td></tr>
+        <tr><td>히프 정렬</td><td>$O(n\log_2 n)$</td><td>$O(n\log_2 n)$</td><td>$O(n\log_2 n)$</td></tr>
+        <tr><td>합병 정렬</td><td>$O(n\log_2 n)$</td><td>$O(n\log_2 n)$</td><td>$O(n\log_2 n)$</td></tr>
+        <tr><td>기수 정렬</td><td>$O(dn)$</td><td>$O(dn)$</td><td>$O(dn)$</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>삽입 정렬·선택 정렬·버블 정렬은 구현이 단순하지만 비효율적인 무리예요.</b> 거의 모든 경우가 $O(n^2)$ 쪽으로 가요. 수업에서 이 세 줄에 밑줄을 그으라고 했어요.</p>
+    <p><b>단순하다고 무조건 나쁜 것은 아니에요.</b> 삽입 정렬의 최선 $O(n)$은 기수 정렬의 $O(dn)$보다도 좋아요. 앞에 $d$가 붙지 않기 때문이에요. 이미 어느 정도 정렬된 입력에서는 비교와 이동이 아주 적어요(<a href="#s2-choose">6. 상황에 맞는 정렬 고르기</a>).</p>
+    <p><b>쉘 정렬은 삽입 정렬을 응용해 평균·최악을 $O(n^{1.5})$로 낮춰요.</b> 리스트를 병풍처럼 접듯 간격(gap)만큼 떨어진 원소끼리 부분 리스트로 묶어 삽입 정렬해요. 원래 삽입 정렬의 $n^2$보다 이득을 보므로 지수를 1.5로 적었어요.</p>
+    <p><b>퀵 정렬·히프 정렬·합병 정렬은 트리 구조, 곧 재귀 호출을 쓰는 정렬이에요.</b> 셋 다 최선과 평균은 $O(n\log_2 n)$이에요.</p>
+    <ul>
+      <li>합병 정렬: 무조건 반씩 나누므로 최선·평균·최악 모두 $O(n\log_2 n)$을 보장해요.</li>
+      <li>히프 정렬: 힙을 계속 다시 만드는 과정 때문에 완전 이진 트리가 유지되고 skew되지 않아요. 그래서 최선·평균·최악 모두 $O(n\log_2 n)$이에요. 동작은 이 챕터가 아니라 Heap 챕터에서 칠판으로 다뤘어요.</li>
+      <li>퀵 정렬: 입력이 어느 정도 정렬돼 있으면 분할이 한쪽으로 쏠려 최악 $O(n^2)$이 돼요(<a href="#s0-quick-analysis">2. 퀵 정렬의 최선과 최악</a>).</li>
+    </ul>
+    <p><b>기수 정렬은 이 표에서 자릿수를 $k$ 대신 $d$로 적어요.</b> <a href="#s1-radix-idea">3. 기수 정렬의 원리와 한계</a>의 $O(kn)$과 같은 뜻으로, $d$는 키의 자릿수(분류를 반복하는 횟수), $n$은 원소 개수예요. 레코드를 비교하지 않고 자리별로 나누므로 최선·평균·최악이 모두 $O(dn)$이에요. 단 키가 같은 길이의 숫자나 문자열일 때만 쓸 수 있어요.</p>
+    <p><b>같은 $n$을 넣어 보면 무리 사이의 차이가 커요.</b> 원소 $n = 1024$개, 세 자리 수 키($d = 3$)라고 하면 $\log_2 1024 = 10$이에요. 계수를 뗀 대략적인 횟수는 아래와 같아요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>식</th><th>값 넣기</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>$n^2$</td><td>$1024 \times 1024$</td><td>1,048,576</td></tr>
+        <tr><td>$n^{1.5}$</td><td>$1024 \times \sqrt{1024} = 1024 \times 32$</td><td>32,768</td></tr>
+        <tr><td>$n\log_2 n$</td><td>$1024 \times 10$</td><td>10,240</td></tr>
+        <tr><td>$dn$</td><td>$3 \times 1024$</td><td>3,072</td></tr>
+        <tr><td>$n$</td><td>$1024$</td><td>1,024</td></tr>
+      </tbody>
+    </table></div>
+    <details class="more"><summary>더 보기 · 수업 중 말실수 정정</summary>
+      <p><b>쉘 정렬의 1.5 지수는 실제로 분석되는 값이에요.</b> 수업에서 "time complexity에 1.5라는 건 없다"고 한 것은 강조를 위한 표현이에요. 쉘 정렬은 간격 수열에 따라 $O(n^{1.5})$처럼 정수가 아닌 지수의 복잡도가 실제로 분석되고, 이 노트는 슬라이드 표기를 따라요.</p>
+      <p><b>이날 새로 다룬 것은 퀵 정렬이고 합병 정렬은 지난 수업 내용이에요.</b> 수업 중 "오늘 얘기한 건 합병 정렬"이라고 바꿔 말한 부분이 있었지만, 합병 정렬이 최선·평균·최악 모두 $O(n\log_2 n)$이라는 결론은 맞아요.</p>
+      <p><b>쉘 정렬을 "parallel하게" 만든다는 말은 실제 병렬 실행이 아니에요.</b> 간격만큼 떨어진 부분 리스트들로 나눠 각각 삽입 정렬한다는 뜻이에요(S9 p14–15).</p>
+    </details>
+  </div>
+  <div class="layer prof"><span class="layer-title">교수님 말씀</span>
+    <p>쉘 정렬의 지수를 쉘 정렬 입장에서 이렇게 표현했어요. 접어서 얻은 이득을 보여 주려고 붙인 숫자라는 뜻이에요.</p>
+    <blockquote>"야 나 1.5라고 해줘. 나 아무래도 2는 아니지."</blockquote>
+    <p>이 챕터에서 적어도 여덟 개의 정렬 알고리즘을 알게 됐다고 정리했어요.</p>
+  </div>
+  <div class="layer warn"><span class="layer-title">꼭 기억해요</span>
+    <blockquote>"삽입 정렬, 선택 정렬, 버블 정렬 얘네들 여기에 밑줄을 쫙 그으세요."</blockquote>
+  </div>
+  <div class="sum" hidden>
+    <p class="sum-lead">여덟 정렬은 단순한 $O(n^2)$ 무리, $O(n^{1.5})$의 쉘 정렬, $O(n\log_2 n)$의 트리 구조 무리, $O(dn)$의 기수 정렬로 나뉘어요.</p>
+    <p class="panel-label">핵심 식</p>
+    <ul class="eq-list">
+      <li><span class="eq-name">삽입 정렬 최선</span>$$O(n)$$</li>
+      <li><span class="eq-name">쉘 정렬 평균·최악</span>$$O(n^{1.5})$$</li>
+      <li><span class="eq-name">히프 정렬·합병 정렬 최선·평균·최악</span>$$O(n\log_2 n)$$</li>
+      <li><span class="eq-name">퀵 정렬 최악</span>$$O(n^2)$$</li>
+      <li><span class="eq-name">기수 정렬 (표에서 $k$ 대신 $d$)</span>$$O(dn)$$</li>
+    </ul>
+    <p class="panel-label">용어</p>
+    <dl class="terms">
+      <dt>삽입·선택·버블 정렬</dt><dd>구현은 단순하지만 대부분 $O(n^2)$인 정렬, 수업에서 밑줄을 그으라고 한 세 줄</dd>
+      <dt>쉘 정렬(Shell sort)</dt><dd>간격(gap)만큼 떨어진 원소끼리 묶어 삽입 정렬을 응용한 정렬</dd>
+      <dt>히프 정렬(heap sort)</dt><dd>완전 이진 트리가 유지돼 skew되지 않아 최악도 $O(n\log_2 n)$인 정렬</dd>
+      <dt>$d$</dt><dd>기수 정렬에서 키의 자릿수, $O(kn)$의 $k$와 같은 뜻</dd>
+    </dl>
+  </div>
+</article>
+<article class="topic" id="s2-choose"><h3>6. 상황에 맞는 정렬 고르기</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p33</span></div>
+  <dl class="gist"><dt>결론</dt><dd>거의 정렬된 데이터엔 삽입 정렬을, 메모리가 넉넉하면 합병 정렬을, 메모리가 모자라면 퀵 정렬을 골라요.</dd><dt>왜</dt><dd>복잡도 표는 계수를 뗀 대표값이라, 입력이 놓인 상태와 추가 메모리에 따라 실제 시간이 달라지기 때문이에요.</dd><dt>주의</dt><dd>같은 $O(n\log_2 n)$이라도 합병 정렬은 메모리를 많이 쓰고 퀵 정렬은 최악 $O(n^2)$이 있어 서로 비교해 골라야 해요.</dd></dl>
+  <div class="layer eli5"><span class="layer-title">쉽게 말하면</span><p class="lead">거의 순서대로 놓인 카드는 삐져나온 몇 장만 옮기면 돼요.</p>
+    <figure class="figure"><svg id="fig-almostsorted" viewBox="0 0 320 120" role="img" aria-label="테두리 카드 여섯 장 1 2 3 5 4 6 중 자리가 틀린 4는 경고색 테두리이고, 선 화살표가 4를 3과 5 사이로 옮겨요">
+      <path class="fig-accent" d="M235 50 C 228 14, 170 14, 161 44"/>
+      <path class="fig-accent" d="M154 36 L161 46 L167 36"/>
+      <rect class="fig-ink" x="15" y="54" width="40" height="56" rx="5"/>
+      <rect class="fig-ink" x="65" y="54" width="40" height="56" rx="5"/>
+      <rect class="fig-ink" x="115" y="54" width="40" height="56" rx="5"/>
+      <rect class="fig-ink" x="165" y="54" width="40" height="56" rx="5"/>
+      <rect class="fig-danger" x="215" y="54" width="40" height="56" rx="5"/>
+      <rect class="fig-ink" x="265" y="54" width="40" height="56" rx="5"/>
+      <text class="fig-text" x="35" y="88" text-anchor="middle" style="font-size:18px">1</text>
+      <text class="fig-text" x="85" y="88" text-anchor="middle" style="font-size:18px">2</text>
+      <text class="fig-text" x="135" y="88" text-anchor="middle" style="font-size:18px">3</text>
+      <text class="fig-text" x="185" y="88" text-anchor="middle" style="font-size:18px">5</text>
+      <text class="fig-text" x="235" y="88" text-anchor="middle" style="font-size:18px">4</text>
+      <text class="fig-text" x="285" y="88" text-anchor="middle" style="font-size:18px">6</text>
+    </svg><figcaption>자리가 틀린 한 장만 앞으로 끼우면 끝나요.</figcaption></figure>
+  </div>
+  <div class="layer formal"><span class="layer-title">정확히 말하면</span>
+    <p><b>시간 복잡도는 계수를 떼고 최고차항만 남긴 대표값이라, 표만 보고 정렬을 고르면 안 돼요.</b> $O(n^2)$이라도 입력에 따라 실제로는 빠를 수 있고, $O(n\log_2 n)$이라도 분할이 나쁘면 느려질 수 있어요. 그래서 데이터의 상태, 크기, 쓸 수 있는 메모리를 따져 골라요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>상황</th><th>고를 정렬</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>거의 정렬된 데이터(한두 개만 자리가 바뀜)</td><td>삽입 정렬(insertion sort)</td><td>이미 정렬된 부분은 비교 한 번으로 지나가서 비교·이동 횟수가 아주 적어요</td></tr>
+        <tr><td>대부분 오름차순으로 정렬된 데이터</td><td>퀵 정렬은 피해요</td><td>분할이 한쪽으로 쏠려 $O(n^2)$이 돼요</td></tr>
+        <tr><td>랜덤하게 섞인 데이터</td><td>퀵 정렬도 후보</td><td>제자리에서 swap만 해서 이동이 적어요</td></tr>
+        <tr><td>입력 모양을 모르고 메모리가 넉넉함</td><td>합병 정렬</td><td>최선·평균·최악 모두 $O(n\log_2 n)$을 보장해요</td></tr>
+        <tr><td>메모리가 부족함</td><td>퀵 정렬</td><td>합병 정렬처럼 별도 배열에 복사하지 않아요</td></tr>
+        <tr><td>데이터가 작고 시간이 급함</td><td>단순한 정렬</td><td>구현이 빠르고 직관적이며, 실제 시간도 오래 걸리지 않아요</td></tr>
+        <tr><td>데이터가 들어올 때마다 큰 DB 전체를 다시 정렬</td><td>효율을 따져 고름</td><td>빅데이터에서는 $O(n^2)$과 $O(n\log_2 n)$의 차이가 커요</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>거의 정렬된 데이터에는 insertion sort가 좋아요.</b> 수업의 예: 55명의 중간고사 성적이 이미 정렬돼 있는데 5–6명만 점수를 올려 주면, 중간중간 그 몇 명만 순서가 깨져요. 삽입 정렬은 순서가 맞는 원소에서 비교 한 번 만에 멈추므로 깨진 몇 명만 앞으로 옮기면 돼요. 최악은 $O(n^2)$이지만 이런 입력에서는 최선 $O(n)$에 가까워요.</p>
+    <p><b>합병 정렬과 퀵 정렬은 메모리로 갈려요.</b> 합병 정렬은 merge할 때 별도의 <code>sorted</code> 배열에 복사했다가 원래 리스트로 되돌리므로 메모리를 많이 쓰고 이동이 패스마다 $2n$번이에요. 퀵 정렬은 제자리에서 swap만 해서 추가 메모리가 적어요(<a href="#s0-quick-analysis">2. 퀵 정렬의 최선과 최악</a>). 그래서 메모리가 충분하면 보장이 있는 합병 정렬, 부족하면 퀵 정렬을 써요.</p>
+    <p><b>히프 정렬도 최악까지 $O(n\log_2 n)$을 보장해 실제로 많이 써요.</b> 힙을 다시 만드는 과정 때문에 트리가 skew되지 않기 때문이에요.</p>
+    <p><b>버블 정렬은 실무에서 쓰지 않아요.</b> 정렬에 버블 정렬을 썼다고 하면 초보자, 프로그램 유치원생 같은 느낌을 준다고 했어요.</p>
+    <p><b>이 챕터의 교훈은 상황에 맞는 자료구조와 알고리즘을 고민해서 고르는 것이에요.</b> 좋은 것만 알고 나쁜 것은 몰라도 된다는 태도가 아니라, 단순한 정렬의 쓸모까지 알고 비교해 선택해야 해요.</p>
+    <details class="more"><summary>더 보기 · 엇갈린 두 발언</summary>
+      <p><b>"merge sort만 쓴다"와 "힙 정렬은 많이 쓴다"는 서로 엇갈리는 발언이에요.</b> 두 말 모두 최선·평균·최악 $O(n\log_2 n)$을 보장하는 정렬을 쓴다는 맥락이에요. 둘 중 하나를 고르라는 규칙으로 읽지 않아요.</p>
+    </details>
+  </div>
+  <div class="layer prof"><span class="layer-title">교수님 말씀</span>
+    <p>입력이 어떻게 올지 모르니 보장이 있는 정렬을 쓴다고 했어요.</p>
+    <blockquote>"저는 실제로 제가 쓸 때는 merge sort만 씁니다."</blockquote>
+    <blockquote>"메모리 양이 충분할 때. 근데 충분하지 않으면 quick sort 써야 됩니다."</blockquote>
+    <p>카드 패 비유: 가장 소중한 패가 이미 안쪽에 들어와 있으면 몇 장만 뽑아 옮기면 돼요. 거의 정렬된 데이터에서 삽입 정렬이 유리한 이유예요.</p>
+    <blockquote>"저는 버블 정렬 같은 건 절대 안 씁니다."</blockquote>
+    <blockquote>"힙 정렬은 진짜 많이 씁니다."</blockquote>
+    <p>버블 정렬을 썼다고 하면 "프로그램 유치원생 같은 느낌"이 든다고 했어요.</p>
+  </div>
+  <div class="layer warn"><span class="layer-title">꼭 기억해요</span>
+    <blockquote>"그래서 그걸 상황을 따져가면서 내가 알고리즘을 선택해야 된다는 거예요."</blockquote>
+    <blockquote>"그럴 때는 insertion sort를 쓰는 게 굉장히 좋은 거예요."</blockquote>
+  </div>
+  <div class="sum" hidden>
+    <p class="sum-lead">거의 정렬된 데이터엔 삽입 정렬을, 메모리가 넉넉하면 합병 정렬을, 메모리가 모자라면 퀵 정렬을 골라요.</p>
+    <p class="panel-label">핵심 식</p>
+    <ul class="eq-list">
+      <li><span class="eq-name">합병 정렬·히프 정렬 보장</span>$$O(n\log_2 n)$$</li>
+      <li><span class="eq-name">퀵 정렬 최악(대부분 오름차순 입력)</span>$$O(n^2)$$</li>
+      <li><span class="eq-name">삽입 정렬 최선(거의 정렬된 입력)</span>$$O(n)$$</li>
+    </ul>
+    <p class="panel-label">용어</p>
+    <dl class="terms">
+      <dt>삽입 정렬(insertion sort)</dt><dd>거의 정렬된 데이터에서 비교·이동 횟수가 아주 적은 정렬</dd>
+      <dt>합병 정렬(merge sort)</dt><dd>별도 배열에 복사하느라 메모리를 많이 쓰지만 $O(n\log_2 n)$을 보장하는 정렬</dd>
+      <dt>버블 정렬(bubble sort)</dt><dd>쓰면 초보자, 프로그램 유치원생 같은 느낌을 준다고 한 정렬</dd>
+    </dl>
+  </div>
+</article>
+    </section>
+    <section id="s3"><h2>4. 요약 · 예고</h2>
+<article class="topic" id="s3-cheatsheet"><h3>7. 한눈에 보는 핵심 요약</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S9 p24–33</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>주제</th>
+          <th>핵심 원리 · 수식 · 코드</th>
+          <th>주의할 점</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#s0-partition-dowhile">quick_sort와 partition</a></td>
+          <td><code>partition</code>이 피벗을 제자리 <code>q</code>에 놓고 반환하면, <code>q</code>를 뺀 양쪽 구간을 <code>quick_sort</code>로 재귀 호출해요.</td>
+          <td><code>high = right+1;</code>은 do-while이 먼저 <code>high--</code>를 하기 때문이에요. while로 짜도 괜찮아요.</td>
+        </tr>
+        <tr>
+          <td><a href="#s0-quick-analysis">퀵 정렬의 최선과 최악</a></td>
+          <td>균등 분할이면 패스 $\log_2 n$개, 패스마다 비교 $n$번, 총 $n\log_2 n$번이에요.</td>
+          <td>이미 정렬된 입력처럼 skew되면 비교가 $n^2$번으로 늘어요.</td>
+        </tr>
+        <tr>
+          <td><a href="#s1-radix-idea">기수 정렬의 원리와 한계</a></td>
+          <td>기수 정렬은 레코드끼리 비교하지 않고 값을 버킷에 넣었다 꺼내요. 시간 $O(kn)$.</td>
+          <td>키가 같은 길이의 숫자나 문자열이어야 하고, 자릿수가 적을 때만 유용해요.</td>
+        </tr>
+        <tr>
+          <td><a href="#s1-radix-lsd">두 자리 기수 정렬</a></td>
+          <td>1의 자리(LSD)부터 10의 자리(MSD)까지 한 자리씩 버킷에 나눴다가 순서대로 모아요.</td>
+          <td>먼저 들어온 값이 먼저 나와야 하므로 버킷은 큐로 구현해요.</td>
+        </tr>
+        <tr>
+          <td><a href="#s2-compare-table">여덟 정렬의 시간 복잡도</a></td>
+          <td>퀵·히프·합병 정렬은 평균 $O(n\log_2 n)$, 삽입·선택·버블 정렬은 평균 $O(n^2)$이에요.</td>
+          <td>$O(n\log_2 n)$ 무리 가운데 퀵 정렬만 최악이 $O(n^2)$이고, 삽입 정렬은 최선이 $O(n)$이에요.</td>
+        </tr>
+        <tr>
+          <td><a href="#s2-choose">상황에 맞는 정렬 고르기</a></td>
+          <td>거의 정렬된 데이터에는 삽입 정렬, 입력을 예측할 수 없으면 합병 정렬을 골라요.</td>
+          <td>합병 정렬은 메모리를 많이 써요. 메모리가 부족하면 퀵 정렬을 써요.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<article class="topic" id="s3-next"><h3>8. 다음 수업 예고</h3><div class="tags"><span class="tag date">1203 수업</span><span class="tag slide">S11</span></div>
+  <p>1203 수업으로 정렬 챕터(S9)가 끝났어요. 강의계획서 순서 기준으로 다음 강의록은 <code>Software_11_Hash.pdf</code>(CHAP 11 Hashing)예요.</p>
+  <ul>
+    <li><b>해싱 (S11)</b></li>
+    <li><b>해시 함수 (S11)</b></li>
+    <li><b>해시 테이블 (S11)</b></li>
+  </ul>
+  <p>실습 6은 선택 정렬 구현이에요. 과제 6은 조교님이 소개했지만 자세한 내용은 녹음에 남지 않았어요.</p>
+</article>
+
+<article class="topic" id="s3-links"><h3>9. 이어지는 복습노트</h3><div class="tags"><span class="tag date">1203 수업</span></div>
+  <ul>
+    <li><a href="../1130/정리노트_1130_Sorting.html#s2-partition-code">1130 퀵 정렬 partition 복습노트</a> · 피벗과 low·high의 이동, 전체 분할 추적</li>
+    <li><a href="../1126/정리노트_1126_Sorting.html#s1-merge-divide">1126 정렬(삽입·쉘·합병) 복습노트</a> · 삽입·쉘 정렬과 합병 정렬의 분할 과정</li>
+    <li>강의록 <code>Software_9_Sorting.pdf</code> p24–33 · quick_sort·partition 코드, 퀵 정렬 분석, 기수 정렬, 정렬 비교표</li>
+  </ul>
+</article>
+    </section>
+  </main>
+  <footer>출처: 이정원 교수님 강의록(Software_9 Sorting p24–33) · 수업 녹음 전사(1203).</footer>
+    </div>
+    <aside class="panel panel-right" id="panel-right" aria-labelledby="panel-right-title">
+      <div class="panel-resize" data-side="right" role="separator" aria-orientation="vertical" aria-controls="panel-right" aria-label="오른쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 자동 너비" tabindex="0"></div>
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2 id="panel-right-title">페이지 요약</h2>
+          <button class="text-btn panel-close" type="button" data-panel-close>닫기</button>
+        </div>
+        <p class="panel-empty" id="sum-empty">페이지를 넘기면 그 페이지의 핵심 식과 용어가 여기에 나옵니다.</p>
+        <div class="sums" id="sum-for"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="scrim" id="panel-scrim" aria-hidden="true"></div>
+  <nav class="pager" aria-label="화면 이동">
+    <div class="pager-inner">
+      <button class="btn btn-ghost" id="pager-prev" type="button">이전</button>
+      <span class="pager-count" id="pager-count"></span>
+      <button class="btn btn-primary" id="pager-next" type="button">시작하기</button>
+    </div>
+  </nav>
+  <p class="sr-only" id="pager-status" aria-live="polite"></p>
+  <script id="widget-trace-s0-partition-ui">(function () {
+  var id = "s0-partition";
+  var svgs = [];
+  var k = 1;
+  var el;
+  while ((el = document.getElementById('trace-' + id + '-s' + k))) { svgs.push(el); k += 1; }
+  var items = document.getElementById('trace-' + id + '-steps').getElementsByTagName('li');
+  var num = document.getElementById('trace-' + id + '-n');
+  var text = document.getElementById('trace-' + id + '-text');
+  var reset = document.getElementById('trace-' + id + '-reset');
+  var prev = document.getElementById('trace-' + id + '-prev');
+  var next = document.getElementById('trace-' + id + '-next');
+  var i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(svgs.length - 1, n));
+    for (var j = 0; j < svgs.length; j += 1) {
+      if (j === i) { svgs[j].removeAttribute('hidden'); } else { svgs[j].setAttribute('hidden', ''); }
+    }
+    num.textContent = (i + 1) + '/' + svgs.length;
+    text.textContent = items[i].textContent;
+    prev.disabled = i === 0;
+    reset.disabled = i === 0;
+    next.disabled = i === svgs.length - 1;
+  }
+  reset.addEventListener('click', function () { show(0); });
+  prev.addEventListener('click', function () { show(i - 1); });
+  next.addEventListener('click', function () { show(i + 1); });
+  show(0);
+})();</script>
+  <script id="widget-radix-ui">(function () {
+var RADIX_INPUT = [28, 93, 39, 81, 62, 72, 38, 26];
+var RADIX_PLACE = ['1의 자리', '10의 자리'];
+
+function radixDigit(v, d) { return d === 0 ? v % 10 : Math.floor(v / 10) % 10; }
+
+function radixStates(mode) {
+    var list = RADIX_INPUT.slice();
+    var empty = function () { var b = []; for (var i = 0; i < 10; i++) b.push([]); return b; };
+    var buckets = empty();
+    var out = [{ list: list.slice(), moved: [], buckets: empty(), cur: -1, bucket: -1, pass: 0, show: -1,
+        text: '시작: 입력 리스트 ' + list.join(', ') + ', 0~9번 버킷은 모두 비어 있어요. 다음을 누르면 1의 자리부터 나눠요.' }];
+    for (var d = 0; d < 2; d++) {
+        var moved = [];
+        for (var i = 0; i < list.length; i++) {
+            var v = list[i], b = radixDigit(v, d);
+            buckets[b].push(v); moved.push(i);
+            out.push({ list: list.slice(), moved: moved.slice(), buckets: buckets.map(function (x) { return x.slice(); }),
+                cur: i, bucket: b, pass: d, show: d,
+                text: RADIX_PLACE[d] + ' 넣기: ' + v + '의 ' + RADIX_PLACE[d] + '는 ' + b + ' → ' + b + '번 버킷 [' + buckets[b].join(', ') + ']' });
+        }
+        var next = [];
+        for (var k = 0; k < 10; k++) {
+            var q = buckets[k].slice();
+            if (mode === 'stack') q.reverse();
+            next = next.concat(q);
+        }
+        list = next; buckets = empty();
+        out.push({ list: list.slice(), moved: [], buckets: empty(), cur: -1, bucket: -1, pass: d, show: -1,
+            text: RADIX_PLACE[d] + ' 꺼내 합치기: 0번 버킷부터 ' + (mode === 'stack' ? '나중에 넣은 수' : '먼저 넣은 수') +
+                '부터 꺼내 ' + list.join(', ') + (d === 1 ? (mode === 'stack' ? ' (끝: 28이 26보다 앞에 와서 정렬이 깨졌어요)' : ' (끝: 정렬 완료)') : '') });
+    }
+    return out;
+}
+
+function radixCellText(v, show) {
+    var s = String(v);
+    if (show < 0) return s;
+    var hi = show === 0 ? 1 : 0;
+    var a = hi === 0 ? '<tspan class="fig-dot">' + s[0] + '</tspan>' + s[1] : s[0] + '<tspan class="fig-dot">' + s[1] + '</tspan>';
+    return a;
+}
+
+function radixSvg(st) {
+    var h = [];
+    h.push('<text x="4" y="16" class="fig-muted" style="font-size:14px">현재 리스트</text>');
+    for (var i = 0; i < st.list.length; i++) {
+        var x = 4 + i * 39, moved = st.moved.indexOf(i) >= 0, cur = i === st.cur;
+        var cls = cur ? 'fig-accent' : 'fig-ink';
+        var dash = moved && !cur ? ' style="stroke-dasharray:3 3;opacity:0.5"' : '';
+        h.push('<rect x="' + x + '" y="24" width="36" height="30" rx="4" class="' + cls + '"' + dash + '/>');
+        var t = moved && !cur ? String(st.list[i]) : radixCellText(st.list[i], st.show);
+        h.push('<text x="' + (x + 18) + '" y="44" text-anchor="middle" class="' + (moved && !cur ? 'fig-muted' : 'fig-text') + '" style="font-size:15px">' + t + '</text>');
+    }
+    h.push('<text x="4" y="80" class="fig-muted" style="font-size:14px">버킷 0~9 (칸은 아래부터 넣은 순서)</text>');
+    for (var b = 0; b < 10; b++) {
+        var bx = 1 + b * 32;
+        h.push('<rect x="' + bx + '" y="88" width="30" height="84" rx="4" class="' + (b === st.bucket ? 'fig-accent' : 'fig-ink') + '"/>');
+        var items = st.buckets[b];
+        for (var j = 0; j < items.length; j++) {
+            var y = 144 - j * 26;
+            var last = b === st.bucket && j === items.length - 1;
+            h.push('<rect x="' + (bx + 3) + '" y="' + y + '" width="24" height="24" rx="3" class="' + (last ? 'fig-accent' : 'fig-ink') + '" style="stroke-width:1.5"/>');
+            h.push('<text x="' + (bx + 15) + '" y="' + (y + 17) + '" text-anchor="middle" class="fig-text" style="font-size:13px">' + items[j] + '</text>');
+        }
+        h.push('<text x="' + (bx + 15) + '" y="192" text-anchor="middle" class="fig-text" style="font-size:15px">' + b + '</text>');
+    }
+    return h.join('');
+}
+
+
+
+    var plot = document.getElementById('radix-plot');
+    if (!plot) return;
+    var out = document.getElementById('radix-out'), stepEl = document.getElementById('radix-step');
+    var prev = document.getElementById('radix-prev'), next = document.getElementById('radix-next');
+    var bq = document.getElementById('radix-mode-queue'), bs = document.getElementById('radix-mode-stack');
+    var mode = 'queue', idx = 0, states = radixStates(mode);
+    function draw() {
+        var st = states[idx];
+        plot.innerHTML = radixSvg(st);
+        out.textContent = st.text;
+        stepEl.textContent = idx + ' / ' + (states.length - 1);
+        prev.disabled = idx === 0; next.disabled = idx === states.length - 1;
+    }
+    function setMode(m) {
+        mode = m; states = radixStates(mode);
+        bq.setAttribute('aria-pressed', String(m === 'queue')); bs.setAttribute('aria-pressed', String(m === 'stack'));
+        bq.className = 'btn ' + (m === 'queue' ? 'btn-primary' : 'btn-ghost');
+        bs.className = 'btn ' + (m === 'stack' ? 'btn-primary' : 'btn-ghost');
+        draw();
+    }
+    prev.addEventListener('click', function () { if (idx > 0) { idx--; draw(); } });
+    next.addEventListener('click', function () { if (idx < states.length - 1) { idx++; draw(); } });
+    bq.addEventListener('click', function () { setMode('queue'); });
+    bs.addEventListener('click', function () { setMode('stack'); });
+    draw();
+})();</script>
+  <script id="theme-ui">
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const sysDark = matchMedia('(prefers-color-scheme: dark)');
+      const KEY = 'od-theme';
+      const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
+      function label() {
+        const next = isDark() ? '라이트 모드로 전환' : '다크 모드로 전환';
+        btn.setAttribute('aria-label', next);
+        btn.title = next;
+      }
+      btn.addEventListener('click', () => {
+        const t = isDark() ? 'light' : 'dark';
+        // 시스템 설정과 같아지면 저장을 지워 다시 시스템을 따른다
+        if ((t === 'dark') === sysDark.matches) { delete root.dataset.theme; try { localStorage.removeItem(KEY); } catch (e) {} }
+        else { root.dataset.theme = t; try { localStorage.setItem(KEY, t); } catch (e) { /* 저장 불가: 이번 방문에만 유지 */ } }
+        label();
+      });
+      sysDark.addEventListener('change', label);
+      window.addEventListener('storage', (e) => {
+        if (e.key !== KEY) return;
+        if (e.newValue === 'light' || e.newValue === 'dark') root.dataset.theme = e.newValue; else delete root.dataset.theme;
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script id="panels-ui">
+    (function () {
+      const body = document.body;
+      const layout = document.querySelector('.layout');
+      const kind = body.dataset.panels;
+      const panels = { left: document.getElementById('panel-left'), right: document.getElementById('panel-right') };
+      const toggles = { left: document.getElementById('toggle-left'), right: document.getElementById('toggle-right') };
+      const scrim = document.getElementById('panel-scrim');
+      const blockers = [document.querySelector('.topbar'), document.querySelector('.content'), document.querySelector('.pager')];
+      const wideMq = matchMedia('(min-width: 1024px)');
+      const roomyMq = matchMedia('(min-width: 1280px)');
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가: 이번 방문에만 유지 */ } }
+      };
+      const PREF = 'od-panels:' + kind;
+      // 팩마다 문제·토픽 id가 p1, s1-…로 겹치므로 진행 기록은 기간별로 나눈다
+      const RANGE = body.dataset.range || '';
+      const ICON_TODO = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>';
+      const ICON_DONE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg>';
+      let overlay = null;
+
+      // ---------- 열고 닫기 ----------
+      function docked() {
+        const pref = store.get(PREF, {});
+        return { left: pref.left ?? true, right: pref.right ?? roomyMq.matches };
+      }
+      function sync() {
+        const wide = wideMq.matches;
+        const d = docked();
+        ['left', 'right'].forEach((side) => {
+          const open = wide ? d[side] : overlay === side;
+          const p = panels[side];
+          layout.dataset[side] = open ? 'open' : 'closed';
+          p.classList.toggle('is-open', !wide && open);
+          p.inert = !open;
+          if (!wide && open) { p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); }
+          else { p.removeAttribute('role'); p.removeAttribute('aria-modal'); }
+          toggles[side].setAttribute('aria-expanded', String(open));
+        });
+        const drawer = !wide && overlay !== null;
+        scrim.classList.toggle('is-on', drawer);
+        body.classList.toggle('drawer-open', drawer);
+        blockers.forEach((el) => { el.inert = drawer; });
+      }
+      function openDrawer(side) {
+        overlay = side;
+        sync();
+        requestAnimationFrame(() => panels[side].querySelector('[data-panel-close]').focus());
+      }
+      function closeDrawer(refocus) {
+        if (overlay === null) return;
+        const side = overlay;
+        overlay = null;
+        sync();
+        if (refocus) toggles[side].focus();
+      }
+      function toggle(side) {
+        if (wideMq.matches) {
+          const d = docked();
+          d[side] = !d[side];
+          store.set(PREF, d);
+          sync();
+          if (d[side]) { const p = panels[side]; p.classList.remove('is-shown'); void p.offsetWidth; p.classList.add('is-shown'); }
+        } else if (overlay === side) closeDrawer(true);
+        else openDrawer(side);
+      }
+
+      toggles.left.addEventListener('click', () => toggle('left'));
+      toggles.right.addEventListener('click', () => toggle('right'));
+      scrim.addEventListener('click', () => closeDrawer(true));
+      document.querySelectorAll('[data-panel-close]').forEach((b) => b.addEventListener('click', () => closeDrawer(true)));
+      panels.left.addEventListener('click', (e) => { if (e.target.closest('.toc a')) closeDrawer(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay !== null) { e.preventDefault(); closeDrawer(true); } });
+
+      // ---------- 패널 너비: 기본은 화면 폭에 맞춰 자동, 경계를 끌면 직접 조절 ----------
+      const WIDTH = { left: { min: 220, max: 480, prop: '--panel-l-user' }, right: { min: 280, max: 720, prop: '--panel-r-user' } };
+      function applyWidths() {
+        const w = store.get(PREF + ':w', {});
+        ['left', 'right'].forEach((side) => {
+          if (w[side]) layout.style.setProperty(WIDTH[side].prop, w[side] + 'px');
+          else layout.style.removeProperty(WIDTH[side].prop);
+        });
+      }
+      function maxFor(side) {
+        const other = side === 'left' ? panels.right : panels.left;
+        const otherW = layout.dataset[side === 'left' ? 'right' : 'left'] === 'open' ? other.getBoundingClientRect().width : 0;
+        return Math.max(WIDTH[side].min, Math.min(WIDTH[side].max, window.innerWidth - otherW - 400));
+      }
+      function setWidth(side, px, save) {
+        const v = Math.round(Math.min(Math.max(px, WIDTH[side].min), maxFor(side)));
+        layout.style.setProperty(WIDTH[side].prop, v + 'px');
+        panels[side].querySelector('.panel-resize').setAttribute('aria-valuenow', String(v));
+        if (save) { const w = store.get(PREF + ':w', {}); w[side] = v; store.set(PREF + ':w', w); }
+      }
+      function resetWidth(side) {
+        const w = store.get(PREF + ':w', {});
+        delete w[side];
+        store.set(PREF + ':w', w);
+        layout.style.removeProperty(WIDTH[side].prop);
+      }
+      document.querySelectorAll('.panel-resize').forEach((handle) => {
+        const side = handle.dataset.side;
+        const dir = side === 'left' ? 1 : -1;
+        handle.setAttribute('aria-valuemin', String(WIDTH[side].min));
+        handle.setAttribute('aria-valuemax', String(WIDTH[side].max));
+        handle.addEventListener('pointerdown', (e) => {
+          if (!wideMq.matches || e.button !== 0) return;
+          e.preventDefault();
+          const startX = e.clientX;
+          const startW = panels[side].getBoundingClientRect().width;
+          handle.setPointerCapture(e.pointerId);
+          body.classList.add('is-resizing');
+          const move = (ev) => setWidth(side, startW + dir * (ev.clientX - startX), false);
+          const up = () => {
+            handle.removeEventListener('pointermove', move);
+            handle.removeEventListener('pointerup', up);
+            handle.removeEventListener('pointercancel', up);
+            body.classList.remove('is-resizing');
+            setWidth(side, panels[side].getBoundingClientRect().width, true);
+          };
+          handle.addEventListener('pointermove', move);
+          handle.addEventListener('pointerup', up);
+          handle.addEventListener('pointercancel', up);
+        });
+        handle.addEventListener('dblclick', () => resetWidth(side));
+        handle.addEventListener('keydown', (e) => {
+          const step = e.shiftKey ? 64 : 16;
+          const cur = panels[side].getBoundingClientRect().width;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopPropagation();
+            setWidth(side, cur + (e.key === 'ArrowRight' ? step : -step) * dir, true);
+          } else if (e.key === 'Home') { e.preventDefault(); resetWidth(side); }
+        });
+      });
+      applyWidths();
+      const onMq = () => { overlay = null; sync(); };
+      wideMq.addEventListener('change', onMq);
+      roomyMq.addEventListener('change', onMq);
+
+      // ---------- 목차의 진행 표시 ----------
+      const progressN = document.getElementById('progress-n');
+      const progressBar = document.getElementById('progress-bar');
+      const progressTotal = document.getElementById('progress-total');
+      function markToc(done, total, doneLabel) {
+        panels.left.querySelectorAll('.toc-list a').forEach((a) => {
+          const id = decodeURIComponent(a.getAttribute('href').slice(1));
+          let mark = a.querySelector('.toc-mark');
+          if (!mark) {
+            mark = document.createElement('span');
+            mark.className = 'toc-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            const state = document.createElement('span');
+            state.className = 'sr-only toc-state';
+            a.append(mark, state);
+          }
+          const isDone = done.has(id);
+          mark.classList.toggle('is-done', isDone);
+          mark.innerHTML = isDone ? ICON_DONE : ICON_TODO;
+          a.querySelector('.toc-state').textContent = isDone ? ' (' + doneLabel + ')' : '';
+        });
+        progressN.textContent = String(done.size);
+        progressTotal.textContent = String(total);
+        progressBar.style.transform = 'scaleX(' + (total ? done.size / total : 0) + ')';
+      }
+      function revealCurrent() {
+        const link = panels.left.querySelector('.toc-list a[aria-current="true"]');
+        if (link && layout.dataset.left === 'open') link.scrollIntoView({ block: 'nearest' });
+      }
+
+      // ---------- 복습문제: 오른쪽 = 원문 · 힌트 · 풀이 ----------
+      function setupReview() {
+        const KEY = 'od-review-solved:' + RANGE;
+        const cards = Array.from(document.querySelectorAll('main article.card'));
+        const aids = panels.right.querySelector('.aids');
+        const empty = panels.right.querySelector('.panel-empty');
+        const btn = document.getElementById('solved-btn');
+        const groups = {};
+        const solved = new Set(store.get(KEY, []).filter((id) => cards.some((c) => c.id === id)));
+        cards.forEach((card) => {
+          const g = document.createElement('div');
+          g.className = 'aid';
+          g.hidden = true;
+          card.querySelectorAll(':scope > details').forEach((d) => g.appendChild(d));
+          aids.appendChild(g);
+          groups[card.id] = g;
+        });
+        let curId = null;
+        function paintBtn() {
+          const on = solved.has(curId);
+          btn.setAttribute('aria-pressed', String(on));
+          btn.innerHTML = (on ? ICON_DONE : ICON_TODO) + '<span>' + (on ? '푼 문제 · 표시 해제' : '푼 문제로 표시') + '</span>';
+        }
+        btn.addEventListener('click', () => {
+          if (!curId) return;
+          if (solved.has(curId)) solved.delete(curId); else solved.add(curId);
+          store.set(KEY, Array.from(solved));
+          paintBtn();
+          markToc(solved, cards.length, '푼 문제');
+        });
+        document.addEventListener('od:screen', (e) => {
+          const s = e.detail.screen;
+          curId = s.matches('article.card') ? s.id : null;
+          Object.keys(groups).forEach((id) => { groups[id].hidden = id !== curId; });
+          empty.hidden = Boolean(curId);
+          btn.hidden = !curId;
+          if (curId) paintBtn();
+          panels.right.querySelector('.panel-inner').scrollTop = 0;
+          markToc(solved, cards.length, '푼 문제');
+          revealCurrent();
+        });
+      }
+
+      // ---------- 정리노트: 오른쪽 = 페이지(토픽)별 요약 ----------
+      function setupNote() {
+        const KEY = 'od-note-read:' + RANGE;
+        const topics = Array.from(document.querySelectorAll('main article.topic'));
+        const read = new Set(store.get(KEY, []).filter((id) => topics.some((t) => t.id === id)));
+        // 조각의 <div class="sum" hidden> 을 오른쪽 패널로 옮긴다. 없으면 안내 문구만 보인다.
+        const box = panels.right.querySelector('.sums');
+        const sums = {};
+        topics.forEach((t) => {
+          const el = t.querySelector(':scope > .sum');
+          if (!el) return;
+          el.hidden = true;
+          box.appendChild(el);
+          sums[t.id] = el;
+        });
+        const empty = document.getElementById('sum-empty');
+        document.addEventListener('od:screen', (e) => {
+          const s = e.detail.screen;
+          const key = s.matches('article.topic') ? s.id : 'intro';
+          Object.keys(sums).forEach((id) => { sums[id].hidden = id !== key; });
+          empty.hidden = Boolean(sums[key]);
+          if (s.matches('article.topic') && !read.has(s.id)) { read.add(s.id); store.set(KEY, Array.from(read)); }
+          panels.right.querySelector('.panel-inner').scrollTop = 0;
+          markToc(read, topics.length, '읽음');
+          revealCurrent();
+        });
+      }
+
+      if (kind === 'review') setupReview();
+      if (kind === 'note') setupNote();
+      sync();
+    })();
+  </script>
+  <script id="pager-ui">
+    (function () {
+      const root = document.documentElement;
+      const main = document.querySelector('main');
+      const hero = main.querySelector('.hero');
+      const screens = [hero].concat(Array.from(main.querySelectorAll(document.body.dataset.screens)));
+      if (screens.length < 2) { root.classList.remove('js'); return; }
+      screens.forEach((s) => s.classList.add('screen'));
+
+      const last = screens.length - 1;
+      const prevBtn = document.getElementById('pager-prev');
+      const nextBtn = document.getElementById('pager-next');
+      const count = document.getElementById('pager-count');
+      const bar = document.getElementById('pager-bar');
+      const status = document.getElementById('pager-status');
+      const toc = document.querySelector('#panel-left .toc');
+      const scroller = document.querySelector('.content');
+      const titleOf = (s) => ((s.querySelector('h3') || s.querySelector('h1') || {}).textContent || '').trim();
+      let cur = -1;
+
+      // 목차: 섹션 링크 아래에 화면(토픽·카드) 목록을 붙인다
+      const tocLinks = [];
+      Array.from(toc.querySelectorAll(':scope > a')).forEach((a) => {
+        const sec = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        const group = document.createElement('div');
+        group.className = 'toc-group';
+        a.replaceWith(group);
+        group.appendChild(a);
+        if (!sec) return;
+        const list = document.createElement('ol');
+        list.className = 'toc-list';
+        screens.forEach((s, i) => {
+          if (!sec.contains(s)) return;
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#' + s.id;
+          link.innerHTML = '<span class="toc-title"></span>';
+          link.firstChild.textContent = titleOf(s);
+          li.appendChild(link);
+          list.appendChild(li);
+          tocLinks[i] = link;
+        });
+        group.appendChild(list);
+      });
+
+      function indexFor(hash) {
+        const id = decodeURIComponent((hash || '').replace(/^#/, ''));
+        const el = id && document.getElementById(id);
+        if (!el || !main.contains(el)) return { i: 0 };
+        const i = screens.findIndex((s) => s.contains(el) || el.contains(s));
+        return { i: Math.max(i, 0), target: i >= 0 && screens[i].contains(el) && screens[i] !== el ? el : null };
+      }
+
+      function render(i, target) {
+        const dir = cur < 0 ? '' : i > cur ? 'enter-next' : 'enter-prev';
+        if (i !== cur) {
+          if (cur >= 0) screens[cur].classList.remove('is-current', 'enter-next', 'enter-prev');
+          main.querySelectorAll(':scope > section.is-on').forEach((sec) => sec.classList.remove('is-on'));
+          const s = screens[i];
+          const sec = s.closest('section');
+          if (sec) sec.classList.add('is-on');
+          s.classList.add('is-current');
+          if (dir) { s.classList.remove('enter-next', 'enter-prev'); void s.offsetWidth; s.classList.add(dir); }
+          cur = i;
+          document.body.classList.toggle('at-end', i === last);
+          prevBtn.disabled = i === 0;
+          nextBtn.textContent = i === 0 ? '시작하기' : i === last ? '처음으로' : '다음';
+          count.textContent = i === 0 ? '' : i + ' / ' + last;
+          bar.style.transform = 'scaleX(' + (i / last) + ')';
+          status.textContent = i === 0 ? titleOf(s) : i + ' / ' + last + ', ' + titleOf(s);
+          tocLinks.forEach((link, k) => link && link.setAttribute('aria-current', String(k === i)));
+          document.dispatchEvent(new CustomEvent('od:screen', { detail: { index: i, screen: s } }));
+        }
+        if (target) target.scrollIntoView({ block: 'start' });
+        else scroller.scrollTo(0, 0);
+      }
+
+      function go(i) {
+        i = Math.min(Math.max(i, 0), last);
+        if (i === cur) return;
+        const url = i === 0 ? location.pathname + location.search : '#' + screens[i].id;
+        history.pushState(null, '', url);
+        render(i);
+      }
+
+      prevBtn.addEventListener('click', () => go(cur - 1));
+      nextBtn.addEventListener('click', () => go(cur === last ? 0 : cur + 1));
+      const fromUrl = () => { const r = indexFor(location.hash); render(r.i, r.target); };
+      window.addEventListener('hashchange', fromUrl);
+      window.addEventListener('popstate', fromUrl);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.body.classList.contains('drawer-open')) return;
+        if (e.target.closest('input, select, textarea, [contenteditable="true"]')) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+
+      // 좌우로 밀어서 넘기기 (가로로 스크롤되는 영역은 제외)
+      let sx = 0, sy = 0, skip = true;
+      main.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        sx = t.clientX; sy = t.clientY;
+        skip = e.touches.length > 1 || Boolean(e.target.closest('.widget, .katex-display, .table-wrap, pre, svg, input, details'));
+      }, { passive: true });
+      main.addEventListener('touchend', (e) => {
+        if (skip) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      fromUrl();
+    })();
+  </script>
+</body>
+</html>

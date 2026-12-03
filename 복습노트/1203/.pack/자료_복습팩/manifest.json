@@ -1,0 +1,109 @@
+{
+  "course": "자료구조및알고리즘이해",
+  "range": "1203",
+  "slug": "Sorting",
+  "note_title": "퀵 정렬 분석과 기수 정렬 — 5살도 이해하는 정리노트",
+  "note_subtitle": "이정원 교수님 자료구조및알고리즘이해 · 1203 수업 (Software_9 Sorting)",
+  "review_title": "복습문제 7선 — 1203 수업 범위",
+  "review_intro": "이정원 교수님 기출 <b>1문항</b>, 강의 예제 기반 자체 출제 <b>4문항</b>, 교과서 연습문제 <b>2문항</b>으로 1203 수업의 퀵 정렬 분석, 기수 정렬, 정렬 알고리즘 비교를 묶었어요. 먼저 직접 풀어 보고, 막히면 힌트와 풀이를 차례로 열어 보세요.",
+  "footer_note": "출처: 이정원 교수님 강의록(Software_9 Sorting p24–33) · 수업 녹음 전사(1203).",
+  "footer_review": "출처: 자료구조및알고리즘(이해) 기출 — 2016 기말(이정원), Software_9 Sorting 강의 예제(p26·p29·p31·p33) 및 교과서 12장 6·12번. 풀이는 자체 작성이며 답은 Python 시뮬레이션, C11 컴파일 실행, 강의 근거 대조로 검증했습니다.",
+  "rules": ["trace-v1", "layout-v2"],
+  "sessions": [
+    {"date": "1203", "stt": "STT/1203 자구알.md", "summary": "summaries/stt-1203.md", "slides": "S9 p24–33"}
+  ],
+  "sections": [
+    {
+      "id": "s0",
+      "short": "1 퀵 정렬",
+      "title": "1. 퀵 정렬 코드와 복잡도 분석",
+      "topics": [
+        {"id": "s0-partition-dowhile", "title": "1. quick_sort와 partition의 do-while 구조", "dates": ["1203"], "slides": "S9 p24–26", "layers": ["eli5", "formal", "prof"], "supp": false,
+         "required_terms": ["int q=partition(list, left, right);", "high = right+1;", "pivot = list[left];", "if(low<high) SWAP(list[low], list[high], temp);", "return high;", "do-while", "직관성"]},
+        {"id": "s0-quick-analysis", "title": "2. 퀵 정렬의 최선과 최악", "dates": ["1203"], "slides": "S9 p28–29", "layers": ["eli5", "formal", "prof"], "supp": false,
+         "required_terms": ["\\log_2 n", "n\\log_2 n", "n^2", "skew", "이미 정렬된", "제자리", "어떻게 들어올지"]}
+      ]
+    },
+    {
+      "id": "s1",
+      "short": "2 기수 정렬",
+      "title": "2. 비교하지 않는 기수 정렬",
+      "topics": [
+        {"id": "s1-radix-idea", "title": "3. 기수 정렬의 원리와 한계", "dates": ["1203"], "slides": "S9 p30", "layers": ["eli5", "formal", "prof"], "supp": false,
+         "required_terms": ["radix sort", "버킷", "O(kn)", "이론적인 하한선", "같은 길이", "우체국"]},
+        {"id": "s1-radix-lsd", "title": "4. 두 자리 기수 정렬과 버킷 큐", "dates": ["1203"], "slides": "S9 p31–32", "layers": ["eli5", "formal", "prof"], "supp": false,
+         "required_terms": ["81, 62, 72, 93, 26, 28, 38, 39", "26, 28, 38, 39, 62, 72, 81, 93", "LSD", "MSD", "버킷은 큐로 구현", "26개", "연봉"]}
+      ]
+    },
+    {
+      "id": "s2",
+      "short": "3 정렬 비교",
+      "title": "3. 정렬 알고리즘 비교와 선택",
+      "topics": [
+        {"id": "s2-compare-table", "title": "5. 여덟 정렬의 시간 복잡도 비교", "dates": ["1203"], "slides": "S9 p33", "layers": ["eli5", "formal", "prof"], "supp": false,
+         "required_terms": ["O(n^{1.5})", "O(dn)", "삽입 정렬", "히프 정렬", "합병 정렬", "밑줄"]},
+        {"id": "s2-choose", "title": "6. 상황에 맞는 정렬 고르기", "dates": ["1203"], "slides": "S9 p33", "layers": ["eli5", "formal", "prof"], "supp": false,
+         "required_terms": ["거의 정렬된", "insertion sort", "메모리", "버블 정렬", "유치원생"]}
+      ]
+    },
+    {
+      "id": "s3",
+      "short": "4 요약 · 예고",
+      "title": "4. 요약 · 예고",
+      "topics": [
+        {"id": "s3-cheatsheet", "title": "7. 한눈에 보는 핵심 요약", "dates": ["1203"], "slides": "S9 p24–33", "layers": [], "supp": false,
+         "required_terms": ["partition", "기수 정렬", "n\\log_2 n"]},
+        {"id": "s3-next", "title": "8. 다음 수업 예고", "dates": ["1203"], "slides": "S11", "layers": [], "supp": false,
+         "required_terms": ["해시 함수", "해시 테이블"]},
+        {"id": "s3-links", "title": "9. 이어지는 복습노트", "dates": ["1203"], "slides": "", "layers": [], "supp": false,
+         "required_terms": ["1126", "1130"]}
+      ]
+    }
+  ],
+  "preview_topic": "s3-next",
+  "forbidden_outside_preview": ["해시 함수", "해시 테이블", "체이닝", "선형 조사", "256개"],
+  "parts": [
+    {"id": "partA", "title": "A. 이정원 교수님 기출", "short": "A 이정원 기출"},
+    {"id": "partL", "title": "강의 예제 기반 자체 출제", "short": "강의 예제"},
+    {"id": "partD", "title": "D. 교과서 연습문제", "short": "D 교과서"}
+  ],
+  "problems": [
+    {"id": "p1", "part": "partA", "source_kind": "past-exam", "source": "2016-final-ljw-q1", "variant": false, "anchor": "s2-compare-table", "level": 3, "date": "1203",
+     "terms": ["삽입 정렬", "선택", "버블", "O(n^2)", "힙", "합병", "O(n log n)"],
+     "answer": "1) 삽입 정렬(insertion sort). 장점: 이미(거의) 정렬된 입력이면 비교가 n-1번으로 O(n)이고 안정 정렬이다. 단점: 평균·최악 O(n^2)이고 레코드가 크면 이동이 많아 불리하다. 2) ① 선택 정렬과 버블 정렬, O(n^2) ② 힙(히프) 정렬과 합병 정렬, O(n log n)"},
+    {"id": "p2", "part": "partL", "source_kind": "lecture-code", "source": "lecture-s09-p26-partition-dowhile", "variant": false, "anchor": "s0-partition-dowhile", "level": 2, "date": "1203",
+     "terms": ["low=2", "high=6", "1 2 3 4 6 8 9 7", "q=4", "high = right+1;"],
+     "answer": "(a) low=2, high=6 (list[2]=9와 list[6]=3에서 멈춤) → 교환 후 6 2 3 4 1 8 9 7 (b) 다음 반복에서 low=5, high=4로 교차해 list[0]과 list[4]를 교환: 1 2 3 4 6 8 9 7, 반환값 q=4 (c) do-while은 검사 전에 high--를 먼저 하므로 high = right+1;에서 시작해야 첫 검사 위치가 right가 된다. high=right로 시작하면 마지막 원소 list[right]를 한 번도 검사하지 않는다.",
+     "lecture_ref": {"path": "자료구조_강의록_2026/Software_9_Sorting.pdf", "pdf_page": 26, "sha256": "f24fa0f39ec39b47dd942eac1a1ab81fdeb592fb608c0d6248a4299266827cac", "example": "partition-dowhile", "taught_on": "1203", "extra_pages": [24, 25]},
+     "objectives": ["partition의 do-while에서 low·high가 처음 멈추는 위치와 교환 추적", "교차 후 피벗 교환과 반환값 q의 의미", "high = right+1 초기화가 do-while의 선감소 때문임을 설명"],
+     "task_family": "partition-trace-init"},
+    {"id": "p3", "part": "partL", "source_kind": "lecture-code", "source": "lecture-s09-p29-quick-worst", "variant": false, "anchor": "s0-quick-analysis", "level": 2, "date": "1203",
+     "terms": ["q=0", "8번", "52번", "O(n^2)"],
+     "answer": "(a) 피벗 1이 제자리에 남아 q=0, 다음 호출은 quick_sort(list, 0, -1)(즉시 종료)과 quick_sort(list, 1, 8) (b) partition 호출 8번, 키 비교 52번(구간 크기 m마다 m+1번: 10+9+…+3) (c) 매번 피벗 하나만 빠지는 불균등 분할이라 패스 수가 log2 n이 아니라 n이 되고 패스마다 약 n번 비교하므로 O(n^2)이다. 거의 정렬된 입력에는 삽입 정렬이 낫다.",
+     "lecture_ref": {"path": "자료구조_강의록_2026/Software_9_Sorting.pdf", "pdf_page": 29, "sha256": "f24fa0f39ec39b47dd942eac1a1ab81fdeb592fb608c0d6248a4299266827cac", "example": "quick-worst-sorted", "taught_on": "1203", "extra_pages": [24, 26, 28]},
+     "objectives": ["정렬된 입력에서 맨 앞 피벗의 분할 결과와 재귀 호출 범위", "partition 호출 수와 키 비교 횟수 계산", "최선 log2 n 패스와 최악 n 패스(skew) 비교"],
+     "task_family": "quick-worst-case"},
+    {"id": "p4", "part": "partL", "source_kind": "lecture-code", "source": "lecture-s09-p31-radix-queue", "variant": false, "anchor": "s1-radix-lsd", "level": 2, "date": "1203",
+     "terms": ["81, 62, 72, 93, 26, 28, 38, 39", "26, 28, 38, 39, 62, 72, 81, 93", "28, 26, 39, 38, 62, 72, 81, 93", "2개", "26개"],
+     "answer": "(a) 1의 자리 패스 후 81, 62, 72, 93, 26, 28, 38, 39 (b) 10의 자리 패스 후 26, 28, 38, 39, 62, 72, 81, 93 (c) 버킷을 스택으로 바꾸면 1차 81, 72, 62, 93, 26, 38, 28, 39 → 2차 28, 26, 39, 38, 62, 72, 81, 93으로 정렬이 깨진다. 앞 패스에서 정한 순서를 유지하려면 먼저 넣은 것이 먼저 나오는 큐여야 한다. (d) 이진수는 2개, 알파벳은 26개",
+     "lecture_ref": {"path": "자료구조_강의록_2026/Software_9_Sorting.pdf", "pdf_page": 31, "sha256": "f24fa0f39ec39b47dd942eac1a1ab81fdeb592fb608c0d6248a4299266827cac", "example": "radix-two-digit", "taught_on": "1203", "extra_pages": [30, 32]},
+     "objectives": ["LSD에서 MSD 순서로 두 자리 기수 정렬 패스 추적", "버킷을 큐로 구현해야 하는 이유(FIFO로 앞 패스 순서 유지)", "키 표현 방법에 따른 버킷 개수"],
+     "task_family": "radix-trace-bucket"},
+    {"id": "p5", "part": "partL", "source_kind": "lecture-code", "source": "lecture-s09-p33-sort-choice", "variant": false, "anchor": "s2-choose", "level": 2, "date": "1203",
+     "terms": ["삽입 정렬", "퀵 정렬", "같은 길이"],
+     "answer": "(a) 삽입 정렬 — 거의 정렬된 입력에서는 비교·이동이 적어 최선 O(n)에 가깝다(55명 예: 비교 56번). (b) 퀵 정렬 — 합병 정렬은 합병할 때 추가 배열이 필요하지만 퀵 정렬은 제자리에서 교환만 한다(대신 최악은 O(n^2)). (c) 기수 정렬은 키가 같은 길이의 숫자나 문자열이어야 한다: (i) 모두 4자리인 사원 번호는 가능(d=4, O(dn)), (ii) 자릿수·소수점 위치가 제각각인 실수 측정값은 그대로 적용할 수 없다.",
+     "lecture_ref": {"path": "자료구조_강의록_2026/Software_9_Sorting.pdf", "pdf_page": 33, "sha256": "f24fa0f39ec39b47dd942eac1a1ab81fdeb592fb608c0d6248a4299266827cac", "example": "sort-choice-by-situation", "taught_on": "1203", "extra_pages": [9, 22, 28, 29, 30]},
+     "objectives": ["거의 정렬된 데이터에서 삽입 정렬이 유리한 이유", "메모리 제약에서 합병 정렬 대신 퀵 정렬을 고르는 근거", "기수 정렬의 적용 조건(같은 길이의 키)과 O(dn)"],
+     "task_family": "sort-selection-judgement"},
+    {"id": "p6", "part": "partD", "source_kind": "textbook", "source": "textbook-ch12-q06", "variant": false, "anchor": "s2-compare-table", "level": 2, "date": "1203",
+     "terms": ["38, 49, 53, 55, 71, 82, 72, 92", "49, 55, 71, 92", "38, 53, 72, 82", "92, 55, 82, 53, 38, 71, 72, 49", "38, 49, 53, 55, 71, 72, 82, 92"],
+     "answer": "1) 퀵 정렬(맨 왼쪽 피벗): quick_sort(0,7) 피벗 71→인덱스 4: 38, 49, 53, 55, 71, 82, 72, 92 / (0,3) 38 고정 / (1,3) 49 고정 / (2,3) 53 고정 / (5,7) 피벗 82→인덱스 6: 38, 49, 53, 55, 71, 72, 82, 92 2) 합병 정렬: [49 71][55 92] → 49, 55, 71, 92 / [38 82][53 72] → 38, 53, 72, 82 → 38, 49, 53, 55, 71, 72, 82, 92 3) 히프 정렬: 하나씩 삽입한 최대 히프 92, 55, 82, 53, 38, 71, 72, 49 → 삭제할 때마다 뒤에서부터 92, 82, 72, 71, 55, 53, 49, 38을 채워 38, 49, 53, 55, 71, 72, 82, 92"},
+    {"id": "p7", "part": "partD", "source_kind": "textbook", "source": "textbook-ch12-q12", "variant": false, "anchor": "s1-radix-lsd", "level": 2, "date": "1203",
+     "terms": ["210, 220, 123, 003, 513, 294, 398, 528, 409, 129", "003, 409, 210, 513, 220, 123, 528, 129, 294, 398", "003, 123, 129, 210, 220, 294, 398, 409, 513, 528"],
+     "answer": "1의 자리: 210, 220, 123, 003, 513, 294, 398, 528, 409, 129 → 10의 자리: 003, 409, 210, 513, 220, 123, 528, 129, 294, 398 → 100의 자리: 003, 123, 129, 210, 220, 294, 398, 409, 513, 528"}
+  ],
+  "links": [
+    {"topic": "s3-links", "href": "../1130/정리노트_1130_Sorting.html#s2-partition-code", "label": "1130 퀵 정렬 partition 복습노트"},
+    {"topic": "s3-links", "href": "../1126/정리노트_1126_Sorting.html#s1-merge-divide", "label": "1126 정렬(삽입·쉘·합병) 복습노트"}
+  ]
+}
