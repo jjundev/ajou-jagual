@@ -1,0 +1,54 @@
+{
+  "page_id": "42bb06d2-63bc-81a4-98de-cc966a003a8d",
+  "edits": [
+    {
+      "block_id": "42bb06d2-63bc-817b-82c9-f88d8269d45e",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "#기능 명세\n• InterruptEvent는 인터럽트 하나의 발생 시각(arrival_time), 번호(id), 처리 시간(duration)을 묶은 구조체이다.\n• MAX_SORT_EVENTS(2048)는 벤치마크 최대 크기와 정렬 배열 길이, RANDOM_TRIALS(10)는 무작위 입력 반복 수, BENCHMARK_SEED(6u)는 난수 시드를 의미한다.\n• ComparisonCount는 unsigned long long 타입으로 조교님이 만들어놓은 타입이며, SortCounts는 퀵·버블·합병 정렬의 비교 횟수를 함께 보관하는 기능을 한다. \n\n#분석\n• 정렬 기준은 arrival_time에 대한 오름차순이지만, 이동과 교환은 InterruptEvent 구조체 전체로 수행하기 때문에 id와 duration이 함께 유지된다.\n• 크기 2048에서는 비교횟수가 매우 많아서 64비트 부호 없는 정수형을 사용한 것 같다.",
+      "new_text": "#기능 명세\n• InterruptEvent는 인터럽트 하나의 발생 시각(arrival_time), 번호(id), 처리 시간(duration)을 묶은 구조체이다.\n• MAX_SORT_EVENTS(2048)는 벤치마크 최대 크기와 정렬 배열 길이, RANDOM_TRIALS(10)는 무작위 입력 반복 수, BENCHMARK_SEED(6u)는 난수 시드를 의미한다.\n• ComparisonCount는 unsigned long long으로 제공된 타입이며, SortCounts는 퀵·버블·합병 정렬의 비교 횟수를 함께 보관하는 기능을 한다.\n\n#분석\n• 정렬 기준은 arrival_time에 대한 오름차순이지만, 이동과 교환은 InterruptEvent 구조체 전체로 수행하기 때문에 id와 duration이 함께 유지된다.\n• 크기 2048에서는 비교 횟수가 매우 많아서 64비트 부호 없는 정수형을 사용한 것 같다."
+    },
+    {
+      "block_id": "42bb06d2-63bc-8132-853a-db0d75f19c2f",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "#기능 명세\n• count가 가리키는 비교 횟수를 1 늘린 뒤 first < second 결과를 반환한다. 모든 정렬의 키 비교를 이 함수로 통일해 비교 횟수를 집계한다.\n• 한마디로 “첫번째 arrival_time이 더 작으면 1”이라는 의미이다.",
+      "new_text": "#기능 명세\n• count가 가리키는 비교 횟수를 1 늘린 뒤 first < second 결과를 반환한다. 모든 정렬의 키 비교를 이 함수로 통일해 비교 횟수를 집계한다.\n• 한마디로 “첫 번째 arrival_time이 더 작으면 1”이라는 의미이다."
+    },
+    {
+      "block_id": "42bb06d2-63bc-81f1-8693-f8ee8e9be16f",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "#기능 명세\n• 인자: events 배열, 구간 양 끝 left·right, 비교 횟수 포인터 count / 반환값: 피벗의 최종 인덱스 high\n• 상태 변경: events[left..right]를 피벗 기준으로 재배치하고 count에 비교 횟수를 누적한다.\n\n#분석\n• 두 안쪽 do-while 루프에서 조건없이 일단 1회는 low++, high—가 실행되므로, 첫 탐색 위치가 left + 1과 right가 되도록 low = left, high = right + 1로 초기화했다.\n• 처음에는 안쪽 경계를 low <= high로 두었다가 [30, 10, 20]의 배열 범위 밖 접근과 [10, 20, 30]의 피벗 위치 오류를 반례로 확인하고, 안쪽 루프는 각자 배열 끝(low <= right, left <= high)만 지키도록 고쳤다.",
+      "new_text": "#기능 명세\n• 인자: events 배열, 구간 양 끝 left·right, 비교 횟수 포인터 count / 반환값: 피벗의 최종 인덱스 high\n• 상태 변경: events[left..right]를 피벗 기준으로 재배치하고 count에 비교 횟수를 누적한다.\n\n#분석\n• 두 안쪽 do-while 루프에서 조건 없이 일단 1회는 low++, high--가 실행되므로, 첫 탐색 위치가 left + 1과 right가 되도록 low = left, high = right + 1로 초기화했다.\n• 처음에는 안쪽 경계를 low <= high로 두었다가 [30, 10, 20]에서 배열 범위 밖 접근이 발생하고, 경계를 low < high로 좁히거나 스왑 조건이 빠지면 [10, 20, 30]에서 피벗 위치가 어긋나는 반례를 확인한 뒤 안쪽 루프는 각자 배열 끝(low <= right, left <= high)만 지키도록 고쳤다."
+    },
+    {
+      "block_id": "42bb06d2-63bc-81b4-8791-f3087c079091",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "#분석\n• low와 high가 한 칸 엇갈린 상태(low >= high)는 이미 피벗보다 작은 값과 큰 값의 분할이 끝난 시점이므로 두 이벤트를 교환하면 안되기 때문에, if (low < high)일 때만 두 이벤트를 교환한다.\n• 바깥 반복이 끝나면 피벗을 high 위치와 맞바꾸어 최종 자리를 확정하고 그 인덱스 high를 반환한다.",
+      "new_text": "#분석\n• low와 high가 한 칸 엇갈린 상태(low >= high)는 이미 피벗보다 작은 값과 큰 값의 분할이 끝난 시점이므로 두 이벤트를 교환하면 안 되기 때문에, if (low < high)일 때만 두 이벤트를 교환한다.\n• 바깥 반복이 끝나면 피벗을 high 위치와 맞바꾸어 최종 자리를 확정하고 그 인덱스 high를 반환한다."
+    },
+    {
+      "block_id": "42bb06d2-63bc-81a0-aed8-ec98e00da557",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "#기능 명세\n• 인자: events 배열, 구간 left·right, 비교 횟수 포인터 count / 반환값: 없음\n• 상태 변경: events[left..right]를 arrival_time 오름차순으로 정렬하고 count를 누적한다.\n\n#분석\n• left >= right를 stop 조건으로 두어 원소가 0개이거나 1개인 구간에서 재귀를 끝낸다.\n• 수업에서는 If(left < right) 로 전체를 감쌌는데, 반대로 한번 구현해봤다.\n• partition_events가 확정한 pivot 위치는 제외하고, 좌측 [left..pivot - 1]과 우측 [pivot + 1..right]만 재귀 호출한다.",
+      "new_text": "#기능 명세\n• 인자: events 배열, 구간 left·right, 비교 횟수 포인터 count / 반환값: 없음\n• 상태 변경: events[left..right]를 arrival_time 오름차순으로 정렬하고 count를 누적한다.\n\n#분석\n• left >= right를 stop 조건으로 두어 원소가 0개이거나 1개인 구간에서 재귀를 끝낸다.\n• 수업에서는 if (left < right)로 전체를 감쌌는데, 반대로 한번 구현해봤다.\n• partition_events가 확정한 pivot 위치는 제외하고, 좌측 [left..pivot - 1]과 우측 [pivot + 1..right]만 재귀 호출한다."
+    },
+    {
+      "block_id": "42bb06d2-63bc-818b-846a-d611226d3504",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "#기능 명세\n• 인자: events 배열, 원소 수 size, 비교 횟수 구조체 포인터 counts / 반환값: 세 정렬 결과가 모두 일치하면 1, 아니면 0\n• 상태 변경: counts의 세 필드를 기록하고, 검증을 통과했을 때만 정렬 결과를 events에 반영한다.\n\n#분석\n• 처음에는 배열 두 개만 두고 원본을 직접 정렬하려 했으나 대조 실패 시 원본이 훼손되고 합병 정렬용 buffer도 필요하다는걸 깨닫고, 복사본 세 개와 buffer까지 네 배열을 선언했다.\n• 원본을 세 배열에 복사하고 counts를 0으로 초기화한 뒤 버블·합병·퀵 정렬을 각 복사본에 실행한다.",
+      "new_text": "#기능 명세\n• 인자: events 배열, 원소 수 size, 비교 횟수 구조체 포인터 counts / 반환값: 세 정렬 결과가 모두 일치하면 1, 아니면 0\n• 상태 변경: counts의 세 필드를 기록하고, 검증을 통과했을 때만 정렬 결과를 events에 반영한다.\n\n#분석\n• 처음에는 배열 두 개만 두고 원본을 직접 정렬하려 했으나 대조 실패 시 원본이 훼손되고 합병 정렬용 buffer도 필요하다는 걸 깨닫고, 복사본 세 개와 buffer까지 네 배열을 선언했다.\n• 원본을 세 배열에 복사하고 counts를 0으로 초기화한 뒤 버블·합병·퀵 정렬을 각 복사본에 실행한다."
+    },
+    {
+      "block_id": "42bb06d2-63bc-8111-b0d1-d63a091e6d47",
+      "type": "table_row",
+      "cell_index": 1,
+      "old_text": "1틱에 도착한 I2가 P1을 멈추고 먼저 실행(선점)되고, 2틱에 I1이 I2를 다시 멈추고 실행된 뒤 스택 복원 순서(I1 → I2 → P1 → P2 → P1)대로 7틱에 끝남",
+      "new_text": "1틱에 도착한 I2가 P1을 멈추고 먼저 실행(선점)되고, 2틱에 I1이 I2를 다시 멈추고 실행된 뒤 스택 복원(I1 → I2 → P1)과 레디 큐 순환(P2 → P1)을 거쳐 7틱에 끝남"
+    }
+  ]
+}
