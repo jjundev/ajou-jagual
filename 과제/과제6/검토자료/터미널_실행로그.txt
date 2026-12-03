@@ -1,0 +1,69 @@
+과제6 별도 실행 로그
+캡처 완료: Antigravity IDE (com.google.antigravity-ide), 자구알 — zsh, 전용 통합 터미널. hw6 디렉터리에서 ./HW6 실행.
+모드 0: 기존 실행의 입력 6줄과 FINISHED까지 확인. 실행화면/모드0_시뮬레이션.png
+모드 1: 입력 1과 벤치마크 15행 전체 확인. 실행화면/모드1_벤치마크.png
+각 최종 PNG에서 글자와 모든 입출력을 확인. 셸 명령·프롬프트·종료 코드 제외. 원본 JPEG, 픽셀 동일 PNG, 크롭 좌표·해시 JSON은 실행화면/원본에 보관.
+빌드: cc -std=c11 -Wall -Wextra -Wpedantic 과제/과제6/HW6.c -o /tmp/hw6.Z5pg8Z/hw6/HW6
+빌드 진단: 없음
+과제/과제6/HW6.c SHA-256 5c513932a1babc0d3ee2bcbe5cc398a663b1a30de39bf5c81f63ebf1d99372f8
+/tmp/hw6.Z5pg8Z/hw6/HW6 SHA-256 fa5a48c54c8e7de5a8d9226e4e8d81ab1b5014db0056321f8c9f89eda75223b3
+
+모드 0
+입력
+0
+2 2
+3
+1
+2 1
+1 2
+
+표준 출력
+2 1 2
+1 2 1
+QUICK_COMPARISONS 2
+BUBBLE_COMPARISONS 1
+MERGE_COMPARISONS 1
+T  1 P 1 R 2 Q 1
+T  2 I 2 R 1
+T  3 I 1 R 0
+T  4 I 2 R 0
+T  5 P 1 R 1 Q 0
+T  6 P 2 R 0 Q 1
+T  7 P 1 R 0 Q 1
+FINISHED 2 INTERRUPTS 2 TICKS 7
+
+표준 오류: 없음
+exit_status_separate_run: 0 (동일 바이너리 직접 실행, subprocess.returncode)
+보고서와 출력값 일치(공백 제외): True
+
+모드 1
+입력
+1
+
+표준 출력
+Key comparisons (mean per trial)
+  Size  Order       Trials         Quick        Bubble         Merge
+------  ----------  ------  ------------  ------------  ------------
+   128  ascending        1       8382.00       8128.00        448.00
+   128  descending       1       8318.00       8128.00        448.00
+   128  random          10       1045.20       8128.00        735.50
+
+   256  ascending        1      33150.00      32640.00       1024.00
+   256  descending       1      33022.00      32640.00       1024.00
+   256  random          10       2464.40      32640.00       1724.60
+
+   512  ascending        1     131838.00     130816.00       2304.00
+   512  descending       1     131582.00     130816.00       2304.00
+   512  random          10       5476.40     130816.00       3969.00
+
+  1024  ascending        1     525822.00     523776.00       5120.00
+  1024  descending       1     525310.00     523776.00       5120.00
+  1024  random          10      12738.90     523776.00       8952.60
+
+  2048  ascending        1    2100222.00    2096128.00      11264.00
+  2048  descending       1    2099198.00    2096128.00      11264.00
+  2048  random          10      27432.30    2096128.00      19940.30
+
+표준 오류: 없음
+exit_status_separate_run: 0 (동일 바이너리 직접 실행, subprocess.returncode)
+보고서와 출력값 일치(공백 제외): True

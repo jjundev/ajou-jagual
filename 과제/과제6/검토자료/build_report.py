@@ -482,12 +482,19 @@ def build():
     parts.append("# 실행결과 분석")
 
     # Case 1: Mode 0
+    shot0 = ROOT / "검토자료" / "실행화면" / "모드0_시뮬레이션.png"
+    shot1 = ROOT / "검토자료" / "실행화면" / "모드1_벤치마크.png"
+    assert shot0.exists() and shot1.exists(), (shot0, shot1)
+
     parts.append("## 모드 0: 시뮬레이션")
     parts.append("**입력**")
     parts.append("```plain text\n" + mode0_in.rstrip("\n") + "\n```")
     parts.append("<empty-block/>")
-    parts.append("**실제 출력 (텍스트 로그)**")
+    parts.append("**실제 출력**")
     parts.append("```plain text\n" + out0.rstrip("\n") + "\n```")
+    parts.append("<empty-block/>")
+    parts.append("**실제 터미널 실행 화면**")
+    parts.append("![](검토자료/실행화면/모드0_시뮬레이션.png)")
     parts.append(
         plain_table(
             ["단계", "동작 및 관찰값"],
@@ -515,8 +522,11 @@ def build():
     parts.append("**입력**")
     parts.append("```plain text\n" + mode1_in.rstrip("\n") + "\n```")
     parts.append("<empty-block/>")
-    parts.append("**실제 출력 (텍스트 로그)**")
+    parts.append("**실제 출력**")
     parts.append("```plain text\n" + out1.rstrip("\n") + "\n```")
+    parts.append("<empty-block/>")
+    parts.append("**실제 터미널 실행 화면**")
+    parts.append("![](검토자료/실행화면/모드1_벤치마크.png)")
     parts.append(
         "**결과 분석:** 버블 정렬은 입력 순서와 관계없이 모든 쌍을 비교해 크기 128에서 8128회, 2048에서 2096128회로 항상 일정했다. 첫 원소를 피벗으로 쓰는 퀵 정렬은 오름차순과 내림차순에서 분할이 한쪽으로 치우친 데다 양쪽 탐색의 경계 확인 비교가 더해져 크기 128 기준 각각 8382회·8318회로 버블 정렬보다 많았지만, 무작위 입력에서는 구간이 대체로 고르게 나뉘어 평균 1045.20회로 크게 줄었다. 합병 정렬은 항상 구간을 반으로 나누며, 오름차순·내림차순에서는 병합마다 한쪽 구간이 먼저 끝나 남은 원소를 비교 없이 옮겨 크기 128에서 448회(무작위 735.50회)로 가장 적은 비교 횟수를 보였다."
     )
