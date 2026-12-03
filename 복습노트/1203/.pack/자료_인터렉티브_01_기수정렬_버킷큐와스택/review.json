@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "4e2bd8954379a4209aacf41bdc7fef9b48062dc19c9fec01682ff9a549e324e2",
+    "evidence/browser.json": "e8bc791e57fa41e20644688047771652e4e3f209199f2743d3ad35034bae0376",
+    "evidence/bucket-comparison.json": "414a9a3edfe62a82f7244a48183b5f2ccb7623cf78f7882c1be7744c25949415",
+    "evidence/content.md": "9bc24e1546857c0419184adee20e861e39a637f9151f4b4a61117fb7e787b315",
+    "evidence/independent.json": "cb1e033d40b7c5caffafba7f5fe2302f854a9ec57ae1e3c5f4a3dd202b496aa6",
+    "evidence/radix_oracle.c": "4622be3569e2bbd3bfca622ce772e4ae7dd3dcc59316e8d45250a3824f145f85",
+    "evidence/schema.json": "913cf6a069a4093ce7101c1afdcd4e23df1399a556203ff42466e2058eb6aac2",
+    "evidence/theme.json": "7893fffd6c3203d1110c07f294f2d7df0c82f72524540b1f59084f41f21fbdc3",
+    "evidence/verify_radix.py": "5ed269c6e25e8eb7c0750e4592ad240c3ae7b1ddfbb65d3279e824cb82ddc2b4",
+    "preview.html": "7cfc3f8a1b881ff2d62e11e64c17221895770d9c3c022c5493e13cf52d6cc468",
+    "scenario.cjs": "3d1b0f63f0114975a95bb887fdb10b35c40526f6b5221838266ed13b260bf9ef",
+    "source.json": "e519858f312a24cf416fbeeb078e72d5759c634208a9d02e88c9ba1a5c61ba6b",
+    "trace.json": "35ff6e52eb4b8c31b988fab5563c421d1fca5144abfa932ba677397133e84e67"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본과 세 프리셋의 구조·최종 값 확인. 유효한 Trace 네 개와 진단 0건."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "강의록 p30–32, 1203 정리노트 및 STT에서 자릿수·버킷 순서와 선택한 반례를 대조했다."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.json",
+      "notes": "Clang C17 및 UBSan으로 구현을 실행해 네 사례의 560개 단계에서 리스트와 각 버킷 상태·삽입·제거를 대조했다."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인에서 화면 9종과 2개 테마의 10,080단계를 확인했다. 375px 스크린샷에서 값 카드와 버킷 줄바꿈을 확인했고 bucket-comparison.json에서 큐·스택 전환과 2번 버킷 되감기를 대조했다."
+    }
+  },
+  "reviewed_preview_sha256": "600f0609642cdba2a5b6064faecc34ce7fc535cd21d8963a665c9eb3bacfef7e"
+}
