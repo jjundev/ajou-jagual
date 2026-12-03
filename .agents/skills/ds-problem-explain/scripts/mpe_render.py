@@ -89,7 +89,8 @@ def resources(markup, problem, pack, repo, stage, fig_name, destination, scope):
             allowed = (node.tag == 'figure' and value == 'margin:16px 0') or (
                 node.tag == 'p' and value == 'white-space:pre-wrap') or (
                 node.tag == 'div' and 'table-wrap' in node.classes and
-                value == 'overflow-x:auto') or (
+                value in ('overflow-x:auto', 'max-width:100%;overflow:auto')) or (
+                node.tag in ('th', 'td') and value == 'white-space:nowrap;min-width:2.65rem') or (
                 node.tag == 'table' and re.fullmatch(r'min-width:[1-9][0-9]{0,3}px', value)) or (
                 node.tag == 'div' and 'figure-scroll' in node.classes and
                 value in ('max-width:100%;overflow-x:auto',

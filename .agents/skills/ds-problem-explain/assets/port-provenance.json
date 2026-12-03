@@ -2274,6 +2274,18 @@
         }
       ],
       "reason": "Use the viewport box for the paged layout height, matching biology PR #1."
+    },
+    {
+      "destination": "scripts/mpe_render.py",
+      "base_sha256": "ed335984a0ceefa3010299d61238fd8bcc2b78cad9e9a6634697beb6338ac587",
+      "current_sha256": "d0147c01f5ea76eba081365de72ea6a439279ae3c2871f3a5e8ceb6ed5281a71",
+      "reason": "1203 pack: allow review-pack table wrappers with max-width:100%;overflow:auto and nowrap min-width table cells in source/original scope (mobile array table)",
+      "replacements": [
+        {
+          "old": "                value == 'overflow-x:auto') or (\n                node.tag == 'table' and",
+          "new": "                value in ('overflow-x:auto', 'max-width:100%;overflow:auto')) or (\n                node.tag in ('th', 'td') and value == 'white-space:nowrap;min-width:2.65rem') or (\n                node.tag == 'table' and"
+        }
+      ]
     }
   ],
   "common_sync": {
