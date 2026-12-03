@@ -105,6 +105,30 @@ python3 -B "$S/scripts/browser_check.py" "$HTML" --src "$SRC" --serve-root "$STA
 - 네 조합에서 위의 첫 문항·힌트·마지막 화면 캡처를 모두 열고 확인한다. `ATTEMPT_DIR/visual-review.json`에 `version: 1`, `request_sha256`(요청 파일의 SHA-256), `browser_report_sha256`, `reviewer`, 전체 `status`를 쓴다. `cases`는 요청의 ID(예 `1280x900/light`)마다 `status`, 화면에서 본 `observation`, 실제 연 세 PNG의 `screenshots`(ATTEMPT_DIR 기준 상대 경로)를 담는다. 결과는 `pass|fail|unavailable`이다. 화면 검토가 없으면 기계 검사만으로 통과를 기록할 수 없다.
 - 산출물이 바뀌면 이전 요청은 무효다. 규칙 검사·블라인드 상태·조립을 다시 확인하고 새 요청과 브라우저 검토를 만든다. 블라인드 재풀이는 기존 r3 한도 안에서만 한다.
 
+### Windows PowerShell에서 작업본 준비·빌드·검토 요청
+
+저장소 루트에서 실행한다. `$Range`와 `$Slug`는 대상 manifest에 맞춘다. 아래 예시는 1203 Sorting 팩이다. 매번 새 RUN을 만들고, 준비 후 2~6단계에서 작업본 SRC의 원고와 블라인드 장부를 완성한다.
+
+```powershell
+$Repo = (Get-Location).Path
+$Range = '1203'
+$Slug = 'Sorting'
+$Run = Join-Path ([IO.Path]::GetTempPath()) ("ds-concept-" + [guid]::NewGuid())
+$Scripts = Join-Path $Repo '.agents/skills/ds-concept-check/scripts'
+py -3 -B "$Scripts/concept_release.py" prepare --repo "$Repo" --range "$Range" --run "$Run"
+if ($LASTEXITCODE -ne 0) { throw '작업본 준비 실패' }
+$Stage = Join-Path $Run 'stage'
+$Src = Join-Path $Stage "복습노트/$Range/.pack/자료_확인문제_${Range}_${Slug}"
+$Assets = Join-Path $Stage '복습노트/_assets/problem-explain/v1'
+# 2~6단계의 원고·장부가 $Src에 준비된 후 실행
+py -3 -B "$Scripts/build.py" "$Src" --assets-dir "$Assets"
+if ($LASTEXITCODE -ne 0) { throw '작업본 빌드 실패' }
+py -3 -B "$Scripts/concept_release.py" review-request --repo "$Repo" --range "$Range" --run "$Run"
+if ($LASTEXITCODE -ne 0) { throw '검토 요청 실패' }
+```
+
+빌드는 UTF-8·LF 바이트로 HTML을 쓴다. 예전 CRLF 작업본에서 재빌드 메시지가 나오면 같은 SRC와 ASSETS로 `build.py`를 실행한 뒤 검토를 다시 요청한다. 블라인드 답안표는 UTF-8의 LF와 CRLF 모두 읽는다. 요청이 생성되면 7단계 브라우저 검사와 화면 검토를 계속한다.
+
 ### 8. 팩 배치 검사
 ```
 python3 .agents/skills/ds-review-pack/scripts/pack_layout.py check --repo .

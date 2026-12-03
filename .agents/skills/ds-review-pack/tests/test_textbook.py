@@ -42,11 +42,24 @@ class RealCatalogTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   cls.python=os.environ.get('DS_TEXTBOOK_PYTHON',sys.executable)
-  if subprocess.run([cls.python,'-c','import fitz,jsonschema'],capture_output=True).returncode:
+  if subprocess.run([cls.python,'-c','import pymupdf,jsonschema'],capture_output=True).returncode:
    raise unittest.SkipTest('set DS_TEXTBOOK_PYTHON to Python with PyMuPDF/jsonschema')
  def test_nfd_package_null_answers(self):
   catalog=textbook.load_textbook(find_nfc(REPO,'교과서'),python=self.python)
   self.assertEqual(len(catalog.questions),213);self.assertIsNone(catalog.questions['ch04-q03']['answer'])
+ def test_sorting_candidates_preserve_only_standalone_questions(self):
+  catalog = textbook.load_textbook(find_nfc(REPO, '교과서'), python=self.python)
+  ids = {q['question_id'] for q in textbook.textbook_candidates(catalog, {9}, {9}, set())}
+  self.assertTrue({'ch12-q06', 'ch12-q12'} <= ids)
+  self.assertTrue({'ch12-q09', 'ch12-q21'}.isdisjoint(ids))
+  self.assertEqual(catalog.questions['ch12-q09']['issues'][0]['kind'], 'ambiguous-answer')
+  self.assertEqual(catalog.questions['ch12-q21']['issues'][0]['kind'], 'external-context')
+  for qid, values in [('ch12-q06', '71, 49, 92, 55, 38, 82, 72, 53'),
+                      ('ch12-q12', '123, 398, 210, 409, 528, 003, 513, 129, 220, 294')]:
+   alt = catalog.assets[f'{qid}-array']['alt']
+   self.assertIn(values, alt)
+   self.assertNotIn('포인터', alt)
+
  def test_stale_asset_fails_without_fallback(self):
   with tempfile.TemporaryDirectory() as d:
    target=Path(d)/'교과서';shutil.copytree(find_nfc(REPO,'교과서'),target)

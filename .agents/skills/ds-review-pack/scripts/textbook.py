@@ -83,7 +83,7 @@ def load_textbook(package: Path, *, python: str) -> TextbookCatalog:
 
 def eligible(question: dict) -> bool:
     return (question.get('review',{}).get('status')=='verified' and not any(
-        issue.get('blocking') or issue.get('kind') in {'unreadable','figure-incomplete','external-context'}
+        issue.get('blocking') or issue.get('kind') in {'unreadable','figure-incomplete','external-context','ambiguous-answer'}
         for issue in question.get('issues',[])))
 
 def textbook_candidates(catalog: TextbookCatalog, range_ch: set[int], taught: set[int], used: set[str], *, concept_overrides=None) -> list[dict]:

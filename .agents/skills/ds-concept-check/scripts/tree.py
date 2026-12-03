@@ -4,12 +4,13 @@ Tree: 0번이 루트, 자식은 2k+1·2k+2, 빈 자리는 None.
 강의 번호는 1부터(루트 1, 자식 2i·2i+1)이며 lecture_number 등이 변환한다.
 """
 from html import escape
+import re
 
 Tree = list  # list[str | None]
 
 OPS = ("preorder", "inorder", "postorder", "levelorder", "height", "node_count",
        "evaluate", "lecture_number", "parent_index", "left_index", "right_index",
-       "huffman_bits")
+       "huffman_bits", "radix_digit_pass")
 
 _OPERATORS = ("+", "-", "*", "/")
 
@@ -127,6 +128,14 @@ def huffman_bits(code: str, frequency: int) -> int:
     return len(code) * frequency
 
 
+def radix_digit_pass(values, place):
+    if not isinstance(values, list) or not values or any(type(v) is not int or v < 0 for v in values):
+        raise ValueError("입력 배열에는 0 이상의 정수가 하나 이상 필요해요")
+    if type(place) is not int or not re.fullmatch(r"10*", str(place)):
+        raise ValueError("자릿값은 1, 10, 100처럼 10의 거듭제곱이어야 해요")
+    return sorted(values, key=lambda value: (value // place) % 10)
+
+
 def compute(spec, tree):
     op = spec["op"]
     if op in ("preorder", "inorder", "postorder", "levelorder"):
@@ -137,6 +146,8 @@ def compute(spec, tree):
         return str(lecture_number(tree, spec["arg"]))
     if op in ("parent_index", "left_index", "right_index"):
         return str(globals()[op](int(spec["arg"])))
+    if op == "radix_digit_pass":
+        return ", ".join(map(str, radix_digit_pass(**spec["arg"])))
     if op == "huffman_bits":
         return str(huffman_bits(**spec["arg"]))
     raise ValueError(f"알 수 없는 op: {op!r}")
@@ -161,6 +172,8 @@ def steps(spec, tree):
         return _depth(lecture_number(tree, spec["arg"]) - 1) + 1
     if op in ("parent_index", "left_index", "right_index"):
         return 1
+    if op == "radix_digit_pass":
+        return len(spec["arg"]["values"])
     if op == "huffman_bits":  # 코드 길이 세기, 빈도 곱하기
         return 2
     raise ValueError(f"알 수 없는 op: {op!r}")

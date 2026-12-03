@@ -109,7 +109,7 @@ def build(src: Path, *, assets_dir: Path | None = None) -> Path:
     except (ValueError, assemble.AssembleError) as e:
         raise BuildError(str(e)) from e
     out = Path(s["pack_root"]) / output_name(s["range"], s["slug"])
-    out.write_text(page, encoding="utf-8")
+    out.write_bytes(page.encode("utf-8"))
     return out
 
 

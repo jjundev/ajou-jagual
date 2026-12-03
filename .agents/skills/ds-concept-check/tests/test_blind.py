@@ -118,3 +118,22 @@ def test_status_invalidates_changed_objective(tmp_path, field, value):
         o[field] = value
     path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     assert blind.status(src, ledger) == ["q2: 수정됨"]
+
+
+def test_record_reads_crlf_answers_and_writes_identical_lf_ledger(tmp_path, windows_text_writes):
+    src = fixture_src(tmp_path)
+    answers = TABLE + "| q1 | 2 | s0-a | |\n| q2 | A | s0-b | |\n| q3 | b c a | s0-a | |\n"
+    packet = tmp_path / "blind.md"
+    blind.make(src, packet)
+    assert b"\n" in packet.read_bytes() and b"\r" not in packet.read_bytes()
+    ledgers = []
+    for newline in ("\r\n", "\n"):
+        table = tmp_path / "answers.md"
+        table.write_bytes(answers.replace("\n", newline).encode("utf-8"))
+        ledger = tmp_path / "blind-ledger.json"
+        blind.record(src, table, ledger, 1)
+        assert blind.status(src, ledger) == []
+        data = ledger.read_bytes()
+        assert b"\n" in data and b"\r" not in data
+        ledgers.append(data)
+    assert ledgers[0] == ledgers[1]

@@ -59,6 +59,16 @@ def test_split_list_blocks_merge_into_one_ol():
     plain = P('<ol><li>첫째를 쓰세요.</li></ol>')
     assert split_lecture_problem((cond_p, plain))[1] == '<ol class="ds-asks"><li>첫째를 쓰세요.</li></ol>'
 
+def test_printed_numeric_subquestion_labels_get_one_marker():
+    from html2md import Builder
+    from pdf_cards import blocks
+    dom = Builder()
+    dom.feed('<ol><li>(1) 퀵 정렬</li><li>2) 합병 정렬</li><li>히프 정렬</li></ol>')
+    parsed = blocks(dom.root)
+    assert ['class="ds-labeled"' in block.html for block in parsed] == [True, True, False]
+    _, ask = split_lecture_problem((P('<p>조건</p>'), *parsed[:2]))
+    assert ask.startswith('<ol class="ds-asks ds-labeled">')
+
 def test_list_before_prose_keeps_original_order():
     blocks = (P('<p>다음 연산을 실행해요.</p>'), P('<ol><li>push(1)</li></ol>'), P('<p>최종 상태를 쓰세요.</p>'))
     assert split_lecture_problem(blocks) == ('', ''.join(b.html for b in blocks))

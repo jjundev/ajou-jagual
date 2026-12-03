@@ -18,7 +18,8 @@ def make_stage(root):
     from mpe_types import ChoiceModel
     conditions += '<ul class="choices"><li>A</li><li>B</li></ul>'
     p=replace(p,choice=ChoiceModel('B','single',('A','B')))
-    p=replace(p,conditions_html=conditions,title='행렬 $A^2$')
+    original_svg='<svg viewBox="0 0 100 40" role="img" aria-label="원문 그림"><circle cx="20" cy="20" r="12"/></svg>'
+    p=replace(p,conditions_html=conditions,original_html=p.original_html+original_svg,title='행렬 $A^2$')
     p2=replace(p,id='p2',number=2,title='두 번째 문항',original_html='')
     pack=replace(pack,problems=(p,p2))
     fragments={q.id:fragments['p1'].replace('시작·판단·검산', '첫 문항 요약' if q.id=='p1' else '둘째 문항 요약') for q in pack.problems}
@@ -64,6 +65,9 @@ def test_panel_tabs_choices_zoom_print_and_resources(browser,stage_url,width,hei
             assert page.locator('#panel-prob').is_visible()
             page.locator('#tab-original').click()
             assert page.locator('#tabpanel-original [data-original-problem="p1"]').is_visible()
+            page.locator('#tabpanel-original svg[aria-label="원문 그림"]').click()
+            assert page.locator('dialog[open] svg[aria-label="원문 그림"]').is_visible()
+            page.locator('.figure-sheet .sheet-close').click()
             page.locator('#pager-next').click()
             assert page.locator('#tab-original').is_hidden()
             page.locator('#pager-prev').click()
@@ -74,13 +78,18 @@ def test_panel_tabs_choices_zoom_print_and_resources(browser,stage_url,width,hei
             page.locator('#p1 .problem-toggle').click()
         pane=page.locator('[data-problem-for="p1"]')
         assert pane.is_visible()
+        if width < 1024:
+            pane.locator('details.original summary').click()
+            pane.locator('svg[aria-label="원문 그림"]').click()
+            assert page.locator('dialog[open] svg[aria-label="원문 그림"]').is_visible()
+            page.locator('.figure-sheet .sheet-close').click()
         assert 'printf("$%d", x)' in pane.locator('pre code').inner_text()
         pane.locator('.review-choice[data-choice-id="A"]').click()
         assert pane.locator('[data-choice-id="A"]').get_attribute('data-result')=='selected'
         pane.locator('.review-reset').click()
         pane.locator('.review-choice[data-choice-id="B"]').click()
         assert pane.locator('[data-choice-id="B"]').get_attribute('data-result')=='correct'
-        pane.locator('svg.zoomable').click()
+        pane.locator('svg[aria-label="합성 그림"]').click()
         assert page.locator('dialog.figure-sheet[open]').is_visible()
         page.locator('.figure-sheet .sheet-close').click()
         page.evaluate('window.dispatchEvent(new Event("beforeprint"))')

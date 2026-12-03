@@ -2286,6 +2286,90 @@
           "new": "                value in ('overflow-x:auto', 'max-width:100%;overflow:auto')) or (\n                node.tag in ('th', 'td') and value == 'white-space:nowrap;min-width:2.65rem') or (\n                node.tag == 'table' and"
         }
       ]
+    },
+    {
+      "destination": "assets/note-template.html",
+      "base_sha256": "1ba5e33ff86b700e9d28202a4c1c2381b5eb150c7beb0fb6f26361e99637f99f",
+      "current_sha256": "e571fc32d4362854974ad23e8d289820328742a5dbbf57615e89be4ee8d7f942",
+      "reason": "Handle original figures in their wide tab and mobile problem pane.",
+      "replacements": [
+        {
+          "old": "    .problem-pane img, .problem-pane svg.zoomable { cursor: zoom-in; }",
+          "new": "    :is(.problem-pane, .orig-tab) :is(img, svg.zoomable) { cursor: zoom-in; }"
+        },
+        {
+          "old": "        Object.values(panes).forEach((pane) => {\n          // 지금 있는 SVG",
+          "new": "        [...Object.values(panes), origTab].forEach((pane) => {\n          // 지금 있는 SVG"
+        }
+      ]
+    },
+    {
+      "destination": "tests/test_sync_browser.py",
+      "base_sha256": "0241fed2f9072d442fa84ac031e694553ce130e2ead234de00c900a3cafc28ca",
+      "current_sha256": "522f16f7580baa18f1b9368a5d087f441b136753e0159823d1097dd231f8ca06",
+      "reason": "Exercise original SVG zoom after relocation at desktop and mobile widths.",
+      "replacements": [
+        {
+          "old": "    p=replace(p,conditions_html=conditions,title='행렬 $A^2$')",
+          "new": "    original_svg='<svg viewBox=\"0 0 100 40\" role=\"img\" aria-label=\"원문 그림\"><circle cx=\"20\" cy=\"20\" r=\"12\"/></svg>'\n    p=replace(p,conditions_html=conditions,original_html=p.original_html+original_svg,title='행렬 $A^2$')"
+        },
+        {
+          "old": "            page.locator('#pager-next').click()\n            assert page.locator('#tab-original').is_hidden()",
+          "new": "            page.locator('#tabpanel-original svg[aria-label=\"원문 그림\"]').click()\n            assert page.locator('dialog[open] svg[aria-label=\"원문 그림\"]').is_visible()\n            page.locator('.figure-sheet .sheet-close').click()\n            page.locator('#pager-next').click()\n            assert page.locator('#tab-original').is_hidden()"
+        },
+        {
+          "old": "        assert pane.is_visible()\n        assert 'printf",
+          "new": "        assert pane.is_visible()\n        if width < 1024:\n            pane.locator('details.original summary').click()\n            pane.locator('svg[aria-label=\"원문 그림\"]').click()\n            assert page.locator('dialog[open] svg[aria-label=\"원문 그림\"]').is_visible()\n            page.locator('.figure-sheet .sheet-close').click()\n        assert 'printf"
+        },
+        {
+          "old": "        pane.locator('svg.zoomable').click()",
+          "new": "        pane.locator('svg[aria-label=\"합성 그림\"]').click()"
+        }
+      ]
+    },
+    {
+      "destination": "references/verification.md",
+      "base_sha256": "8762005ad80cd1355859178d526ddb64ec424bc6cc40fe662f95d747f3f97780",
+      "current_sha256": "6beef2b664442438a368acd0ffab98c125ceb0b6ec59b66a9f7d3875b83e70f8",
+      "reason": "Require a separate original-tab and mobile inline original zoom check.",
+      "replacements": [
+        {
+          "old": "문제 그림은 눌러 확대되는지 확인.",
+          "new": "문제 그림을 누르면 확대되는지 확인. 원문 그림이 있는 문항은 넓은 화면의 원문 탭과 모바일의 펼친 원문에서 각각 그림을 눌러 같은 그림이 확대되고 닫히는지 확인."
+        }
+      ]
+    },
+    {
+      "destination": "scripts/mpe_rerender.py",
+      "base_sha256": "092b7954df703a364ffdfb4e69232231cee145777f6721493a649e1a358d677c",
+      "current_sha256": "51feaa47afd1e667a2664b99a335d774ad580358d52335a65c1996ee508ba05f",
+      "reason": "Resolve references relative to the original checkout using its recorded path syntax.",
+      "replacements": [
+        {
+          "old": "from pathlib import Path",
+          "new": "from pathlib import Path, PurePosixPath, PureWindowsPath"
+        },
+        {
+          "old": "        path=Path(ref['path'])\n        if path.is_relative_to(old_repo):\n            path=repo/path.relative_to(old_repo)\n        current=relocated(path,repo)",
+          "new": "        path_type = PureWindowsPath if PureWindowsPath(old_repo).drive else PurePosixPath\n        old_root = path_type(old_repo)\n        recorded_path = path_type(ref['path'])\n        if not old_root.is_absolute() or not recorded_path.is_relative_to(old_root):\n            return carried,False\n        path = repo.joinpath(*recorded_path.relative_to(old_root).parts)\n        current=relocated(path,repo)"
+        },
+        {
+          "old": "Path(manifest.get('repo',str(repo)))",
+          "new": "manifest.get('repo',str(repo))"
+        }
+      ]
+    },
+    {
+      "destination": "tests/test_sync.py",
+      "base_sha256": "4fed7349707e019786420b96780405815455fad54a97f04d994dabcb3ec8e776",
+      "current_sha256": "5d29985fd88c75dab44492931f1cecb82aade041c9d4d4efdefd13055434cf6c",
+      "reason": "The distinct sibling fixture requires a filesystem that distinguishes canonical spellings.",
+      "replacements": [
+        {
+          "old": "    repo.mkdir();other.mkdir()\n    source=other/'outside.txt';source.write_text('outside')",
+          "new": "    repo.mkdir()\n    if other.exists() and other.samefile(repo):\n        pytest.skip('filesystem aliases NFC and NFD names')\n    other.mkdir()\n    source=other/'outside.txt';source.write_text('outside')"
+        }
+      ]
     }
   ],
   "common_sync": {

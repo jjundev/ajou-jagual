@@ -182,3 +182,27 @@ def test_author_rejects_unmarked_lecture_card(run, capsys):
     code, report = author(run, capsys, "--card", "p1")
     assert code == 1
     assert any("p1" in issue and "lecture-code" in issue for issue in report["issues"])
+
+@pytest.mark.parametrize("scrollable", [False, True], ids=["wrapped", "horizontal-scroll"])
+@pytest.mark.parametrize("token,mobile_width", [("003", "1ch"), ("1,048,576", "4ch"), ("12, 34", "4ch")])
+def test_author_mobile_numeric_cells(run, capsys, scrollable, token, mobile_width):
+    table_width = "500px" if scrollable else f"clamp({mobile_width}, calc(100vw - 375px), 500px)"
+    table = (
+        '<div class="table-wrap" style="overflow-x:auto;max-width:100%">'
+        f'<table style="table-layout:fixed;width:{table_width};min-width:0"><tr>'
+        '<td style="font:16px monospace;padding:0;word-break:break-all;white-space:normal">'
+        f'<code style="font:inherit;white-space:normal;word-break:break-all;padding:0">{token}</code>'
+        '</td></tr></table></div>'
+    )
+    card = run / "cards/p1.html"
+    card.write_text(card.read_text().replace('<div class="problem">', '<div class="problem">' + table))
+    rc, report = author(run, capsys, "--card", "p1")
+    should_split = not scrollable and token != "12, 34"
+    assert rc == int(should_split)
+    for viewport in ("375x812", "1280x900"):
+        rows = report["cases"][f"review/{viewport}/light"]["rows"]
+        problem = next(row for row in rows if row["id"] == "p1" and row["area"] == "problem")
+        assert problem["wrapped_numeric_tokens"] == ([token] if viewport == "375x812" and should_split else [])
+        assert problem["overflow_px"] <= 1
+    if should_split:
+        assert any("375x812" in issue and token in issue for issue in report["issues"])

@@ -103,7 +103,10 @@ def test_canonically_equal_sibling_directory_is_not_inside_repo(tmp_path):
     from mpe_types import ExplainError
     repo=tmp_path/'저장소'
     other=tmp_path/unicodedata.normalize('NFD','저장소')
-    repo.mkdir();other.mkdir()
+    repo.mkdir()
+    if other.exists() and other.samefile(repo):
+        pytest.skip('filesystem aliases NFC and NFD names')
+    other.mkdir()
     source=other/'outside.txt';source.write_text('outside')
     with pytest.raises(ExplainError,match='저장소 밖'):
         inside(source,repo)

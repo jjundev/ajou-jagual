@@ -1,12 +1,12 @@
 import copy
 import hashlib
-import fitz
+import pymupdf
 from _util import SCRIPTS
 from lecture_sources import validate_lecture_source
 
 def test_lecture_reference_valid_and_bad_boundaries(tmp_path):
     pdf=tmp_path/'lecture.pdf'
-    doc=fitz.open(); doc.new_page();doc.new_page();doc.save(pdf);doc.close()
+    doc=pymupdf.open(); doc.new_page();doc.new_page();doc.save(pdf);doc.close()
     q={'source':'lecture-s02-p2-power','objectives':['power-trace'],'task_family':'power',
        'lecture_ref':{'path':'lecture.pdf','pdf_page':2,'sha256':hashlib.sha256(pdf.read_bytes()).hexdigest(),'example':'power','taught_on':'0917'}}
     sessions=[{'date':'0917'}]
@@ -22,7 +22,7 @@ def test_missing_contract_rejected(tmp_path):
 
 def test_retained_supplement_needs_explicit_scope_evidence(tmp_path):
     pdf=tmp_path/'lecture.pdf'
-    doc=fitz.open();doc.new_page();doc.save(pdf);doc.close()
+    doc=pymupdf.open();doc.new_page();doc.save(pdf);doc.close()
     q={'source':'lecture-s01-p1-maximum','objectives':['maximum'],
        'task_family':'maximum','scope':'retained-supplement',
        'lecture_ref':{'path':'lecture.pdf','pdf_page':1,

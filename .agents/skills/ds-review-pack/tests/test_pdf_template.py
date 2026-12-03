@@ -22,11 +22,11 @@ class TemplateTests(unittest.TestCase):
  def data():
   return {'meta':{'title':'Test','chapter':'DS','mode':'answers'},'problems':[{'id':'p1','kind':'장말문제','number':'1','title':'검증','section':'test','difficulty':0,'html':{'conditions':'','original':'','ask':'<p>포인터 $x=1$</p>'},'figures':[],'hints':[],'solution':{'steps':[{'html':'<pre><code>p-&gt;link = NULL;</code></pre>','label':''}],'answer':'1'}}]}
  def test_offline_ready_and_geometry(self):
-  import fitz
+  import pymupdf
   with tempfile.TemporaryDirectory() as tmp:
    run=Path(tmp);result=pdf_render.render(self.data(),'answers',run,run/'test.pdf')
    self.assertEqual(result.errors,());self.assertEqual(result.overflow,())
-   with fitz.open(run/'test.pdf') as doc:self.assertAlmostEqual(doc[0].rect.width,1440,delta=.5);self.assertAlmostEqual(doc[0].rect.height,810,delta=.5)
+   with pymupdf.open(run/'test.pdf') as doc:self.assertAlmostEqual(doc[0].rect.width,1440,delta=.5);self.assertAlmostEqual(doc[0].rect.height,810,delta=.5)
  def test_missing_font_or_math_fails(self):
   from unittest.mock import patch
   with tempfile.TemporaryDirectory() as tmp, patch.object(pdf_render,'VENDOR',Path(tmp)/'missing'):

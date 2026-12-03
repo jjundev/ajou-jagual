@@ -44,7 +44,7 @@ def pages_for_mode(pages, mode):
 
 
 def check_stage(run):
-    import fitz
+    import pymupdf
     run=Path(run);r=json.loads((run/'report.json').read_text());errors=[]
     if r['status']=='skipped':return []
     if r.get('failure'):return [r['failure']]
@@ -68,7 +68,7 @@ def check_stage(run):
         errors.extend(result['errors']);errors.extend('Overflow: '+pid for pid in result['overflow'])
         pdf=run/'stage'/r['pdfs'][0 if mode=='problems' else 1]
         if r.get('code_style_version'):errors.extend(check_pdf_code(pdf,result['geometry']))
-        with fitz.open(pdf) as doc:
+        with pymupdf.open(pdf) as doc:
             if len(doc)!=len(result['page_ids']):errors.append(mode+': PDF page count differs from DOM')
             for p in doc:
                 if abs(p.rect.width-1440)>.5 or abs(p.rect.height-810)>.5:errors.append(mode+': incorrect MediaBox')
@@ -129,11 +129,11 @@ def build_pack(review,run):
                 data=to_payload(pack,mode,pages_for_mode(pages,mode),stage/'assets');dump(stage/f'{mode}.json',data)
                 result=render(data,mode,run/mode,stage/name);report['probes'][mode]=asdict(result)
                 if result.errors or result.overflow:raise PdfError(mode+': '+str(result.errors or result.overflow))
-                import fitz
-                with fitz.open(stage/name) as doc:
+                import pymupdf
+                with pymupdf.open(stage/name) as doc:
                     for index,page in enumerate(doc):
                         png=stage/'pages'/mode/f'{index+1:03}.png';png.parent.mkdir(parents=True,exist_ok=True)
-                        page.get_pixmap(matrix=fitz.Matrix(2/3,2/3)).save(png)
+                        page.get_pixmap(matrix=pymupdf.Matrix(2/3,2/3)).save(png)
             report['artifact_hashes']=stage_hashes(run);report['checks']={'status':'not_run','errors':[]};dump(run/'report.json',report)
             errors=check_stage(run);report['checks']={'status':'fail' if errors else 'pass','errors':errors}
             if errors:report['status']=failure_status(pack.source)

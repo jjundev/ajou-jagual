@@ -50,7 +50,7 @@ def test_huffman_bits_counts_leading_zero_without_a_display_tree():
 
 
 def test_ops_cover_compute():
-    assert "evaluate" in tree.OPS and len(tree.OPS) == 12
+    assert "evaluate" in tree.OPS and "radix_digit_pass" in tree.OPS
     for op in ("height", "node_count", "evaluate"):
         assert tree.compute({"op": op}, NUM).isdigit() or op == "evaluate"
 
@@ -80,7 +80,8 @@ def test_steps_per_op():
 
 
 def test_every_op_has_steps():
-    specs = {"lecture_number": {"arg": "A"}, "parent_index": {"arg": 5},
+    specs = {"radix_digit_pass": {"arg": {"values": [1], "place": 1}},
+             "lecture_number": {"arg": "A"}, "parent_index": {"arg": 5},
              "left_index": {"arg": 5}, "right_index": {"arg": 5}}
     for op in tree.OPS:
         t = NUM if op == "evaluate" else T

@@ -53,6 +53,8 @@
 - ch11-q09 [external-context]: 수정 대상 최단 경로 함수는 연습문제 PDF 밖의 본문에 있다.
 - ch12-q08 [source-error]: 인쇄 예시의 네 번째 행은 앞 행과 값의 순서가 다르고, 마지막 행에는 73이 두 번 있다. 계산 결과로 교정하지 않았다.
 - ch12-q08 [external-context]: 수정 대상 퀵정렬 함수는 연습문제 PDF 밖의 본문에 있다.
+- ch12-q09 [ambiguous-answer]: 통상적인 구현에서 보기 2(선택 정렬), 3(히프 정렬), 4(쉘 정렬)는 모두 불안정하므로 정답을 하나로 정할 수 없다.
+- ch12-q21 [external-context]: 버킷 출력 함수를 추가할 기수 정렬 프로그램과 버킷 자료구조의 정의는 연습문제 PDF 밖의 본문에 있다.
 - ch14-q08 [external-context]: 수정 대상 hash_lp_search 소스는 연습문제 PDF 밖의 본문에 있다.
 
 위 항목들은 완전히 전사한 인쇄 내용 또는 외부 참조를 non-blocking으로 공개한 것이다. 미해결 판독 불가·그림 불완전 항목은 0이다. answer와 printed_answer는 전체 null이다. 별도 공식 정답지는 원본에 없다.

@@ -724,9 +724,9 @@ for d←LSD의 위치 to MSD의 위치 do
       </tbody>
     </table></div>
     <p><b>삽입 정렬·선택 정렬·버블 정렬은 구현이 단순하지만 비효율적인 무리예요.</b> 거의 모든 경우가 $O(n^2)$ 쪽으로 가요. 수업에서 이 세 줄에 밑줄을 그으라고 했어요.</p>
-    <p><b>단순하다고 무조건 나쁜 것은 아니에요.</b> 삽입 정렬의 최선 $O(n)$은 기수 정렬의 $O(dn)$보다도 좋아요. 앞에 $d$가 붙지 않기 때문이에요. 이미 어느 정도 정렬된 입력에서는 비교와 이동이 아주 적어요(<a href="#s2-choose">6. 상황에 맞는 정렬 고르기</a>).</p>
+    <p><b>단순하다고 무조건 나쁜 것은 아니에요.</b> 이미 정렬된 배열에서 삽입 정렬은 한 번 훑으면 끝나요. 기수 정렬은 $d$개 자리를 훑어요. $d$가 고정이면 둘 다 선형 시간이에요. 이미 어느 정도 정렬된 입력에서는 비교와 이동이 아주 적어요(<a href="#s2-choose">6. 상황에 맞는 정렬 고르기</a>).</p>
     <p><b>쉘 정렬은 삽입 정렬을 응용해 평균·최악을 $O(n^{1.5})$로 낮춰요.</b> 리스트를 병풍처럼 접듯 간격(gap)만큼 떨어진 원소끼리 부분 리스트로 묶어 삽입 정렬해요. 원래 삽입 정렬의 $n^2$보다 이득을 보므로 지수를 1.5로 적었어요.</p>
-    <p><b>퀵 정렬·히프 정렬·합병 정렬은 트리 구조, 곧 재귀 호출을 쓰는 정렬이에요.</b> 셋 다 최선과 평균은 $O(n\log_2 n)$이에요.</p>
+    <p><b>퀵 정렬과 합병 정렬은 분할한 구간을 재귀적으로 정렬하고, 히프 정렬은 완전 이진 트리 형태의 히프에서 최댓값을 차례로 꺼내요.</b> 셋 다 최선과 평균은 $O(n\log_2 n)$이에요.</p>
     <ul>
       <li>합병 정렬: 무조건 반씩 나누므로 최선·평균·최악 모두 $O(n\log_2 n)$을 보장해요.</li>
       <li>히프 정렬: 힙을 계속 다시 만드는 과정 때문에 완전 이진 트리가 유지되고 skew되지 않아요. 그래서 최선·평균·최악 모두 $O(n\log_2 n)$이에요. 동작은 이 챕터가 아니라 Heap 챕터에서 칠판으로 다뤘어요.</li>
@@ -737,11 +737,11 @@ for d←LSD의 위치 to MSD의 위치 do
     <div class="table-wrap"><table>
       <thead><tr><th>식</th><th>값 넣기</th><th>결과</th></tr></thead>
       <tbody>
-        <tr><td>$n^2$</td><td>$1024 \times 1024$</td><td>1,048,576</td></tr>
-        <tr><td>$n^{1.5}$</td><td>$1024 \times \sqrt{1024} = 1024 \times 32$</td><td>32,768</td></tr>
-        <tr><td>$n\log_2 n$</td><td>$1024 \times 10$</td><td>10,240</td></tr>
-        <tr><td>$dn$</td><td>$3 \times 1024$</td><td>3,072</td></tr>
-        <tr><td>$n$</td><td>$1024$</td><td>1,024</td></tr>
+        <tr><td>$n^2$</td><td>$1024 \times 1024$</td><td style="white-space:nowrap">1,048,576</td></tr>
+        <tr><td>$n^{1.5}$</td><td>$1024 \times \sqrt{1024} = 1024 \times 32$</td><td style="white-space:nowrap">32,768</td></tr>
+        <tr><td>$n\log_2 n$</td><td>$1024 \times 10$</td><td style="white-space:nowrap">10,240</td></tr>
+        <tr><td>$dn$</td><td>$3 \times 1024$</td><td style="white-space:nowrap">3,072</td></tr>
+        <tr><td>$n$</td><td>$1024$</td><td style="white-space:nowrap">1,024</td></tr>
       </tbody>
     </table></div>
     <details class="more"><summary>더 보기 · 수업 중 말실수 정정</summary>

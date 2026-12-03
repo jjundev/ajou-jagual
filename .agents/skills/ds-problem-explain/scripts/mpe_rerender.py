@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 from dataclasses import replace, fields
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from urllib.parse import unquote, urlsplit
 from mpe_assets import verify_shared_assets
 from mpe_source import inside, load_source, sha256, existing_path
@@ -127,9 +127,12 @@ def verified_references(references, old_repo, repo):
     for ref in references:
         if not isinstance(ref,dict) or not isinstance(ref.get('path'),str) or not isinstance(ref.get('sha256'),str):
             return [],False
-        path=Path(ref['path'])
-        if path.is_relative_to(old_repo):
-            path=repo/path.relative_to(old_repo)
+        path_type = PureWindowsPath if PureWindowsPath(old_repo).drive else PurePosixPath
+        old_root = path_type(old_repo)
+        recorded_path = path_type(ref['path'])
+        if not old_root.is_absolute() or not recorded_path.is_relative_to(old_root):
+            return carried,False
+        path = repo.joinpath(*recorded_path.relative_to(old_root).parts)
         current=relocated(path,repo)
         if not current.is_file():
             print('rerender: 참조 자료 없음: 검토를 다시 하세요: '+path.name)
@@ -226,7 +229,7 @@ def rerender(repo,target,run):
                             same=False
             if same and stored.get('input_hash')!=payload_hash(pack,fragments):
                 print('rerender: 원본 파일은 바뀌었지만 문항 내용은 같아요')
-            refs,valid=verified_references(stored.get('references'),Path(manifest.get('repo',str(repo))),repo)
+            refs,valid=verified_references(stored.get('references'),manifest.get('repo',str(repo)),repo)
             same=same and valid and verified_resources(manifest.get('source_resources'),source_resources(pack,repo),repo)
             build(item,fragments)
             fresh=read_json(folder/'review.json')

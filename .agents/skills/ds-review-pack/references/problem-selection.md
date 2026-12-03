@@ -60,6 +60,8 @@ python3 "$SKILL/scripts/bank.py" select "$BANK" --range-ch <range_ch> --taught <
 ## 교과서 후보 검토
 장 대응: 교과서 1→S1, 2→S2, 3→S3, 4→S5, 5→S6, 6·7→S4, 8→S7, 9→S8, 10·11→S10, 12→S9, 13→S12, 14→S11. 이것은 후보 검색용이며 학습 허용 범위를 뜻하지 않는다.
 `textbook_candidates(..., concept_overrides={question_id: [강의록 번호]})`의 문항별 대체 대응은 실제 STT/강의록 근거를 selection.json에 기록한 경우만 쓴다. 예: 배열 삽입·삭제 ch03-q08~q11은 S4 배열 리스트 근거로 조회할 수 있다. 연결 리스트 장 전체를 배웠다고 처리하지 않는다.
-verified 원문만 후보에 넣고 blocking/unreadable/figure-incomplete/external-context는 제외한다. 의미를 불확실하게 만드는 source-error도 제외하며 의미 없는 오타의 포함은 근거를 남긴다. 선행 문항을 참조하면 함께 싣거나 제외한다. 원문 재사용은 다른 날짜에서 제외하고 날짜 오름차순으로 고른다.
+verified 원문만 후보에 넣고 blocking/unreadable/figure-incomplete/external-context/ambiguous-answer는 제외한다. 의미를 불확실하게 만드는 source-error도 제외하며 의미 없는 오타의 포함은 근거를 남긴다. 선행 문항을 참조하면 함께 싣거나 제외한다. 원문 재사용은 다른 날짜에서 제외하고 날짜 오름차순으로 고른다.
 교과서 choice/단순 확인 level 1, trace/code-read/short level 2, 구현/essay level 3, mixed는 실제 요구의 최고 level을 사용한다.
 원문 브리프에는 original_id, source_refs, JSON 경로·해시, 검증 payload, content/options 전체와 `scripts/textbook_blocks.py` 렌더링 결과를 준다. answer=null에서 직접 정답을 작성한다. Python 계산/추적, C11 실행, 개념의 강의 근거를 구분하고 검증 결과가 pass인 것만 저장한다.
+
+검산용 Python 추적·C11 harness·실행 출력은 제작 근거에 보관한다. 학생용 원문에는 출처와 문제를 해석하는 데 필요한 조건을 싣는다. 비교 횟수를 제시할 때는 센 연산과 입력 경계 조건을 명시하고, 실제 코드 검증은 기대 위치·배열과 대조한다.

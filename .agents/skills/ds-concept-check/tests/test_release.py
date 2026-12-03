@@ -342,3 +342,19 @@ def test_publish_rejects_stage_or_destination_symlink(tmp_path, location):
     with pytest.raises(ValueError, match="심볼릭 링크"):
         publish(repo, RANGE, run)
     assert pack_files(repo) == before
+
+
+def test_crlf_stage_requires_lf_rebuild(tmp_path, windows_text_writes):
+    from concept_release import write_review_request
+
+    repo, run, _, src, page = staged(tmp_path)
+    rendered = build.render_page(src, assets_dir=run / "stage" / SHARED).encode("utf-8")
+    page.write_bytes(rendered.replace(b"\n", b"\r\n"))
+    with pytest.raises(ValueError, match="다시 빌드"):
+        write_review_request(repo, RANGE, run)
+    assert not (run / "review-request.json").exists()
+
+    build.build(src, assets_dir=run / "stage" / SHARED)
+    assert page.read_bytes() == rendered
+    assert b"\r" not in rendered and b"\n" in rendered
+    assert write_review_request(repo, RANGE, run).is_file()

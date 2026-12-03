@@ -14,21 +14,34 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
-def accepted_variants(canonical: str) -> list[str]:
+def accepted_variants(canonical: str, compute: dict | None = None) -> list[str]:
     """", " 로 나뉘는 순서열이면 다른 구분자로 이은 변형들(정답 자신 제외). 아니면 []."""
     parts = canonical.split(SEP)
     if len(parts) < 2 or not all(p.strip() for p in parts):
         return []
     out: list[str] = []
     for joiner in JOINERS:
+        if not joiner and (compute or {}).get("op") == "radix_digit_pass":
+            continue
         v = joiner.join(parts)
         if v != canonical and v not in out:
             out.append(v)
     return out
 
 
+def radix_input(item: dict) -> str:
+    spec = item.get("compute") or {}
+    if spec.get("op") != "radix_digit_pass":
+        return ""
+    arg = spec["arg"]
+    values = ", ".join(map(str, arg["values"]))
+    return f"입력 배열 [{values}] · 검사할 자릿값 {arg['place']}"
+
+
 def _problem(item: dict, choices: str) -> str:
     body = item["stem_html"]
+    if data := radix_input(item):
+        body += f"<p>{esc(data)}</p>"
     if item.get("tree"):
         svg = tree.tree_svg(item["tree"], f"fig-{item['id']}", f"{item['title']} 트리")
         body += f'<figure class="figure">{svg}</figure>'
@@ -52,7 +65,7 @@ def _mcq(item: dict) -> tuple[str, str, str, str]:
 def _short(item: dict) -> tuple[str, str, str, str]:
     canonical = item["answer"]["canonical"]
     accepted: list[str] = []
-    for a in list(item["answer"].get("accepted", [])) + accepted_variants(canonical):
+    for a in list(item["answer"].get("accepted", [])) + accepted_variants(canonical, item.get("compute")):
         if a != canonical and a not in accepted:
             accepted.append(a)
     data = json.dumps(dict(canonical=canonical, accepted=accepted, case_sensitive=False), ensure_ascii=False)

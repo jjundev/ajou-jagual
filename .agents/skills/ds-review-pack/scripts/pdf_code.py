@@ -53,19 +53,19 @@ def code_css(layout):
 
 def check_pdf_code(pdf: Path, geometry: dict) -> list[str]:
     """Check actual glyphs in measured block-code rectangles (CSS px → PDF pt)."""
-    import fitz
+    import pymupdf
     import re
     errors=[]
     compact=lambda t:re.sub(r'\s+','',t)
-    with fitz.open(pdf) as doc:
+    with pymupdf.open(pdf) as doc:
         if len(doc)!=len(geometry):return ['Code geometry/PDF page count mismatch']
         for page,(pid,g) in zip(doc,geometry.items()):
             spans=[s for b in page.get_text('rawdict')['blocks'] if 'lines' in b for l in b['lines'] for s in l['spans']]
             for index,code in enumerate(g.get('code',[])):
-                r=code['rect'];box=fitz.Rect(r['x']*.75,r['y']*.75,(r['x']+r['w'])*.75,(r['y']+r['h'])*.75)
+                r=code['rect'];box=pymupdf.Rect(r['x']*.75,r['y']*.75,(r['x']+r['w'])*.75,(r['y']+r['h'])*.75)
                 text=[]
                 for span in spans:
-                    chars=[c['c'] for c in span['chars'] if box.contains(fitz.Point((c['bbox'][0]+c['bbox'][2])/2,(c['bbox'][1]+c['bbox'][3])/2))]
+                    chars=[c['c'] for c in span['chars'] if box.contains(pymupdf.Point((c['bbox'][0]+c['bbox'][2])/2,(c['bbox'][1]+c['bbox'][3])/2))]
                     if not chars:continue
                     text.extend(chars)
                     visible=''.join(chars).strip()

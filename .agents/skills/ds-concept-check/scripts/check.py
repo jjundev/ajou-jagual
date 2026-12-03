@@ -17,7 +17,7 @@ STRICT_KINDS = ("절차 결과", "규칙 적용")
 SOURCE_PREFIXES = ("stt:", "note:", "bank:")
 DUP_WINDOW = 20
 # 걸음 상한([steps]). 순서열 op 는 "sequence" 줄을 쓴다.
-STEP_CAPS = {"sequence": 7, "evaluate": 3, "height": 4, "node_count": 7, "lecture_number": 4}
+STEP_CAPS = {"sequence": 7, "radix_digit_pass": 7, "evaluate": 3, "height": 4, "node_count": 7, "lecture_number": 4}
 DEFAULT_STEP_CAP = 3
 # 순서열 객관식 구별 거리([distance]): 오답마다 이 칸 안에서 갈리고, 하나는 이 칸 이후에 갈린다.
 DIST_MAX = 3

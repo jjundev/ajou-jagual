@@ -61,6 +61,8 @@ Playwright가 없고 실화면 도구가 있다면 `scripts/measure_layout.js`�
 `file://`를 지원하는 브라우저에서는 HTML을 직접 열고 외부 요청을 차단해 Pretendard와 KaTeX가 로드되는지 확인한다. HTTP 미리보기에서는 저장소를 루트로 삼는다. 빈 포트에서 `python3 -m http.server <port> --bind 127.0.0.1 --directory "REPO"`를 백그라운드 작업으로 실행한다. 브라우저에서 `http://127.0.0.1:<port>/복습노트/<STAGE 폴더명>/<파일명>`을 연다. 검사를 마치면 자신이 시작한 백그라운드 작업만 종료한다.
 
 ## 측정 전 준비
+Chrome이 `ERR_UNSAFE_PORT`를 표시하면 6668 대신 사용 가능한 일반 HTTP 포트(예: 8765)로 서버를 다시 시작한다. 내장 브라우저가 파일 캡처를 지원하지 않으면 Playwright의 `page.screenshot(path=...)`로 실제 화면을 저장한다. 경계 폭은 뷰포트를 설정한 뒤 페이지를 로드해 확인하고, 기존 페이지의 resize 동작은 `page.set_viewport_size(...)` 전후 DOM 상태를 별도로 비교한다.
+
 브라우저 창이 숨겨져 있으면 `document.documentElement.clientWidth`가 0이 되어 `hScroll`이 거짓 양성으로 나온다. 측정 전에 `resize_window`로 크기를 명시하고(`width: 1280`, `height: 900`) `document.documentElement.clientWidth > 0`을 확인한다. `.katex-mathml` 안 요소는 화면에 보이지 않으므로 넘침 원인으로 치지 않는다. 스크롤 직후 스크린샷은 늦게 반영될 수 있으니 1초쯤 기다린 뒤 찍는다.
 
 ## 가로 넘침 측정 (v1 요청)

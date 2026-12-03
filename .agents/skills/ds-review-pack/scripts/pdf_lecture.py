@@ -6,7 +6,7 @@ ASK = re.compile(r'(?:세요|시오|하라|보라)[.)]?$|\?$')
 TRAILING_NOTE = re.compile(r'\s*\([^()]*\)(?=[.?!]?$)')
 CITATION = re.compile(r'S\d+ p\d+(?: · 추가 근거 p\d+(?:,\d+)*)?')
 BADGE = re.compile(r'<span class="badge">.*?</span>')
-LABEL = re.compile(r'\s*\([a-z]\)')
+LABEL = re.compile(r'\s*(?:\([a-z0-9]+\)|\d+\))\s+')
 
 def text(s: str) -> str:
     return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()

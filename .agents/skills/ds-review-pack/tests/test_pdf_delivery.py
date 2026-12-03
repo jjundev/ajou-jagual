@@ -7,7 +7,7 @@ from review_source import problem_pdf_pages, source_file
 from pack_layout import current_path,current_digest
 class DeliveryTests(unittest.TestCase):
  def test_existing_pack_pdf_coverage(self):
-  import fitz
+  import pymupdf
   sources=discover_reviews(REPO, 'all')
   self.assertGreaterEqual(len(sources),15)
   for source in sources:
@@ -16,7 +16,7 @@ class DeliveryTests(unittest.TestCase):
    self.assertEqual(r['logical_ids'],[c.id for c in read_pack(source).cards]);self.assertEqual(set(problem_pdf_pages(source)),set(r['logical_ids']));self.assertEqual(r['checks']['status'],'pass');self.assertEqual(r['browser']['status'],'pass')
    for name in r['pdfs']:
     self.assertEqual(digest(source.parent/name),r['artifact_hashes'][name])
-    with fitz.open(source.parent/name) as doc:
+    with pymupdf.open(source.parent/name) as doc:
      self.assertEqual(len(doc),len(r['probes']['problems' if name.endswith('-문제.pdf') else 'answers']['page_ids']))
      for p in doc:self.assertAlmostEqual(p.rect.width,1440,delta=.5);self.assertAlmostEqual(p.rect.height,810,delta=.5)
  def test_original_reviews_notes_and_figures_unchanged(self):

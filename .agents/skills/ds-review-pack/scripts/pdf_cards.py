@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 from html2md import Builder, Node, serialize, VOID, SVG_CSS
 from pdf_types import Block, Card, Pack, PageSlice, PdfError
 from pack_layout import pdf_report_path
-from pdf_lecture import split_lecture_problem
+from pdf_lecture import LABEL, split_lecture_problem
 from review_source import read_review, review_paths, review_path, source_digest
 
 
@@ -49,6 +49,8 @@ def blocks(node):
                         out.append(Block('prose', ''.join(markup(c) for c in li.children), li.text()))
                 else:
                     attrs=f' start="{start+i}"' if child.tag=='ol' else ''
+                    if LABEL.match(li.text()):
+                        attrs += ' class="ds-labeled"'
                     out.append(Block('prose',f'<{child.tag}{attrs}>'+markup(li)+f'</{child.tag}>',li.text()))
         else:
             kind={'pre':'code','table':'table','svg':'figure','img':'figure'}.get(child.tag,'prose')

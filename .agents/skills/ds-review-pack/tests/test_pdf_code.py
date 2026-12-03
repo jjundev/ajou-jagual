@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 import pytest
-import fitz
+import pymupdf
 from _util import SKILL
 from review_source import review_paths, read_review
 import pdf_render
@@ -16,7 +16,7 @@ def data(mode, scale=1, text=TEXT):
     return {'meta':{'title':'Test','chapter':'DS','mode':mode,'typography':{'p1':{'panel':scale,'solution':scale,'math':[],'hints':[]}}},'problems':[{'id':'p1','kind':'장말문제','number':'1','title':'검증','section':'test','difficulty':0,'html':{'conditions':'','original':'','ask':'<p>inline <code>x = 1</code></p>','code':code},'figures':[],'hints':[],'solution':{'steps':[{'html':code,'label':''}],'answer':'1'}}]}
 
 def spans(pdf):
-    with fitz.open(pdf) as doc:
+    with pymupdf.open(pdf) as doc:
         return [s for p in doc for b in p.get_text('dict')['blocks'] if 'lines' in b for l in b['lines'] for s in l['spans']]
 
 @pytest.mark.parametrize('mode',['problems','answers'])
@@ -97,7 +97,7 @@ def test_final_pdf_gate_detects_shrunken_or_fallback_code(tmp_path):
     g={'p1':{'code':[{'rect':{'x':40,'y':40,'w':400,'h':100},'text':'int x = 1;','effective_pdf_pt':12}]}}
     for font,size in [('cour',12),('cour',8.3)]:
         pdf=tmp_path/f'{size}.pdf'
-        doc=fitz.open();p=doc.new_page(width=1440,height=810);p.insert_text((40,50),'int x = 1;',fontname=font,fontsize=size);doc.save(pdf);doc.close()
+        doc=pymupdf.open();p=doc.new_page(width=1440,height=810);p.insert_text((40,50),'int x = 1;',fontname=font,fontsize=size);doc.save(pdf);doc.close()
         assert check_pdf_code(pdf,g)
     pdf=tmp_path/'good.pdf';probe=pdf_render._run(data('answers'),'answers','video-16x9',tmp_path/'good',pdf)
     assert not check_pdf_code(pdf,probe.geometry)

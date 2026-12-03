@@ -11,12 +11,12 @@ class PublishTests(unittest.TestCase):
   self.assertIsNotNone(pdf_publish,'publication missing')
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name);self.repo=self.root/'repo';self.repo.mkdir();self.run=self.root/'run';self.run.mkdir()
  def stage(self):
-  import fitz
+  import pymupdf
   from pdf_cards import digest
   src=self.repo/'복습노트/0907/복습문제_0907_Test.html';src.parent.mkdir(parents=True);src.write_text('source')
   stage=self.run/'stage';stage.mkdir()
   for name in ['복습문제_0907_Test-문제.pdf','복습문제_0907_Test-답안.pdf']:
-   doc=fitz.open();p=doc.new_page(width=1440,height=810);p.insert_text((50,50),'fixture');doc.save(stage/name)
+   doc=pymupdf.open();p=doc.new_page(width=1440,height=810);p.insert_text((50,50),'fixture');doc.save(stage/name)
   report={'source':str(src),'source_sha256':digest(src),'dest':str(src.parent),'status':'staged','pdfs':[p.name for p in stage.glob('*.pdf')],'checks':{'status':'pass','errors':[]},'artifact_hashes':{p.name:digest(p) for p in stage.glob('*.pdf')},'browser':{'status':'not_run'}}
   pdf_publish.dump(self.run/'report.json',report)
   return src,report

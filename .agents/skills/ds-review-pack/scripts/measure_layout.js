@@ -23,10 +23,22 @@
   // Unwrapped text can leave a block without making the block itself wider.
   const range = document.createRange();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const wrappedNumbers = new Set();
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const parent = node.parentElement;
-    if (!node.data.trim() || !visible(parent) || parent.closest('svg') || hasIndependentScroll(parent)) continue;
+    if (!node.data.trim() || !visible(parent) || parent.closest('svg')) continue;
+    // A scrolling table is allowed to be wide, but its individual numbers must stay readable.
+    if (parent.closest('td, th, [role="cell"], [role="gridcell"]')) {
+      for (const match of node.data.matchAll(/(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g)) {
+        if (match[0].length < 2) continue;
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        const rects = Array.from(range.getClientRects()).filter(rect => rect.width && rect.height);
+        if (rects.some(rect => Math.abs(rect.top - rects[0].top) > 1)) wrappedNumbers.add(match[0]);
+      }
+    }
+    if (hasIndependentScroll(parent)) continue;
     range.selectNodeContents(node);
     for (const rect of range.getClientRects()) compare(rect);
   }
@@ -62,6 +74,7 @@
   return {
     state,
     overflow_px: overflow,
+    wrapped_numeric_tokens: Array.from(wrappedNumbers),
     svg_text_count: heights.length,
     min_svg_text_height_px: heights.length ? Math.min(...heights) : null,
     widget_min_svg_text_height_px: Object.fromEntries(widgetMins),

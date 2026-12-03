@@ -338,7 +338,7 @@
       border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: 700 var(--fs-panel)/1.2 var(--font); cursor: pointer; }
     .problem-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-ink); }
     @media (hover: hover) { .problem-toggle:hover, .panel-tabs [role="tab"]:hover { background: var(--surface); } }
-    .problem-pane img, .problem-pane svg.zoomable { cursor: zoom-in; }
+    :is(.problem-pane, .orig-tab) :is(img, svg.zoomable) { cursor: zoom-in; }
     .is-target { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
     .figure-sheet { width: min(96vw, 1100px); max-height: 90dvh; margin: auto; border-radius: 16px; }
     .figure-sheet img, .figure-sheet svg { display: block; width: 100%; max-width: 100%; height: auto; cursor: default; }
@@ -1317,7 +1317,7 @@
           sheet.querySelector('.figure-sheet-body').replaceChildren(big);
           sheet.showModal();
         }
-        Object.values(panes).forEach((pane) => {
+        [...Object.values(panes), origTab].forEach((pane) => {
           // 지금 있는 SVG는 모두 원본 그림이다(KaTeX는 나중에 렌더링된다). 중첩 SVG는 바깥 것만.
           pane.querySelectorAll('svg').forEach((svg) => { if (!svg.parentElement.closest('svg')) svg.classList.add('zoomable'); });
           pane.addEventListener('click', (e) => {

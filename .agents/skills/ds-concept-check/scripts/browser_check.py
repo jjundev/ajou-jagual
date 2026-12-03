@@ -49,10 +49,10 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def short_variant(answer: dict) -> str:
+def short_variant(answer: dict, compute: dict | None = None) -> str:
     """정답과 대소문자·공백이 다른 허용답(소문자, 공백 있는 것 우선). 없으면 canonical.lower()."""
     canonical = answer["canonical"]
-    pool = list(answer.get("accepted", [])) + render.accepted_variants(canonical)
+    pool = list(answer.get("accepted", [])) + render.accepted_variants(canonical, compute)
     cands = [v.lower() for v in pool if v.lower() != canonical]
     spaced = [v for v in cands if " " in v]
     return (spaced or cands or [canonical.lower()])[0]
@@ -161,7 +161,7 @@ def check_mcq(run: Run, item: dict):
 def check_short(run: Run, item: dict):
     page, cid = run.page, item["id"]
     run.go(cid)
-    value = short_variant(item["answer"])
+    value = short_variant(item["answer"], item.get("compute"))
     page.locator(f"#{cid} .short-input input[type=text]").fill(value)
     page.locator(f"#{cid} .check-answer").click()
     status = (page.locator(f"#{cid} .review-status").text_content() or "").strip()
@@ -203,7 +203,7 @@ def check_review_dialog(run: Run, item: dict, total: int, shot: Path | None):
     def answer():
         if item["format"] == "short":
             field = page.locator(f"#{cid} .short-input input[type=text]")
-            field.fill(short_variant(item["answer"]))
+            field.fill(short_variant(item["answer"], item.get("compute")))
             field.press("Enter")
         else:
             page.locator(f"#{cid} .review-choice").first.click()

@@ -44,6 +44,21 @@ description: 자구알(자료구조및알고리즘이해) 수업의 복습팩(�
 - 셸 호출마다 변수를 절대 경로로 먼저 설정하거나 명령에 실제 경로를 넣는다. `cd` 없이 실행한다.
 - 은행 명령은 종료 코드 0과 `OK`를 확인한다. `FAIL: 오류 …`면 이번 JSON의 `errors`에서 조치할 항목을 읽는다. 보고서 저장 실패나 실행 오류면 해결 후 재실행한다. 이전 보고서는 판정 근거에서 제외한다.
 
+## Windows에서 명령 실행
+
+본문의 셸 예시는 Bash 기준이다. PowerShell에서는 다음처럼 실제 Python과 작업 폴더를 정한다. `python`이 Store 안내를 열면 설치한 인터프리터 경로나 `py -3`을 사용한다.
+
+```powershell
+python -c "import sys; print(sys.executable)"
+$repo = (Resolve-Path .).Path
+$run = Join-Path ([IO.Path]::GetTempPath()) ("ds-pack-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $run | Out-Null
+New-Item -ItemType Junction -Path (Join-Path $run 'repo') -Target $repo | Out-Null
+Get-Item (Join-Path $run 'repo') | Select-Object LinkType, Target
+```
+
+표시된 junction의 대상이 `$repo`인지 확인한다. Python에는 PowerShell의 경로 변수를 인자로 전달한다. Git Bash에서 직접 경로를 만들었다면 `cygpath -w "$RUN"`으로 Windows 경로를 얻는다. C11 검산은 설치된 `gcc` 또는 `clang`으로 실행한다(예: `gcc -std=c11 -Wall quick.c -o quick.exe`, 이어서 `.\quick.exe`). 후보 선택의 `--taught`에는 범위 또는 쉼표 목록을 인자 하나로 전달한다(예: `--taught 1-10`).
+
 ## 기존 복습팩 갱신
 
 - `update-existing`의 메인 읽기 — [준비·선별](references/textbook-update.md), [작성·검증](references/textbook-update.md), [발행·보고](references/textbook-update.md)를 해당 단계에서 차례로 연다.

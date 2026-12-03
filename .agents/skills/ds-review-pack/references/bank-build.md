@@ -37,10 +37,10 @@ id와 메타데이터는 이 표로 고정한다(전사 에이전트가 정하�
 쪽 이미지·텍스트 추출:
 ```bash
 SRC="<원본 또는 변환된 PDF>" OUT="$RUN/work/<id>" python3 - <<'EOF'
-import fitz, os
+import pymupdf, os
 out = os.environ["OUT"]
 os.makedirs(out, exist_ok=True)
-doc = fitz.open(os.environ["SRC"])
+doc = pymupdf.open(os.environ["SRC"])
 with open(out + ".txt", "w", encoding="utf-8") as f:
     for i, page in enumerate(doc, 1):
         f.write(f"=== p{i} ===\n{page.get_text()}\n")

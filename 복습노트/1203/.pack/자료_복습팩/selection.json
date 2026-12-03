@@ -7,7 +7,7 @@
       "path": "STT/1203 자구알.md",
       "slides": "S9 p24–33",
       "summary": "summaries/stt-1203.md",
-      "sha256": "254d1ce76960c846b1976b22b8812e0d6c421f932a885a0b0053e25554a9ba1e"
+      "sha256": "99f70d457857d0e8a604cbfcd2a17631274cd290965d87d4626eee1c003bf9da"
     }
   ],
   "concept_overrides": {},
@@ -23,7 +23,7 @@
       "evidence": {
         "path": "from_the_past/기출/_전사/2016-final-ljw.md",
         "locator": "문항 1",
-        "sha256": "db18644c9ad41f7d66166a2981dcdef5e3d36a43ce817dc7ae61924ccfa506c1"
+        "sha256": "3dbf2709b45758ff36c43b7e17a3f873a285c97ca4fa618f06bcba2cb3bcada3"
       },
       "answer": "1) 삽입 정렬(insertion sort). 장점: 이미(거의) 정렬된 입력이면 비교가 n-1번으로 O(n)이고 안정 정렬이다. 단점: 평균·최악 O(n^2)이고 레코드가 크면 이동이 많아 불리하다. 2) ① 선택 정렬과 버블 정렬, O(n^2) ② 힙(히프) 정렬과 합병 정렬, O(n log n)",
       "verification": {
@@ -48,7 +48,7 @@
       "answer": "(a) low=2, high=6 (list[2]=9와 list[6]=3에서 멈춤) → 교환 후 6 2 3 4 1 8 9 7 (b) 다음 반복에서 low=5, high=4로 교차해 list[0]과 list[4]를 교환: 1 2 3 4 6 8 9 7, 반환값 q=4 (c) do-while은 검사 전에 high--를 먼저 하므로 high = right+1;에서 시작해야 첫 검사 위치가 right가 된다. high=right로 시작하면 마지막 원소 list[right]를 한 번도 검사하지 않는다.",
       "verification": {
         "method": "c-run",
-        "reference": "answers.py::verify_p2 + work/quick.c",
+        "reference": "answers.py::verify_p2 + ../자료_문제설명_1203_Sorting/evidence/partition.c",
         "result": "pass"
       }
     },
@@ -69,7 +69,7 @@
       "answer": "(a) 피벗 1이 제자리에 남아 q=0, 다음 호출은 quick_sort(list, 0, -1)(즉시 종료)과 quick_sort(list, 1, 8) (b) partition 호출 8번, 키 비교 52번(구간 크기 m마다 m+1번: 10+9+…+3) (c) 매번 피벗 하나만 빠지는 불균등 분할이라 패스 수가 log2 n이 아니라 n이 되고 패스마다 약 n번 비교하므로 O(n^2)이다. 거의 정렬된 입력에는 삽입 정렬이 낫다.",
       "verification": {
         "method": "c-run",
-        "reference": "answers.py::verify_p3 + work/quick.c",
+        "reference": "answers.py::verify_p3 + ../자료_문제설명_1203_Sorting/evidence/partition.c",
         "result": "pass"
       }
     },
@@ -127,12 +127,12 @@
       "evidence": {
         "path": "교과서/12_정렬_연습문제.json",
         "locator": "ch12-q06",
-        "sha256": "99fc75edd2785b1f22543f58779ed871d405034c18631b3a46dd4f5981ca74a8"
+        "sha256": "8617dd3caecba0bab6f7b82d75558a7de7347ff8d8719ca1b1aa6fbcc6a74192"
       },
       "answer": "1) 퀵 정렬(맨 왼쪽 피벗): quick_sort(0,7) 피벗 71→인덱스 4: 38, 49, 53, 55, 71, 82, 72, 92 / (0,3) 38 고정 / (1,3) 49 고정 / (2,3) 53 고정 / (5,7) 피벗 82→인덱스 6: 38, 49, 53, 55, 71, 72, 82, 92 2) 합병 정렬: [49 71][55 92] → 49, 55, 71, 92 / [38 82][53 72] → 38, 53, 72, 82 → 38, 49, 53, 55, 71, 72, 82, 92 3) 히프 정렬: 하나씩 삽입한 최대 히프 92, 55, 82, 53, 38, 71, 72, 49 → 삭제할 때마다 뒤에서부터 92, 82, 72, 71, 55, 53, 49, 38을 채워 38, 49, 53, 55, 71, 72, 82, 92",
       "verification": {
-        "method": "c-run",
-        "reference": "answers.py::verify_p6 + work/quick.c",
+        "method": "python",
+        "reference": "answers.py::verify_p6",
         "result": "pass"
       }
     },
@@ -147,7 +147,7 @@
       "evidence": {
         "path": "교과서/12_정렬_연습문제.json",
         "locator": "ch12-q12",
-        "sha256": "99fc75edd2785b1f22543f58779ed871d405034c18631b3a46dd4f5981ca74a8"
+        "sha256": "8617dd3caecba0bab6f7b82d75558a7de7347ff8d8719ca1b1aa6fbcc6a74192"
       },
       "answer": "1의 자리: 210, 220, 123, 003, 513, 294, 398, 528, 409, 129 → 10의 자리: 003, 409, 210, 513, 220, 123, 528, 129, 294, 398 → 100의 자리: 003, 123, 129, 210, 220, 294, 398, 409, 513, 528",
       "verification": {

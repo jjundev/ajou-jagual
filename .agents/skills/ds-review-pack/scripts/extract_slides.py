@@ -7,7 +7,7 @@ import argparse
 import os
 import re
 
-import fitz
+import pymupdf
 
 
 def main():
@@ -23,7 +23,7 @@ def main():
             m = re.match(r"Software_(\d+)_", name)
             if not m or int(m.group(1)) not in want:
                 continue
-            for i, page in enumerate(fitz.open(os.path.join(d, name)), 1):
+            for i, page in enumerate(pymupdf.open(os.path.join(d, name)), 1):
                 f.write(f"=== S{m.group(1)} p{i} ===\n{page.get_text()}\n")
     print("slides.txt:", sorted(want))
 

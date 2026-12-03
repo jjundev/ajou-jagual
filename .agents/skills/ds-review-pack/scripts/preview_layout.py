@@ -134,7 +134,9 @@ def case_issues(case: str, result: CaseLayout) -> list[str]:
     issues = [f"{case}: {error}" for error in result["errors"]]
     for row in result["rows"]:
         label = f"{case} {row['id']}/{row['area']}"
-        if has_layout_defect(row):
+        if row.get("wrapped_numeric_tokens"):
+            issues.append(f"{label}: 셀 안에서 줄이 나뉜 숫자 {', '.join(row['wrapped_numeric_tokens'])}")
+        elif has_layout_defect(row):
             height = row["min_svg_text_height_px"]
             issues.append(f"{label}: 넘침 {row['overflow_px']:.2f}px, SVG 글자 최소 {height}px")
         elif needs_visual_check(row):

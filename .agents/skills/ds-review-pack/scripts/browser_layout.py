@@ -17,6 +17,7 @@ class ScopeRow(TypedDict):
     id: str
     area: str
     state: str
+    wrapped_numeric_tokens: list[str]
     overflow_px: float
     svg_text_count: int
     min_svg_text_height_px: float | None
@@ -45,7 +46,7 @@ def expected_scopes(manifest: dict, kind: str) -> tuple[tuple[str, str], ...]:
 
 def has_layout_defect(row: ScopeRow) -> bool:
     height = row["min_svg_text_height_px"]
-    return row["overflow_px"] > 1 or (height is not None and height < 9)
+    return bool(row.get("wrapped_numeric_tokens")) or row["overflow_px"] > 1 or (height is not None and height < 9)
 
 
 def needs_visual_check(row: ScopeRow) -> bool:

@@ -51,6 +51,8 @@ def _card(item: dict, objective: dict) -> str:
     lines = [f"## {item['id']}. {item['title']}", "", _plain(item.get("stem_html", ""))]
     if item.get("tree"):
         lines += ["", _tree_line(item["tree"])]
+    if data := render.radix_input(item):
+        lines += ["", data]
     lines += [""]
     if item["format"] == "mcq":
         lines += [f"{o['id']}. {_plain(o['text'])}" for o in item["options"]]
@@ -65,7 +67,7 @@ def make(src: Path, out: Path, only: set[str] | None = None) -> None:
     items = [it for it in s["items"] if only is None or it["id"] in only]
     head = "# 확인문제 블라인드 사본\n\n문항마다 답을 하나 고르세요. 결과는 표로 적습니다.\n"
     Path(out).write_text(head + "\n" + "\n".join(_card(it, objs[it["objective"]]) for it in items),
-                         encoding="utf-8")
+                         encoding="utf-8", newline="\n")
 
 
 def parse_answers(text: str) -> dict[str, dict]:
@@ -99,7 +101,7 @@ def record(src: Path, answers_md: Path, ledger: Path, round_no: int) -> dict:
         if id_ not in items:
             raise ValueError(f"소스에 없는 문항: {id_}")
         data[id_] = dict(answer=a["answer"], objection=a["objection"], hash=item_hash(items[id_], objs[items[id_]["objective"]]), round=round_no)
-    Path(ledger).write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    Path(ledger).write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
     return data
 
 
@@ -112,7 +114,7 @@ def _accepted(item: dict) -> set[str]:
         return {_norm(item["answer"])}
     ans = item["answer"]
     canon = ans["canonical"]
-    return {_norm(v) for v in [canon, *ans.get("accepted", []), *render.accepted_variants(canon)]}
+    return {_norm(v) for v in [canon, *ans.get("accepted", []), *render.accepted_variants(canon, item.get("compute"))]}
 
 
 def status(src: Path, ledger: Path) -> list[str]:
