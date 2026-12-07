@@ -177,8 +177,13 @@ def to_payload(pack: Pack, mode: str, pages: tuple[PageSlice,...], assets: Path)
         body = ''.join(b.html for b in page.problem if b.kind != 'code' and not (workspace and b.kind == 'table'))
         cond, cond_figures = '', []
         if c.kind == '강의 코드':
-            cond, prose = split_lecture_problem(tuple(b for b in page.problem if b.kind == 'prose'))
-            body = prose + ''.join(b.html for b in page.problem if b.kind not in ('code', 'prose'))
+            prose_blocks = tuple(b for b in page.problem if b.kind == 'prose')
+            if any(re.match(r'\s*<[ou]l\b', b.html) for b in prose_blocks):
+                # Labelled question lists: keep tables/figures before the list in source order.
+                cond, body = split_lecture_problem(tuple(b for b in page.problem if b.kind != 'code'))
+            else:
+                cond, prose = split_lecture_problem(prose_blocks)
+                body = prose + ''.join(b.html for b in page.problem if b.kind not in ('code', 'prose'))
             # A <figure> wrapper is prose, so its SVG lands in the conditions; freeze it like any other figure.
             cond, cond_figures = figures_from(cond, pack.source, assets)
         ask,figures=figures_from(body,pack.source,assets)

@@ -2370,6 +2370,18 @@
           "new": "    repo.mkdir()\n    if other.exists() and other.samefile(repo):\n        pytest.skip('filesystem aliases NFC and NFD names')\n    other.mkdir()\n    source=other/'outside.txt';source.write_text('outside')"
         }
       ]
+    },
+    {
+      "destination": "scripts/mpe_render.py",
+      "base_sha256": "d0147c01f5ea76eba081365de72ea6a439279ae3c2871f3a5e8ceb6ed5281a71",
+      "current_sha256": "126372c437fb34ffb2752bf8021ed65f5b2944e537e749a1796a3e4abc82ec22",
+      "reason": "1207 pack: allow review-pack nowrap spans/code/cells and keep-all min-width table cells in source/original scope (mobile line-break fixes)",
+      "replacements": [
+        {
+          "old": "                node.tag in ('th', 'td') and value == 'white-space:nowrap;min-width:2.65rem') or (\n                node.tag == 'table' and",
+          "new": "                node.tag in ('th', 'td') and value == 'white-space:nowrap;min-width:2.65rem') or (\n                node.tag in ('span', 'code', 'td', 'th', 'thead') and value == 'white-space:nowrap') or (\n                node.tag == 'td' and value == 'word-break:keep-all;min-width:8.5em') or (\n                node.tag == 'th' and value == 'min-width:8.5em') or (\n                node.tag == 'table' and"
+        }
+      ]
     }
   ],
   "common_sync": {

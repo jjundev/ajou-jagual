@@ -1,0 +1,550 @@
+{
+ "course": "자료구조및알고리즘이해",
+ "range": "1207",
+ "slug": "Hash",
+ "note_title": "해싱과 해시 테이블 — 5살도 이해하는 정리노트",
+ "note_subtitle": "이정원 교수님 자료구조및알고리즘이해 · 1207 수업 (Software_11 Hash)",
+ "review_title": "복습문제 10선 — 1207 수업 범위",
+ "review_intro": "이정원 교수님 기출 <b>1문항</b>, 다른 기출 <b>5문항</b>, 강의 예제 기반 자체 출제 <b>2문항</b>, 교과서 연습문제 <b>2문항</b>으로 1207 수업의 해시 함수, 충돌 해결(선형·이차 조사, 이중 해싱, 체이닝), 적재 밀도를 묶었어요. 먼저 직접 풀어 보고, 막히면 힌트와 풀이를 차례로 열어 보세요.",
+ "footer_note": "출처: 이정원 교수님 강의록(Software_11 Hash p1–22) · 수업 녹음 전사(1207).",
+ "footer_review": "출처: 자료구조및알고리즘(이해) 기출 — 2016 기말(이정원), 2021 기말 모의 1회(출제자 미상), 2019 기말(출제자 미상), 2017 기말(김도희), 기말(이태권), Software_11 Hash 강의 예제(p15·p16·p20·p21) 및 교과서 14장 1·2번. 풀이는 자체 작성했으며 답은 Python 시뮬레이션과 강의 근거 대조로 검증했습니다.",
+ "rules": [
+  "trace-v1",
+  "layout-v2"
+ ],
+ "sessions": [
+  {
+   "date": "1207",
+   "stt": "STT/1207 자구알.md",
+   "summary": "summaries/stt-1207.md",
+   "slides": "S11 p1–22"
+  }
+ ],
+ "sections": [
+  {
+   "id": "s0",
+   "short": "1 해싱 기초",
+   "title": "1. 해싱과 해시 테이블의 구조",
+   "topics": [
+    {
+     "id": "s0-hashing-idea",
+     "title": "1. 키를 비교하지 않는 탐색, 해싱",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p1–4",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "해시 함수",
+      "해시 테이블",
+      "해시 주소",
+      "add(key, value)",
+      "search(key)",
+      "사전 구조",
+      "우편함"
+     ]
+    },
+    {
+     "id": "s0-bucket-collision",
+     "title": "2. 버킷·슬롯과 충돌·오버플로우",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p5–8",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "버킷",
+      "슬롯",
+      "충돌",
+      "오버플로우",
+      "h(k)=k \\bmod M",
+      "ht[index] = value",
+      "연봉"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "short": "2 해시 함수",
+   "title": "2. 좋은 해시 함수 만들기",
+   "topics": [
+    {
+     "id": "s1-good-hash",
+     "title": "3. 좋은 해시 함수의 세 조건과 제산 함수",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p9–10",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "충돌이 적어야",
+      "고르게",
+      "계산이 빨라야",
+      "소수",
+      "제산 함수",
+      "빨대"
+     ]
+    },
+    {
+     "id": "s1-hash-kinds",
+     "title": "4. 폴딩, 중간 제곱, 비트 추출, 숫자 분석, 문자열",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p10–12",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "이동 폴딩",
+      "경계 폴딩",
+      "123+203+241+112+20=699",
+      "897",
+      "중간 제곱",
+      "비트 추출",
+      "숫자 분석",
+      "cup",
+      "동일한 해시 펑션"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "short": "3 충돌 해결",
+   "title": "3. 충돌 해결: 조사법과 체이닝",
+   "topics": [
+    {
+     "id": "s2-linear-probing",
+     "title": "5. 선형 조사법과 클러스터링",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p13–16",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "선형 조사법",
+      "h(k), h(k)+1, h(k)+2",
+      "8, 1, 9, 6, 13",
+      "클러스터링",
+      "function",
+      "코엑스"
+     ]
+    },
+    {
+     "id": "s2-quadratic-double",
+     "title": "6. 이차 조사법과 이중 해싱",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p17–18",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "이차 조사법",
+      "(h(k)+i*i) mod M",
+      "이중 해싱",
+      "step=C-(k mod C)",
+      "h(k)+2*step",
+      "재해싱"
+     ]
+    },
+    {
+     "id": "s2-chaining",
+     "title": "7. 체이닝",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p19",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "체이닝",
+      "연결 리스트",
+      "순차 탐색",
+      "새로운 노드",
+      "α가 1을 넘어설 수"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "short": "4 성능과 비교",
+   "title": "4. 해싱의 성능과 다른 탐색과의 비교",
+   "topics": [
+    {
+     "id": "s3-load-factor",
+     "title": "8. 적재 밀도와 평균 버킷 접근 수",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p20–21",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "적재 밀도",
+      "\\alpha = \\frac{n}{M}",
+      "0.5 이하",
+      "평균 버킷 접근 수",
+      "링크 표현 낭비"
+     ]
+    },
+    {
+     "id": "s3-compare",
+     "title": "9. 해싱과 다른 탐색 방법의 복잡도",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p22",
+     "layers": [
+      "eli5",
+      "formal",
+      "prof"
+     ],
+     "supp": false,
+     "required_terms": [
+      "O(1)",
+      "O(n)",
+      "최선의 경우",
+      "최악의 경우",
+      "순차 탐색",
+      "외우는 게 아니라",
+      "심볼 테이블"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "short": "5 요약 · 예고",
+   "title": "5. 요약 · 예고",
+   "topics": [
+    {
+     "id": "s4-cheatsheet",
+     "title": "10. 한눈에 보는 핵심 요약",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S11 p1–22",
+     "layers": [],
+     "supp": false,
+     "required_terms": [
+      "해시 함수",
+      "선형 조사법",
+      "체이닝",
+      "적재 밀도"
+     ]
+    },
+    {
+     "id": "s4-next",
+     "title": "11. 다음 수업 예고",
+     "dates": [
+      "1207"
+     ],
+     "slides": "S12",
+     "layers": [],
+     "supp": false,
+     "required_terms": [
+      "보간 탐색",
+      "색인 순차 탐색"
+     ]
+    },
+    {
+     "id": "s4-links",
+     "title": "12. 이어지는 복습노트",
+     "dates": [
+      "1207"
+     ],
+     "slides": "",
+     "layers": [],
+     "supp": false,
+     "required_terms": [
+      "1005",
+      "1203"
+     ]
+    }
+   ]
+  }
+ ],
+ "preview_topic": "s4-next",
+ "forbidden_outside_preview": [
+  "보간 탐색",
+  "색인 순차 탐색",
+  "interpolation",
+  "indexed sequential",
+  "AVL"
+ ],
+ "links": [
+  {
+   "topic": "s4-links",
+   "href": "../1005/정리노트_1005_List.html#s0-insert-node",
+   "label": "1005 연결 리스트 노드 삽입 복습노트"
+  },
+  {
+   "topic": "s4-links",
+   "href": "../1203/정리노트_1203_Sorting.html#s1-radix-lsd",
+   "label": "1203 기수 정렬 버킷 복습노트"
+  }
+ ],
+ "parts": [
+  {
+   "id": "partA",
+   "title": "A. 이정원 교수님 기출",
+   "short": "A 이정원 기출"
+  },
+  {
+   "id": "partB",
+   "title": "B. 다른 기출",
+   "short": "B 다른 기출"
+  },
+  {
+   "id": "partL",
+   "title": "C. 강의 예제 기반 자체 출제",
+   "short": "C 강의 예제"
+  },
+  {
+   "id": "partD",
+   "title": "D. 교과서 연습문제",
+   "short": "D 교과서"
+  }
+ ],
+ "problems": [
+  {
+   "id": "p1",
+   "part": "partA",
+   "source_kind": "past-exam",
+   "source": "2016-final-ljw-q5",
+   "variant": false,
+   "anchor": "s2-quadratic-double",
+   "level": 3,
+   "date": "1207",
+   "terms": [
+    "44, 12, 13, 88, 39, 20, 23, 5, 16, 11, 94",
+    "7 - (k mod 7)"
+   ],
+   "answer": "인덱스 0~10: [0] 44, [1] 12, [2] 13, [3] 88, [4] 39, [5] 20, [6] 23, [7] 5, [8] 16, [9] 11, [10] 94 → 44, 12, 13, 88, 39, 20, 23, 5, 16, 11, 94"
+  },
+  {
+   "id": "p2",
+   "part": "partB",
+   "source_kind": "past-exam",
+   "source": "2021-mock1-q9",
+   "variant": false,
+   "anchor": "s2-linear-probing",
+   "level": 3,
+   "date": "1207",
+   "terms": [
+    "44, 12, 13, 88, 23, 11, 94, 39, 16, 20, 5",
+    "44, 12, 13, 16, 88, 23, 94, 39, 5, 11, 20",
+    "44, 12, 13, 88, 39, 20, 23, 5, 16, 11, 94",
+    "44→88→11"
+   ],
+   "answer": "버킷 [0]~[10] 순서로 (1) 선형 조사: 44, 12, 13, 88, 23, 11, 94, 39, 16, 20, 5 (2) 이차 조사: 44, 12, 13, 16, 88, 23, 94, 39, 5, 11, 20 (3) 이중 해시: 44, 12, 13, 88, 39, 20, 23, 5, 16, 11, 94 (4) 체인법: [0] 44→88→11, [1] 12→23, [2] 13, [5] 16→5, [6] 94→39, [9] 20, 나머지 빈 버킷"
+  },
+  {
+   "id": "p3",
+   "part": "partB",
+   "source_kind": "past-exam",
+   "source": "2019-final-q10",
+   "variant": false,
+   "anchor": "s1-hash-kinds",
+   "level": 3,
+   "date": "1207",
+   "terms": [
+    "충돌 횟수 : 4",
+    "오버플로우 횟수 : 1",
+    "1522",
+    "832"
+   ],
+   "answer": "주소: find 1522→2, cafe 811→1, hill 1332→2, keep 1328→8, team 1033→3, wave 847→7, vine 1638→8, have 832→2(버킷 2가 가득 차 오버플로우, h′=7-(436 mod 7)=5 → (2+5) mod 10 = 7). 테이블: [1] cafe / [2] find, hill / [3] team / [7] wave, have / [8] keep, vine. 충돌 횟수 : 4, 오버플로우 횟수 : 1"
+  },
+  {
+   "id": "p4",
+   "part": "partB",
+   "source_kind": "past-exam",
+   "source": "2019-final-q4",
+   "variant": false,
+   "anchor": "s0-hashing-idea",
+   "level": 1,
+   "date": "1207",
+   "terms": [
+    "해시 함수"
+   ],
+   "answer": "해시 함수(hash function)"
+  },
+  {
+   "id": "p5",
+   "part": "partB",
+   "source_kind": "past-exam",
+   "source": "2017-final-kdh-q5",
+   "variant": false,
+   "anchor": "s2-linear-probing",
+   "level": 2,
+   "date": "1207",
+   "terms": [
+    "66 | 22 | 24 | 35 | 158",
+    "충돌횟수: 2"
+   ],
+   "answer": "첨자 0~10: [0] 66, [1] 22, [2] 24, [3] 35, [4] 158, [5] 빈칸, [6] 72, [7] 빈칸, [8] 8, [9] 130, [10] 빈칸 (66 | 22 | 24 | 35 | 158 | _ | 72 | _ | 8 | 130 | _), 충돌횟수: 2"
+  },
+  {
+   "id": "p6",
+   "part": "partB",
+   "source_kind": "past-exam",
+   "source": "unk-final-ltk-q8",
+   "variant": false,
+   "anchor": "s1-hash-kinds",
+   "level": 3,
+   "date": "1207",
+   "terms": [
+    "충돌 횟수: 4",
+    "오버플로우 횟수: 1",
+    "1622",
+    "h’(have) = 5"
+   ],
+   "answer": "경계 폴딩 주소: fine 1622→2, hill 1332→2, keep 1328→8, wave 847→7, vine 1638→8, have 832→2. have는 버킷 2가 가득 차 오버플로우 → 이동 폴딩 436, h’(have) = 5 → (2+5) mod 10 = 7. 테이블: [2] fine, hill / [7] wave, have / [8] keep, vine. 충돌 횟수: 4, 오버플로우 횟수: 1"
+  },
+  {
+   "id": "p7",
+   "part": "partL",
+   "source_kind": "lecture-code",
+   "source": "lecture-s11-p15-string-linear-probing",
+   "variant": false,
+   "anchor": "s2-linear-probing",
+   "level": 2,
+   "date": "1207",
+   "terms": [
+    "211",
+    "870",
+    "3번",
+    "2번",
+    "0.54",
+    "clustering"
+   ],
+   "answer": "(a) 주소 do 211→3, for 327→2, if 207→12, case 412→9, else 425→9, return 672→9, function 870→12. 선형 조사 결과 [0] function, [2] for, [3] do, [9] case, [10] else, [11] return, [12] if (b) return은 9, 10, 11 순서로 3번, function은 12, 0 순서로 2번 조사한다. 주소 9 근처에 키가 몰려 연속으로 차는 집중(clustering) 현상이 생겼다. (c) 이차 조사 (h(k)+i*i) mod 13이면 return은 9→10→0, function은 12→0→3→8에 저장되어 덩어리에서 멀리 떨어진다. 적재 밀도 α = 7/13 ≈ 0.54로 선형 조사 권장치 0.5를 넘는다.",
+   "lecture_ref": {
+    "path": "자료구조_강의록_2026/Software_11_Hash.pdf",
+    "pdf_page": 15,
+    "sha256": "a6e836fdd2e6e5ac104bb6d1bea0cdaefa72a2a7a16ff93ba582848f3fa1bb4c",
+    "example": "string-linear-probing",
+    "taught_on": "1207",
+    "extra_pages": [
+     14,
+     16,
+     17,
+     21
+    ]
+   },
+   "objectives": [
+    "문자열 키의 ASCII 합과 k mod M으로 해시 주소 계산",
+    "선형 조사 삽입 추적과 조사 횟수",
+    "클러스터링 원인과 이차 조사의 완화 효과, 적재 밀도 판단"
+   ],
+   "task_family": "string-hash-linear-probe-trace"
+  },
+  {
+   "id": "p8",
+   "part": "partL",
+   "source_kind": "lecture-code",
+   "source": "lecture-s11-p21-load-density",
+   "variant": false,
+   "anchor": "s3-load-factor",
+   "level": 2,
+   "date": "1207",
+   "terms": [
+    "α = 0.9",
+    "22.42",
+    "1.38",
+    "73",
+    "O(n)"
+   ],
+   "answer": "(a) α = n/M = 36/40 = 0.9. 체이닝은 버킷마다 연결 리스트를 달아 α가 1을 넘어도 저장할 수 있지만 선형 조사는 한 칸에 하나라 α ≤ 1이다. (b) 제산 함수 기준 α = 0.9일 때 체인 1.38, 선형 조사 22.42번으로 선형 조사가 약 16배 많다(α = 0.5에서는 1.19 대 4.52). 체이닝은 적재 밀도와 상관없이 균형적인 성능을 보인다. (c) 선형 조사에서 α ≤ 0.5를 지키려면 M ≥ 72이고 제산 함수의 M은 소수가 좋으므로 M = 73. (d) 모든 키가 같은 주소로 해시되면 한 줄(덩어리)을 끝까지 따라가야 하므로 탐색·삽입·삭제가 최악 O(n)이고, 충돌이 없으면 최선 O(1)이다.",
+   "lecture_ref": {
+    "path": "자료구조_강의록_2026/Software_11_Hash.pdf",
+    "pdf_page": 21,
+    "sha256": "a6e836fdd2e6e5ac104bb6d1bea0cdaefa72a2a7a16ff93ba582848f3fa1bb4c",
+    "example": "load-density-performance",
+    "taught_on": "1207",
+    "extra_pages": [
+     10,
+     20,
+     22
+    ]
+   },
+   "objectives": [
+    "적재 밀도 α = n/M 계산과 충돌 해결 방법별 α 상한",
+    "Lum 표로 체이닝과 선형 조사의 평균 버킷 접근 수 비교",
+    "α ≤ 0.5와 소수 M으로 테이블 크기 결정, 해싱 최선·최악 복잡도"
+   ],
+   "task_family": "load-density-table-size"
+  },
+  {
+   "id": "p9",
+   "part": "partD",
+   "source_kind": "textbook",
+   "source": "textbook-ch14-q01",
+   "variant": false,
+   "anchor": "s0-bucket-collision",
+   "level": 1,
+   "date": "1207",
+   "terms": [
+    "2",
+    "해시 함수의 값이 같은 경우"
+   ],
+   "answer": "2 — 해시 함수의 값이 같은 경우(서로 다른 키 k1, k2에 대해 h(k1) = h(k2))"
+  },
+  {
+   "id": "p10",
+   "part": "partD",
+   "source_kind": "textbook",
+   "source": "textbook-ch14-q02",
+   "variant": false,
+   "anchor": "s1-good-hash",
+   "level": 1,
+   "date": "1207",
+   "terms": [
+    "C",
+    "27 % 13 = 1",
+    "130 % 13 = 0"
+   ],
+   "answer": "C — 27 % 13 = 1, 130 % 13 = 0이므로 1, 0"
+  }
+ ]
+}
