@@ -30,50 +30,34 @@
 </div>
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="a">
+  <div data-subpart="main">
+  <div class="part">
     <h5>(a) <code>A[1..10] = 9 7 6 5 4 3 2 2 1 3</code> 추적</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th><code>i</code></th><th>조건 <code>i &lt; 9 and A[i] &gt; A[i+1]</code></th><th><code>largest</code></th><th>부모 <code>A[largest/2] &gt; A[largest]</code></th><th>동작</th><th>직후 <code>A[1..9]</code></th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td><code>2 &lt; 9</code> 참, <code>7 &gt; 6</code> 참</td><td><b>2</b></td><td><code>A[1]=3 &gt; 7</code> 거짓</td><td>교환, <code>i ← 4</code></td><td>7 3 6 5 4 3 2 2 1</td></tr>
-          <tr><td>4</td><td><code>4 &lt; 9</code> 참, <code>5 &gt; 4</code> 참</td><td><b>4</b></td><td><code>A[2]=3 &gt; 5</code> 거짓</td><td>교환, <code>i ← 8</code></td><td>7 5 6 3 4 3 2 2 1</td></tr>
-          <tr><td>8</td><td><code>8 &lt; 9</code> 참, <code>2 &gt; 1</code> 참</td><td><b>8</b></td><td><code>A[4]=3 &gt; 2</code> 참</td><td><b>break</b></td><td>7 5 6 3 4 3 2 2 1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>(a) 답: <code>(2, 2, 교환) → (4, 4, 교환) → (8, 8, break)</code> / 최종 <code>A[1..9] = 7 5 6 3 4 3 2 2 1</code> / 리턴 <code>9</code>.</p>
+    <div class="widget-slot" data-widget-id="p11-a"></div>
+    <p>(a) 답: <code>(2, 2, 교환) → (4, 4, 교환) → (8, 8, break)</code> / 최종 <strong><code>A[1..9] = 7 5 6 3 4 3 2 2 1</code></strong> / 리턴 <code>9</code>.</p>
   </div>
-  <div data-subpart="b">
+  <div class="part">
     <h5>(b) <code>A[1..5] = 50 40 30 20 10</code> 글자 그대로 실행 및 수정</h5>
-    <p>준비: <code>item ← 50</code>, <code>A[1] ← A[5] = 10</code>, <code>heap_size ← 4</code>. 힙 밖 칸 <code>A[5]</code>에는 옛 값 <code>10</code>이 그대로 남아 있어요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th><code>i</code></th><th>조건 <code>i &lt; 4 and A[i] &gt; A[i+1]</code></th><th><code>largest</code></th><th>부모 비교</th><th>동작</th><th>직후 <code>A[1..4]</code></th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td><code>2 &lt; 4</code> 참, <code>40 &gt; 30</code> 참</td><td><b>2</b></td><td><code>A[1]=10 &gt; 40</code> 거짓</td><td>교환, <code>i ← 4</code></td><td>40 10 30 20</td></tr>
-          <tr><td>4</td><td><b><code>4 &lt; 4</code> 거짓</b></td><td><b>5</b> (<code>else</code>)</td><td><code>A[2]=10 &gt; A[5]=10</code> 거짓</td><td><code>A[2]↔A[5]</code> 교환, <code>i ← 10</code></td><td>40 10 30 20</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="widget-slot" data-widget-id="p11-b"></div>
     <ul>
-      <li><strong>결과 및 판정</strong>: <code>A[1..4] = 40 10 30 20</code>(리턴 <code>50</code>). <code>A[2]=10 &lt; A[4]=20</code> 이므로 <strong>최대 힙이 아니에요</strong>.</li>
-      <li><strong>원인</strong>: <code>i == heap_size</code>(오른쪽 자식 없음)일 때 <code>i &lt; heap_size</code>가 거짓이 되어 <code>else</code> 분기가 실행되고, <code>largest ← i+1 = 5</code>가 되어 힙 밖 옛 값 <code>A[5]=10</code>을 골라요. 결국 내려가는 값 <code>10</code>을 자기 옛 사본과 비교하고 진짜 왼쪽 자식 <code>A[4]=20</code>을 건너뛰어요(200칸 배열 범위 내 접근이라 UB가 아닌 논리 결함).</li>
-      <li><strong>고친 조건</strong>: 오른쪽 자식이 존재하고 왼쪽보다 클 때만 <code>i+1</code>을 선택하도록 바꿔요.</li>
+      <li><strong>원본 판정·원인</strong>: 결과 <code>40 10 30 20</code>(리턴 <code>50</code>)은 <code>A[2]=10 &lt; A[4]=20</code>이라 <strong>최대 힙이 아니에요</strong>. <code>i == heap_size</code>(외자식)일 때 <code>i &lt; heap_size</code>가 거짓이 되어 <code>else</code>가 힙 밖 옛 값 <code>A[5]=10</code>을 고르는 논리 결함 때문이에요(200칸 배열 범위 내 접근이라 UB 아님).</li>
+      <li><strong>고친 조건</strong>: 오른쪽 자식이 존재하고 왼쪽보다 클 때만 <code>i+1</code>을 선택하도록 바꾸면 <strong><code>40 20 30 10</code></strong>(최대 힙)이 돼요.</li>
     </ul>
     <pre><code>if i &lt; heap_size and A[i+1] &gt; A[i]
     then largest ← i+1;
     else largest ← i;</code></pre>
-    <p>고친 조건으로 다시 실행하면 <code>i=4</code>에서 <code>largest = 4</code>가 선택되어 <code>A[2]=10</code>과 <code>A[4]=20</code>이 교환되고, <strong><code>40 20 30 10</code></strong>(최대 힙)이 돼요.</p>
+  </div>
   </div>
 </div>
 <div class="layer formal" data-explanation="verify">
   <h4>완성 답과 10초 자가 검산</h4>
-  <div data-subpart="a">
+  <div data-subpart="main">
+  <div class="part">
     <p><strong>(a) 검산</strong>: <code>7 5 6 3 4 3 2 2 1</code>에서 $7 \ge 5, 6$, $5 \ge 3, 4$, $6 \ge 3, 2$, $3 \ge 2, 1$ 모두 성립하고, 리턴 <code>9</code>는 초기 배열 최댓값이며 남은 9개는 초기 10개에서 <code>9</code>만 뺀 집합과 같아요.</p>
   </div>
-  <div data-subpart="b">
+  <div class="part">
     <p><strong>(b) 검산</strong>: 글자 그대로 결과 <code>40 10 30 20</code>은 <code>[2]=10 &lt; [4]=20</code>에서 즉시 실패하고, 고친 결과 <code>40 20 30 10</code>은 $40 \ge 20, 30$, $20 \ge 10$ 이 모두 성립해요. 일반 경계 <code>i == heap_size</code>(외자식 상태)에서도 고친 조건은 <code>i &lt; heap_size</code>가 거짓일 때 항상 <code>else largest ← i</code>로 왼쪽 자식만 비교하므로 <code>largest</code>가 <code>[1..heap_size]</code> 밖으로 나가지 않아요.</p>
+  </div>
   </div>
 </div>
 <div class="layer warn" data-explanation="pitfall">

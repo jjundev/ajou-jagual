@@ -15,6 +15,7 @@ from mpe_source import inside, load_source, resolve_sources, sha256
 from mpe_render import PACK_DIR, build_explanation, check_artifacts, artifact_hashes, dump, names
 from mpe_publish import publish_explanation
 from mpe_types import Artifacts, ExplainError
+from mpe_widgets import load_widgets_dir
 
 def serialized(pack):
     value = asdict(pack)
@@ -90,6 +91,10 @@ def load_fragments(item):
         raise ExplainError('모든 문항의 explanations/pN.html을 먼저 저작하세요')
     return {p.id: inside(folder / 'explanations' / f'{p.id}.html', item['run']).read_text(encoding='utf-8') for p in item['pack'].problems}
 
+def load_widgets(item):
+    widgets_dir = inside(item['folder'] / 'widgets', item['run'])
+    return load_widgets_dir(widgets_dir) if widgets_dir.is_dir() else {}
+
 def load_artifacts(item):
     value = read_json(inside(item['folder'] / 'stage.json', item['run']))
     stage = inside(item['folder'] / value['stage'], item['run'])
@@ -117,7 +122,8 @@ def build(item, fragments):
             bad = verify(text, traces)
             if bad:
                 raise ExplainError(f'{pid}: ' + ', '.join(f'{code} {tid}' for code, tid in bad))
-    artifacts = build_explanation(item['pack'], fragments, stage, item['repo'], traces if traces.is_dir() else None)
+    widgets = load_widgets(item)
+    artifacts = build_explanation(item['pack'], fragments, stage, item['repo'], traces if traces.is_dir() else None, widgets or None)
     # Evidence is copied before binding the artifact hashes; review approval comes later.
     evidence = inside(folder / 'evidence', item['run'])
     if evidence.is_dir():
@@ -135,7 +141,7 @@ def build(item, fragments):
     dump(folder / 'stage.json', {'stage': stage.relative_to(folder).as_posix(),
                                'html': artifacts.html.name, 'md': artifacts.md.relative_to(stage).as_posix(),
                                'manifest': artifacts.manifest.relative_to(stage).as_posix()})
-    review = initial_reviews(item['pack'], fragments)
+    review = initial_reviews(item['pack'], fragments, widgets)
     review['artifact_hashes'] = artifact_hashes(artifacts)
     dump(folder / 'review.json', review)
     print('build:', artifacts.html)
@@ -198,9 +204,10 @@ def main(argv=None):
                 else:
                     artifacts = load_artifacts(item)
                     if args.command == 'check':
+                        widgets = load_widgets(item)
                         errors = check_artifacts(item['pack'], artifacts)
                         errors += [e for p in item['pack'].problems for e in validate_fragment(p, fragments[p.id])]
-                        if read_json(artifacts.manifest).get('input_hash') != payload_hash(item['pack'], fragments):
+                        if read_json(artifacts.manifest).get('input_hash') != payload_hash(item['pack'], fragments, widgets):
                             errors.append('설명 조각 변경: build부터 다시 실행하세요')
                         dump(item['folder'] / 'machine.json', {'status': 'fail' if errors else 'pass', 'errors': errors,
                                                               'artifact_hashes': artifact_hashes(artifacts)})
@@ -208,9 +215,10 @@ def main(argv=None):
                             raise ExplainError(' / '.join(errors))
                         print('check: machine PASS (수학·화면 검토는 별도)', artifacts.html)
                     else:
+                        widgets = load_widgets(item)
                         review = read_json(inside(item['folder'] / 'review.json', item['run']))
                         published = publish_explanation(item['pack'], artifacts, fragments, review,
-                                                        item['pack'].path.parent, item['folder'] / 'backups')
+                                                        item['pack'].path.parent, item['folder'] / 'backups', widgets=widgets)
                         print('publish:', published[0], 'backup:', item['folder'] / 'backups')
             except (ExplainError, OSError, ValueError, KeyError, TypeError) as exc:
                 failed = True

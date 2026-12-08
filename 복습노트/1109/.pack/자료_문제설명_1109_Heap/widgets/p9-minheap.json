@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "kind": "heap-trace",
+  "id": "p9-minheap",
+  "title": "최소 히프 10개 연산 순서 추적",
+  "help": "insert·delete·is_empty가 섞인 10단계에서 최소 히프 모양과 delete 반환값을 함께 확인해요.",
+  "maxSlots": 5,
+  "outLabel": "delete 반환",
+  "steps": [
+    {
+      "tag": "시작",
+      "arr": [],
+      "hi": [],
+      "moving": null,
+      "out": [],
+      "outLabel": "delete 반환",
+      "msg": "빈 최소 히프에서 10개 연산을 순서대로 실행해요.",
+      "key": true
+    },
+    {
+      "tag": "1. insert(20)",
+      "arr": [
+        20
+      ],
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "out": [],
+      "outLabel": "delete 반환",
+      "msg": "insert(20): [1]에 배치."
+    },
+    {
+      "tag": "2. insert(12)",
+      "arr": [
+        12,
+        20
+      ],
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "out": [],
+      "outLabel": "delete 반환",
+      "msg": "insert(12): [2]에서 [1]=20과 교환해 [1]로 이동."
+    },
+    {
+      "tag": "3. insert(3)",
+      "arr": [
+        3,
+        20,
+        12
+      ],
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "out": [],
+      "outLabel": "delete 반환",
+      "msg": "insert(3): [3]에서 [1]=12과 교환해 [1]로 이동."
+    },
+    {
+      "tag": "4. insert(2)",
+      "arr": [
+        2,
+        3,
+        12,
+        20
+      ],
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "out": [],
+      "outLabel": "delete 반환",
+      "msg": "insert(2): [4]에서 [2]=20 → [1]=3과 교환해 [1]로 이동."
+    },
+    {
+      "tag": "5. delete()→2",
+      "arr": [
+        3,
+        20,
+        12
+      ],
+      "hi": [
+        2
+      ],
+      "moving": 2,
+      "out": [
+        2
+      ],
+      "outLabel": "delete 반환",
+      "msg": "delete() → 2: 끝 노드 20→[1], 작은 자식 [2]=3과 교환해 [2] 정지.",
+      "key": true
+    },
+    {
+      "tag": "6. insert(5)",
+      "arr": [
+        3,
+        5,
+        12,
+        20
+      ],
+      "hi": [
+        2
+      ],
+      "moving": 2,
+      "out": [
+        2
+      ],
+      "outLabel": "delete 반환",
+      "msg": "insert(5): [4]에서 [2]=20과 교환해 [2]로 이동."
+    },
+    {
+      "tag": "7. insert(16)",
+      "arr": [
+        3,
+        5,
+        12,
+        20,
+        16
+      ],
+      "hi": [
+        5
+      ],
+      "moving": 5,
+      "out": [
+        2
+      ],
+      "outLabel": "delete 반환",
+      "msg": "insert(16): [5]에 배치, 부모 [2]=5보다 크므로 그대로."
+    },
+    {
+      "tag": "8. delete()→3",
+      "arr": [
+        5,
+        16,
+        12,
+        20
+      ],
+      "hi": [
+        2
+      ],
+      "moving": 2,
+      "out": [
+        2,
+        3
+      ],
+      "outLabel": "delete 반환",
+      "msg": "delete() → 3: 끝 노드 16→[1], 작은 자식 [2]=5과 교환해 [2] 정지.",
+      "key": true
+    },
+    {
+      "tag": "9. insert(1)",
+      "arr": [
+        1,
+        5,
+        12,
+        20,
+        16
+      ],
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "out": [
+        2,
+        3
+      ],
+      "outLabel": "delete 반환",
+      "msg": "insert(1): [5]에서 [2]=16 → [1]=5과 교환해 [1]로 이동."
+    },
+    {
+      "tag": "10. is_empty()",
+      "arr": [
+        1,
+        5,
+        12,
+        20,
+        16
+      ],
+      "hi": [],
+      "moving": null,
+      "out": [
+        2,
+        3
+      ],
+      "outLabel": "delete 반환",
+      "msg": "is_empty() → 거짓(n=5). 읽기 전용이라 트리가 바뀌지 않아요.",
+      "key": true
+    }
+  ]
+}

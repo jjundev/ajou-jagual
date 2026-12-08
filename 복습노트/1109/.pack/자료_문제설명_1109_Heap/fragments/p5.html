@@ -31,33 +31,8 @@
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <h5>1) 6개 삽입 (내림차순 입력이라 매번 위로 이동)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>연산</th><th>붙인 자리</th><th>부모 비교·교환 경로</th><th>배열 <code>[1..]</code></th></tr></thead>
-        <tbody>
-          <tr><td><code>insert 90</code></td><td><code>[1]</code></td><td>부모 없음</td><td><b>90</b></td></tr>
-          <tr><td><code>insert 85</code></td><td><code>[2]</code></td><td><code>[1]=90</code>과 교환</td><td><b>85</b> 90</td></tr>
-          <tr><td><code>insert 80</code></td><td><code>[3]</code></td><td><code>[1]=85</code>와 교환</td><td><b>80</b> 90 85</td></tr>
-          <tr><td><code>insert 75</code></td><td><code>[4]</code></td><td><code>[2]=90</code> → <code>[1]=80</code>과 교환</td><td><b>75</b> 80 85 90</td></tr>
-          <tr><td><code>insert 70</code></td><td><code>[5]</code></td><td><code>[2]=80</code> → <code>[1]=75</code>와 교환</td><td><b>70</b> 75 85 90 80</td></tr>
-          <tr><td><code>insert 65</code></td><td><code>[6]</code></td><td><code>[3]=85</code> → <code>[1]=70</code>과 교환</td><td><b>65</b> 75 70 90 80 85</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>6번 칸의 부모는 $\lfloor 6/2 \rfloor = 3$ 번(<code>85</code>)이에요. 삽입 후 트리는 <code>65 75 70 90 80 85</code>예요.</p>
-    <h5>2) 1번 삭제 (작은 자식 <code>70</code> 선택)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>동작</th><th>비교</th><th>배열 <code>[1..]</code></th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>루트 65 꺼내고 <code>[6]=85</code>를 <code>[1]</code>로 올림</td><td><code>[2]=75</code>, <b><code>[3]=70</code></b> 중 작은 <code>70</code></td><td><b>85</b> 75 70 90 80</td></tr>
-          <tr><td>2</td><td><code>85 &gt; 70</code> 이므로 <code>[3]</code>과 교환</td><td><code>[6], [7]</code> 없음($n=5$) → 멈춤</td><td>70 75 <b>85</b> 90 80</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>완성 답: 배열 <code>70 75 85 90 80</code> (루트 70, 왼쪽 자식 75, 오른쪽 자식 85, 75의 자식 90·80).</p>
-    <figure class="figure"><svg id="fig-explain-p5-final" viewBox="0 0 240 200" role="img" aria-label="한 번 삭제 뒤 최소 히프: 루트 70, 왼쪽 자식 75, 오른쪽 자식 85, 75의 왼쪽 자식 90과 오른쪽 자식 80"><path class="fig-ink" d="M108 44L72 86 M132 44L168 86 M53 117L37 153 M67 117L83 153"/><circle class="fig-ink" cx="120" cy="30" r="18"/><circle class="fig-ink" cx="60" cy="100" r="18"/><circle class="fig-ink" cx="180" cy="100" r="18"/><circle class="fig-ink" cx="30" cy="170" r="18"/><circle class="fig-ink" cx="90" cy="170" r="18"/><text class="fig-text" x="120" y="35" text-anchor="middle">70</text><text class="fig-text" x="60" y="105" text-anchor="middle">75</text><text class="fig-text" x="180" y="105" text-anchor="middle">85</text><text class="fig-text" x="30" y="175" text-anchor="middle">90</text><text class="fig-text" x="90" y="175" text-anchor="middle">80</text></svg><figcaption>한 번 삭제한 뒤의 최소 히프(<code>70 75 85 90 80</code>)</figcaption></figure>
+    <div class="widget-slot" data-widget-id="p5-minheap"></div>
+    <p>6개 삽입 뒤 <code>65 75 70 90 80 85</code>가 되고, 1회 삭제에서 작은 자식 <code>70</code>과 교환해 최종 답은 <strong><code>70 75 85 90 80</code></strong>(루트 70, 왼쪽 75, 오른쪽 85, 75의 자식 90·80)이에요.</p>
   </div>
 </div>
 <div class="layer formal" data-explanation="verify">

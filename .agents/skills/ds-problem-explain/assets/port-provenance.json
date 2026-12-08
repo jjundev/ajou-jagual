@@ -2382,6 +2382,198 @@
           "new": "                node.tag in ('th', 'td') and value == 'white-space:nowrap;min-width:2.65rem') or (\n                node.tag in ('span', 'code', 'td', 'th', 'thead') and value == 'white-space:nowrap') or (\n                node.tag == 'td' and value == 'word-break:keep-all;min-width:8.5em') or (\n                node.tag == 'th' and value == 'min-width:8.5em') or (\n                node.tag == 'table' and"
         }
       ]
+    },
+    {
+      "destination": "scripts/mpe_contract.py",
+      "base_sha256": "d1fd4f20b81b41b06a43238004286201184e45ce8269bacdff8b962f83ecf5e2",
+      "current_sha256": "0e7a18263738ace8be15cdc11c10a0cb44fe9f529e59dcb8e5f65182ddbb4b50",
+      "reason": "User approved 2026-12-08: declarative interactive heap-trace widget support for problem explanations",
+      "replacements": [
+        {
+          "old": "\ndef payload_hash(pack, fragments):\n    payload = {'source_sha256': pack.sha256, 'fragments': fragments}\n",
+          "new": "\ndef payload_hash(pack, fragments, widgets=None):\n    payload = {'source_sha256': pack.sha256, 'fragments': fragments}\n"
+        },
+        {
+          "old": "    payload = {'source_sha256': pack.sha256, 'fragments': fragments}\n    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True,\n",
+          "new": "    payload = {'source_sha256': pack.sha256, 'fragments': fragments}\n    if widgets:\n        payload['widgets'] = widgets\n    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True,\n"
+        },
+        {
+          "old": "        summary = allow_summary and node.parent is root and node.tag == 'div' and 'sum' in node.classes\n        if node.tag in ('details', 'script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'link', 'meta', 'base'):\n",
+          "new": "        summary = allow_summary and node.parent is root and node.tag == 'div' and 'sum' in node.classes\n        widget_static = (allow_summary and node.tag == 'div' and 'widget-static' in node.classes\n                         and node.parent is not None and 'widget' in node.parent.classes)\n        if node.tag in ('details', 'script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'link', 'meta', 'base'):\n"
+        },
+        {
+          "old": "            errors.append(f'허용하지 않는 태그: {node.tag}')\n        if 'hidden' in node.attrs and not summary:\n            errors.append('본문 숨김 금지')\n",
+          "new": "            errors.append(f'허용하지 않는 태그: {node.tag}')\n        if 'hidden' in node.attrs and not (summary or widget_static):\n            errors.append('본문 숨김 금지')\n"
+        },
+        {
+          "old": "\ndef initial_reviews(pack, fragments):\n    keys = [f'{p.id}:{s}' for p in pack.problems for s in p.subparts]\n",
+          "new": "\ndef initial_reviews(pack, fragments, widgets=None):\n    keys = [f'{p.id}:{s}' for p in pack.problems for s in p.subparts]\n"
+        },
+        {
+          "old": "    pending = {'status': 'not_run', 'reviewer': '', 'evidence': ''}\n    return {'review_policy_version': POLICY_VERSION, 'input_hash': payload_hash(pack, fragments), 'references': [],\n            'source_visual': dict(pending), 'browser': dict(pending),\n",
+          "new": "    pending = {'status': 'not_run', 'reviewer': '', 'evidence': ''}\n    return {'review_policy_version': POLICY_VERSION, 'input_hash': payload_hash(pack, fragments, widgets), 'references': [],\n            'source_visual': dict(pending), 'browser': dict(pending),\n"
+        },
+        {
+          "old": "\ndef validate_reviews(pack, fragments, reviews):\n    errors = []\n",
+          "new": "\ndef validate_reviews(pack, fragments, reviews, widgets=None):\n    errors = []\n"
+        },
+        {
+          "old": "        errors.append('검토 기준 변경: 현재 기준으로 실제 검토가 필요해요')\n    if reviews.get('input_hash') != payload_hash(pack, fragments):\n        errors.append('입력·조각 hash가 검토와 달라요')\n",
+          "new": "        errors.append('검토 기준 변경: 현재 기준으로 실제 검토가 필요해요')\n    if reviews.get('input_hash') != payload_hash(pack, fragments, widgets):\n        errors.append('입력·조각 hash가 검토와 달라요')\n"
+        }
+      ]
+    },
+    {
+      "destination": "scripts/mpe_render.py",
+      "base_sha256": "126372c437fb34ffb2752bf8021ed65f5b2944e537e749a1796a3e4abc82ec22",
+      "current_sha256": "b33e287ecb1f4f26fdd415f4805667ee7ca52517d8950bb391081913a2463698",
+      "reason": "User approved 2026-12-08: declarative interactive heap-trace widget support for problem explanations",
+      "replacements": [
+        {
+          "old": "from mpe_types import ExplainError, Artifacts\n\n",
+          "new": "from mpe_types import ExplainError, Artifacts\nfrom mpe_widgets import expand_widgets, find_slot_ids, load_widgets_dir\n\n"
+        },
+        {
+          "old": "\ndef build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | None = None) -> Artifacts:\n    stage = Path(stage).resolve()\n",
+          "new": "\ndef build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | None = None, widgets: Path | dict | None = None) -> Artifacts:\n    stage = Path(stage).resolve()\n"
+        },
+        {
+          "old": "        raise ExplainError(' / '.join(errors))\n    repo = Path(repo).resolve()\n",
+          "new": "        raise ExplainError(' / '.join(errors))\n    widgets_dir = widgets if isinstance(widgets, Path) else None\n    widgets_data = load_widgets_dir(widgets_dir) if widgets_dir is not None else (dict(widgets) if isinstance(widgets, dict) else {})\n    if widgets_data or any(find_slot_ids(text) for text in fragments.values()):\n        rendered_fragments = expand_widgets(fragments, widgets_data)\n    else:\n        rendered_fragments = fragments\n    repo = Path(repo).resolve()\n"
+        },
+        {
+          "old": "        shutil.copytree(traces, data_dir / 'traces', ignore=lambda d, names: [n for n in names if not n.endswith('.json')])\n    articles = []\n",
+          "new": "        shutil.copytree(traces, data_dir / 'traces', ignore=lambda d, names: [n for n in names if not n.endswith('.json')])\n    if widgets_data:\n        (data_dir / 'widgets').mkdir(exist_ok=True)\n        for wid, spec in sorted(widgets_data.items()):\n            dump(data_dir / 'widgets' / f'{wid}.json', spec)\n    articles = []\n"
+        },
+        {
+          "old": "        reading = f'<div class=\"problem-pane\" data-problem-for=\"{p.id}\">' + reading + '</div>'\n        explanation = resources(fragments[p.id], p, pack, repo, stage, fig_rel, pack.path.parent, 'explain')\n        original_link = (problem_href(pack.path, p.id, pdf_pages)\n",
+          "new": "        reading = f'<div class=\"problem-pane\" data-problem-for=\"{p.id}\">' + reading + '</div>'\n        explanation = resources(rendered_fragments[p.id], p, pack, repo, stage, fig_rel, pack.path.parent, 'explain')\n        original_link = (problem_href(pack.path, p.id, pdf_pages)\n"
+        },
+        {
+          "old": "              'FOOTER': '원 문제·정리노트·PDF는 보존해요.',\n              'SCRIPTS': '<script type=\"application/json\" id=\"explain-choice-model\">'+json.dumps({p.id:{'answer':p.choice.answer,'mode':p.choice.mode,'options':list(p.choice.option_ids)} for p in pack.problems if p.choice},ensure_ascii=False).replace('</','<\\\\/')+'</script>',\n              'RANGE': f'ds-problem-explain-{pack.profile}-{pack.range}-{pack.slug}', 'VENDOR': vendor_url(repo, pack.path.parent)}\n",
+          "new": "              'FOOTER': '원 문제·정리노트·PDF는 보존해요.',\n              'SCRIPTS': '<script type=\"application/json\" id=\"explain-choice-model\">'+json.dumps({p.id:{'answer':p.choice.answer,'mode':p.choice.mode,'options':list(p.choice.option_ids)} for p in pack.problems if p.choice},ensure_ascii=False).replace('</','<\\\\/')+'</script>' + ('<script type=\"application/json\" id=\"explain-widget-data\">'+json.dumps(widgets_data,ensure_ascii=False).replace('</','<\\\\/')+'</script>' if widgets_data else ''),\n              'RANGE': f'ds-problem-explain-{pack.profile}-{pack.range}-{pack.slug}', 'VENDOR': vendor_url(repo, pack.path.parent)}\n"
+        },
+        {
+          "old": "                         'review_policy_version': POLICY_VERSION, 'source_resources': source_resources(pack,repo),\n                         'input_hash': payload_hash(pack, fragments), 'reading_key': values['RANGE'],\n                         'destination': str(pack.path.parent), 'repo': str(repo.resolve()),\n",
+          "new": "                         'review_policy_version': POLICY_VERSION, 'source_resources': source_resources(pack,repo),\n                         'input_hash': payload_hash(pack, fragments, widgets_data), 'reading_key': values['RANGE'],\n                         'destination': str(pack.path.parent), 'repo': str(repo.resolve()),\n"
+        }
+      ]
+    },
+    {
+      "destination": "scripts/mpe_cli.py",
+      "base_sha256": "1eeb64d1f4b4bdd85ad690c428ca8e890ea84bbd4d4c276118ad6376ecf06213",
+      "current_sha256": "390f7d133c76a0b7fdbdec616810605685ebb407900db8b53ff9ac9dfcf0ec85",
+      "reason": "User approved 2026-12-08: declarative interactive heap-trace widget support for problem explanations",
+      "replacements": [
+        {
+          "old": "from mpe_types import Artifacts, ExplainError\n\n",
+          "new": "from mpe_types import Artifacts, ExplainError\nfrom mpe_widgets import load_widgets_dir\n\n"
+        },
+        {
+          "old": "\ndef load_artifacts(item):\n",
+          "new": "\ndef load_widgets(item):\n    widgets_dir = inside(item['folder'] / 'widgets', item['run'])\n    return load_widgets_dir(widgets_dir) if widgets_dir.is_dir() else {}\n\ndef load_artifacts(item):\n"
+        },
+        {
+          "old": "                raise ExplainError(f'{pid}: ' + ', '.join(f'{code} {tid}' for code, tid in bad))\n    artifacts = build_explanation(item['pack'], fragments, stage, item['repo'], traces if traces.is_dir() else None)\n    # Evidence is copied before binding the artifact hashes; review approval comes later.\n",
+          "new": "                raise ExplainError(f'{pid}: ' + ', '.join(f'{code} {tid}' for code, tid in bad))\n    widgets = load_widgets(item)\n    artifacts = build_explanation(item['pack'], fragments, stage, item['repo'], traces if traces.is_dir() else None, widgets or None)\n    # Evidence is copied before binding the artifact hashes; review approval comes later.\n"
+        },
+        {
+          "old": "                               'manifest': artifacts.manifest.relative_to(stage).as_posix()})\n    review = initial_reviews(item['pack'], fragments)\n    review['artifact_hashes'] = artifact_hashes(artifacts)\n",
+          "new": "                               'manifest': artifacts.manifest.relative_to(stage).as_posix()})\n    review = initial_reviews(item['pack'], fragments, widgets)\n    review['artifact_hashes'] = artifact_hashes(artifacts)\n"
+        },
+        {
+          "old": "                    if args.command == 'check':\n                        errors = check_artifacts(item['pack'], artifacts)\n",
+          "new": "                    if args.command == 'check':\n                        widgets = load_widgets(item)\n                        errors = check_artifacts(item['pack'], artifacts)\n"
+        },
+        {
+          "old": "                        errors += [e for p in item['pack'].problems for e in validate_fragment(p, fragments[p.id])]\n                        if read_json(artifacts.manifest).get('input_hash') != payload_hash(item['pack'], fragments):\n                            errors.append('설명 조각 변경: build부터 다시 실행하세요')\n",
+          "new": "                        errors += [e for p in item['pack'].problems for e in validate_fragment(p, fragments[p.id])]\n                        if read_json(artifacts.manifest).get('input_hash') != payload_hash(item['pack'], fragments, widgets):\n                            errors.append('설명 조각 변경: build부터 다시 실행하세요')\n"
+        },
+        {
+          "old": "                    else:\n                        review = read_json(inside(item['folder'] / 'review.json', item['run']))\n",
+          "new": "                    else:\n                        widgets = load_widgets(item)\n                        review = read_json(inside(item['folder'] / 'review.json', item['run']))\n"
+        },
+        {
+          "old": "                        published = publish_explanation(item['pack'], artifacts, fragments, review,\n                                                        item['pack'].path.parent, item['folder'] / 'backups')\n                        print('publish:', published[0], 'backup:', item['folder'] / 'backups')\n",
+          "new": "                        published = publish_explanation(item['pack'], artifacts, fragments, review,\n                                                        item['pack'].path.parent, item['folder'] / 'backups', widgets=widgets)\n                        print('publish:', published[0], 'backup:', item['folder'] / 'backups')\n"
+        }
+      ]
+    },
+    {
+      "destination": "scripts/mpe_rerender.py",
+      "base_sha256": "51feaa47afd1e667a2664b99a335d774ad580358d52335a65c1996ee508ba05f",
+      "current_sha256": "3adcb7ed79be96a6f72d178f9bc465159b7e80ec7716181d80df376cfecee906",
+      "reason": "User approved 2026-12-08: declarative interactive heap-trace widget support for problem explanations",
+      "replacements": [
+        {
+          "old": "def rerender(repo,target,run):\n    from mpe_cli import extract,load_run,load_fragments,build,read_json\n    from mpe_render import names,dump\n",
+          "new": "def rerender(repo,target,run):\n    from mpe_cli import extract,load_run,load_fragments,load_widgets,build,read_json\n    from mpe_render import names,dump\n"
+        },
+        {
+          "old": "                shutil.copytree(traces,folder/'traces',dirs_exist_ok=True)\n            fragments=load_fragments(item)\n",
+          "new": "                shutil.copytree(traces,folder/'traces',dirs_exist_ok=True)\n            widgets_src=data/'widgets'\n            if widgets_src.is_dir():\n                for child in widgets_src.rglob('*'):\n                    inside(child,repo)\n                shutil.copytree(widgets_src,folder/'widgets',dirs_exist_ok=True)\n            fragments=load_fragments(item)\n"
+        },
+        {
+          "old": "            fragments=load_fragments(item)\n            same=stored.get('input_hash')==payload_hash(pack,fragments)\n            # Only HTML adapters can recover a style-only historical input. EC2's digest covers all MD/images.\n",
+          "new": "            fragments=load_fragments(item)\n            widgets=load_widgets(item)\n            same=stored.get('input_hash')==payload_hash(pack,fragments,widgets)\n            # Only HTML adapters can recover a style-only historical input. EC2's digest covers all MD/images.\n"
+        },
+        {
+          "old": "                            previous=load_source(path,Path(tmp))\n                            same=(same_problems(previous.problems,pack.problems,pack.path,repo) and payload_hash(replace(pack,sha256=manifest['source_sha256']),fragments)==stored['input_hash'])\n                        except (ExplainError,OSError):\n",
+          "new": "                            previous=load_source(path,Path(tmp))\n                            same=(same_problems(previous.problems,pack.problems,pack.path,repo) and payload_hash(replace(pack,sha256=manifest['source_sha256']),fragments,widgets)==stored['input_hash'])\n                        except (ExplainError,OSError):\n"
+        },
+        {
+          "old": "                            same=False\n            if same and stored.get('input_hash')!=payload_hash(pack,fragments):\n                print('rerender: 원본 파일은 바뀌었지만 문항 내용은 같아요')\n",
+          "new": "                            same=False\n            if same and stored.get('input_hash')!=payload_hash(pack,fragments,widgets):\n                print('rerender: 원본 파일은 바뀌었지만 문항 내용은 같아요')\n"
+        }
+      ]
+    },
+    {
+      "destination": "scripts/mpe_publish.py",
+      "base_sha256": "db01c89c162b23f08a014fb80f46f44c8e4b3877ac91d244bcfbcc8cfe10da4f",
+      "current_sha256": "2adb20adbf3ffe02f60997af02baa38fc5bbf0ade066a1dec3d9703b68dcc4d3",
+      "reason": "User approved 2026-12-08: declarative interactive heap-trace widget support for problem explanations",
+      "replacements": [
+        {
+          "old": "\ndef publish_explanation(pack, artifacts, fragments, reviews, destination, backup_dir):\n    try:\n",
+          "new": "\ndef publish_explanation(pack, artifacts, fragments, reviews, destination, backup_dir, widgets=None):\n    try:\n"
+        },
+        {
+          "old": "            raise ExplainError('발행 위치는 입력 카드의 디렉터리여야 해요')\n        errors = check_artifacts(pack, artifacts) + validate_reviews(pack, fragments, reviews)\n        errors += [e for p in pack.problems for e in validate_fragment(p, fragments.get(p.id, ''))]\n",
+          "new": "            raise ExplainError('발행 위치는 입력 카드의 디렉터리여야 해요')\n        errors = check_artifacts(pack, artifacts) + validate_reviews(pack, fragments, reviews, widgets)\n        errors += [e for p in pack.problems for e in validate_fragment(p, fragments.get(p.id, ''))]\n"
+        },
+        {
+          "old": "            raise ExplainError('발행 보류: manifest 검토 기준 불일치')\n        if manifest['input_hash'] != payload_hash(pack, fragments):\n            raise ExplainError('stage와 현재 조각 불일치')\n",
+          "new": "            raise ExplainError('발행 보류: manifest 검토 기준 불일치')\n        if manifest['input_hash'] != payload_hash(pack, fragments, widgets):\n            raise ExplainError('stage와 현재 조각 불일치')\n"
+        }
+      ]
+    },
+    {
+      "destination": "assets/note-template.html",
+      "base_sha256": "e571fc32d4362854974ad23e8d289820328742a5dbbf57615e89be4ee8d7f942",
+      "current_sha256": "a9b613ea1a007b696fa9f61729a5de034e6f395e70772b42e8e4569b9c184d24",
+      "reason": "User approved 2026-12-08: declarative interactive heap-trace widget support for problem explanations",
+      "replacements": [
+        {
+          "old": "    .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }\n    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }\n",
+          "new": "    .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }\n    .widget-controls { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s3); }\n    .widget .widget-btn { justify-self: auto; min-width: 0; min-height: 40px; padding: 0 var(--s4); font-size: var(--fs-small); }\n    .widget .widget-btn.btn-ghost { border: 1px solid var(--line); }\n    .widget-step-count { margin-left: auto; font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }\n    .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }\n"
+        },
+        {
+          "old": "    .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }\n    .sw.truth { background: var(--ink-2); } .sw.fit { background: var(--accent); } .sw.train { background: var(--accent); height: 10px; width: 10px; border-radius: 50%; }\n    .sw.test { background: var(--warn); height: 10px; width: 10px; border-radius: 50%; } .sw.like { background: var(--accent); } .sw.prior { background: var(--prof); } .sw.post { background: var(--supp); }\n",
+          "new": "    .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }\n    .sw.truth { background: var(--ink-2); } .sw.fit { background: var(--accent); } .sw.danger { background: var(--danger); } .sw.train { background: var(--accent); height: 10px; width: 10px; border-radius: 50%; }\n    .sw.test { background: var(--warn); height: 10px; width: 10px; border-radius: 50%; } .sw.like { background: var(--accent); } .sw.prior { background: var(--prof); } .sw.post { background: var(--supp); }\n"
+        },
+        {
+          "old": "    html:not(.js) .panel-toggle, html:not(.js) .panel-prob, html:not(.js) .panel-right, html:not(.js) .scrim { display: none; }\n    @media (prefers-reduced-motion: reduce) {\n",
+          "new": "    html:not(.js) .panel-toggle, html:not(.js) .panel-prob, html:not(.js) .panel-right, html:not(.js) .scrim { display: none; }\n    html:not(.js) .widget-controls, html:not(.js) .widget > svg[data-widget-svg], html:not(.js) .widget > .readout { display: none; }\n    html:not(.js) .widget .widget-static { display: block !important; }\n    @media (prefers-reduced-motion: reduce) {\n"
+        },
+        {
+          "old": "      .verdict-card { break-inside: avoid; }\n    }\n",
+          "new": "      .verdict-card { break-inside: avoid; }\n      .widget-controls, .widget > svg[data-widget-svg], .widget > .readout { display: none !important; }\n      .widget .widget-static { display: block !important; }\n    }\n"
+        },
+        {
+          "old": "  </script>\n</body>\n",
+          "new": "  </script>\n  <script id=\"widget-player\">\n    (function () {\n      const dataEl = document.getElementById('explain-widget-data');\n      if (!dataEl) return;\n      let specs = {};\n      try { specs = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }\n      const RAD = 15;\n      const POS = {\n        1: [300, 46],\n        2: [160, 100], 3: [440, 100],\n        4: [90, 154], 5: [230, 154], 6: [370, 154], 7: [510, 154],\n        8: [55, 208], 9: [125, 208], 10: [195, 208], 11: [265, 208],\n        12: [335, 208], 13: [405, 208], 14: [475, 208], 15: [545, 208]\n      };\n      function esc(s) {\n        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n      }\n      function f(v) {\n        const s = (Math.round(v * 10) / 10).toFixed(1);\n        return s.endsWith('.0') ? s.slice(0, -2) : s;\n      }\n      function edge(a, b) {\n        const P = POS[a], C = POS[b], dx = C[0] - P[0], dy = C[1] - P[1];\n        const L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;\n        return '<line class=\"fig-ink\" x1=\"' + f(P[0] + ux * RAD) + '\" y1=\"' + f(P[1] + uy * RAD) +\n               '\" x2=\"' + f(C[0] - ux * RAD) + '\" y2=\"' + f(C[1] - uy * RAD) + '\"/>';\n      }\n      function metrics(spec) {\n        const m = spec.maxSlots;\n        const hasOut = spec.steps.some((s) => Array.isArray(s.out));\n        const arrY = m <= 3 ? 148 : (m <= 7 ? 202 : 256);\n        const outY = arrY + 58;\n        return { arrY, outY, hasOut };\n      }\n      function label(spec, k) {\n        const t = spec.steps[k].tag;\n        return k === 0 ? t : k + '/' + (spec.steps.length - 1) + ' · ' + t;\n      }\n      function renderStep(spec, k) {\n        const { arrY, outY, hasOut } = metrics(spec);\n        const st = spec.steps[k], arr = st.arr || [];\n        const active = typeof st.activeSize === 'number' ? st.activeSize : arr.length;\n        const hi = new Set(st.hi || []), danger = new Set(st.danger || []);\n        const moving = st.moving;\n        const maxSlots = spec.maxSlots, showZero = Boolean(spec.showZeroSlot);\n        let out = '<text class=\"fig-muted\" x=\"12\" y=\"20\">' + esc(label(spec, k)) + '</text>';\n        if (st.vars) out += '<text class=\"fig-muted\" x=\"588\" y=\"20\" text-anchor=\"end\">' + esc(st.vars) + '</text>';\n        if (active === 0) {\n          out += '<text class=\"fig-muted\" x=\"300\" y=\"' + (Math.floor(arrY / 2) + 6) + '\" text-anchor=\"middle\">(빈 힙)</text>';\n        } else {\n          for (let i = 2; i <= active; i++) out += edge(i >> 1, i);\n          for (let j = 1; j <= active; j++) {\n            const P = POS[j];\n            const cls = danger.has(j) ? 'fig-danger' : (hi.has(j) ? 'fig-accent' : 'fig-ink');\n            out += '<circle class=\"' + cls + '\" cx=\"' + f(P[0]) + '\" cy=\"' + f(P[1]) + '\" r=\"' + RAD + '\"/>';\n            if (moving === j) {\n              out += '<circle class=\"' + (danger.has(j) ? 'fig-danger' : 'fig-accent') + '\" cx=\"' + f(P[0]) + '\" cy=\"' + f(P[1]) + '\" r=\"' + (RAD + 5) + '\"/>';\n            }\n            out += '<text class=\"fig-text\" x=\"' + f(P[0]) + '\" y=\"' + f(P[1] + 4.5) + '\" text-anchor=\"middle\">' + esc(arr[j - 1]) + '</text>';\n            const lx = j % 2 === 0 ? P[0] - 23 : P[0] + 23;\n            out += '<text class=\"fig-muted\" x=\"' + f(lx) + '\" y=\"' + f(P[1] - 11) + '\" text-anchor=\"middle\">' + j + '</text>';\n          }\n        }\n        out += '<text class=\"fig-muted\" x=\"12\" y=\"' + (arrY + 21) + '\">배열</text>';\n        const cols = maxSlots + (showZero ? 1 : 0), gap = 4, avail = 524;\n        const cellW = Math.min(42, (avail - (cols - 1) * gap) / Math.max(1, cols));\n        const startX = 64;\n        let colIdx = 0;\n        if (showZero) {\n          out += '<rect class=\"fig-ink\" stroke-dasharray=\"4 3\" x=\"' + f(startX) + '\" y=\"' + arrY + '\" width=\"' + f(cellW) + '\" height=\"32\" rx=\"4\"/>';\n          out += '<text class=\"fig-muted\" x=\"' + f(startX + cellW / 2) + '\" y=\"' + (arrY + 47) + '\" text-anchor=\"middle\">0</text>';\n          colIdx = 1;\n        }\n        for (let c = 1; c <= maxSlots; c++) {\n          const x = startX + colIdx * (cellW + gap); colIdx++;\n          const inActive = c <= active, inArr = c <= arr.length;\n          const cls = danger.has(c) ? 'fig-danger' : (hi.has(c) && inArr ? 'fig-accent' : 'fig-ink');\n          const dash = (!inActive && inArr) ? ' stroke-dasharray=\"4 3\"' : '';\n          out += '<rect class=\"' + cls + '\"' + dash + ' x=\"' + f(x) + '\" y=\"' + arrY + '\" width=\"' + f(cellW) + '\" height=\"32\" rx=\"4\"/>';\n          if (inArr) {\n            out += '<text class=\"' + (inActive ? 'fig-text' : 'fig-muted') + '\" x=\"' + f(x + cellW / 2) + '\" y=\"' + (arrY + 21) + '\" text-anchor=\"middle\">' + esc(arr[c - 1]) + '</text>';\n          }\n          out += '<text class=\"fig-muted\" x=\"' + f(x + cellW / 2) + '\" y=\"' + (arrY + 47) + '\" text-anchor=\"middle\">' + c + '</text>';\n        }\n        if (hasOut) {\n          const outVals = st.out || [], outLabel = st.outLabel || spec.outLabel || '꺼낸 값';\n          out += '<text class=\"fig-muted\" x=\"12\" y=\"' + (outY + 21) + '\">' + esc(outLabel) + '</text>';\n          const outSlots = Math.max(maxSlots, outVals.length, 1);\n          const outW = Math.min(42, (avail - (outSlots - 1) * gap) / outSlots);\n          for (let i = 0; i < outSlots; i++) {\n            const x = startX + i * (outW + gap);\n            const filled = i < outVals.length && outVals[i] !== null && outVals[i] !== '';\n            out += '<rect class=\"' + (filled ? 'fig-accent' : 'fig-ink') + '\" x=\"' + f(x) + '\" y=\"' + outY + '\" width=\"' + f(outW) + '\" height=\"32\" rx=\"4\"/>';\n            if (filled) out += '<text class=\"fig-text\" x=\"' + f(x + outW / 2) + '\" y=\"' + (outY + 21) + '\" text-anchor=\"middle\">' + esc(outVals[i]) + '</text>';\n          }\n        }\n        const activeArr = arr.slice(0, active);\n        const arrText = '[' + activeArr.join(', ') + ']';\n        const aria = spec.title + ' ' + label(spec, k) + ' 단계. 힙 배열(1번부터): ' + (active ? activeArr.join(', ') : '비어 있음') + '. ' + st.msg;\n        return { inner: out, aria, readout: st.msg + ' 배열 ' + arrText };\n      }\n      document.querySelectorAll('.widget[data-widget=\"heap-trace\"][data-widget-id]').forEach((root) => {\n        const spec = specs[root.dataset.widgetId];\n        if (!spec || !Array.isArray(spec.steps) || !spec.steps.length) return;\n        const svg = root.querySelector('svg[data-widget-svg]');\n        const out = root.querySelector('[data-widget-out]');\n        const prev = root.querySelector('[data-widget-prev]');\n        const next = root.querySelector('[data-widget-next]');\n        const reset = root.querySelector('[data-widget-reset]');\n        const count = root.querySelector('[data-widget-count]');\n        if (!svg || !out) return;\n        const maxStep = spec.steps.length - 1;\n        let step = 0;\n        function draw() {\n          const r = renderStep(spec, step);\n          svg.innerHTML = r.inner;\n          svg.setAttribute('aria-label', r.aria);\n          out.textContent = r.readout;\n          if (count) count.textContent = step + '/' + maxStep;\n          if (prev) prev.disabled = step === 0;\n          if (reset) reset.disabled = step === 0;\n          if (next) next.disabled = step === maxStep;\n        }\n        if (next) next.addEventListener('click', () => { if (step < maxStep) { step++; draw(); } });\n        if (prev) prev.addEventListener('click', () => { if (step > 0) { step--; draw(); } });\n        if (reset) reset.addEventListener('click', () => { step = 0; draw(); });\n        draw();\n      });\n    })();\n  </script>\n</body>\n"
+        }
+      ]
     }
   ],
   "common_sync": {

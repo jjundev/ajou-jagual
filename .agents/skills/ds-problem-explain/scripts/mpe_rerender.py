@@ -170,7 +170,7 @@ def source_resources(pack,repo):
     return result
 
 def rerender(repo,target,run):
-    from mpe_cli import extract,load_run,load_fragments,build,read_json
+    from mpe_cli import extract,load_run,load_fragments,load_widgets,build,read_json
     from mpe_render import names,dump
     from mpe_contract import payload_hash
     repo=Path(repo).resolve()
@@ -213,8 +213,14 @@ def rerender(repo,target,run):
                 for child in traces.rglob('*'):
                     inside(child,repo)
                 shutil.copytree(traces,folder/'traces',dirs_exist_ok=True)
+            widgets_src=data/'widgets'
+            if widgets_src.is_dir():
+                for child in widgets_src.rglob('*'):
+                    inside(child,repo)
+                shutil.copytree(widgets_src,folder/'widgets',dirs_exist_ok=True)
             fragments=load_fragments(item)
-            same=stored.get('input_hash')==payload_hash(pack,fragments)
+            widgets=load_widgets(item)
+            same=stored.get('input_hash')==payload_hash(pack,fragments,widgets)
             # Only HTML adapters can recover a style-only historical input. EC2's digest covers all MD/images.
             if not same and True and pack.profile=='review' and stored.get('input_hash'):
                 old=git_blob(pack.path,manifest.get('source_sha256',''))
@@ -224,10 +230,10 @@ def rerender(repo,target,run):
                         path.parent.mkdir();path.write_bytes(old)
                         try:
                             previous=load_source(path,Path(tmp))
-                            same=(same_problems(previous.problems,pack.problems,pack.path,repo) and payload_hash(replace(pack,sha256=manifest['source_sha256']),fragments)==stored['input_hash'])
+                            same=(same_problems(previous.problems,pack.problems,pack.path,repo) and payload_hash(replace(pack,sha256=manifest['source_sha256']),fragments,widgets)==stored['input_hash'])
                         except (ExplainError,OSError):
                             same=False
-            if same and stored.get('input_hash')!=payload_hash(pack,fragments):
+            if same and stored.get('input_hash')!=payload_hash(pack,fragments,widgets):
                 print('rerender: 원본 파일은 바뀌었지만 문항 내용은 같아요')
             refs,valid=verified_references(stored.get('references'),manifest.get('repo',str(repo)),repo)
             same=same and valid and verified_resources(manifest.get('source_resources'),source_resources(pack,repo),repo)

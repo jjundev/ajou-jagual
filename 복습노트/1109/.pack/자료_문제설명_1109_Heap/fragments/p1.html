@@ -39,37 +39,11 @@
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <h5>1) 하나씩 넣으며 upheap (굵은 칸이 새 값 위치 변화)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>삽입</th><th>처음 자리</th><th>부모 비교·교환 경로</th><th>힙(레벨 순서)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>15</td><td><code>[1]</code></td><td>부모 없음</td><td><b>15</b></td></tr>
-          <tr><td>2</td><td>16</td><td><code>[2]</code></td><td><code>[1]=15</code>와 교환</td><td><b>16</b> 15</td></tr>
-          <tr><td>3</td><td>18</td><td><code>[3]</code></td><td><code>[1]=16</code>과 교환</td><td><b>18</b> 15 16</td></tr>
-          <tr><td>4</td><td>17</td><td><code>[4]</code></td><td><code>[2]=15</code>와 교환 → <code>[1]=18</code>보다 작아 멈춤</td><td>18 <b>17</b> 16 15</td></tr>
-          <tr><td>5</td><td>19</td><td><code>[5]</code></td><td><code>[2]=17</code> → <code>[1]=18</code>과 차례로 교환</td><td><b>19</b> 18 16 15 17</td></tr>
-          <tr><td>6</td><td>20</td><td><code>[6]</code></td><td><code>[3]=16</code> → <code>[1]=19</code>와 차례로 교환</td><td><b>20</b> 18 19 15 17 16</td></tr>
-          <tr><td>7</td><td>12</td><td><code>[7]</code></td><td><code>[3]=19</code>보다 작아 그대로</td><td>20 18 19 15 17 16 <b>12</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>1)의 완성 Max Heap은 루트 20, 자식 18·19, 18의 자식 15·17, 19의 자식 16·12인 <code>20 18 19 15 17 16 12</code>예요.</p>
-    <h5>2) 1)에서 만든 힙에서 7번 꺼내며 힙정렬 (굵은 값이 내려가는 끝 노드)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>꺼낸 값</th><th>루트로 올린 값</th><th>downheap 비교·교환</th><th>남은 힙(레벨 순서)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>20</td><td><b>12</b></td><td>18·<b>19</b> 중 19와 교환 → <code>[3]</code>의 외자식 <code>[6]=16</code>과 교환</td><td>19 18 16 15 17 <b>12</b></td></tr>
-          <tr><td>2</td><td>19</td><td><b>12</b></td><td><b>18</b>·16 중 18과 교환 → 15·<b>17</b> 중 17과 교환</td><td>18 17 16 15 <b>12</b></td></tr>
-          <tr><td>3</td><td>18</td><td><b>12</b></td><td><b>17</b>·16 중 17과 교환 → <code>[2]</code>의 외자식 <code>[4]=15</code>와 교환</td><td>17 15 16 <b>12</b></td></tr>
-          <tr><td>4</td><td>17</td><td><b>12</b></td><td>15·<b>16</b> 중 16과 교환 → <code>[3]</code> 자식 없음</td><td>16 15 <b>12</b></td></tr>
-          <tr><td>5</td><td>16</td><td><b>12</b></td><td>외자식 <code>[2]=15</code>와 교환</td><td>15 <b>12</b></td></tr>
-          <tr><td>6</td><td>15</td><td><b>12</b></td><td>자식 없음</td><td><b>12</b></td></tr>
-          <tr><td>7</td><td>12</td><td>없음</td><td>마지막 1개 제거</td><td>빈 힙</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h5>1) 하나씩 넣으며 최대 힙 구성 (upheap)</h5>
+    <div class="widget-slot" data-widget-id="p1-upheap"></div>
+    <p>1) 완성 Max Heap은 루트 20, 자식 18·19, 18의 자식 15·17, 19의 자식 16·12인 <strong><code>20 18 19 15 17 16 12</code></strong>예요.</p>
+    <h5>2) 1)에서 만든 힙에서 7번 꺼내며 힙정렬</h5>
+    <div class="widget-slot" data-widget-id="p1-heapsort"></div>
     <p>꺼낸 순서 <code>20, 19, 18, 17, 16, 15, 12</code>를 배열 뒤 칸(<code>a[6]</code> → <code>a[0]</code>)부터 채우면 오름차순 <strong><code>12, 15, 16, 17, 18, 19, 20</code></strong>이 돼요.</p>
   </div>
 </div>

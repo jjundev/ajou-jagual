@@ -34,31 +34,10 @@
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <p>삭제 시 <code>n</code>이 줄어든 뒤 다음 추가가 <code>[n+1]</code>에서 시작함에 유의해 15단계를 추적해요(횟수 해석 기준).</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>연산 (<code>n</code>)</th><th>비교·교환 경로</th><th>힙(레벨 순서)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>추가 16 (1)</td><td><code>[1]</code>, 부모 없음</td><td>16</td></tr>
-          <tr><td>2</td><td>추가 9 (2)</td><td><code>[2]</code>, <code>[1]=16</code>보다 작아 그대로</td><td>16 9</td></tr>
-          <tr><td>3</td><td>추가 50 (3)</td><td><code>[3]</code>, <code>[1]=16</code>과 교환</td><td>50 9 16</td></tr>
-          <tr><td>4</td><td>추가 41 (4)</td><td><code>[4]</code>, <code>[2]=9</code>와 교환 → <code>[1]=50</code>보다 작아 멈춤</td><td>50 41 16 9</td></tr>
-          <tr><td>5</td><td>추가 48 (5)</td><td><code>[5]</code>, <code>[2]=41</code>과 교환 → <code>[1]=50</code>보다 작아 멈춤</td><td>50 48 16 9 41</td></tr>
-          <tr><td>6</td><td>추가 24 (6)</td><td><code>[6]</code>, <code>[3]=16</code>과 교환 → <code>[1]=50</code>보다 작아 멈춤</td><td>50 48 24 9 41 16</td></tr>
-          <tr><td>7</td><td>추가 31 (7)</td><td><code>[7]</code>, <code>[3]=24</code>와 교환 → <code>[1]=50</code>보다 작아 멈춤</td><td>50 48 31 9 41 16 24</td></tr>
-          <tr><td>8</td><td><b>삭제 1</b> (6)</td><td>50 꺼냄, 24→루트: <b>48</b>·31 중 48, 9·<b>41</b> 중 41과 교환</td><td>48 41 31 9 24 16</td></tr>
-          <tr><td>9</td><td>추가 53 (7)</td><td><code>[7]</code>, <code>[3]=31</code> → <code>[1]=48</code>과 교환</td><td>53 41 48 9 24 16 31</td></tr>
-          <tr><td>10</td><td>추가 71 (8)</td><td><code>[8]</code>, <code>[4]=9</code> → <code>[2]=41</code> → <code>[1]=53</code>과 교환</td><td>71 53 48 41 24 16 31 9</td></tr>
-          <tr><td>11</td><td>추가 50 (9)</td><td><code>[9]</code>, <code>[4]=41</code>과 교환 → <code>[2]=53</code>보다 작아 멈춤</td><td>71 53 48 50 24 16 31 9 41</td></tr>
-          <tr><td>12</td><td>추가 68 (10)</td><td><code>[10]</code>, <code>[5]=24</code> → <code>[2]=53</code>과 교환 → <code>[1]=71</code>보다 작아 멈춤</td><td>71 68 48 50 53 16 31 9 41 24</td></tr>
-          <tr><td>13</td><td>추가 64 (11)</td><td><code>[11]</code>, <code>[5]=53</code>과 교환 → <code>[2]=68</code>보다 작아 멈춤</td><td>71 68 48 50 64 16 31 9 41 24 53</td></tr>
-          <tr><td>14</td><td><b>삭제 2-①</b> (10)</td><td>71 꺼냄, 53→루트: <b>68</b>·48 중 68, 50·<b>64</b> 중 64와 교환 → <code>[5]</code> 외자식 <code>[10]=24</code>보다 커서 멈춤</td><td>68 64 48 50 53 16 31 9 41 24</td></tr>
-          <tr><td>15</td><td><b>삭제 2-②</b> (9)</td><td>68 꺼냄, 24→루트: <b>64</b>·48 중 64, 50·<b>53</b> 중 53과 교환 → <code>[5]</code> 자식 없음</td><td>64 53 48 50 24 16 31 9 41</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p>삭제 시 <code>n</code>이 줄어든 뒤 다음 추가가 <code>[n+1]</code>에서 시작함에 유의해 15단계를 한 칸씩 따라가요.</p>
+    <div class="widget-slot" data-widget-id="p4-ops"></div>
     <ul>
-      <li><strong>횟수 해석(‘삭제 2번’ = 2회 삭제, 기본 답)</strong>: 15단계 결과 <code>64 53 48 50 24 16 31 9 41</code> (루트 64, 자식 53·48, 53의 자식 50·24, 48의 자식 16·31, 50의 자식 9·41).</li>
+      <li><strong>횟수 해석(‘삭제 2번’ = 2회 삭제, 기본 답)</strong>: 15단계 결과 <strong><code>64 53 48 50 24 16 31 9 41</code></strong> (루트 64, 자식 53·48, 53의 자식 50·24, 48의 자식 16·31, 50의 자식 9·41).</li>
       <li><strong>순번 해석(‘삭제 2번’ = 2번째 삭제 1회)</strong>: 14단계에서 끝나 <code>68 64 48 50 53 16 31 9 41 24</code>가 돼요.</li>
     </ul>
   </div>

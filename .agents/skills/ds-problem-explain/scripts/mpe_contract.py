@@ -9,8 +9,10 @@ from mpe_shared import Node, parse, math_delimiter_errors, prose_text
 
 KEYS = ('understand', 'recall', 'start', 'solve', 'verify', 'pitfall', 'retry')
 
-def payload_hash(pack, fragments):
+def payload_hash(pack, fragments, widgets=None):
     payload = {'source_sha256': pack.sha256, 'fragments': fragments}
+    if widgets:
+        payload['widgets'] = widgets
     return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True,
                                     separators=(',', ':')).encode('utf-8')).hexdigest()
 
@@ -18,9 +20,11 @@ def markup_errors(root, allow_summary=False):
     errors = []
     for node in root.find_all(lambda n: True):
         summary = allow_summary and node.parent is root and node.tag == 'div' and 'sum' in node.classes
+        widget_static = (allow_summary and node.tag == 'div' and 'widget-static' in node.classes
+                         and node.parent is not None and 'widget' in node.parent.classes)
         if node.tag in ('details', 'script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'link', 'meta', 'base'):
             errors.append(f'허용하지 않는 태그: {node.tag}')
-        if 'hidden' in node.attrs and not summary:
+        if 'hidden' in node.attrs and not (summary or widget_static):
             errors.append('본문 숨김 금지')
         for key, value in node.attrs.items():
             if key.startswith('on') or key in ('style', 'srcdoc'):
@@ -95,21 +99,21 @@ def validate_fragment(problem, fragment):
     return _validate_fragment_structure(problem, fragment) + [
         f'{problem.id}: {error}' for error in code_block_errors(fragment)]
 
-def initial_reviews(pack, fragments):
+def initial_reviews(pack, fragments, widgets=None):
     keys = [f'{p.id}:{s}' for p in pack.problems for s in p.subparts]
     pending = {'status': 'not_run', 'reviewer': '', 'evidence': ''}
-    return {'review_policy_version': POLICY_VERSION, 'input_hash': payload_hash(pack, fragments), 'references': [],
+    return {'review_policy_version': POLICY_VERSION, 'input_hash': payload_hash(pack, fragments, widgets), 'references': [],
             'source_visual': dict(pending), 'browser': dict(pending),
             'content': {**pending, 'items': {k: dict(pending) for k in keys}},
             'independent': {**pending, 'items': {k: {**pending, 'method': '', 'conclusion': ''} for k in keys}}}
 
-def validate_reviews(pack, fragments, reviews):
+def validate_reviews(pack, fragments, reviews, widgets=None):
     errors = []
     if not isinstance(reviews, dict):
         return ['검토 기록은 JSON 객체여야 해요']
     if reviews.get('review_policy_version') != POLICY_VERSION:
         errors.append('검토 기준 변경: 현재 기준으로 실제 검토가 필요해요')
-    if reviews.get('input_hash') != payload_hash(pack, fragments):
+    if reviews.get('input_hash') != payload_hash(pack, fragments, widgets):
         errors.append('입력·조각 hash가 검토와 달라요')
     expected = {f'{p.id}:{s}' for p in pack.problems for s in p.subparts}
     def check(entry, label):

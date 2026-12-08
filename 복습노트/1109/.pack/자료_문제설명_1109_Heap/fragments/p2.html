@@ -35,33 +35,23 @@
 </div>
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="a">
+  <div data-subpart="main">
+  <div class="part">
     <h5>(a) 다섯 값 차례로 삽입</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>삽입</th><th>처음 자리</th><th>부모 비교·교환</th><th>힙(레벨 순서)</th></tr></thead>
-        <tbody>
-          <tr><td>16</td><td><code>[1]</code></td><td>부모 없음</td><td><b>16</b></td></tr>
-          <tr><td>28</td><td><code>[2]</code></td><td><code>[1]=16</code>과 교환</td><td><b>28</b> 16</td></tr>
-          <tr><td>41</td><td><code>[3]</code></td><td><code>[1]=28</code>과 교환</td><td><b>41</b> 16 28</td></tr>
-          <tr><td>20</td><td><code>[4]</code></td><td><code>[2]=16</code>과 교환 → <code>[1]=41</code>보다 작아 멈춤</td><td>41 <b>20</b> 28 16</td></tr>
-          <tr><td>25</td><td><code>[5]</code></td><td><code>[2]=20</code>과 교환 → <code>[1]=41</code>보다 작아 멈춤</td><td>41 <b>25</b> 28 16 20</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>(a) 답: 루트 41, 자식 25·28, 25의 자식 16·20 (레벨 순서 <code>41 25 28 16 20</code>).</p>
+    <div class="widget-slot" data-widget-id="p2-a"></div>
+    <p>(a) 답: 루트 41, 자식 25·28, 25의 자식 16·20 (레벨 순서 <strong><code>41 25 28 16 20</code></strong>).</p>
   </div>
-  <div data-subpart="b">
+  <div class="part">
     <h5>(b) <code>30</code> 삽입</h5>
-    <p>기존 노드가 5개이므로 <code>30</code>은 <strong><code>[6]</code></strong>(부모 $\lfloor 6/2 \rfloor = 3$ , 즉 <code>28</code>의 <strong>왼쪽 자식</strong>)에 놓여요. $30 &gt; 28$ 이라 <code>[3]</code>과 교환해 <code>30</code>이 올라가고, 새 부모 <code>[1]=41</code>보다 작아 멈춰요.</p>
-    <p>(b) 답: 루트 41, 자식 25·30, 25의 자식 16·20, 30의 왼쪽 자식 28 (레벨 순서 <code>41 25 30 16 20 28</code>).</p>
+    <div class="widget-slot" data-widget-id="p2-b"></div>
+    <p>(b) 답: 루트 41, 자식 25·30, 25의 자식 16·20, 30의 왼쪽 자식 28 (레벨 순서 <strong><code>41 25 30 16 20 28</code></strong>).</p>
   </div>
-  <div data-subpart="c">
+  <div class="part">
     <h5>(c) 최댓값 제거</h5>
-    <p>루트 <code>41</code>을 꺼내고 마지막 노드 <code>[6]=28</code>을 루트 <code>[1]</code>로 올려 <code>28 25 30 16 20</code>이 돼요. 두 자식 <code>[2]=25</code>, <code>[3]=30</code> 중 큰 쪽 <code>30</code>과 교환하면 <code>30 25 28 16 20</code>이 되고, <code>[3]</code>의 자식 칸 <code>[6], [7]</code>은 노드 수 5를 넘어 멈춰요.</p>
-    <p>(c) 답: 루트 30, 자식 25·28, 25의 자식 16·20 (레벨 순서 <code>30 25 28 16 20</code>).</p>
+    <div class="widget-slot" data-widget-id="p2-c"></div>
+    <p>(c) 답: 루트 30, 자식 25·28, 25의 자식 16·20 (레벨 순서 <strong><code>30 25 28 16 20</code></strong>).</p>
   </div>
-  <div data-subpart="d">
+  <div class="part">
     <h5>(d) 배열 <code>[0]~[12]</code> 구현</h5>
     <p>(c) 트리를 레벨 순서로 <code>[1]~[5]</code>에 채우고 <code>[0]</code>과 <code>[6]~[12]</code>는 비워요.</p>
     <div class="table-wrap">
@@ -71,20 +61,23 @@
       </table>
     </div>
   </div>
+  </div>
 </div>
 <div class="layer formal" data-explanation="verify">
   <h4>완성 답과 10초 자가 검산</h4>
-  <div data-subpart="a">
+  <div data-subpart="main">
+  <div class="part">
     <p><strong>(a) 검산</strong>: <code>41 25 28 16 20</code> — $41 \ge 25, 28$ 이고 $25 \ge 16, 20$ 이며 <code>[1..5]</code>가 모두 차 있어요.</p>
   </div>
-  <div data-subpart="b">
+  <div class="part">
     <p><strong>(b) 검산</strong>: <code>41 25 30 16 20 28</code> — $41 \ge 25, 30$ , $25 \ge 16, 20$ , $30 \ge 28$ 이고 6개 원소 집합 <code>{16, 20, 25, 28, 30, 41}</code>이 보존돼요.</p>
   </div>
-  <div data-subpart="c">
+  <div class="part">
     <p><strong>(c) 검산</strong>: <code>30 25 28 16 20</code> — $30 \ge 25, 28$ , $25 \ge 16, 20$ 이고, (b)의 6개에서 최댓값 <code>41</code>만 빠진 5개가 남았어요.</p>
   </div>
-  <div data-subpart="d">
+  <div class="part">
     <p><strong>(d) 검산</strong>: <code>[0]</code> 비움, <code>[1..5]=30,25,28,16,20</code>, <code>[6..12]</code> 비움 — 역으로 인덱스 공식을 적용하면 <code>[1]</code>의 자식 <code>[2]=25, [3]=28</code>, <code>[2]</code>의 자식 <code>[4]=16, [5]=20</code>으로 (c) 트리가 그대로 복원돼요.</p>
+  </div>
   </div>
 </div>
 <div class="layer warn" data-explanation="pitfall">

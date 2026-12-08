@@ -9,14 +9,14 @@ from mpe_source import source_digest, sha256, inside
 from mpe_shared import publish_files, ReviewPdfError
 from mpe_types import ExplainError
 
-def publish_explanation(pack, artifacts, fragments, reviews, destination, backup_dir):
+def publish_explanation(pack, artifacts, fragments, reviews, destination, backup_dir, widgets=None):
     try:
         if source_digest(pack.path) != pack.sha256:
             raise ExplainError('입력 변경: 설명을 다시 검증하세요')
         destination = Path(destination).absolute()
         if destination != pack.path.parent.absolute():
             raise ExplainError('발행 위치는 입력 카드의 디렉터리여야 해요')
-        errors = check_artifacts(pack, artifacts) + validate_reviews(pack, fragments, reviews)
+        errors = check_artifacts(pack, artifacts) + validate_reviews(pack, fragments, reviews, widgets)
         errors += [e for p in pack.problems for e in validate_fragment(p, fragments.get(p.id, ''))]
         if errors:
             raise ExplainError('발행 보류: ' + ' / '.join(errors))
@@ -25,7 +25,7 @@ def publish_explanation(pack, artifacts, fragments, reviews, destination, backup
             raise ExplainError('발행 보류: 공용 자원 기준으로 다시 build 하세요')
         if manifest.get('review_policy_version') != POLICY_VERSION:
             raise ExplainError('발행 보류: manifest 검토 기준 불일치')
-        if manifest['input_hash'] != payload_hash(pack, fragments):
+        if manifest['input_hash'] != payload_hash(pack, fragments, widgets):
             raise ExplainError('stage와 현재 조각 불일치')
         if not isinstance(reviews.get('artifact_hashes'), dict) or reviews['artifact_hashes'] != artifact_hashes(artifacts):
             raise ExplainError('검토 후 생성 파일 변경: 다시 화면·내용을 검토하세요')

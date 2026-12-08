@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "kind": "heap-trace",
+  "id": "p11-a",
+  "title": "(a) delete_max_heap(A) 의사코드 추적",
+  "help": "반복마다 i, largest, 부모 비교와 힙 밖 점선 칸([10])을 함께 확인해요.",
+  "maxSlots": 10,
+  "steps": [
+    {
+      "tag": "초기 상태",
+      "arr": [
+        9,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "activeSize": 10,
+      "hi": [
+        1,
+        10
+      ],
+      "moving": 10,
+      "vars": "heap_size = 10",
+      "msg": "초기 최대 힙 A[1..10]. item ← A[1]=9를 저장하고 A[10]=3을 루트로 올릴 준비를 해요.",
+      "key": true
+    },
+    {
+      "tag": "준비 완료",
+      "arr": [
+        3,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "activeSize": 9,
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "vars": "item=9, heap_size=9, i=2",
+      "msg": "A[1] ← 3, heap_size ← 9, i ← 2. 점선 칸 [10]은 힙 밖이에요."
+    },
+    {
+      "tag": "i=2 교환",
+      "arr": [
+        7,
+        3,
+        6,
+        5,
+        4,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "activeSize": 9,
+      "hi": [
+        1,
+        2
+      ],
+      "moving": 2,
+      "vars": "i=2<9, 7>6 → largest=2",
+      "msg": "A[2]=7 > A[3]=6이므로 largest=2. 부모 A[1]=3 > 7 거짓 → 교환 후 i ← 4."
+    },
+    {
+      "tag": "i=4 교환",
+      "arr": [
+        7,
+        5,
+        6,
+        3,
+        4,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "activeSize": 9,
+      "hi": [
+        2,
+        4
+      ],
+      "moving": 4,
+      "vars": "i=4<9, 5>4 → largest=4",
+      "msg": "A[4]=5 > A[5]=4이므로 largest=4. 부모 A[2]=3 > 5 거짓 → 교환 후 i ← 8.",
+      "key": true
+    },
+    {
+      "tag": "i=8 break",
+      "arr": [
+        7,
+        5,
+        6,
+        3,
+        4,
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "activeSize": 9,
+      "hi": [
+        4,
+        8
+      ],
+      "moving": 4,
+      "vars": "i=8<9, 2>1 → largest=8, break",
+      "msg": "largest=8. 부모 A[4]=3 > A[8]=2 참 → break! 최종 A[1..9], 리턴 9.",
+      "key": true
+    }
+  ]
+}

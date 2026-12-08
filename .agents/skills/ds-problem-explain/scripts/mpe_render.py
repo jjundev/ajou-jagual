@@ -16,6 +16,7 @@ from mpe_shared import Node, parse, inner, outer, compact, Ctx, convert, check_m
 from mpe_source import sha256, inside, existing_path
 from review_input import problem_href, problem_pdf_pages, source_file
 from mpe_types import ExplainError, Artifacts
+from mpe_widgets import expand_widgets, find_slot_ids, load_widgets_dir
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 ASK_LABEL = re.compile(r'\s*\([a-z]\)')
@@ -157,7 +158,7 @@ def resources(markup, problem, pack, repo, stage, fig_name, destination, scope):
             node.attrs['href'] = quote(Path(os.path.relpath(target, destination)).as_posix(), safe='/') + (f'#{url.fragment}' if url.fragment else '')
     return inner(root)
 
-def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | None = None) -> Artifacts:
+def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | None = None, widgets: Path | dict | None = None) -> Artifacts:
     stage = Path(stage).resolve()
     if stage.exists() and any(stage.iterdir()):
         raise ExplainError('stage는 비어 있어야 해요: ' + str(stage))
@@ -166,6 +167,12 @@ def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | N
     errors = [e for p in pack.problems for e in validate_fragment(p, fragments[p.id])]
     if errors:
         raise ExplainError(' / '.join(errors))
+    widgets_dir = widgets if isinstance(widgets, Path) else None
+    widgets_data = load_widgets_dir(widgets_dir) if widgets_dir is not None else (dict(widgets) if isinstance(widgets, dict) else {})
+    if widgets_data or any(find_slot_ids(text) for text in fragments.values()):
+        rendered_fragments = expand_widgets(fragments, widgets_data)
+    else:
+        rendered_fragments = fragments
     repo = Path(repo).resolve()
     dependencies = shared_assets(repo)
     stage.mkdir(parents=True, exist_ok=True)
@@ -179,6 +186,10 @@ def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | N
     shutil.copy2(ASSETS / 'template-provenance.json', data_dir / 'template-provenance.json')
     if traces is not None:
         shutil.copytree(traces, data_dir / 'traces', ignore=lambda d, names: [n for n in names if not n.endswith('.json')])
+    if widgets_data:
+        (data_dir / 'widgets').mkdir(exist_ok=True)
+        for wid, spec in sorted(widgets_data.items()):
+            dump(data_dir / 'widgets' / f'{wid}.json', spec)
     articles = []
     toc = []
     archived = source_file(pack.path).suffix == '.json'
@@ -197,7 +208,7 @@ def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | N
             reading += ('<details class="original" data-original-problem="' + p.id + '"><summary>'+original_label+'</summary>'
                         + original + '</details>')
         reading = f'<div class="problem-pane" data-problem-for="{p.id}">' + reading + '</div>'
-        explanation = resources(fragments[p.id], p, pack, repo, stage, fig_rel, pack.path.parent, 'explain')
+        explanation = resources(rendered_fragments[p.id], p, pack, repo, stage, fig_rel, pack.path.parent, 'explain')
         original_link = (problem_href(pack.path, p.id, pdf_pages)
                          if archived else quote(pack.path.name, safe='') + '#' + p.id)
         articles.append(f'<article class="topic" id="{p.id}"><h3>{html.escape(p.title)}</h3>'
@@ -212,7 +223,7 @@ def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | N
               'SUBTITLE': '왼쪽 목차로 문항을 고르고, 오른쪽 문제를 보며 해설을 따라가요.',
               'SECTIONS': '<section id="problems"><h2>문항별 설명</h2>' + ''.join(articles) + '</section>',
               'FOOTER': '원 문제·정리노트·PDF는 보존해요.',
-              'SCRIPTS': '<script type="application/json" id="explain-choice-model">'+json.dumps({p.id:{'answer':p.choice.answer,'mode':p.choice.mode,'options':list(p.choice.option_ids)} for p in pack.problems if p.choice},ensure_ascii=False).replace('</','<\\/')+'</script>',
+              'SCRIPTS': '<script type="application/json" id="explain-choice-model">'+json.dumps({p.id:{'answer':p.choice.answer,'mode':p.choice.mode,'options':list(p.choice.option_ids)} for p in pack.problems if p.choice},ensure_ascii=False).replace('</','<\\/')+'</script>' + ('<script type="application/json" id="explain-widget-data">'+json.dumps(widgets_data,ensure_ascii=False).replace('</','<\\/')+'</script>' if widgets_data else ''),
               'RANGE': f'ds-problem-explain-{pack.profile}-{pack.range}-{pack.slug}', 'VENDOR': vendor_url(repo, pack.path.parent)}
     text = (ASSETS / 'note-template.html').read_text(encoding='utf-8')
     for key, value in values.items():
@@ -227,7 +238,7 @@ def build_explanation(pack, fragments, stage: Path, repo: Path, traces: Path | N
     dump(manifest_path, {'version': 2, 'shared_assets': dependencies, 'profile': pack.profile, 'range': pack.range, 'slug': pack.slug,
                          'source': str(pack.path), 'source_sha256': pack.sha256,
                          'review_policy_version': POLICY_VERSION, 'source_resources': source_resources(pack,repo),
-                         'input_hash': payload_hash(pack, fragments), 'reading_key': values['RANGE'],
+                         'input_hash': payload_hash(pack, fragments, widgets_data), 'reading_key': values['RANGE'],
                          'destination': str(pack.path.parent), 'repo': str(repo.resolve()),
                          'problems': [{'id': p.id, 'subparts': list(p.subparts)} for p in pack.problems],
                          'files': {p.relative_to(stage).as_posix(): sha256(p) for p in files}})

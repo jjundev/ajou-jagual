@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "kind": "heap-trace",
+  "id": "p11-b",
+  "title": "(b) 외자식 버그 실행 vs 고친 조건 비교",
+  "help": "i=4(외자식)에서 원본 else 분기가 힙 밖 A[5]를 읽는 버그와, 고친 조건의 정상 결과를 비교해요.",
+  "maxSlots": 5,
+  "legend": [
+    {
+      "cls": "fit",
+      "text": "파란 테두리: 정상 비교·교환"
+    },
+    {
+      "cls": "danger",
+      "text": "빨간 테두리: 힙 밖 A[5] 오접근 또는 힙 조건 위반"
+    }
+  ],
+  "steps": [
+    {
+      "tag": "준비 완료",
+      "arr": [
+        10,
+        40,
+        30,
+        20,
+        10
+      ],
+      "activeSize": 4,
+      "hi": [
+        1
+      ],
+      "moving": 1,
+      "vars": "item=50, heap_size=4, i=2",
+      "msg": "item ← 50, A[1] ← A[5]=10, heap_size ← 4. 힙 밖 점선 칸 A[5]에 옛 값 10이 남아 있어요.",
+      "key": true
+    },
+    {
+      "tag": "[원본] i=2 교환",
+      "arr": [
+        40,
+        10,
+        30,
+        20,
+        10
+      ],
+      "activeSize": 4,
+      "hi": [
+        1,
+        2
+      ],
+      "moving": 2,
+      "vars": "i=2<4, 40>30 → largest=2",
+      "msg": "원본 코드 i=2: largest=2, A[1]=10 ↔ A[2]=40 교환 후 i ← 4."
+    },
+    {
+      "tag": "[원본 버그] i=4",
+      "arr": [
+        40,
+        10,
+        30,
+        20,
+        10
+      ],
+      "activeSize": 4,
+      "hi": [],
+      "danger": [
+        2,
+        5
+      ],
+      "moving": 2,
+      "vars": "i=4<4 거짓 → else largest=5!",
+      "msg": "버그 발생! i<4가 거짓이라 else로 빠져 힙 밖 A[5]=10을 largest로 골라요. A[2]=10 ↔ A[5]=10(무의미) 후 i←10 종료.",
+      "key": true
+    },
+    {
+      "tag": "[원본 결과] 힙 깨짐",
+      "arr": [
+        40,
+        10,
+        30,
+        20,
+        10
+      ],
+      "activeSize": 4,
+      "hi": [],
+      "danger": [
+        2,
+        4
+      ],
+      "moving": null,
+      "vars": "A[2]=10 < A[4]=20 (실패)",
+      "msg": "원본 최종 A[1..4] = [40, 10, 30, 20]. 부모 [2]=10 < 왼쪽 자식 [4]=20이라 최대 힙이 깨져요!"
+    },
+    {
+      "tag": "[수정] i=4 정상",
+      "arr": [
+        40,
+        20,
+        30,
+        10,
+        10
+      ],
+      "activeSize": 4,
+      "hi": [
+        2,
+        4
+      ],
+      "moving": 4,
+      "vars": "수정: i<4 거짓 → else largest=4",
+      "msg": "고친 조건(i < heap_size and A[i+1] > A[i] then i+1 else i): i=4에서 largest=4를 골라 A[2]=10 ↔ A[4]=20 교환 → 최대 힙 [40, 20, 30, 10] 완성!",
+      "key": true
+    }
+  ]
+}
