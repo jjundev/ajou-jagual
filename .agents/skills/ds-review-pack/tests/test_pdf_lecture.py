@@ -135,7 +135,9 @@ def test_lecture_wrapped_figure_in_conditions_extracted(tmp_path):
     p = to_payload(pack, 'problems', (PageSlice(c.id, c.id, 1, c.problem, c.solution, True, True),), tmp_path / 'assets')['problems'][0]
     assert len(p['figures']) == 1 and '<svg' not in p['html']['conditions'] + p['html']['ask']
     assert '그림 설명이에요.' in p['html']['conditions'] and '<li>' in p['html']['ask']
-    assert '.fig-ink' in Path(p['figures'][0]['src'].removeprefix('file://')).read_text(encoding='utf-8')
+    from urllib.parse import urlparse
+    from urllib.request import url2pathname
+    assert '.fig-ink' in Path(url2pathname(urlparse(p['figures'][0]['src']).path)).read_text(encoding='utf-8')
 
 def test_lecture_long_card_renders(tmp_path):
     import pdf_render
@@ -178,3 +180,35 @@ def test_assert_lossless_rejects_missing_and_duplicate():
     for out in ('<p>A다.</p>', '<p>A다. A다. B를 쓰세요.</p>'):
         with pytest.raises(PdfError, match='lost text'):
             assert_lossless('<p>A다. B를 쓰세요.</p>', out)
+
+def test_uppercase_labels_get_ds_labeled_and_hide_markers(tmp_path):
+    from pdf_render import probe, render_session
+    cond_p = P('<p>조건이에요.</p>')
+    asks_ol = P('<ol><li>(A) 첫째를 쓰세요.</li><li>(B) 둘째를 쓰세요.</li></ol>')
+    _, ask = split_lecture_problem((cond_p, asks_ol))
+    assert ask == '<ol class="ds-asks ds-labeled"><li>(A) 첫째를 쓰세요.</li><li>(B) 둘째를 쓰세요.</li></ol>'
+    _, prose_ask = split_lecture_problem((P('<p>조건이에요. (A) 첫째를 쓰세요. (B) 둘째를 쓰세요.</p>'),))
+    assert prose_ask == '<ol class="ds-asks ds-labeled"><li>(A) 첫째를 쓰세요.</li><li>(B) 둘째를 쓰세요.</li></ol>'
+
+    src = tmp_path / '복습문제_1029_Upper.html'
+    src.write_text(
+        '<article class="card" id="p1" data-source="textbook-ch08-q01" data-source-kind="textbook">'
+        '<h3>P1. Upper</h3><div class="problem"><p>다음을 구하세요.</p>'
+        '<ol><li>(A) 첫 번째 항목</li><li>(B) 두 번째 항목</li></ol></div>'
+        '<details class="solution"><summary>S</summary><p class="answer">A</p></details></article>',
+        encoding='utf-8',
+    )
+    pack = read_pack(src)
+    c = pack.cards[0]
+    data = to_payload(pack, 'problems', (PageSlice(c.id, c.id, 1, c.problem, c.solution, True, True),), tmp_path / 'assets')
+    assert 'class="ds-labeled"' in data['problems'][0]['html']['ask']
+    assert not probe(data, 'problems', 'video-16x9', tmp_path).errors
+    with render_session() as browser:
+        page = browser.new_page()
+        page.goto((tmp_path / 'problems-video-16x9.html').resolve().as_uri())
+        page.wait_for_function('document.documentElement.dataset.ready', timeout=120000)
+        styles = page.evaluate(
+            "[...document.querySelectorAll('.prose .ds-labeled > li')].map(li => ["
+            "getComputedStyle(li, '::before').display, getComputedStyle(li).listStyleType, getComputedStyle(li).paddingLeft])"
+        )
+    assert styles == [['none', 'none', '0px']] * 2

@@ -23,7 +23,7 @@
 
 ### P1. 정렬 코드 알아보기와 복잡도가 늘 같은 정렬
 
-2016-final-ljw-q1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+2016-final-ljw-q1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 문제에 답해 보세요.
 
@@ -138,7 +138,7 @@ i=2: key=2, list[1]=3 > 2 → 밀기, list[0]=1 > 2 거짓 → list[1]=2 → {1,
 
 ### P2. do-while로 짠 partition 추적하기
 
-lecture-s09-p26-partition-dowhile · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+lecture-s09-p26-partition-dowhile · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S9 p26
 
@@ -269,7 +269,7 @@ pivot=6, low=0, high=8 (=right+1)`
 
 ### P3. 이미 정렬된 배열의 퀵 정렬
 
-lecture-s09-p29-quick-worst · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+lecture-s09-p29-quick-worst · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S9 p29
 
@@ -387,7 +387,7 @@ high: 8,7,...,1 모두 > 1 통과 → 0에서 1 > 1 거짓 → 정지 (비교 9�
 
 ### P4. 두 자리 기수 정렬과 버킷의 꺼내는 순서
 
-lecture-s09-p31-radix-queue · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+lecture-s09-p31-radix-queue · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S9 p31
 
@@ -504,7 +504,7 @@ S9 p31 · 기수 정렬(2자리 수의 예)
 
 ### P5. 상황에 맞는 정렬 고르기
 
-lecture-s09-p33-sort-choice · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+lecture-s09-p33-sort-choice · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S9 p33
 
@@ -612,7 +612,7 @@ S9 p33 · 정렬 알고리즘의 비교
 
 ### P6. 퀵·합병·히프 정렬로 단계별 정렬하기
 
-textbook-ch12-q06 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+textbook-ch12-q06 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래 정수 배열을 세 가지 정렬로 오름차순 정렬해요. 각 단계에서 배열의 내용을 적어 보세요.
 
@@ -764,7 +764,7 @@ list: 71 49 92 55 38 82 72 53
 
 ### P7. 세 자리 수의 기수 정렬 단계
 
-textbook-ch12-q12 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+textbook-ch12-q12 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1203_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래 정수 배열을 기수 정렬로 정렬하려고 해요. 기수 정렬의 각 단계를 보여 주세요.
 

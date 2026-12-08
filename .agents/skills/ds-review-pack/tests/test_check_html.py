@@ -299,5 +299,55 @@ class TestTraceRules(unittest.TestCase):
             self.assertEqual([c for c in codes if c.startswith("trace-")], [], note.name)
 
 
+class TestCardIndexing(unittest.TestCase):
+    M = {"forbidden_outside_preview": [], "problems": [{"id": "p1", "source": "2016-final-ljw-q1", "terms": []}]}
+
+    def _card(self, problem="<p>질문</p>", original="<p>원문</p>", hint="힌트", solution="<ol class=\"steps\"><li>풀이</li></ol>", answer="정답: (A)"):
+        return (
+            '<html lang="ko"><body>'
+            '<article class="card" id="p1" data-source="2016-final-ljw-q1">'
+            f'<div class="problem">{problem}</div>'
+            f'<details class="original"><summary>기출 원문 보기</summary>{original}</details>'
+            f'<details class="hint"><summary>힌트 보기</summary>{hint}</details>'
+            f'<details class="solution"><summary>풀이 보기</summary>{solution}<p class="answer">{answer}</p></details>'
+            '</article></body></html>'
+        )
+
+    def _codes(self, html: str) -> list[str]:
+        return [p.code for p in check_html.check_review(check_html.parse_html(html), self.M)]
+
+    def test_valid_uppercase_subquestions_and_nested_roman_pass(self):
+        html = self._card(
+            problem='<p>다음을 구해요.</p><ol><li>(A) 첫째<ol><li>(i) 하위1</li><li>(ii) 하위2</li></ol></li><li><strong>(B)</strong> 둘째</li></ol>'
+        )
+        self.assertEqual(self._codes(html), [])
+
+    def test_problem_ol_steps_excluded(self):
+        html = self._card(problem='<p>절차:</p><ol class="steps"><li>1단계</li><li>2단계</li></ol>')
+        self.assertEqual(self._codes(html), [])
+
+    def test_circled_index_flagged_in_problem_hint_solution_answer(self):
+        self.assertEqual(self._codes(self._card(problem="<p>① 보기1</p>")), ["circled-index"])
+        self.assertEqual(self._codes(self._card(hint="②를 먼저 봐요.")), ["circled-index"])
+        self.assertEqual(self._codes(self._card(solution='<ol class="steps"><li>③ 확인</li></ol>')), ["circled-index"])
+        self.assertEqual(self._codes(self._card(answer="정답: ⑳")), ["circled-index"])
+
+    def test_original_allows_circled_and_legacy_subquestions(self):
+        html = self._card(
+            original='<p>① 보기1 ② 보기2</p><ol><li>(a) 원문1</li><li>(1) 원문2</li><li>원문3</li></ol>'
+        )
+        self.assertEqual(self._codes(html), [])
+
+    def test_nonstandard_subquestion_labels_flagged(self):
+        for bad_ol in (
+            "<ol><li>(a) 소문자</li></ol>",
+            "<ol><li>(1) 숫자 괄호</li></ol>",
+            "<ol><li>1) 숫자 반괄호</li></ol>",
+            "<ol><li>라벨 없는 항목</li></ol>",
+        ):
+            with self.subTest(bad_ol=bad_ol):
+                self.assertEqual(self._codes(self._card(problem=bad_ol)), ["subquestion-index"])
+
+
 if __name__ == "__main__":
     unittest.main()

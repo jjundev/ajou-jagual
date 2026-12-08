@@ -105,7 +105,7 @@ class DeliveryTests(unittest.TestCase):
                     qid = q['source'].removeprefix('textbook-')
                     self.assertIsNone(self.catalog.questions[qid]['answer'])
                     _, original = card_content(card['raw'])
-                    self.assertIn(render_question(self.catalog, qid, prefix=q['id']), original)
+                    self.assertIn(render_question(self.catalog, qid, prefix=q['id'], normalize_labels=False), original)
                     answer = re.search(r'<p class="answer">(.*?)</p>', card['raw'], re.S)
                     self.assertIsNotNone(answer)
                     self.assertIn(q['answer'], unescape(re.sub(r'<[^>]*>', '', answer[1])))

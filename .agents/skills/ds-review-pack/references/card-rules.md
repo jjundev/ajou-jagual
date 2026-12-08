@@ -20,7 +20,7 @@
 ```html
 <article class="card" id="pN" data-source="2016-final-ljw-q3">
   <h3>PN. 제목</h3>
-  <div class="problem">…한국어 문제… 코드는 <pre><code class="language-c">…</code></pre> 여러 문항이면 <ol><li>(a) …</li><li>(b) …</li></ol></div>
+  <div class="problem">…한국어 문제… 코드는 <pre><code class="language-c">…</code></pre> 여러 문항이면 <ol><li>(A) …</li><li>(B) …</li></ol></div>
   <details class="original"><summary>기출 원문 보기</summary><p>2016 기말 3번 · 4점 · 이정원 교수님</p>"…원문…"</details>
   <details class="hint"><summary>힌트 보기</summary>…한두 문장…</details>
   <details class="solution"><summary>풀이 보기</summary><ol class="steps"><li>…</li></ol><p class="answer">정답: …</p></details>
@@ -28,6 +28,7 @@
 ```
 - `data-source`는 manifest `source`(은행 문항 id)와 글자까지 같다. 출처는 이 속성과 기출 원문 보기 안에만 두고, 화면에 출처 배지는 달지 않는다.
 - `.problem`은 원문의 뜻을 살려 "~해요" 체로 다듬는다. 숫자, 코드, 연산 순서, 묻는 것은 원문과 한 글자도 다르게 쓰지 않는다(변형은 manifest가 정한 새 값).
+- 인덱싱 통일: 모든 꼬리문제와 객관식 보기 인덱싱은 `(A), (B), ...` 대문자 괄호로 통일한다. 원문자(`①②③④`), 소문자 `(a)`, 숫자 `(1)`/`1)`, 라벨 없는 `<ol>`을 쓰지 않으며, `hint`/`solution`/`answer`의 참조·정답도 `(A), (B), ...`로 맞춘다. 2단계 중첩이 불가피할 때만 하위에 `(i), (ii)`를 쓴다. `details.original`(기출·교과서 원문 보기)에만 원문 표기를 보존한다.
 - 기출 원문 보기: 첫 줄 `<p>`에 `<연도> <시험> <번호>번 · <배점>점 · <출제자>`(모르는 값은 뺀다, 출제자가 미상이면 "출제자 미상"), 이어서 전사 원문을 따옴표로. 원문이 코드 포함 15줄을 넘으면 앞부분과 묻는 문장만 남기고 "(중략)". 변형이면 원래 숫자가 보이게 원문을 싣는다.
 - 원문 그림(트리, 배열, 표)은 인라인 SVG나 표로 다시 그린다. 사진·스캔 이미지를 붙이지 않는다.
 - 난이도(`level`)와 수업 날짜(`date`)는 문제 구성에만 쓰고, 카드 위에 배지·태그 줄(`card-head`)을 두지 않는다.
@@ -39,7 +40,7 @@
 
 ## 교과서 카드
 교과서 근거는 problems.md의 교과서 브리프·검증된 JSON/catalog·선택 근거·answers.py이며 기출 전사 경로·연도·시험을 요구하지 않는다.
-`data-source="textbook-chNN-qNN" data-source-kind="textbook"`를 manifest와 같게 쓴다. `original` summary는 `교과서 원문 보기`, 첫 줄은 장 제목·문항 번호·책 쪽번호(없으면 PDF 쪽번호)이다. 배지는 추가하지 않는다. `textbook_blocks.render_question`으로 선택지 label/순서·코드·재귀 소문항·검수된 SVG를 보존한다. 기존 기출에 적용되는 원문 중략 규칙은 교과서에는 적용하지 않는다. 문제와 원문에 동일 그림을 넣으면 서로 다른 prefix로 SVG id/href/url 참조를 모두 바꾼다. 흰 배경·대체 설명을 유지하고 observations나 정답 그림을 원문에 넣지 않는다. 의존하는 이전 문항은 같은 팩에 포함하거나 제외한다. 풀이 마지막 단계는 해당 날짜 수업과의 연결이다.
+`data-source="textbook-chNN-qNN" data-source-kind="textbook"`를 manifest와 같게 쓴다. `original` summary는 `교과서 원문 보기`, 첫 줄은 장 제목·문항 번호·책 쪽번호(없으면 PDF 쪽번호)이다. 배지는 추가하지 않는다. `.problem`에는 `textbook_blocks.render_question(..., normalize_labels=True)`(기본값)로 선택지·소문항 라벨을 `(A), (B), ...`로 통일해 쓰고, `details.original`에는 `textbook_blocks.render_question(..., normalize_labels=False)`로 원문 선택지 label/순서·코드·재귀 소문항·검수된 SVG를 보존한다. 기존 기출에 적용되는 원문 중략 규칙은 교과서에는 적용하지 않는다. 문제와 원문에 동일 그림을 넣으면 서로 다른 prefix로 SVG id/href/url 참조를 모두 바꾼다. 흰 배경·대체 설명을 유지하고 observations나 정답 그림을 원문에 넣지 않는다. 의존하는 이전 문항은 같은 팩에 포함하거나 제외한다. 풀이 마지막 단계는 해당 날짜 수업과의 연결이다.
 그림 글자가 모바일에서 작아지면 원래 SVG의 폭을 유지하고 `.figure-scroll` 내부에서 가로로 스크롤하게 한다. 바깥 문서의 가로 넘침은 허용하지 않는다. 원문 그림의 값·좌표·연결을 수정해 해결하지 않는다.
 
 ## 강의 예제·전역 검토 연동
@@ -49,4 +50,4 @@
 lecture-code 카드의 문제·힌트·풀이·정답은 standalone이다. 강의 페이지·슬라이드·정리노트·다른 문제(Pn, 앞 문제)를 가리키지 않고, 필요한 함수 계약·코드·규칙·값을 본문에 직접 쓴다. 출처는 배지 인용과 `강의 예제 보기`에만 둔다. `check_html`의 `lecture-standalone`이 이를 검사한다.
 - 신규 작성 단계에서 `author`의 `lecture_pdf` 결과를 읽는다. 문제지는 한 쪽에 조건과 질문 목록이 함께 나오게 구성한다. 코드 약 20줄은 초안 기준으로 쓰고 실제 쪽 수와 `split_ok`는 시험 배치로 판정한다. 문제 그림은 풀이에서만 필요하면 풀이로 옮긴다. 필요한 코드나 그림으로 두 쪽 이상이 되면 원문 요구를 보존하고 사유와 보고서 경로를 메인에 넘긴다.
 - 첫 문단은 `<p><span class="badge">강의 예제 기반 자체 출제</span> S<장> p<쪽></p>`로 쓰고 `추가 근거`는 `details.original` 안에만 적는다.
-- 전제 조건(`<p>` 및 `<pre><code class="language-c">`)과 구할 것(`<ol><li>(a) …</li><li>(b) …</li></ol>`, 핵심 2~3문항)을 분리하고 모든 C 식별자·포인터 식·수치에 `<code>`를 쓴다.
+- 전제 조건(`<p>` 및 `<pre><code class="language-c">`)과 구할 것(`<ol><li>(A) …</li><li>(B) …</li></ol>`, 핵심 2~3문항)을 분리하고 모든 C 식별자·포인터 식·수치에 `<code>`를 쓴다.

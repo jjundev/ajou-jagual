@@ -37,6 +37,9 @@ function renderMath(root) { dsDecorateCode(root);""")
     template=template.replace('</head>', '''<style>
 .prose ol > li::before, .prose .ds-labeled > li::before { display: none; }
 .prose .ds-labeled { list-style: none; padding-left: 0; }
+.prose .ds-labeled > li { padding-left: 0; }
+.prose .options, .prose .subquestions { margin-top: 1.5mm; display: flex; flex-direction: column; gap: 1.2mm; }
+.prose .options .option > p + p, .prose .subquestions > div > p + p { margin-top: .5mm; }
 .sol-step-body th, .sol-step-body td { padding: .35em .55em; }
 ''' + code_css(layout) + '</style></head>')
     return template.replace('</head>', '<style>.ds-worksheet { padding: 5mm; background: var(--paper); } .ds-worksheet table, .panel table { width: 100%; border-collapse: collapse; } .ds-worksheet th, .ds-worksheet td, .panel th, .panel td { border: 1px solid #888; padding: 2mm; height: 6mm; } .code-box pre { white-space: pre; background: var(--paper); padding: 2mm; border-radius: 1mm; margin: 0; } .code-box pre + pre { margin-top: 2mm; } .ds-source { font-size: .8em; color: #777; margin: 0 0 2mm; } .conditions p { margin: 0; } .conditions p + p, .ds-asks li + li { margin-top: 1.5mm; } .ds-asks { padding-left: 1.4em; margin: 0; } .ds-asks li { padding-left: 0; } .ds-asks li::before { display: none; } .ds-asks.ds-labeled { list-style: none; padding-left: 0; }</style></head>')

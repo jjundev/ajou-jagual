@@ -60,3 +60,9 @@ class CardsTests(unittest.TestCase):
   raw='<pre><code>printf(&quot;hello\\n&quot;);</code></pre>'
   with tempfile.TemporaryDirectory() as tmp:
    self.assertEqual(freeze_inline_html(raw,Path(tmp)/'source.html',Path(tmp)/'assets'),raw)
+
+ def test_uppercase_ol_labels_get_ds_labeled_class(self):
+  from pdf_cards import blocks
+  dom=Builder();dom.feed('<ol><li>(A) 전위 순회</li><li>(B) 중위 순회</li><li>일반 항목</li></ol>')
+  parsed=blocks(dom.root)
+  self.assertEqual(['class="ds-labeled"' in b.html for b in parsed],[True,True,False])

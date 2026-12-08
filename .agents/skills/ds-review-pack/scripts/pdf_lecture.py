@@ -6,7 +6,7 @@ ASK = re.compile(r'(?:세요|시오|하라|보라)[.)]?$|\?$')
 TRAILING_NOTE = re.compile(r'\s*\([^()]*\)(?=[.?!]?$)')
 CITATION = re.compile(r'S\d+ p\d+(?: · 추가 근거 p\d+(?:,\d+)*)?')
 BADGE = re.compile(r'<span class="badge">.*?</span>')
-LABEL = re.compile(r'\s*(?:\([a-z0-9]+\)|\d+\))\s+')
+LABEL = re.compile(r'\s*(?:\([A-Za-z0-9]+\)|\d+\))\s+')
 
 def text(s: str) -> str:
     return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
@@ -76,6 +76,8 @@ def split_lecture_problem(blocks: tuple[Block, ...]) -> tuple[str, str]:
     if not asks:
         return caption, original
     cond = caption + ''.join(f'<p>{s}</p>' for s in parts if not is_ask(s))
-    ask = '<ol class="ds-asks">' + ''.join(f'<li>{s}</li>' for s in asks) + '</ol>'
+    labeled = all(LABEL.match(text(s)) for s in asks)
+    cls = 'ds-asks ds-labeled' if labeled else 'ds-asks'
+    ask = f'<ol class="{cls}">' + ''.join(f'<li>{s}</li>' for s in asks) + '</ol>'
     assert_lossless(''.join(b.html for b in kept), cond + ask)
     return cond, ask

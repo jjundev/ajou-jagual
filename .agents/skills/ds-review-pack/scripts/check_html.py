@@ -68,6 +68,7 @@ class Container:
     hrefs: list[str] = field(default_factory=list)
     child_classes: set[str] = field(default_factory=set)
     part_text: dict[str, str] = field(default_factory=lambda: defaultdict(str))
+    problem_ol_items: list[tuple[int, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -90,8 +91,9 @@ class _Parser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.doc = Doc()
-        # (tag, section_id, container_id, widget_id, card_part)
-        self.stack: list[tuple[str, str | None, str | None, str | None, str | None]] = []
+        # (tag, section_id, container_id, widget_id, card_part, ol_state)
+        # ol_state: (ol_depth, in_steps_ol, active_li_idx)
+        self.stack: list[tuple[str, str | None, str | None, str | None, str | None, tuple[int, bool, int | None]]] = []
         self.raw_tag: str | None = None
         self.script_id: str | None = None
         self.quote_depth = 0
@@ -99,16 +101,20 @@ class _Parser(HTMLParser):
     def _context(self) -> tuple[str | None, str | None, str | None]:
         if not self.stack:
             return None, None, None
-        _, sec, con, wid, _ = self.stack[-1]
+        _, sec, con, wid, _, _ = self.stack[-1]
         return sec, con, wid
 
     def _part(self) -> str | None:
         return self.stack[-1][4] if self.stack else None
 
+    def _ol_state(self) -> tuple[int, bool, int | None]:
+        return self.stack[-1][5] if self.stack else (0, False, None)
+
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
         sec, con, wid = self._context()
         part = self._part()
+        ol_depth, in_steps_ol, active_li_idx = self._ol_state()
         classes = set(a.get("class", "").split())
         if tag == "html":
             self.doc.lang = a.get("lang")
@@ -129,8 +135,22 @@ class _Parser(HTMLParser):
             self.doc.containers[el_id] = Container(el_id, classes, a, sec)
             con = el_id
             part = None
+            ol_depth, in_steps_ol, active_li_idx = 0, False, None
         if con is not None and classes & CARD_PARTS:
             part = sorted(classes & CARD_PARTS)[0]
+            ol_depth, in_steps_ol, active_li_idx = 0, False, None
+        if con is not None and part == "problem":
+            if tag == "ol":
+                if "steps" in classes or in_steps_ol:
+                    in_steps_ol = True
+                    active_li_idx = None
+                else:
+                    ol_depth += 1
+                    active_li_idx = None
+            elif tag == "li" and ol_depth > 0 and not in_steps_ol:
+                items = self.doc.containers[con].problem_ol_items
+                items.append((ol_depth, ""))
+                active_li_idx = len(items) - 1
         if el_id and "widget" in classes:
             self.doc.widgets[el_id] = set()
             wid = el_id
@@ -155,7 +175,7 @@ class _Parser(HTMLParser):
                 self.doc.quotes.append("")
             self.quote_depth += 1
         if tag not in VOID_TAGS:
-            self.stack.append((tag, sec, con, wid, part))
+            self.stack.append((tag, sec, con, wid, part, (ol_depth, in_steps_ol, active_li_idx)))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -202,6 +222,11 @@ class _Parser(HTMLParser):
             part = self._part()
             if part:
                 self.doc.containers[con].part_text[part] += data
+            if part == "problem":
+                _, _, active_li_idx = self._ol_state()
+                if active_li_idx is not None:
+                    depth, prev = self.doc.containers[con].problem_ol_items[active_li_idx]
+                    self.doc.containers[con].problem_ol_items[active_li_idx] = (depth, prev + data)
 
 
 def parse_html(source: str) -> Doc:
@@ -504,6 +529,26 @@ def lecture_ref_hits(card: Container) -> list[str]:
     return [m.group(0) for text in texts for m in LECTURE_REF_RE.finditer(text)]
 
 
+CIRCLED_INDEX_RE = re.compile(r"[\u2460-\u2473]")
+SUBQUESTION_LABEL_RE = re.compile(r"^\([A-Z]\)")
+NESTED_SUBQUESTION_LABEL_RE = re.compile(r"^\((?:[A-Z]|[ivx]+)\)")
+
+
+def check_card_indexing(card_id: str, card: Container) -> list[Problem]:
+    out: list[Problem] = []
+    for part in ("problem", "hint", "solution", "answer"):
+        hits = list(dict.fromkeys(CIRCLED_INDEX_RE.findall(card.part_text.get(part, ""))))
+        if hits:
+            out.append(Problem("circled-index", card_id, f".{part}에 원문자 {''.join(hits)} 사용 금지"))
+    for depth, item_text in card.problem_ol_items:
+        lead = item_text.strip()
+        pattern = SUBQUESTION_LABEL_RE if depth == 1 else NESTED_SUBQUESTION_LABEL_RE
+        if not pattern.match(lead):
+            snippet = _squash(lead)[:30]
+            out.append(Problem("subquestion-index", card_id, f".problem <ol><li> 라벨은 (A), (B) 형식이어야 함: {snippet!r}"))
+    return out
+
+
 def check_review(doc: Doc, m: dict) -> list[Problem]:
     out: list[Problem] = []
     expected={q['id'] for q in m['problems']}
@@ -529,6 +574,7 @@ def check_review(doc: Doc, m: dict) -> list[Problem]:
         if missing:
             out.append(Problem("card-parts", q["id"], ", ".join(sorted(missing))))
         out += [Problem("card-term", q["id"], term) for term in q["terms"] if term not in card.text]
+        out += check_card_indexing(q["id"], card)
     return out
 
 

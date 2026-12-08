@@ -34,7 +34,22 @@ def _svg(catalog, asset_id, prefix):
     root.set('role','img');root.set('aria-label',asset['alt']);root.set('style',f'background:white;width:{width:g}px;max-width:none;height:auto')
     return ET.tostring(root,encoding='unicode')
 
-def render_blocks(blocks, catalog, *, prefix):
+_CIRCLED_RE = re.compile(r'^[\u2460-\u2473]$')
+
+def _index_label(idx: int) -> str:
+    if not 0 <= idx < 26:
+        raise ValueError(f'label index out of range: {idx}')
+    return chr(ord('A') + idx)
+
+def _format_label(label: str, idx: int, normalize: bool) -> str:
+    if normalize:
+        return f'({_index_label(idx)})'
+    stripped = label.strip()
+    if _CIRCLED_RE.match(stripped):
+        return escape(stripped)
+    return f'({escape(label)})'
+
+def render_blocks(blocks, catalog, *, prefix, normalize_labels: bool = True):
     out=[]
     for index,b in enumerate(blocks):
         kind=b['type']
@@ -44,10 +59,10 @@ def render_blocks(blocks, catalog, *, prefix):
             a=catalog.assets[b['asset_id']]
             out.append('<figure style="margin:16px 0"><div class="figure-scroll" style="max-width:100%;overflow-x:auto;background:white">'+_svg(catalog,b['asset_id'],f'{prefix}-{index}')+'</div><figcaption>'+escape(a['alt'])+' · 넓은 그림은 옆으로 스크롤해 보세요.</figcaption></figure>')
         elif kind=='subquestions':
-            out.append('<div class="subquestions">'+''.join('<div><p>('+escape(i['label'])+')</p>'+render_blocks(i['content'],catalog,prefix=f'{prefix}-{index}-{j}')+'</div>' for j,i in enumerate(b['items']))+'</div>')
+            out.append('<div class="subquestions">'+''.join('<div><p>'+_format_label(i['label'],j,normalize_labels)+'</p>'+render_blocks(i['content'],catalog,prefix=f'{prefix}-{index}-{j}',normalize_labels=normalize_labels)+'</div>' for j,i in enumerate(b['items']))+'</div>')
         else:raise ValueError(f'unknown block: {kind}')
     return ''.join(out)
 
-def render_question(catalog, question_id, *, prefix):
+def render_question(catalog, question_id, *, prefix, normalize_labels: bool = True):
     q=catalog.questions[question_id]
-    return render_blocks(q['content'],catalog,prefix=prefix)+'<div class="options">'+''.join('<div class="option"><p>('+escape(o['label'])+')</p>'+render_blocks(o['content'],catalog,prefix=f'{prefix}-option-{i}')+'</div>' for i,o in enumerate(q['options']))+'</div>'
+    return render_blocks(q['content'],catalog,prefix=prefix,normalize_labels=normalize_labels)+'<div class="options">'+''.join('<div class="option"><p>'+_format_label(o['label'],i,normalize_labels)+'</p>'+render_blocks(o['content'],catalog,prefix=f'{prefix}-option-{i}',normalize_labels=normalize_labels)+'</div>' for i,o in enumerate(q['options']))+'</div>'

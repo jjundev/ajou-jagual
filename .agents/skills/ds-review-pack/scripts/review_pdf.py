@@ -72,7 +72,12 @@ def check_stage(run):
             if len(doc)!=len(result['page_ids']):errors.append(mode+': PDF page count differs from DOM')
             for p in doc:
                 if abs(p.rect.width-1440)>.5 or abs(p.rect.height-810)>.5:errors.append(mode+': incorrect MediaBox')
-                if not p.get_text().strip():errors.append(mode+': empty PDF page')
+                page_text=p.get_text()
+                if not page_text.strip():errors.append(mode+': empty PDF page')
+                if re.search(r'(?m)^\s*\d+\.\s*(?:•\s*)?\([A-Za-z0-9]+\)', page_text):
+                    errors.append(mode+': duplicate indexing in PDF')
+                if pack.range >= '1029' and re.search(r'[\u2460-\u2473]', page_text):
+                    errors.append(mode+': circled number in PDF')
             # Check source C tokens in final PDF, independently of payload completeness.
             final=''.join(p.get_text() for p in doc);compact=re.sub(r'\s+','',final)
             blocks=[b for p in pages for b in p.problem+(p.solution if mode=='answers' else ()) if b.kind=='code']

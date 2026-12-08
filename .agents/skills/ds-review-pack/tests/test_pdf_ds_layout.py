@@ -68,3 +68,52 @@ def test_layout_extension_hash_gate():
  check_extension({'layout_extension_sha256':extension_hash()})
  with pytest.raises(PdfError,match='extension changed'):
   check_extension({'layout_extension_sha256':'old'})
+
+def test_ds_labeled_li_has_zero_left_padding():
+ for mode in ('problems','answers'):
+  t=load_template(mode)
+  assert '.prose .ds-labeled > li { padding-left: 0; }' in t
+
+def test_check_stage_rejects_duplicate_indexing_and_circled_numbers(tmp_path):
+ import json
+ from review_pdf import build_pack, check_stage
+ # 1) Duplicate indexing on any build (e.g., manual "1. (A)" inside paragraph)
+ dup_src=tmp_path/'dup'/'복습문제_1029_Dup.html'
+ dup_src.parent.mkdir()
+ dup_src.write_text(
+  '<article class="card" id="p1"><h3>P1. Dup</h3>'
+  '<div class="problem"><p>1. (A) 중복 번호 항목</p></div>'
+  '<details class="solution"><summary>S</summary><p class="answer">A</p></details></article>',
+  encoding='utf-8',
+ )
+ dup_run=tmp_path/'dup_run'
+ build_pack(dup_src,dup_run)
+ dup_errors=check_stage(dup_run)
+ assert any('duplicate indexing' in e for e in dup_errors), dup_errors
+
+ # 2) Circled numbers rejected for range >= 1029
+ circ_src=tmp_path/'circ'/'복습문제_1029_Circ.html'
+ circ_src.parent.mkdir()
+ circ_src.write_text(
+  '<article class="card" id="p1"><h3>P1. Circ</h3>'
+  '<div class="problem"><p>① 원문자 항목</p></div>'
+  '<details class="solution"><summary>S</summary><p class="answer">A</p></details></article>',
+  encoding='utf-8',
+ )
+ circ_run=tmp_path/'circ_run'
+ build_pack(circ_src,circ_run)
+ circ_errors=check_stage(circ_run)
+ assert any('circled number' in e for e in circ_errors), circ_errors
+
+ # 3) Legacy range < 1029 with circled numbers is still allowed
+ leg_src=tmp_path/'leg'/'복습문제_0907_Legacy.html'
+ leg_src.parent.mkdir()
+ leg_src.write_text(
+  '<article class="card" id="p1"><h3>P1. Legacy</h3>'
+  '<div class="problem"><p>① 레거시 항목</p></div>'
+  '<details class="solution"><summary>S</summary><p class="answer">A</p></details></article>',
+  encoding='utf-8',
+ )
+ leg_run=tmp_path/'leg_run'
+ build_pack(leg_src,leg_run)
+ assert check_stage(leg_run) == []
