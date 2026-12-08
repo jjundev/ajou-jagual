@@ -66,3 +66,18 @@ class CardsTests(unittest.TestCase):
   dom=Builder();dom.feed('<ol><li>(A) 전위 순회</li><li>(B) 중위 순회</li><li>일반 항목</li></ol>')
   parsed=blocks(dom.root)
   self.assertEqual(['class="ds-labeled"' in b.html for b in parsed],[True,True,False])
+
+ def test_figures_from_drops_caption_only_figure_and_wraps_blanks(self):
+  from pdf_cards import figures_from
+  raw = (
+   '<p>(A) 총 (    ) bit가 필요해요.</p>'
+   '<figure class="figure"><svg viewBox="0 0 100 40"><rect width="100" height="40"/></svg>'
+   '<figcaption>Char·빈도·Code 표 (Code 행이 빈칸)</figcaption></figure>'
+  )
+  with tempfile.TemporaryDirectory() as tmp:
+   cleaned, figs = figures_from(raw, Path(tmp)/'source.html', Path(tmp)/'assets')
+   self.assertEqual(len(figs), 1)
+   self.assertNotIn('<figure', cleaned)
+   self.assertNotIn('<figcaption', cleaned)
+   self.assertNotIn('Char·빈도·Code', cleaned)
+   self.assertIn('<span class="ds-blank">(\u00a0\u00a0\u00a0\u00a0)</span>', cleaned)

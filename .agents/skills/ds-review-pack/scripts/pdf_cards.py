@@ -100,6 +100,28 @@ def read_pack(review: Path) -> Pack:
     return Pack(review,source_digest(review),match[1],match[2],tuple(cards))
 
 
+def _wrap_blanks(node):
+    if node.tag in ('pre', 'code', 'style', 'script', 'svg'):
+        return
+    out = []
+    for child in node.children:
+        if isinstance(child, str):
+            pos = 0
+            for m in re.finditer(r'\(([ \u00a0]+)\)', child):
+                if m.start() > pos:
+                    out.append(child[pos:m.start()])
+                span = Node('span', {'class': 'ds-blank'})
+                span.children = ['(' + '\u00a0' * max(4, len(m.group(1))) + ')']
+                out.append(span)
+                pos = m.end()
+            if pos < len(child):
+                out.append(child[pos:])
+        else:
+            _wrap_blanks(child)
+            out.append(child)
+    node.children = out
+
+
 def figures_from(raw, source, assets):
     builder=Builder();builder.feed(raw);figures=[]
     def walk(node):
@@ -134,8 +156,17 @@ def figures_from(raw, source, assets):
                 name=hashlib.sha256(blob).hexdigest()+suffix;assets.mkdir(parents=True,exist_ok=True);(assets/name).write_bytes(blob)
                 figures.append({'src':(assets/name).resolve().as_uri(),'w_mm':w*25.4/96,'h_mm':h*25.4/96,'sha256':hashlib.sha256(blob).hexdigest()})
                 node.children.remove(child)
-            else: walk(child)
+            else:
+                before=len(figures)
+                walk(child)
+                if child.tag=='figure' and len(figures)>before:
+                    rest=[c for c in child.children if not (isinstance(c,str) and not c.strip())]
+                    if all(isinstance(c,Node) and (c.tag=='figcaption' or not c.text().strip()) for c in rest):
+                        node.children.remove(child)
+                    else:
+                        child.children=[c for c in child.children if not (isinstance(c,Node) and c.tag=='figcaption')]
     walk(builder.root)
+    _wrap_blanks(builder.root)
     return ''.join(markup(c) for c in builder.root.children),figures
 
 

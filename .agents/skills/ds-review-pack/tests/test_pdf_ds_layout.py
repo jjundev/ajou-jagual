@@ -74,6 +74,14 @@ def test_ds_labeled_li_has_zero_left_padding():
   t=load_template(mode)
   assert '.prose .ds-labeled > li { padding-left: 0; }' in t
 
+def test_panel_table_spacing_alignment_and_blank_nowrap():
+ for mode in ('problems','answers'):
+  t=load_template(mode)
+  assert '.panel table { margin: 2.5mm 0; }' in t
+  assert '.panel th, .panel td { border: 1px solid #888; padding: 1.4mm 2mm; height: auto; text-align: center; }' in t
+  assert '.ask-box p + p { margin-top: 1.8mm; }' in t
+  assert '.ds-blank { white-space: nowrap; }' in t
+
 def test_check_stage_rejects_duplicate_indexing_and_circled_numbers(tmp_path):
  import json
  from review_pdf import build_pack, check_stage

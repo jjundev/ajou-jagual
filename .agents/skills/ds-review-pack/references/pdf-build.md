@@ -15,7 +15,7 @@ python3 "$SKILL/scripts/review_pdf.py" check --run "$PDF_RUN"
 
 메인은 `report.json`의 `status`가 `skipped`이면 PDF 발행을 건너뛴다. `staged`이고 `checks.status`가 `pass`이며 `check`까지 통과하면 새 검사 서브에이전트에게 `PDF_RUN`의 절대 경로와 이 절의 경로를 넘긴다. 검사자는 `PDF_RUN`에만 기록한다. 원고, 작업 폴더, `PDF_RUN/stage/`는 읽기 전용 입력으로 다룬다.
 
-검사자는 `stage/pages/{problems,answers}/*.png`의 **모든 페이지**를 실제로 열어 원고 및 stage PDF와 대조한다. 문제·답·힌트·코드·그림·표, 계속 페이지, 순서, 하단 여백을 확인한다. 확인한 쪽의 경로 집합이 두 폴더의 PNG 전체와 일치하고 결함이 없을 때 `pass`를 기록한다. 기계 검사만 끝낸 상태는 미검토다.
+검사자는 `stage/pages/{problems,answers}/*.png`의 **모든 페이지**를 실제로 열어 원고 및 stage PDF와 대조한다. 문제·답·힌트·코드·그림·표, 계속 페이지, 순서, 하단 여백과 함께 좌측 패널에 `<figcaption>` 설명 문구가 텍스트로 남지 않았는지, 표 상하 여백·셀 정렬과 빈칸 괄호 줄바꿈이 정상인지 확인한다. 확인한 쪽의 경로 집합이 두 폴더의 PNG 전체와 일치하고 결함이 없을 때 `pass`를 기록한다. 기계 검사만 끝낸 상태는 미검토다.
 
 `PDF_RUN/review.json`에 `status`, 검사자 이름 `reviewer`, `report_sha256`(검토를 시작할 때 읽은 report.json의 SHA-256), 그 보고서의 `artifact_hashes`를 기록한다. `evidence`에는 `{"page": "stage/pages/problems/001.png", "observation": "..."}`처럼 쪽마다 실제 관찰 한 줄을 남긴다. 결함은 해당 쪽과 이유를 적고 `status`를 `fail`로 기록한다. 메인에는 상태, 문제지·답안지 쪽 수, 문제 쪽과 사유, 기록 경로만 돌려준다. 검사자가 이미지를 열 수 없으면 메인이 동일한 검사와 기록을 맡는다. 메인도 열 수 없으면 보류한다.
 
@@ -45,7 +45,7 @@ backfill은 팩별 stage/check 및 summary.json만 만든다. summary의 각 `st
 
 ## 자구알 배치 확장
 
-전자회로2 원본 4개 파일은 해시 그대로 보존한다. `pdf_ds_layout.py`가 맞춤/넘침 측정 전에 빈 조건 블록을 제거하고 문제 코드의 좌측 `코드` 섹션을 만든다. 문장 안의 인라인 코드는 유지한다. 문제의 `<pre>` 블록은 내용·들여쓰기·줄바꿈을 보존한다.
+전자회로2 원본 4개 파일은 해시 그대로 보존한다. `pdf_ds_layout.py`가 맞춤/넘침 측정 전에 빈 조건 블록을 제거하고 문제 코드의 좌측 `코드` 섹션을 만든다. 문장 안의 인라인 코드는 유지한다. 문제의 `<pre>` 블록은 내용·들여쓰기·줄바꿈을 보존한다. `pdf_cards.py`는 `<figure>`에서 `<svg>`/`<img>`를 추출한 뒤 `<figcaption>`만 남은 빈 `<figure>`를 좌측 패널에서 제거하고, 빈칸 괄호 `(    )`를 `.ds-blank`(줄바꿈 방지)로 감싼다. `pdf_ds_layout.py`는 좌측 패널 표의 상하 여백(`2.5mm`)·가운데 정렬·컴팩트 패딩과 `.ask-box p + p` 문단 간격을 적용한다.
 
 작성용 표는 source ID 2018-mid-c024-q9, 2017-mid-c050-q6에 적용하며 문항 번호 변경과 무관하다. 문제지에서는 원래 표를 중앙 작업 공간으로 옮기며, 답안지에서는 좌측에 유지한다. 답안의 풀이 표는 중앙에 그대로 둔다. 참고용 표는 옮기지 않는다. 확장 코드의 해시도 build/check/publish에서 검증한다.
 
