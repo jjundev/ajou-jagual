@@ -1,0 +1,542 @@
+{
+  "version": 1,
+  "id": "p2-kruskal-lecture",
+  "kind": "graph-trace",
+  "title": "Kruskal 간선 선택과 사이클 제외 (A~G)",
+  "help": "다음 버튼을 눌러 가중치 오름차순으로 간선을 검사할 때 연결 집합이 합쳐지거나 사이클로 제외되는 과정을 확인하세요.",
+  "directed": false,
+  "graphHeight": 230,
+  "nodes": [
+    {
+      "id": "A",
+      "x": 190,
+      "y": 56,
+      "label": "A"
+    },
+    {
+      "id": "B",
+      "x": 410,
+      "y": 56,
+      "label": "B"
+    },
+    {
+      "id": "C",
+      "x": 520,
+      "y": 130,
+      "label": "C"
+    },
+    {
+      "id": "D",
+      "x": 410,
+      "y": 200,
+      "label": "D"
+    },
+    {
+      "id": "E",
+      "x": 190,
+      "y": 200,
+      "label": "E"
+    },
+    {
+      "id": "F",
+      "x": 80,
+      "y": 130,
+      "label": "F"
+    },
+    {
+      "id": "G",
+      "x": 320,
+      "y": 130,
+      "label": "G"
+    }
+  ],
+  "edges": [
+    {
+      "u": "A",
+      "v": "B",
+      "w": 29
+    },
+    {
+      "u": "A",
+      "v": "F",
+      "w": 10
+    },
+    {
+      "u": "B",
+      "v": "C",
+      "w": 16
+    },
+    {
+      "u": "B",
+      "v": "G",
+      "w": 15
+    },
+    {
+      "u": "C",
+      "v": "D",
+      "w": 12
+    },
+    {
+      "u": "D",
+      "v": "E",
+      "w": 22
+    },
+    {
+      "u": "D",
+      "v": "G",
+      "w": 18
+    },
+    {
+      "u": "E",
+      "v": "F",
+      "w": 27
+    },
+    {
+      "u": "E",
+      "v": "G",
+      "w": 25
+    }
+  ],
+  "tableCols": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "tableRows": [
+    "집합"
+  ],
+  "auxLabel": "채택",
+  "steps": [
+    {
+      "tag": "초기",
+      "msg": "정점 7개가 각각 독립 집합 {A}~{G}로 시작해요. 가장 가벼운 간선 AF(10)부터 검사해요.",
+      "vars": "채택 0/6 · 비용 0",
+      "rows": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
+      ],
+      "rowHi": [
+        []
+      ],
+      "aux": [],
+      "summary": "채택 0개, 비용 0",
+      "key": true
+    },
+    {
+      "tag": "AF(10) 채택",
+      "msg": "A와 F는 서로 다른 집합이므로 AF(10)을 채택해 {AF}로 합쳐요.",
+      "vars": "채택 1/6 · 비용 10",
+      "activeNodes": [
+        "A",
+        "F"
+      ],
+      "doneNodes": [
+        "A",
+        "F"
+      ],
+      "activeEdges": [
+        "A-F"
+      ],
+      "doneEdges": [
+        "A-F"
+      ],
+      "rows": [
+        [
+          "AF",
+          "B",
+          "C",
+          "D",
+          "E",
+          "AF",
+          "G"
+        ]
+      ],
+      "rowHi": [
+        [
+          0,
+          5
+        ]
+      ],
+      "aux": [
+        "AF(10)"
+      ],
+      "summary": "AF 채택 · 합 10"
+    },
+    {
+      "tag": "CD(12) 채택",
+      "msg": "C와 D는 서로 다른 집합이므로 CD(12)를 채택해 {CD}로 합쳐요.",
+      "vars": "채택 2/6 · 비용 22",
+      "activeNodes": [
+        "C",
+        "D"
+      ],
+      "doneNodes": [
+        "A",
+        "F",
+        "C",
+        "D"
+      ],
+      "activeEdges": [
+        "C-D"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D"
+      ],
+      "rows": [
+        [
+          "AF",
+          "B",
+          "CD",
+          "CD",
+          "E",
+          "AF",
+          "G"
+        ]
+      ],
+      "rowHi": [
+        [
+          2,
+          3
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)"
+      ],
+      "summary": "CD 채택 · 합 22"
+    },
+    {
+      "tag": "BG(15) 채택",
+      "msg": "B와 G는 서로 다른 집합이므로 BG(15)를 채택해 {BG}로 합쳐요.",
+      "vars": "채택 3/6 · 비용 37",
+      "activeNodes": [
+        "B",
+        "G"
+      ],
+      "doneNodes": [
+        "A",
+        "F",
+        "C",
+        "D",
+        "B",
+        "G"
+      ],
+      "activeEdges": [
+        "B-G"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D",
+        "B-G"
+      ],
+      "rows": [
+        [
+          "AF",
+          "BG",
+          "CD",
+          "CD",
+          "E",
+          "AF",
+          "BG"
+        ]
+      ],
+      "rowHi": [
+        [
+          1,
+          6
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)",
+        "BG(15)"
+      ],
+      "summary": "BG 채택 · 합 37"
+    },
+    {
+      "tag": "BC(16) 채택",
+      "msg": "B({BG})와 C({CD})는 다른 집합이므로 BC(16)을 채택해 {BCDG}로 합쳐요.",
+      "vars": "채택 4/6 · 비용 53",
+      "activeNodes": [
+        "B",
+        "C"
+      ],
+      "doneNodes": [
+        "A",
+        "F",
+        "C",
+        "D",
+        "B",
+        "G"
+      ],
+      "activeEdges": [
+        "B-C"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D",
+        "B-G",
+        "B-C"
+      ],
+      "rows": [
+        [
+          "AF",
+          "BCDG",
+          "BCDG",
+          "BCDG",
+          "E",
+          "AF",
+          "BCDG"
+        ]
+      ],
+      "rowHi": [
+        [
+          1,
+          2,
+          3,
+          6
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)",
+        "BG(15)",
+        "BC(16)"
+      ],
+      "summary": "BC 채택 · 합 53"
+    },
+    {
+      "tag": "DG(18) 제외",
+      "msg": "D와 G는 둘 다 {BCDG}(기존 경로 D–C–B–G)에 있어 사이클이 생기므로 DG(18)을 제외해요.",
+      "vars": "채택 4/6 · 비용 53",
+      "dangerNodes": [
+        "D",
+        "G"
+      ],
+      "doneNodes": [
+        "A",
+        "F",
+        "C",
+        "D",
+        "B",
+        "G"
+      ],
+      "dangerEdges": [
+        "D-G"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D",
+        "B-G",
+        "B-C"
+      ],
+      "rows": [
+        [
+          "AF",
+          "BCDG",
+          "BCDG",
+          "BCDG",
+          "E",
+          "AF",
+          "BCDG"
+        ]
+      ],
+      "rowHi": [
+        [
+          3,
+          6
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)",
+        "BG(15)",
+        "BC(16)"
+      ],
+      "summary": "DG 제외(사이클) · 합 53",
+      "key": true
+    },
+    {
+      "tag": "DE(22) 채택",
+      "msg": "D({BCDG})와 E({E})는 다른 집합이므로 DE(22)를 채택해 {BCDEG}로 합쳐요.",
+      "vars": "채택 5/6 · 비용 75",
+      "activeNodes": [
+        "D",
+        "E"
+      ],
+      "doneNodes": [
+        "A",
+        "F",
+        "C",
+        "D",
+        "B",
+        "G",
+        "E"
+      ],
+      "activeEdges": [
+        "D-E"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D",
+        "B-G",
+        "B-C",
+        "D-E"
+      ],
+      "rows": [
+        [
+          "AF",
+          "BCDEG",
+          "BCDEG",
+          "BCDEG",
+          "BCDEG",
+          "AF",
+          "BCDEG"
+        ]
+      ],
+      "rowHi": [
+        [
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)",
+        "BG(15)",
+        "BC(16)",
+        "DE(22)"
+      ],
+      "summary": "DE 채택 · 합 75"
+    },
+    {
+      "tag": "EG(25) 제외",
+      "msg": "E와 G는 둘 다 {BCDEG}(기존 경로 E–D–C–B–G)에 있어 사이클이 생기므로 EG(25)를 제외해요.",
+      "vars": "채택 5/6 · 비용 75",
+      "dangerNodes": [
+        "E",
+        "G"
+      ],
+      "doneNodes": [
+        "A",
+        "F",
+        "C",
+        "D",
+        "B",
+        "G",
+        "E"
+      ],
+      "dangerEdges": [
+        "E-G"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D",
+        "B-G",
+        "B-C",
+        "D-E"
+      ],
+      "rows": [
+        [
+          "AF",
+          "BCDEG",
+          "BCDEG",
+          "BCDEG",
+          "BCDEG",
+          "AF",
+          "BCDEG"
+        ]
+      ],
+      "rowHi": [
+        [
+          4,
+          6
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)",
+        "BG(15)",
+        "BC(16)",
+        "DE(22)"
+      ],
+      "summary": "EG 제외(사이클) · 합 75"
+    },
+    {
+      "tag": "EF(27) 채택 · 완료",
+      "msg": "E({BCDEG})와 F({AF})를 EF(27)로 연결해 6번째 간선을 채택해요. AB(29)는 검사하지 않고 종료해요.",
+      "vars": "채택 6/6 · 총비용 102",
+      "activeNodes": [
+        "E",
+        "F"
+      ],
+      "doneNodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "activeEdges": [
+        "E-F"
+      ],
+      "doneEdges": [
+        "A-F",
+        "C-D",
+        "B-G",
+        "B-C",
+        "D-E",
+        "E-F"
+      ],
+      "rows": [
+        [
+          "전체",
+          "전체",
+          "전체",
+          "전체",
+          "전체",
+          "전체",
+          "전체"
+        ]
+      ],
+      "rowHi": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "aux": [
+        "AF(10)",
+        "CD(12)",
+        "BG(15)",
+        "BC(16)",
+        "DE(22)",
+        "EF(27)"
+      ],
+      "summary": "EF 채택 · 완료(총비용 102)",
+      "key": true
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "id": "p9-partition",
+  "kind": "sort-trace",
+  "title": "P9 (a). 퀵 정렬 1차 partition 포인터·비교 추적",
+  "help": "pivot=5, low=0, high=8에서 엄격 부등호(< 5, > 5)로 포인터를 좁히며 비교 횟수가 9회 누적되는 과정을 단계별로 확인해 보세요.",
+  "indexBase": 0,
+  "steps": [
+    {
+      "tag": "초기화",
+      "key": true,
+      "arr": [
+        5,
+        7,
+        4,
+        9,
+        8,
+        5,
+        6,
+        3
+      ],
+      "danger": [
+        0
+      ],
+      "range": [
+        0,
+        7
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "pivot/low"
+        }
+      ],
+      "vars": "pivot=5, low=0, high=8, cmp=0",
+      "msg": "left=0, right=7에서 pivot=list[0]=5, low=0, high=8로 시작해요.",
+      "summary": "[5, 7, 4, 9, 8, 5, 6, 3] (cmp=0)"
+    },
+    {
+      "tag": "1회전 탐색",
+      "arr": [
+        5,
+        7,
+        4,
+        9,
+        8,
+        5,
+        6,
+        3
+      ],
+      "danger": [
+        0
+      ],
+      "hi": [
+        1,
+        7
+      ],
+      "range": [
+        0,
+        7
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "pivot"
+        },
+        {
+          "idx": 1,
+          "label": "low"
+        },
+        {
+          "idx": 7,
+          "label": "high"
+        }
+      ],
+      "vars": "low=1 < high=7, cmp=2",
+      "msg": "low: 0→1(7<5 거짓, cmp=1), high: 8→7(3>5 거짓, cmp=2). low(1) < high(7)이므로 교환해요.",
+      "summary": "low=1(7), high=7(3) 정지 (cmp=2)"
+    },
+    {
+      "tag": "1회전 교환",
+      "arr": [
+        5,
+        3,
+        4,
+        9,
+        8,
+        5,
+        6,
+        7
+      ],
+      "danger": [
+        0
+      ],
+      "hi": [
+        1,
+        7
+      ],
+      "range": [
+        0,
+        7
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "pivot"
+        },
+        {
+          "idx": 1,
+          "label": "low"
+        },
+        {
+          "idx": 7,
+          "label": "high"
+        }
+      ],
+      "vars": "SWAP(1, 7), cmp=2",
+      "msg": "list[1](7)과 list[7](3)을 교환해 [5, 3, 4, 9, 8, 5, 6, 7]이 됐어요.",
+      "summary": "[5, 3, 4, 9, 8, 5, 6, 7] (cmp=2)"
+    },
+    {
+      "tag": "2회전 탐색",
+      "key": true,
+      "arr": [
+        5,
+        3,
+        4,
+        9,
+        8,
+        5,
+        6,
+        7
+      ],
+      "danger": [
+        0
+      ],
+      "hi": [
+        3,
+        5
+      ],
+      "range": [
+        0,
+        7
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "pivot"
+        },
+        {
+          "idx": 3,
+          "label": "low"
+        },
+        {
+          "idx": 5,
+          "label": "high"
+        }
+      ],
+      "vars": "low=3 < high=5, cmp=6",
+      "msg": "low: 2(4<5 참,3)→3(9<5 거짓,4), high: 6(6>5 참,5)→5(5>5 거짓,6). 중복 5에서 엄격 부등호 때문에 멈춰요!",
+      "summary": "low=3(9), high=5(5) 정지 (cmp=6)"
+    },
+    {
+      "tag": "2회전 교환",
+      "arr": [
+        5,
+        3,
+        4,
+        5,
+        8,
+        9,
+        6,
+        7
+      ],
+      "danger": [
+        0
+      ],
+      "hi": [
+        3,
+        5
+      ],
+      "range": [
+        0,
+        7
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "pivot"
+        },
+        {
+          "idx": 3,
+          "label": "low"
+        },
+        {
+          "idx": 5,
+          "label": "high"
+        }
+      ],
+      "vars": "SWAP(3, 5), cmp=6",
+      "msg": "list[3](9)와 list[5](5)를 교환해 [5, 3, 4, 5, 8, 9, 6, 7]이 됐어요.",
+      "summary": "[5, 3, 4, 5, 8, 9, 6, 7] (cmp=6)"
+    },
+    {
+      "tag": "3회전 교차",
+      "arr": [
+        5,
+        3,
+        4,
+        5,
+        8,
+        9,
+        6,
+        7
+      ],
+      "danger": [
+        0
+      ],
+      "hi": [
+        3,
+        4
+      ],
+      "range": [
+        0,
+        7
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "pivot"
+        },
+        {
+          "idx": 3,
+          "label": "high"
+        },
+        {
+          "idx": 4,
+          "label": "low"
+        }
+      ],
+      "vars": "low=4 > high=3 교차, cmp=9",
+      "msg": "low: 4(8<5 거짓,7), high: 4(8>5 참,8)→3(5>5 거짓,9). low(4) > high(3)로 교차해 루프를 종료해요.",
+      "summary": "교차 종료: low=4, high=3 (cmp=9)"
+    },
+    {
+      "tag": "피벗 확정",
+      "key": true,
+      "arr": [
+        5,
+        3,
+        4,
+        5,
+        8,
+        9,
+        6,
+        7
+      ],
+      "hi": [
+        0,
+        3
+      ],
+      "done": [
+        3
+      ],
+      "pointers": [
+        {
+          "idx": 3,
+          "label": "q=3(pivot)"
+        }
+      ],
+      "vars": "반환 q=3, 총 비교 9회",
+      "msg": "SWAP(list[0], list[3])(5↔5) 후 q=3 반환! 왼쪽 [0..2] ≤ 5, 오른쪽 [4..7] ≥ 5로 분할이 끝났어요.",
+      "summary": "[5, 3, 4, 5, 8, 9, 6, 7], q=3, cmp=9"
+    }
+  ]
+}

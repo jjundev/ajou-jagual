@@ -45,44 +45,14 @@
     <p>다섯 글자를 구별하려면 $2^2 = 4 &lt; 5 \le 2^3 = 8$이므로 글자당 <strong>3비트</strong>, 45글자 전체는 $45 \times 3 = \mathbf{135}$비트예요.</p>
   </div>
   <div data-subpart="b">
-    <h5>(b) 최소 힙 기반 허프만 병합 추적 (1-indexed)</h5>
-    <p>매 반복마다 <code>삭제(최소 1) → 삭제(최소 2) → 두 값의 합 삽입</code>을 원소가 1개 남을 때까지 실행해요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>반복</th><th>첫 삭제 뒤 <code>heap</code></th><th>둘째 삭제 뒤 <code>heap</code></th><th>합친 두 값</th><th>합 삽입 직후 <code>heap</code></th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>6 12 8 15</td><td>8 12 15</td><td>4 + 6 = 10</td><td>8 10 15 12</td></tr>
-          <tr><td>2</td><td>10 12 15</td><td>12 15</td><td>8 + 10 = 18</td><td>12 15 18</td></tr>
-          <tr><td>3</td><td>15 18</td><td>18</td><td>12 + 15 = 27</td><td>18 27</td></tr>
-          <tr><td>4</td><td>27</td><td>빈 힙</td><td>18 + 27 = 45</td><td>45</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>1회차 첫 삭제에서는 4를 꺼낸 뒤 끝 원소 15를 루트로 옮기고, 자식 6·8 중 작은 6과 바꾼 다음 다시 자식 12와 바꿔 <code>6 12 8 15</code>가 돼요. 합 10을 4번 칸에 넣으면 부모 12보다 작아 올라가고 부모 8보다 커서 멈춰 <code>8 10 15 12</code>가 돼요.</p>
+    <h5>(B) 최소 힙 기반 허프만 병합 추적 (1-indexed)</h5>
+    <div class="widget-slot" data-widget-id="p7-huffman"></div>
+    <p>초기 최소 힙 <code>[4, 6, 8, 12, 15]</code>에서 매 반복 삭제 2회 후 합을 삽입하면 <code>4+6=10 → [8, 10, 15, 12]</code>, <code>8+10=18 → [12, 15, 18]</code>, <code>12+15=27 → [18, 27]</code>, <code>18+27=45 → [45]</code>로 수렴해요.</p>
   </div>
   <div data-subpart="c">
-    <h5>(c) 코드 길이, 총 비트, 절감 비율</h5>
-    <pre><code>            [45]
-        0 /      \ 1
-       [18]      [27]
-     0 /  \ 1  0 /  \ 1
-    [10]   n    t    e
-   0 / \ 1
-    s   i</code></pre>
-    <p>슬라이드 p19 배치(18 왼쪽, 27 오른쪽)에 <strong>문제 규칙(왼쪽 0, 오른쪽 1)</strong>을 붙이면 <code>s 000, i 001, n 01, t 10, e 11</code>이고, <strong>슬라이드 규칙(왼쪽 1, 오른쪽 0)</strong>이면 <code>e 00, t 01, n 10, i 110, s 111</code>이에요. 두 경우 모두 코드 길이는 같습니다.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>글자</th><th>빈도</th><th>코드 (문제: 왼0)</th><th>코드 (슬라이드: 왼1)</th><th>코드 길이</th><th>비트 수</th></tr></thead>
-        <tbody>
-          <tr><td>e</td><td>15</td><td>11</td><td>00</td><td>2</td><td>30</td></tr>
-          <tr><td>t</td><td>12</td><td>10</td><td>01</td><td>2</td><td>24</td></tr>
-          <tr><td>n</td><td>8</td><td>01</td><td>10</td><td>2</td><td>16</td></tr>
-          <tr><td>i</td><td>6</td><td>001</td><td>110</td><td>3</td><td>18</td></tr>
-          <tr><td>s</td><td>4</td><td>000</td><td>111</td><td>3</td><td>12</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>총 비트는 $30+24+16+18+12 = \mathbf{100}$비트이고, $135 - 100 = \mathbf{35}$비트($\frac{35}{135} \approx \mathbf{25.9\%}$, 슬라이드 반올림 26%)가 줄었어요. 이 트리는 마침 완전 이진 트리·최대 힙 모양을 띠지만, 허프만 트리가 늘 힙 모양인 것은 아니에요(예: 빈도 1, 2, 4, 8).</p>
+    <h5>(C) 코드 길이, 총 비트, 절감 비율</h5>
+    <p>완성 트리(18 왼쪽, 27 오른쪽)에 <strong>문제 규칙(왼쪽 0, 오른쪽 1)</strong>을 붙이면 <code>s 000, i 001, n 01, t 10, e 11</code>(슬라이드 p19의 왼쪽 1 기준은 <code>e 00, t 01, n 10, i 110, s 111</code>)로, 두 경우 모두 길이는 <code>e·t·n 2, i·s 3</code>이에요.</p>
+    <p>총 비트는 $15\times 2+12\times 2+8\times 2+6\times 3+4\times 3 = \mathbf{100}$비트이고, $135 - 100 = \mathbf{35}$비트($\frac{35}{135} \approx \mathbf{25.9\%}$, 슬라이드 반올림 26%)가 줄었어요. 이 트리는 마침 완전 이진 트리·최대 힙 모양을 띠지만, 허프만 트리가 늘 힙 모양인 것은 아니에요(예: 빈도 1, 2, 4, 8).</p>
     <p><em>보충 · 수업에서 유도하지 않은 표준 설명</em>: 어떤 코드도 다른 코드의 접두어가 아닌 접두어 코드(prefix code)이므로, <code>11000111</code>처럼 비트열을 붙여 써도 구분자(delimiter) 없이 <code>110|00|111</code>(<code>i, e, s</code>)로 유일하게 복호화돼요.</p>
   </div>
 </div>

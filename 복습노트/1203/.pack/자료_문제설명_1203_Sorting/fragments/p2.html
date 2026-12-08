@@ -32,27 +32,12 @@ pivot=6, low=0, high=8 (=right+1)</code></pre>
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="a">
-    <p>(a) 바깥 <code>do</code>의 첫 반복이에요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>포인터</th><th>이동 후 검사</th><th>결과</th></tr></thead>
-        <tbody>
-          <tr><td>low</td><td>1: <code>2&lt;6</code> 통과 → 2: <code>9&lt;6</code> 거짓</td><td><b>low=2</b> (값 9)</td></tr>
-          <tr><td>high</td><td>7: <code>7&gt;6</code> 통과 → 6: <code>3&gt;6</code> 거짓</td><td><b>high=6</b> (값 3)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><code>2&lt;6</code>이라 <code>list[2]</code>와 <code>list[6]</code>을 바꿔요. <strong>답</strong>: <code>low=2</code>, <code>high=6</code>, 배열 <code>6 2 3 4 1 8 9 7</code>.</p>
+    <p>(a) 바깥 <code>do</code>의 1~2회차 전체 추적을 아래 위젯에서 한 단계씩 눌러 보세요(1~2단계가 (a), 3~4단계가 (b)).</p>
+    <div class="widget-slot" data-widget-id="p2-partition"></div>
+    <p><strong>(a) 답</strong>: 첫 반복에서 <code>low=2</code>(값 9), <code>high=6</code>(값 3)에 멈춰 교환하므로 배열은 <code>6 2 3 4 1 8 9 7</code>이에요.</p>
   </div>
   <div data-subpart="b">
-    <p>(b) <code>low&lt;high</code>라 바깥 반복을 한 번 더 해요.</p>
-    <ol>
-      <li>low: 3(<code>4</code> 통과), 4(<code>1</code> 통과), 5(<code>8&lt;6</code> 거짓) → <code>low=5</code>.</li>
-      <li>high: 5(<code>8&gt;6</code> 통과), 4(<code>1&gt;6</code> 거짓) → <code>high=4</code>.</li>
-      <li><code>5&lt;4</code>가 거짓이라 교환 없이 바깥 반복도 끝나요.</li>
-      <li><code>SWAP(list[0], list[4])</code>로 피벗 6과 1을 바꿔요.</li>
-    </ol>
-    <p><strong>답</strong>: 배열 <code>1 2 3 4 6 8 9 7</code>, 반환값 <code>q=4</code>.</p>
+    <p>(b) 두 번째 반복에서 <code>low=5</code>(값 8), <code>high=4</code>(값 1)로 교차해 반복이 끝나고, <code>SWAP(list[0], list[4])</code>로 피벗 6과 1을 바꿔요. <strong>답</strong>: 배열 <code>1 2 3 4 6 8 9 7</code>, 반환값 <code>q=4</code>.</p>
   </div>
   <div data-subpart="c">
     <p>(c) <code>do-while</code>은 검사 전에 <code>high--</code>를 먼저 해요. 첫 검사 위치가 <code>right</code>가 되려면 한 칸 바깥인 <code>right+1</code>에서 출발해야 해요(<code>low = left</code>도 같은 이유로 피벗 자리에서 출발해 첫 검사가 <code>left+1</code>이에요).</p>

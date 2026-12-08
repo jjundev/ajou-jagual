@@ -40,59 +40,34 @@
 
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="main">
-    <h5>1) 병합 순서와 틀에 맞추기 (굵은 두 값이 다음 단계 후보)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>꺼낸 최소 둘</th><th>합</th><th>병합 후 남은 빈도 (다음 최소 둘 강조)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>u 4, v 8</td><td>12</td><td><b>12</b>, <b>16</b>, 19, 23, 35</td></tr>
-          <tr><td>2</td><td>12, s 16</td><td>28</td><td><b>19</b>, <b>23</b>, 28, 35 <em>(새 28보다 19·23이 작음)</em></td></tr>
-          <tr><td>3</td><td>x 19, w 23</td><td>42</td><td><b>28</b>, <b>35</b>, 42</td></tr>
-          <tr><td>4</td><td>28, t 35</td><td>63</td><td><b>42</b>, <b>63</b></td></tr>
-          <tr><td>5</td><td>42, 63</td><td>105</td><td>105</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>틀의 루트 아래에는 단말 4개짜리 왼쪽 서브트리(<strong>63</strong>)와 단말 2개짜리 오른쪽 서브트리(<strong>42</strong>)가 있어요. 63의 왼쪽 단말이 <code>t 35</code>, 오른쪽 내부 노드가 <code>28</code>이고, 28의 왼쪽 내부 노드가 <code>12(u, v)</code>, 오른쪽 단말이 <code>s 16</code>이에요. 작은 빈도를 왼쪽에 둔 배치(왼쪽 0, 오른쪽 1)는 다음과 같아요.</p>
-    <pre><code>[105]
-├─0─ [63]
-│    ├─0─ t 35
-│    └─1─ [28]
-│         ├─0─ [12]
-│         │    ├─0─ u 4
-│         │    └─1─ v 8
-│         └─1─ s 16
-└─1─ [42]
-     ├─0─ x 19
-     └─1─ w 23</code></pre>
-    <h5>2) 허프만 코드와 3) 총 비트</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>symbol</th><th>빈도수</th><th>허프만 코드</th><th>길이</th><th>비트 수</th></tr></thead>
-        <tbody>
-          <tr><td>s</td><td>16</td><td>011</td><td>3</td><td>48</td></tr>
-          <tr><td>t</td><td>35</td><td>00</td><td>2</td><td>70</td></tr>
-          <tr><td>u</td><td>4</td><td>0100</td><td>4</td><td>16</td></tr>
-          <tr><td>v</td><td>8</td><td>0101</td><td>4</td><td>32</td></tr>
-          <tr><td>w</td><td>23</td><td>11</td><td>2</td><td>46</td></tr>
-          <tr><td>x</td><td>19</td><td>10</td><td>2</td><td>38</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>총 비트 $= 48+70+16+32+46+38 = \mathbf{250}$ bits예요(같은 길이 3비트면 $105 \times 3 = 315$ bits). 형제 <code>u·v</code>나 <code>x·w</code>의 좌우를 바꾼 4가지 배치 모두 코드 길이(s 3, t 2, u 4, v 4, w 2, x 2)와 250 bits는 같아요.</p>
+  <div data-subpart="a">
+    <h5>(A) 병합 순서와 정해진 틀에 맞추기</h5>
+    <div class="widget-slot" data-widget-id="p2-huffman"></div>
+    <p>병합 합은 <code>12 → 28 → 42(x 19 + w 23) → 63(28 + t 35) → 105</code>예요. 틀의 왼쪽(단말 4개)이 <strong>63</strong>(<code>t 35</code>, <code>28=[12=[u, v], s 16]</code>), 오른쪽(단말 2개)이 <strong>42</strong>(<code>x 19, w 23</code>)예요.</p>
+  </div>
+  <div data-subpart="b">
+    <h5>(B) 글자별 허프만 코드 (왼쪽 0, 오른쪽 1 기준)</h5>
+    <p>완성 트리에서 루트→단말 경로를 읽으면 <code>s 011, t 00, u 0100, v 0101, w 11, x 10</code>이에요(형제 <code>u·v</code>, <code>x·w</code> 좌우 교환 4가지 배치 모두 유효, 길이는 s 3, t·w·x 2, u·v 4).</p>
+  </div>
+  <div data-subpart="c">
+    <h5>(C) 총 비트 수</h5>
+    <p>총 비트 $= 16\times 3 + 35\times 2 + 4\times 4 + 8\times 4 + 23\times 2 + 19\times 2 = 48+70+16+32+46+38 = \mathbf{250}$ bits예요(같은 길이 3비트면 $105 \times 3 = 315$ bits).</p>
   </div>
 </div>
 
 <div class="layer formal" data-explanation="verify">
   <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 1) 위 트리(루트-왼 63=[t, 28=[12=[u,v], s]], 루트-오른 42=[x, w], 왼쪽 0·오른쪽 1) / 2) s 011, t 00, u 0100, v 0101, w 11, x 10 (형제 좌우 교환 4가지 모두 유효) / 3) 250 bits.</p>
-    <ul>
-      <li><strong>루트 합 일치</strong>: $16+35+4+8+23+19 = 105$ 로 루트 값과 같아요.</li>
-      <li><strong>내부 노드 합 = 총 비트</strong>: $12+28+42+63+105 = \mathbf{250}$ 으로 코드 표의 비트 합과 일치해요.</li>
-      <li><strong>접두어·모양 일치</strong>: <code>00</code>(t)과 <code>01...</code>(s,u,v), <code>10</code>(x)과 <code>11</code>(w)가 겹치지 않으며, 틀의 깊이 구조(2, 2, 2, 3, 4, 4)와 정확히 맞아요.</li>
-    </ul>
+  <div data-subpart="a">
+    <p><strong>(A) 완성 답</strong>: 루트 105 — 왼쪽 63(<code>t 35</code>, <code>28=[12=[u 4, v 8], s 16]</code>), 오른쪽 42(<code>x 19, w 23</code>).</p>
+    <p><strong>검산</strong>: 빈도 합 $16+35+4+8+23+19 = 105$ 로 루트와 같고, 틀의 깊이 구조(2, 2, 2, 3, 4, 4)와 정확히 맞아요.</p>
+  </div>
+  <div data-subpart="b">
+    <p><strong>(B) 완성 답</strong>: s 011, t 00, u 0100, v 0101, w 11, x 10 (형제 좌우 교환 4가지 모두 유효).</p>
+    <p><strong>검산</strong>: <code>00</code>(t)과 <code>01...</code>(s,u,v), <code>10</code>(x)과 <code>11</code>(w)가 겹치지 않는 접두어 코드예요.</p>
+  </div>
+  <div data-subpart="c">
+    <p><strong>(C) 완성 답</strong>: 250 bits.</p>
+    <p><strong>검산</strong>: 내부 노드 합 $12+28+42+63+105 = \mathbf{250}$ 으로 코드별 비트 합과 일치해요.</p>
   </div>
 </div>
 

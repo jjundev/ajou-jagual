@@ -34,41 +34,26 @@ distance[Beijing] = distance[Tokyo] = distance[Jakarta] = distance[New York] = �
 
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="main">
-    <p>매 단계에서 아직 $S$에 없는 도시 중 <code>distance</code>가 가장 작은 도시(굵게 표시)를 골라 $S$에 넣고, 그 도시와 연결된 미확정 도시들의 누적 거리를 갱신해요(<a href="정리노트_1130_Sorting.html#s0-dijkstra-trace">정리노트 3번</a>).</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>단계</th><th>확정 도시 $u$</th><th>Beijing</th><th>Helsinki</th><th>Tokyo</th><th>Jakarta</th><th>New York</th><th>London</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>초기</td><td>Prague (0)</td><td> $\infty$ </td><td>1845</td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td><b>1264</b></td></tr>
-          <tr><td>1</td><td>London (1264)</td><td>9396</td><td><b>1845</b></td><td>10830</td><td> $\infty$ </td><td>6831</td><td>1264</td></tr>
-          <tr><td>2</td><td>Helsinki (1845)</td><td>9396</td><td>1845</td><td>9660</td><td> $\infty$ </td><td><b>6831</b></td><td>1264</td></tr>
-          <tr><td>3</td><td>New York (6831)</td><td><b>9396</b></td><td>1845</td><td>9660</td><td> $\infty$ </td><td>6831</td><td>1264</td></tr>
-          <tr><td>4</td><td>Beijing (9396)</td><td>9396</td><td>1845</td><td><b>9660</b></td><td>14012</td><td>6831</td><td>1264</td></tr>
-          <tr><td>5</td><td>Tokyo (9660)</td><td>9396</td><td>1845</td><td>9660</td><td><b>14012</b></td><td>6831</td><td>1264</td></tr>
-          <tr><td>6</td><td>Jakarta (14012)</td><td>9396</td><td>1845</td><td>9660</td><td>14012</td><td>6831</td><td>1264</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ol>
-      <li><strong>1단계(London, 1264)</strong>: London의 미확정 이웃 3개를 모두 갱신해요. New York $= 1264 + 5567 = 6831$, Beijing $= 1264 + 8132 = 9396$, Tokyo $= 1264 + 9566 = 10830$.</li>
-      <li><strong>2단계(Helsinki, 1845)</strong>: Helsinki–Tokyo(7815)를 쓰면 $1845 + 7815 = 9660$으로 기존 10830보다 작으므로 Tokyo를 9660으로 줄여요.</li>
-      <li><strong>3단계(New York, 6831)</strong>: New York–Beijing($6831 + 11550 = 18381 \gt 9396$), New York–Tokyo($6831 + 10838 = 17669 \gt 9660$)는 모두 기존 값보다 커서 변화가 없어요.</li>
-      <li><strong>4단계(Beijing, 9396)</strong>: Beijing–Tokyo($9396 + 1303 = 10699 \gt 9660$)는 유지하고, Beijing–Jakarta $= 9396 + 4616 = 14012$로 처음 유한 값이 잡혀요.</li>
-      <li><strong>5~6단계(Tokyo 9660 → Jakarta 14012)</strong>: Tokyo–Jakarta($9660 + 5782 = 15442 \gt 14012$)는 더 크므로 유지되고, 마지막으로 Jakarta(14012)가 확정돼요.</li>
-    </ol>
-    <p><strong>완성 답</strong>: 1) <code>{Prague, London, Helsinki, New York, Beijing, Tokyo, Jakarta}</code> / 3) 표 순서대로 <code>Beijing 9396, Helsinki 1845, Tokyo 9660, Helsinki 1845, Jakarta 14012, Newyork 6831, London 1264</code></p>
+  <div data-subpart="a">
+    <p>매 단계에서 아직 $S$에 없는 도시 중 <code>distance</code>가 가장 작은 도시를 골라 $S$에 넣고, 그 도시와 연결된 미확정 이웃의 누적 거리를 완화해요(<a href="정리노트_1130_Sorting.html#s0-dijkstra-trace">정리노트 3번</a>).</p>
+    <div class="widget-slot" data-widget-id="p1-dijkstra"></div>
+    <p><strong>(a) 완성 답</strong>: 2단계 <code>Helsinki(1845)</code>에서 <code>Tokyo</code>가 $10830 \to 9660$으로 줄어들고 4단계 <code>Beijing(9396)</code>에서 <code>Jakarta(14012)</code>가 열려, 최종 확정 순서는 <code>{Prague, London, Helsinki, New York, Beijing, Tokyo, Jakarta}</code>예요.</p>
+  </div>
+  <div data-subpart="b">
+    <p><strong>(b) 완성 답</strong>: 표 머리글 순서(인쇄 중복 <code>Helsinki</code> 2칸 포함)대로 최종 <code>distance</code>는 <code>Beijing 9396, Helsinki 1845, Tokyo 9660, Helsinki 1845, Jakarta 14012, Newyork 6831, London 1264</code>예요.</p>
   </div>
 </div>
 
 <div class="layer formal" data-explanation="verify">
   <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
+  <div data-subpart="a">
+    <ul>
+      <li><strong>확정 순서 단조성 검사</strong>: $0 \lt 1264 \lt 1845 \lt 6831 \lt 9396 \lt 9660 \lt 14012$로 비감소 순서를 만족하며, 모든 단계에서 동률이 발생하지 않았어요.</li>
+    </ul>
+  </div>
+  <div data-subpart="b">
     <ul>
       <li><strong>경로 합 역산</strong>: Tokyo $= \text{Prague–Helsinki–Tokyo} = 1845 + 7815 = 9660$ (London 경유 $1264 + 9566 = 10830$보다 1170km 짧음), Jakarta $= \text{Prague–London–Beijing–Jakarta} = 1264 + 8132 + 4616 = 14012$ (Tokyo 경유 $9660 + 5782 = 15442$보다 1430km 짧음).</li>
-      <li><strong>확정 순서 단조성 검사</strong>: $0 \lt 1264 \lt 1845 \lt 6831 \lt 9396 \lt 9660 \lt 14012$로 비감소 순서를 만족하며, 모든 단계에서 동률이 발생하지 않았어요.</li>
       <li><strong>표 칸 수·중복 확인</strong>: 7개 정점 중 출발점 <code>Prague</code>를 뺀 6개 도시에 인쇄 중복 <code>Helsinki</code> 1칸이 더해져 총 7칸이며, 두 <code>Helsinki</code> 칸 모두 1845로 일치해요.</li>
     </ul>
   </div>

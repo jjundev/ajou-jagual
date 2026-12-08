@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "id": "p2-dijkstra",
+  "kind": "graph-trace",
+  "title": "P2. 마을 지도 최단 경로 (Library 시작 Dijkstra)",
+  "help": "다음 버튼으로 Library에서 8개 장소까지의 최단 거리와 최단 경로 트리 간선 8개가 확정되는 과정을 확인해 보세요. (CH=City Hall, Dry=Dry Cleaner, Brw=Brewery, May=Mayor's, McF=McFane's, Bak=Bakery, Tho=Thomas)",
+  "directed": false,
+  "graphHeight": 260,
+  "nodeRadius": 17,
+  "nodes": [
+    {
+      "id": "Library",
+      "label": "Lib",
+      "x": 92,
+      "y": 132
+    },
+    {
+      "id": "City Hall",
+      "label": "CH",
+      "x": 92,
+      "y": 224
+    },
+    {
+      "id": "Inn",
+      "label": "Inn",
+      "x": 205,
+      "y": 132
+    },
+    {
+      "id": "Dry Cleaner",
+      "label": "Dry",
+      "x": 205,
+      "y": 224
+    },
+    {
+      "id": "Brewery",
+      "label": "Brw",
+      "x": 320,
+      "y": 132
+    },
+    {
+      "id": "Mayor",
+      "label": "May",
+      "x": 320,
+      "y": 50
+    },
+    {
+      "id": "Bakery",
+      "label": "Bak",
+      "x": 445,
+      "y": 50
+    },
+    {
+      "id": "McFane",
+      "label": "McF",
+      "x": 445,
+      "y": 152
+    },
+    {
+      "id": "Thomas",
+      "label": "Tho",
+      "x": 545,
+      "y": 220
+    }
+  ],
+  "edges": [
+    {
+      "u": "Library",
+      "v": "Inn",
+      "w": 5
+    },
+    {
+      "u": "Library",
+      "v": "City Hall",
+      "w": 18
+    },
+    {
+      "u": "Inn",
+      "v": "Dry Cleaner",
+      "w": 15
+    },
+    {
+      "u": "Dry Cleaner",
+      "v": "City Hall",
+      "w": 5
+    },
+    {
+      "u": "Inn",
+      "v": "Brewery",
+      "w": 7
+    },
+    {
+      "u": "Brewery",
+      "v": "Mayor",
+      "w": 10
+    },
+    {
+      "u": "Brewery",
+      "v": "McFane",
+      "w": 20
+    },
+    {
+      "u": "Mayor",
+      "v": "Bakery",
+      "w": 10
+    },
+    {
+      "u": "Bakery",
+      "v": "McFane",
+      "w": 12
+    },
+    {
+      "u": "McFane",
+      "v": "Thomas",
+      "w": 15
+    }
+  ],
+  "tableCols": [
+    "CH",
+    "Inn",
+    "Dry",
+    "Brw",
+    "May",
+    "McF",
+    "Bak",
+    "Tho"
+  ],
+  "tableRows": [
+    "dist",
+    "확정"
+  ],
+  "steps": [
+    {
+      "tag": "초기",
+      "key": true,
+      "vars": "u = Library (0)",
+      "msg": "Library(0)를 S에 넣고 직접 이웃 Inn(5), City Hall(18)을 초기화해요.",
+      "activeNodes": [
+        "Library"
+      ],
+      "doneNodes": [
+        "Library"
+      ],
+      "activeEdges": [
+        "Library-Inn",
+        "Library-City Hall"
+      ],
+      "doneEdges": [],
+      "rows": [
+        [
+          "18",
+          "5",
+          "∞",
+          "∞",
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "summary": "Inn=5, CH=18"
+    },
+    {
+      "tag": "1단계: Inn",
+      "vars": "u = Inn (5)",
+      "msg": "Inn(5) 확정(간선 Lib–Inn)! Brewery = 5+7 = 12, Dry Cleaner = 5+15 = 20이 열려요.",
+      "activeNodes": [
+        "Inn"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn"
+      ],
+      "activeEdges": [
+        "Inn-Brewery",
+        "Inn-Dry Cleaner"
+      ],
+      "doneEdges": [
+        "Library-Inn"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "∞",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        [
+          "-",
+          "O",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "summary": "Inn(5) 확정, Brw=12, Dry=20"
+    },
+    {
+      "tag": "2단계: Brw",
+      "vars": "u = Brewery (12)",
+      "msg": "Brewery(12) 확정(간선 Inn–Brw)! Mayor's = 12+10 = 22, McFane's = 12+20 = 32가 열려요.",
+      "activeNodes": [
+        "Brewery"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery"
+      ],
+      "activeEdges": [
+        "Brewery-Mayor",
+        "Brewery-McFane"
+      ],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "∞",
+          "∞"
+        ],
+        [
+          "-",
+          "O",
+          "-",
+          "O",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [
+          4,
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "summary": "Brw(12) 확정, May=22, McF=32"
+    },
+    {
+      "tag": "3단계: CH",
+      "key": true,
+      "vars": "u = City Hall (18)",
+      "msg": "City Hall(18) 확정(간선 Lib–CH)! CH–Dry(5)는 18+5 = 23 > 20이므로 Dry Cleaner(20)를 유지하고 CH–Dry는 제외해요.",
+      "activeNodes": [
+        "City Hall"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery",
+        "City Hall"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery",
+        "Library-City Hall"
+      ],
+      "dangerEdges": [
+        "Dry Cleaner-City Hall"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "∞",
+          "∞"
+        ],
+        [
+          "O",
+          "O",
+          "-",
+          "O",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [],
+        [
+          0
+        ]
+      ],
+      "summary": "CH(18) 확정, CH–Dry(23>20) 제외"
+    },
+    {
+      "tag": "4단계: Dry",
+      "vars": "u = Dry Cleaner (20)",
+      "msg": "Dry Cleaner(20) 확정(간선 Inn–Dry)! 인접 정점이 모두 확정되어 거리 변화는 없어요.",
+      "activeNodes": [
+        "Dry Cleaner"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery",
+        "City Hall",
+        "Dry Cleaner"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery",
+        "Library-City Hall",
+        "Inn-Dry Cleaner"
+      ],
+      "dangerEdges": [
+        "Dry Cleaner-City Hall"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "∞",
+          "∞"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [],
+        [
+          2
+        ]
+      ],
+      "summary": "Dry(20) 확정"
+    },
+    {
+      "tag": "5단계: May",
+      "vars": "u = Mayor's House (22)",
+      "msg": "Mayor's House(22) 확정(간선 Brw–May)! Bakery = 22+10 = 32가 열려 McFane's(32)와 동률이 돼요.",
+      "activeNodes": [
+        "Mayor"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery",
+        "City Hall",
+        "Dry Cleaner",
+        "Mayor"
+      ],
+      "activeEdges": [
+        "Mayor-Bakery"
+      ],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery",
+        "Library-City Hall",
+        "Inn-Dry Cleaner",
+        "Brewery-Mayor"
+      ],
+      "dangerEdges": [
+        "Dry Cleaner-City Hall"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "32",
+          "∞"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [
+          6
+        ],
+        [
+          4
+        ]
+      ],
+      "summary": "May(22) 확정, Bak=32 (McF와 동률)"
+    },
+    {
+      "tag": "6단계: Bak",
+      "vars": "u = Bakery (32)",
+      "msg": "Bakery(32) 확정(간선 May–Bak)! Bak–McF(12)는 32+12 = 44 > 32이므로 제외해요.",
+      "activeNodes": [
+        "Bakery"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery",
+        "City Hall",
+        "Dry Cleaner",
+        "Mayor",
+        "Bakery"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery",
+        "Library-City Hall",
+        "Inn-Dry Cleaner",
+        "Brewery-Mayor",
+        "Mayor-Bakery"
+      ],
+      "dangerEdges": [
+        "Dry Cleaner-City Hall",
+        "Bakery-McFane"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "32",
+          "∞"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "-",
+          "O",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [],
+        [
+          6
+        ]
+      ],
+      "summary": "Bak(32) 확정, Bak–McF(44>32) 제외"
+    },
+    {
+      "tag": "7단계: McF",
+      "vars": "u = McFane's Farm (32)",
+      "msg": "McFane's Farm(32) 확정(간선 Brw–McF)! Thomas Farm = 32+15 = 47이 열려요.",
+      "activeNodes": [
+        "McFane"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery",
+        "City Hall",
+        "Dry Cleaner",
+        "Mayor",
+        "Bakery",
+        "McFane"
+      ],
+      "activeEdges": [
+        "McFane-Thomas"
+      ],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery",
+        "Library-City Hall",
+        "Inn-Dry Cleaner",
+        "Brewery-Mayor",
+        "Mayor-Bakery",
+        "Brewery-McFane"
+      ],
+      "dangerEdges": [
+        "Dry Cleaner-City Hall",
+        "Bakery-McFane"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "32",
+          "47"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "summary": "McF(32) 확정, Tho=47"
+    },
+    {
+      "tag": "8단계: Tho",
+      "key": true,
+      "vars": "완료 (트리 간선 8개)",
+      "msg": "Thomas Farm(47) 확정(간선 McF–Tho)! 9개 정점의 최단 경로 트리 간선 8개가 모두 확정됐어요.",
+      "activeNodes": [
+        "Thomas"
+      ],
+      "doneNodes": [
+        "Library",
+        "Inn",
+        "Brewery",
+        "City Hall",
+        "Dry Cleaner",
+        "Mayor",
+        "Bakery",
+        "McFane",
+        "Thomas"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Library-Inn",
+        "Inn-Brewery",
+        "Library-City Hall",
+        "Inn-Dry Cleaner",
+        "Brewery-Mayor",
+        "Mayor-Bakery",
+        "Brewery-McFane",
+        "McFane-Thomas"
+      ],
+      "dangerEdges": [
+        "Dry Cleaner-City Hall",
+        "Bakery-McFane"
+      ],
+      "rows": [
+        [
+          "18",
+          "5",
+          "20",
+          "12",
+          "22",
+          "32",
+          "32",
+          "47"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          7
+        ]
+      ],
+      "summary": "완료: CH 18, Inn 5, Dry 20, Brw 12, May 22, McF 32, Bak 32, Tho 47"
+    }
+  ]
+}

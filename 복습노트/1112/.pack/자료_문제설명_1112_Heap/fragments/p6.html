@@ -41,37 +41,13 @@ i = 0: a[0] = 1 삽입 → i = 1, (i != 1) 거짓 → h.heap[1..1] = [1]</code><
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="a">
-    <h5>(a) 첫 번째 <code>for</code> 루프: 삽입 5회</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th><code>i</code></th><th>넣은 <code>key</code></th><th>처음 칸</th><th>코드 동작 (부모 <code>i/2</code> 비교)</th><th><code>h.heap[1..]</code></th></tr></thead>
-        <tbody>
-          <tr><td>0</td><td>1</td><td>1</td><td><code>i == 1</code> → 루트 저장</td><td>1</td></tr>
-          <tr><td>1</td><td>23</td><td>2</td><td>부모 1(1) &lt; 23 → 1을 내리고 1번 칸에 저장</td><td>23 1</td></tr>
-          <tr><td>2</td><td>7</td><td>3</td><td>부모 1(23) ≥ 7 → 3번 칸 유지</td><td>23 1 7</td></tr>
-          <tr><td>3</td><td>8</td><td>4</td><td>부모 2(1) &lt; 8 → 1 내림, 부모 1(23)에서 멈춤</td><td>23 8 7 1</td></tr>
-          <tr><td>4</td><td>20</td><td>5</td><td>부모 2(8) &lt; 20 → 8 내림, 부모 1(23)에서 멈춤</td><td>23 20 7 1 8</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>따라서 첫 루프 직후 <code>h.heap[1..5]</code>는 <strong>23, 20, 7, 1, 8</strong>이에요.</p>
+    <h5>(A) 첫 번째 <code>for</code> 루프: 삽입 5회 (및 전체 정렬 추적)</h5>
+    <div class="widget-slot" data-widget-id="p6-heapsort"></div>
+    <p>위 위젯 1~5단계에서 <code>1, 23, 7, 8, 20</code>을 차례로 삽입(upheap)하면 첫 루프 직후 <code>h.heap[1..5]</code>는 <strong>[23, 20, 7, 1, 8]</strong>이에요.</p>
   </div>
   <div data-subpart="b">
-    <h5>(b) 두 번째 <code>for</code> 루프: 삭제 5회 (<code>i = 4</code>부터 <code>0</code>까지)</h5>
-    <p><code>a[]</code>의 원소는 이미 모두 <code>h</code>에 복사되어 있으므로 뒤에서부터 덮어써도 데이터가 손실되지 않아요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th><code>i</code></th><th><code>a[i]</code> 저장값</th><th><code>temp</code> 이동 경로 (<code>child &lt;= heap_size</code>)</th><th>남은 <code>heap[1..]</code></th><th><code>a[0..4]</code></th></tr></thead>
-        <tbody>
-          <tr><td>4</td><td>23</td><td><code>temp=8</code>, <code>heap_size=4</code>: <code>child=2</code>(20&gt;7) 20 올림 → <code>child=4</code>(=<code>heap_size</code>, 오른쪽 미비교), 8≥1 멈춤</td><td>20 8 7 1</td><td>1 23 7 8 23</td></tr>
-          <tr><td>3</td><td>20</td><td><code>temp=1</code>, <code>heap_size=3</code>: <code>child=2</code>(8&gt;7) 8 올림 → <code>child=4 &gt; 3</code> 멈춤</td><td>8 1 7</td><td>1 23 7 20 23</td></tr>
-          <tr><td>2</td><td>8</td><td><code>temp=7</code>, <code>heap_size=2</code>: <code>child=2</code>(=<code>heap_size</code>), 7≥1 멈춤</td><td>7 1</td><td>1 23 8 20 23</td></tr>
-          <tr><td>1</td><td>7</td><td><code>temp=1</code>, <code>heap_size=1</code>: <code>child=2 &gt; 1</code> 루프 미진입</td><td>1</td><td>1 7 8 20 23</td></tr>
-          <tr><td>0</td><td>1</td><td><code>temp=1</code>, <code>heap_size=0</code>: 루프 미진입, 1 반환</td><td>빈 힙</td><td>1 7 8 20 23</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>최종 정렬된 배열 <code>a[0..4]</code>는 <strong>1, 7, 8, 20, 23</strong>이에요.</p>
+    <h5>(B) 두 번째 <code>for</code> 루프: 삭제 5회 (<code>i = 4</code>부터 <code>0</code>까지)</h5>
+    <p><code>a[]</code>의 원소는 이미 <code>h</code>에 복사되어 있으므로 뒤에서부터 덮어써도 손실이 없어요. 위 위젯 6~10단계처럼 <code>i=4..0</code>마다 <code>23, 20, 8, 7, 1</code>을 꺼내 채우면(남은 힙 <code>[20,8,7,1] → [8,1,7] → [7,1] → [1] → []</code>) 최종 정렬 배열은 <code>a[0..4] = [1, 7, 8, 20, 23]</code>이에요.</p>
   </div>
   <div data-subpart="c">
     <h5>(c) 뒤에서부터 채우는 이유와 시간 복잡도</h5>

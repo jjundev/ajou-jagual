@@ -31,28 +31,9 @@
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <p>매 단계에서 미확정 정점 중 최소 거리(굵게 표시)를 $S$에 추가하고, 그 정점에서 나가는 방향 간선으로 미확정 정점만 갱신해요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>단계</th><th>집합 $S$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>갱신 확인(나가는 간선)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>{0}</td><td>0</td><td>50</td><td>35</td><td><b>10</b></td><td> $\infty$ </td><td> $\infty$ </td><td>0→1(50), 0→2(35), 0→3(10)</td></tr>
-          <tr><td>2</td><td>{0, 3}</td><td>0</td><td>50</td><td>35</td><td>10</td><td><b>25</b></td><td> $\infty$ </td><td>3→4: $10+15=25$ (3→0은 이미 확정)</td></tr>
-          <tr><td>3</td><td>{0, 3, 4}</td><td>0</td><td>45</td><td>35</td><td>10</td><td>25</td><td><b>28</b></td><td>4→1: $\min(50, 25+20)=45$, 4→5: $25+3=28$, 4→2: $60 \gt 35$ 유지</td></tr>
-          <tr><td>4</td><td>{0, 3, 4, 5}</td><td>0</td><td>45</td><td><b>35</b></td><td>10</td><td>25</td><td>28</td><td>5에서 나가는 간선 없음</td></tr>
-          <tr><td>5</td><td>{0, 3, 4, 5, 2}</td><td>0</td><td><b>45</b></td><td>35</td><td>10</td><td>25</td><td>28</td><td>2→4는 4가 이미 확정</td></tr>
-          <tr><td>6</td><td>{0, 3, 4, 5, 2, 1}</td><td>0</td><td>45</td><td>35</td><td>10</td><td>25</td><td>28</td><td>모든 정점 확정 완료</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ol>
-      <li><strong>2단계(3 확정, 10)</strong>: <code>3→4</code>(15)로 <code>distance[4]</code> $= 10 + 15 = 25$가 열려요. <code>3→0</code>(20)은 0이 이미 $S$에 있어 무시해요.</li>
-      <li><strong>3단계(4 확정, 25)</strong>: <code>4→1</code>(20)로 <code>distance[1]</code>이 $50 \to 45$로 줄어들고, <code>4→5</code>(3)로 <code>distance[5]</code> $= 25 + 3 = 28$이 돼요. <code>4→2</code>(35)는 $25 + 35 = 60 \gt 35$라 유지해요.</li>
-      <li><strong>4~6단계(5→2→1)</strong>: 남은 후보 <code>5(28) &lt; 2(35) &lt; 1(45)</code> 순서로 확정되며 더 이상 거리가 줄지 않아요.</li>
-    </ol>
-    <p><strong>완성 답</strong>: 최종 $S = \{0, 3, 4, 5, 2, 1\}$, 최종 <code>distance[]</code> $= [0, 45, 35, 10, 25, 28]$.</p>
+    <p>매 단계에서 미확정 정점 중 최소 거리를 $S$에 추가하고, 그 정점에서 나가는 방향 간선(out-edge)으로만 미확정 정점을 완화해요.</p>
+    <div class="widget-slot" data-widget-id="p4-dijkstra"></div>
+    <p><strong>완성 답</strong>: 3단계 정점 4(25)에서 <code>4→1</code>로 <code>distance[1]</code>이 $50 \to 45$, <code>4→5</code>로 <code>distance[5] = 28</code>이 갱신되어 최종 $S = \{0, 3, 4, 5, 2, 1\}$, <code>distance[]</code> $= [0, 45, 35, 10, 25, 28]$이에요.</p>
   </div>
 </div>
 

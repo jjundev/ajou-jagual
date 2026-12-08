@@ -40,72 +40,33 @@
 
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="1">
-    <h5>(1) 9개 원소 순차 삽입 (upheap)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>넣은 값</th><th>처음 칸</th><th>비교·교환 (upheap)</th><th>배열 <code>heap[1..]</code></th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>10</td><td>1</td><td>빈 트리 → 루트</td><td>10</td></tr>
-          <tr><td>2</td><td>40</td><td>2</td><td>부모 1(10) &lt; 40 → 교환</td><td>40 10</td></tr>
-          <tr><td>3</td><td>30</td><td>3</td><td>부모 1(40) ≥ 30 → 유지</td><td>40 10 30</td></tr>
-          <tr><td>4</td><td>5</td><td>4</td><td>부모 2(10) ≥ 5 → 유지</td><td>40 10 30 5</td></tr>
-          <tr><td>5</td><td>12</td><td>5</td><td>부모 2(10) &lt; 12 → 교환, 부모 1(40)에서 멈춤</td><td>40 12 30 5 10</td></tr>
-          <tr><td>6</td><td>6</td><td>6</td><td>부모 3(30) ≥ 6 → 유지</td><td>40 12 30 5 10 6</td></tr>
-          <tr><td>7</td><td>15</td><td>7</td><td>부모 3(30) ≥ 15 → 유지</td><td>40 12 30 5 10 6 15</td></tr>
-          <tr><td>8</td><td>9</td><td>8</td><td>부모 4(5) &lt; 9 → 교환, 부모 2(12)에서 멈춤</td><td>40 12 30 9 10 6 15 5</td></tr>
-          <tr><td>9</td><td>60</td><td>9</td><td>부모 4(9) → 2(12) → 1(40)과 차례로 교환</td><td>60 40 30 12 10 6 15 5 9</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <pre><code>          60
-       /      \
-     40        30
-    /  \      /  \
-  12    10   6    15
- /  \
-5    9</code></pre>
+  <div data-subpart="a">
+    <h5>(A) 9개 원소 순차 삽입 (upheap) 및 전체 과정 추적</h5>
+    <div class="widget-slot" data-widget-id="p4-heap"></div>
+    <p>1~9단계에서 새 값을 끝 칸에 넣고 부모($\lfloor i/2 \rfloor$)보다 크면 교환하며 올려요(특히 9단계의 <code>60</code>은 9→12→40과 연달아 교환해 루트로 이동). 최종 최대 히프 배열은 <code>[60, 40, 30, 12, 10, 6, 15, 5, 9]</code>예요.</p>
   </div>
-  <div data-subpart="2">
-    <h5>(2) 완성된 최대 히프 배열 (1~9번 칸)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>인덱스</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
-        <tbody>
-          <tr><td>값</td><td>60</td><td>40</td><td>30</td><td>12</td><td>10</td><td>6</td><td>15</td><td>5</td><td>9</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <div data-subpart="b">
+    <h5>(B) 완성된 최대 히프 배열 (1~9번 칸)</h5>
+    <p>0번 칸을 비워 두고 레벨 순서로 저장한 결과는 <code>heap[1..9] = [60, 40, 30, 12, 10, 6, 15, 5, 9]</code>예요.</p>
   </div>
-  <div data-subpart="3">
-    <h5>(3) 최댓값(60) 제거 후 downheap 재정비</h5>
-    <p>루트 60을 빼고 마지막 9번 칸의 <code>9</code>를 루트(1번 칸)로 옮긴 뒤, 크기 8 범위 안에서 큰 자식과 비교해 내려요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>9의 위치</th><th>자식 비교 및 교환</th><th>배열 <code>heap[1..8]</code></th></tr></thead>
-        <tbody>
-          <tr><td>시작</td><td>1</td><td>60 제거, 끝 원소 9를 1번 칸으로</td><td>9 40 30 12 10 6 15 5</td></tr>
-          <tr><td>1</td><td>1 → 2</td><td>자식 2(40), 3(30) 중 큰 40과 교환</td><td>40 9 30 12 10 6 15 5</td></tr>
-          <tr><td>2</td><td>2 → 4</td><td>자식 4(12), 5(10) 중 큰 12와 교환</td><td>40 12 30 9 10 6 15 5</td></tr>
-          <tr><td>3</td><td>4</td><td>자식은 8(5) 하나(9번 칸은 삭제됨), 9 ≥ 5 멈춤</td><td>40 12 30 9 10 6 15 5</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <div data-subpart="c">
+    <h5>(C) 최댓값(60) 제거 후 downheap 재정비</h5>
+    <p>위 위젯의 10~13단계처럼 루트 60을 제거하고 끝 원소 <code>9</code>를 1번 칸으로 올린 뒤(크기 8), 큰 자식 <code>40</code>(1→2)과 <code>12</code>(2→4)와 차례로 교환하고 8번 칸 <code>5</code>보다 커서 멈춰 최종 <code>[40, 12, 30, 9, 10, 6, 15, 5]</code>가 돼요.</p>
   </div>
 </div>
 
 <div class="layer formal" data-explanation="verify">
   <h4>완성 답과 검산</h4>
-  <div data-subpart="1">
-    <p><strong>(1) 완성 답</strong>: 10 → 40 10 → 40 10 30 → 40 10 30 5 → 40 12 30 5 10 → 40 12 30 5 10 6 → 40 12 30 5 10 6 15 → 40 12 30 9 10 6 15 5 → 60 40 30 12 10 6 15 5 9.</p>
+  <div data-subpart="a">
+    <p><strong>(A) 완성 답</strong>: 10 → 40 10 → 40 10 30 → 40 10 30 5 → 40 12 30 5 10 → 40 12 30 5 10 6 → 40 12 30 5 10 6 15 → 40 12 30 9 10 6 15 5 → 60 40 30 12 10 6 15 5 9.</p>
     <p><strong>검산</strong>: 원소 수 9개가 입력과 같고, 모든 $i \in \{2,\dots,9\}$에 대해 부모 $A[\lfloor i/2 \rfloor] \ge A[i]$가 성립해요.</p>
   </div>
-  <div data-subpart="2">
-    <p><strong>(2) 완성 답</strong>: <code>heap[1..9] = [60, 40, 30, 12, 10, 6, 15, 5, 9]</code>.</p>
+  <div data-subpart="b">
+    <p><strong>(B) 완성 답</strong>: <code>heap[1..9] = [60, 40, 30, 12, 10, 6, 15, 5, 9]</code>.</p>
     <p><strong>검산</strong>: 부모-자식 쌍 <code>(60; 40, 30)</code>, <code>(40; 12, 10)</code>, <code>(30; 6, 15)</code>, <code>(12; 5, 9)</code> 모두 부모 ≥ 자식이며 원소 다중집합이 입력과 일치해요.</p>
   </div>
-  <div data-subpart="3">
-    <p><strong>(3) 완성 답</strong>: 60 삭제 후 <code>[40, 12, 30, 9, 10, 6, 15, 5]</code>.</p>
+  <div data-subpart="c">
+    <p><strong>(C) 완성 답</strong>: 60 삭제 후 <code>[40, 12, 30, 9, 10, 6, 15, 5]</code>.</p>
     <p><strong>검산</strong>: 원소 수가 $9 \to 8$개로 줄고 60을 뺀 다중집합이 보존되며, <code>(40; 12, 30)</code>, <code>(12; 9, 10)</code>, <code>(30; 6, 15)</code>, <code>(9; 5)</code> 모두 부모 ≥ 자식이고 새 루트 40이 남은 값의 최댓값이에요.</p>
   </div>
 </div>

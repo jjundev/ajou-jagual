@@ -1596,87 +1596,407 @@
         const s = (Math.round(v * 10) / 10).toFixed(1);
         return s.endsWith('.0') ? s.slice(0, -2) : s;
       }
-      function edge(a, b) {
-        const P = POS[a], C = POS[b], dx = C[0] - P[0], dy = C[1] - P[1];
-        const L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-        return '<line class="fig-ink" x1="' + f(P[0] + ux * RAD) + '" y1="' + f(P[1] + uy * RAD) +
-               '" x2="' + f(C[0] - ux * RAD) + '" y2="' + f(C[1] - uy * RAD) + '"/>';
-      }
-      function metrics(spec) {
-        const m = spec.maxSlots;
-        const hasOut = spec.steps.some((s) => Array.isArray(s.out));
-        const arrY = m <= 3 ? 148 : (m <= 7 ? 202 : 256);
-        const outY = arrY + 58;
-        return { arrY, outY, hasOut };
-      }
       function label(spec, k) {
         const t = spec.steps[k].tag;
         return k === 0 ? t : k + '/' + (spec.steps.length - 1) + ' · ' + t;
       }
-      function renderStep(spec, k) {
-        const { arrY, outY, hasOut } = metrics(spec);
+      function arrowPoly(x1, y1, x2, y2, cls, size) {
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+        const ux = dx / L, uy = dy / L;
+        const bx = x2 - ux * size, by = y2 - uy * size;
+        const px = -uy * (size * 0.45), py = ux * (size * 0.45);
+        return '<polygon class="' + cls + '" points="' + f(x2) + ',' + f(y2) + ' ' +
+          f(bx + px) + ',' + f(by + py) + ' ' + f(bx - px) + ',' + f(by - py) + '" fill="currentColor" stroke="none"/>';
+      }
+      function summaryText(spec, st) {
+        if (st.summary) return String(st.summary);
+        if (spec.kind === 'heap-trace') {
+          const active = typeof st.activeSize === 'number' ? st.activeSize : (st.arr || []).length;
+          return '[' + (st.arr || []).slice(0, active).join(', ') + ']';
+        }
+        if (spec.kind === 'sort-trace' || spec.kind === 'radix-trace') {
+          return '[' + (st.arr || []).join(', ') + ']';
+        }
+        if (spec.kind === 'huffman-trace') {
+          return (st.pool || []).join(', ') || '(완료)';
+        }
+        if (spec.kind === 'graph-trace') {
+          if (Array.isArray(st.aux)) return '[' + st.aux.join(', ') + ']';
+          if (Array.isArray(st.doneNodes) && st.doneNodes.length) return '확정: ' + st.doneNodes.join(', ');
+          return st.vars || '-';
+        }
+        if (spec.kind === 'hash-trace') {
+          const filled = [];
+          (st.table || []).forEach((v, i) => {
+            if (Array.isArray(v)) { if (v.length) filled.push(i + ':' + v.join('/')); }
+            else if (v !== null && v !== '') filled.push(i + ':' + v);
+          });
+          return filled.length ? filled.join(', ') : '(비어 있음)';
+        }
+        return '-';
+      }
+      function renderHeap(spec, k) {
+        const m = spec.maxSlots;
+        const hasOut = spec.steps.some((s) => Array.isArray(s.out));
+        const arrY = m <= 3 ? 148 : (m <= 7 ? 202 : 256);
+        const outY = arrY + 58;
         const st = spec.steps[k], arr = st.arr || [];
         const active = typeof st.activeSize === 'number' ? st.activeSize : arr.length;
         const hi = new Set(st.hi || []), danger = new Set(st.danger || []);
-        const moving = st.moving;
-        const maxSlots = spec.maxSlots, showZero = Boolean(spec.showZeroSlot);
+        const moving = st.moving, showZero = Boolean(spec.showZeroSlot);
         let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
         if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
         if (active === 0) {
           out += '<text class="fig-muted" x="300" y="' + (Math.floor(arrY / 2) + 6) + '" text-anchor="middle">(빈 힙)</text>';
         } else {
-          for (let i = 2; i <= active; i++) out += edge(i >> 1, i);
+          for (let i = 2; i <= active; i++) {
+            const P = POS[i >> 1], C = POS[i], dx = C[0] - P[0], dy = C[1] - P[1], L = Math.hypot(dx, dy) || 1;
+            out += '<line class="fig-ink" x1="' + f(P[0] + dx / L * RAD) + '" y1="' + f(P[1] + dy / L * RAD) +
+                   '" x2="' + f(C[0] - dx / L * RAD) + '" y2="' + f(C[1] - dy / L * RAD) + '"/>';
+          }
           for (let j = 1; j <= active; j++) {
-            const P = POS[j];
-            const cls = danger.has(j) ? 'fig-danger' : (hi.has(j) ? 'fig-accent' : 'fig-ink');
+            const P = POS[j], cls = danger.has(j) ? 'fig-danger' : (hi.has(j) ? 'fig-accent' : 'fig-ink');
             out += '<circle class="' + cls + '" cx="' + f(P[0]) + '" cy="' + f(P[1]) + '" r="' + RAD + '"/>';
-            if (moving === j) {
-              out += '<circle class="' + (danger.has(j) ? 'fig-danger' : 'fig-accent') + '" cx="' + f(P[0]) + '" cy="' + f(P[1]) + '" r="' + (RAD + 5) + '"/>';
-            }
+            if (moving === j) out += '<circle class="' + (danger.has(j) ? 'fig-danger' : 'fig-accent') + '" cx="' + f(P[0]) + '" cy="' + f(P[1]) + '" r="' + (RAD + 5) + '"/>';
             out += '<text class="fig-text" x="' + f(P[0]) + '" y="' + f(P[1] + 4.5) + '" text-anchor="middle">' + esc(arr[j - 1]) + '</text>';
-            const lx = j % 2 === 0 ? P[0] - 23 : P[0] + 23;
-            out += '<text class="fig-muted" x="' + f(lx) + '" y="' + f(P[1] - 11) + '" text-anchor="middle">' + j + '</text>';
+            out += '<text class="fig-muted" x="' + f(j % 2 === 0 ? P[0] - 23 : P[0] + 23) + '" y="' + f(P[1] - 11) + '" text-anchor="middle">' + j + '</text>';
           }
         }
         out += '<text class="fig-muted" x="12" y="' + (arrY + 21) + '">배열</text>';
-        const cols = maxSlots + (showZero ? 1 : 0), gap = 4, avail = 524;
+        const cols = m + (showZero ? 1 : 0), gap = 4, avail = 524;
         const cellW = Math.min(42, (avail - (cols - 1) * gap) / Math.max(1, cols));
-        const startX = 64;
         let colIdx = 0;
         if (showZero) {
-          out += '<rect class="fig-ink" stroke-dasharray="4 3" x="' + f(startX) + '" y="' + arrY + '" width="' + f(cellW) + '" height="32" rx="4"/>';
-          out += '<text class="fig-muted" x="' + f(startX + cellW / 2) + '" y="' + (arrY + 47) + '" text-anchor="middle">0</text>';
+          out += '<rect class="fig-ink" stroke-dasharray="4 3" x="64" y="' + arrY + '" width="' + f(cellW) + '" height="32" rx="4"/>';
+          out += '<text class="fig-muted" x="' + f(64 + cellW / 2) + '" y="' + (arrY + 47) + '" text-anchor="middle">0</text>';
           colIdx = 1;
         }
-        for (let c = 1; c <= maxSlots; c++) {
-          const x = startX + colIdx * (cellW + gap); colIdx++;
+        for (let c = 1; c <= m; c++) {
+          const x = 64 + colIdx * (cellW + gap); colIdx++;
           const inActive = c <= active, inArr = c <= arr.length;
           const cls = danger.has(c) ? 'fig-danger' : (hi.has(c) && inArr ? 'fig-accent' : 'fig-ink');
           const dash = (!inActive && inArr) ? ' stroke-dasharray="4 3"' : '';
           out += '<rect class="' + cls + '"' + dash + ' x="' + f(x) + '" y="' + arrY + '" width="' + f(cellW) + '" height="32" rx="4"/>';
-          if (inArr) {
-            out += '<text class="' + (inActive ? 'fig-text' : 'fig-muted') + '" x="' + f(x + cellW / 2) + '" y="' + (arrY + 21) + '" text-anchor="middle">' + esc(arr[c - 1]) + '</text>';
-          }
+          if (inArr) out += '<text class="' + (inActive ? 'fig-text' : 'fig-muted') + '" x="' + f(x + cellW / 2) + '" y="' + (arrY + 21) + '" text-anchor="middle">' + esc(arr[c - 1]) + '</text>';
           out += '<text class="fig-muted" x="' + f(x + cellW / 2) + '" y="' + (arrY + 47) + '" text-anchor="middle">' + c + '</text>';
         }
         if (hasOut) {
           const outVals = st.out || [], outLabel = st.outLabel || spec.outLabel || '꺼낸 값';
           out += '<text class="fig-muted" x="12" y="' + (outY + 21) + '">' + esc(outLabel) + '</text>';
-          const outSlots = Math.max(maxSlots, outVals.length, 1);
+          const outSlots = Math.max(m, outVals.length, 1);
           const outW = Math.min(42, (avail - (outSlots - 1) * gap) / outSlots);
           for (let i = 0; i < outSlots; i++) {
-            const x = startX + i * (outW + gap);
+            const x = 64 + i * (outW + gap);
             const filled = i < outVals.length && outVals[i] !== null && outVals[i] !== '';
             out += '<rect class="' + (filled ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="' + outY + '" width="' + f(outW) + '" height="32" rx="4"/>';
             if (filled) out += '<text class="fig-text" x="' + f(x + outW / 2) + '" y="' + (outY + 21) + '" text-anchor="middle">' + esc(outVals[i]) + '</text>';
           }
         }
-        const activeArr = arr.slice(0, active);
-        const arrText = '[' + activeArr.join(', ') + ']';
-        const aria = spec.title + ' ' + label(spec, k) + ' 단계. 힙 배열(1번부터): ' + (active ? activeArr.join(', ') : '비어 있음') + '. ' + st.msg;
-        return { inner: out, aria, readout: st.msg + ' 배열 ' + arrText };
+        const activeArr = arr.slice(0, active), arrText = '[' + activeArr.join(', ') + ']';
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. 힙 배열(1번부터): ' + (active ? activeArr.join(', ') : '비어 있음') + '. ' + st.msg,
+          readout: st.msg + ' 배열 ' + arrText
+        };
       }
-      document.querySelectorAll('.widget[data-widget="heap-trace"][data-widget-id]').forEach((root) => {
+      function renderHuffman(spec, k) {
+        const st = spec.steps[k];
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        const pool = st.pool || [], poolHi = new Set(st.poolHi || []), poolDanger = new Set(st.poolDanger || []);
+        if (pool.length) {
+          out += '<text class="fig-muted" x="12" y="48">최소 힙</text>';
+          const gap = 5, bw = Math.min(64, (516 - Math.max(0, pool.length - 1) * gap) / pool.length);
+          pool.forEach((item, i) => {
+            const x = 70 + i * (bw + gap);
+            const cls = poolDanger.has(i) ? 'fig-danger' : (poolHi.has(i) ? 'fig-accent' : 'fig-ink');
+            out += '<rect class="' + cls + '" x="' + f(x) + '" y="31" width="' + f(bw) + '" height="24" rx="4"/>';
+            out += '<text class="fig-text" x="' + f(x + bw / 2) + '" y="47" text-anchor="middle" font-size="11">' + esc(item) + '</text>';
+          });
+        }
+        const nodes = st.nodes || [], nmap = {};
+        nodes.forEach((n) => { nmap[String(n.id)] = n; });
+        const r = 15;
+        (st.edges || []).forEach((e) => {
+          const nf = nmap[String(e.from)], nt = nmap[String(e.to)];
+          if (!nf || !nt) return;
+          const dx = nt.x - nf.x, dy = nt.y - nf.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          const cls = e.danger ? 'fig-danger' : (e.hi ? 'fig-accent' : 'fig-ink');
+          out += '<line class="' + cls + '"' + (e.hi ? ' stroke-width="2.4"' : '') + ' x1="' + f(nf.x + ux * r) +
+                 '" y1="' + f(nf.y + uy * r) + '" x2="' + f(nt.x - ux * r) + '" y2="' + f(nt.y - uy * r) + '"/>';
+          if (e.bit !== undefined && e.bit !== null && String(e.bit) !== '') {
+            const mx = (nf.x + nt.x) / 2 + (nt.x < nf.x ? -9 : 9), my = (nf.y + nt.y) / 2 - 2;
+            out += '<text class="fig-muted" x="' + f(mx) + '" y="' + f(my) + '" text-anchor="middle" font-size="11">' + esc(e.bit) + '</text>';
+          }
+        });
+        nodes.forEach((n) => {
+          const cls = n.danger ? 'fig-danger' : (n.hi ? 'fig-accent' : 'fig-ink');
+          const lbl = String(n.label !== undefined ? n.label : n.id);
+          if (n.leaf) {
+            const w = Math.max(34, Math.min(58, lbl.length * 7.5 + 12));
+            out += '<rect class="' + cls + '" x="' + f(n.x - w / 2) + '" y="' + f(n.y - 13) + '" width="' + f(w) + '" height="26" rx="5"/>';
+          } else {
+            out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + r + '"/>';
+          }
+          out += '<text class="fig-text" x="' + f(n.x) + '" y="' + f(n.y + 4.5) + '" text-anchor="middle" font-size="11.5">' + esc(lbl) + '</text>';
+        });
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderGraph(spec, k) {
+        const gh = Number(spec.graphHeight || 230);
+        const tcols = spec.tableCols || [], trows = spec.tableRows || [];
+        const hasAux = spec.steps.some((s) => Array.isArray(s.aux));
+        const tableY = gh + 10, tableH = trows.length ? (20 + trows.length * 26) : 0;
+        const auxY = tableY + tableH + (trows.length ? 10 : 0);
+        const st = spec.steps[k], directed = Boolean(spec.directed);
+        const nodes = spec.nodes || [], nmap = {};
+        nodes.forEach((n) => { nmap[String(n.id)] = n; });
+        const actN = new Set((st.activeNodes || []).map(String));
+        const doneN = new Set((st.doneNodes || []).map(String));
+        const dngN = new Set((st.dangerNodes || []).map(String));
+        const actE = new Set((st.activeEdges || []).map(String));
+        const doneE = new Set((st.doneEdges || []).map(String));
+        const dngE = new Set((st.dangerEdges || []).map(String));
+        const nodeSub = st.nodeSub || {};
+        const r = Number(spec.nodeRadius || 15);
+        let out = '<text class="fig-muted" x="12" y="19">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="19" text-anchor="end">' + esc(st.vars) + '</text>';
+        (spec.edges || []).forEach((e) => {
+          const ek = String(e.id || (e.u + '-' + e.v)), ekRev = e.v + '-' + e.u;
+          const nu = nmap[String(e.u)], nv = nmap[String(e.v)];
+          if (!nu || !nv) return;
+          const dx = nv.x - nu.x, dy = nv.y - nu.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          const sx = nu.x + ux * r, sy = nu.y + uy * r;
+          const ex = nv.x - ux * (r + (directed ? 2 : 0)), ey = nv.y - uy * (r + (directed ? 2 : 0));
+          const isDng = dngE.has(ek) || (!directed && dngE.has(ekRev));
+          const isAct = actE.has(ek) || (!directed && actE.has(ekRev));
+          const isDone = doneE.has(ek) || (!directed && doneE.has(ekRev));
+          const cls = isDng ? 'fig-danger' : ((isAct || isDone) ? 'fig-accent' : 'fig-ink');
+          const extra = isDng ? ' stroke-dasharray="4 3" stroke-width="2.2"' : (isAct ? ' stroke-width="2.8"' : (isDone ? ' stroke-width="2.2"' : ' opacity="0.55"'));
+          out += '<line class="' + cls + '"' + extra + ' x1="' + f(sx) + '" y1="' + f(sy) + '" x2="' + f(ex) + '" y2="' + f(ey) + '"/>';
+          if (directed) out += arrowPoly(sx, sy, ex, ey, cls, 7);
+          if (e.w !== undefined && e.w !== null && String(e.w) !== '') {
+            const mx = (nu.x + nv.x) / 2 - uy * 9, my = (nu.y + nv.y) / 2 + ux * 9 + 3;
+            const wcls = isDng ? 'fig-danger' : ((isAct || isDone) ? 'fig-accent' : 'fig-muted');
+            out += '<text class="' + wcls + '" x="' + f(mx) + '" y="' + f(my) + '" text-anchor="middle" font-size="11">' + esc(e.w) + '</text>';
+          }
+        });
+        nodes.forEach((n) => {
+          const nid = String(n.id), lbl = String(n.label !== undefined ? n.label : nid);
+          const cls = dngN.has(nid) ? 'fig-danger' : ((actN.has(nid) || doneN.has(nid)) ? 'fig-accent' : 'fig-ink');
+          out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r) + '"/>';
+          if (actN.has(nid)) out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r + 4.5) + '"/>';
+          out += '<text class="fig-text" x="' + f(n.x) + '" y="' + f(n.y + 4) + '" text-anchor="middle" font-size="11.5">' + esc(lbl) + '</text>';
+          if (nodeSub[nid] !== undefined && String(nodeSub[nid]) !== '') {
+            out += '<text class="fig-muted" x="' + f(n.x) + '" y="' + f(n.y + r + 13) + '" text-anchor="middle" font-size="10.5">' + esc(nodeSub[nid]) + '</text>';
+          }
+        });
+        if (tcols.length && trows.length) {
+          const cw = 512 / tcols.length;
+          tcols.forEach((cn, ci) => {
+            out += '<text class="fig-muted" x="' + f(76 + ci * cw + cw / 2) + '" y="' + (tableY + 13) + '" text-anchor="middle" font-size="11">' + esc(cn) + '</text>';
+          });
+          const rowsData = st.rows || [], rowHi = st.rowHi || [];
+          trows.forEach((rn, ri) => {
+            const ry = tableY + 19 + ri * 26;
+            out += '<text class="fig-muted" x="12" y="' + (ry + 16) + '" font-size="11">' + esc(rn) + '</text>';
+            const vals = rowsData[ri] || [], hiSet = new Set(rowHi[ri] || []);
+            for (let ci = 0; ci < tcols.length; ci++) {
+              const x = 76 + ci * cw + 1.5;
+              out += '<rect class="' + (hiSet.has(ci) ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="' + ry + '" width="' + f(cw - 3) + '" height="23" rx="3"/>';
+              out += '<text class="fig-text" x="' + f(x + (cw - 3) / 2) + '" y="' + f(ry + 15.5) + '" text-anchor="middle" font-size="11">' + esc(ci < vals.length ? vals[ci] : '') + '</text>';
+            }
+          });
+        }
+        if (hasAux) {
+          const auxVals = st.aux || [], auxLbl = st.auxLabel || spec.auxLabel || '순서';
+          out += '<text class="fig-muted" x="12" y="' + (auxY + 18) + '" font-size="11">' + esc(auxLbl) + '</text>';
+          if (!auxVals.length) {
+            out += '<text class="fig-muted" x="76" y="' + (auxY + 18) + '" font-size="11">(비어 있음)</text>';
+          } else {
+            const gap = 4, bw = Math.min(48, (512 - Math.max(0, auxVals.length - 1) * gap) / auxVals.length);
+            auxVals.forEach((val, i) => {
+              const x = 76 + i * (bw + gap);
+              out += '<rect class="fig-accent" x="' + f(x) + '" y="' + (auxY + 2) + '" width="' + f(bw) + '" height="24" rx="4"/>';
+              out += '<text class="fig-text" x="' + f(x + bw / 2) + '" y="' + (auxY + 18) + '" text-anchor="middle" font-size="11">' + esc(val) + '</text>';
+            });
+          }
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderSort(spec, k) {
+        const hasPtrs = spec.steps.some((s) => s.pointers && (Array.isArray(s.pointers) ? s.pointers.length : Object.keys(s.pointers).length));
+        const hasAux = spec.steps.some((s) => Array.isArray(s.aux));
+        const hasGroups = spec.steps.some((s) => Array.isArray(s.groups) && s.groups.length);
+        const arrY = hasPtrs ? 66 : 46, auxY = arrY + (hasGroups ? 76 : 62);
+        const st = spec.steps[k], arr = st.arr || [], n = arr.length;
+        const idxBase = Number(spec.indexBase || 0);
+        const hi = new Set(st.hi || []), done = new Set(st.done || []), danger = new Set(st.danger || []);
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        const avail = 524, gap = 4;
+        const cw = Math.min(50, (avail - Math.max(0, n - 1) * gap) / Math.max(1, n));
+        const startX = 64 + Math.max(0, (avail - (n * cw + Math.max(0, n - 1) * gap)) / 2);
+        if (Array.isArray(st.range) && st.range.length === 2) {
+          const rx1 = startX + st.range[0] * (cw + gap), rx2 = startX + st.range[1] * (cw + gap) + cw, ry = arrY - 8;
+          out += '<path class="fig-accent" d="M' + f(rx1) + ',' + f(ry + 5) + ' L' + f(rx1) + ',' + f(ry) + ' L' + f(rx2) + ',' + f(ry) + ' L' + f(rx2) + ',' + f(ry + 5) + '"/>';
+        }
+        const ptrs = Array.isArray(st.pointers) ? st.pointers : Object.entries(st.pointers || {}).map(([ik, iv]) => ({ idx: Number(ik), label: iv }));
+        const byIdx = {};
+        ptrs.forEach((p) => { (byIdx[p.idx] = byIdx[p.idx] || []).push(String(p.label)); });
+        Object.entries(byIdx).forEach(([ik, labels]) => {
+          const pi = Number(ik);
+          if (pi >= 0 && pi < n) {
+            const cx = startX + pi * (cw + gap) + cw / 2;
+            out += '<text class="' + (danger.has(pi) ? 'fig-danger' : 'fig-accent') + '" x="' + f(cx) + '" y="' + (arrY - 14) + '" text-anchor="middle" font-size="11">' + esc(labels.join('/')) + '</text>';
+          }
+        });
+        out += '<text class="fig-muted" x="12" y="' + (arrY + 22) + '">배열</text>';
+        arr.forEach((val, i) => {
+          const x = startX + i * (cw + gap);
+          const cls = danger.has(i) ? 'fig-danger' : ((hi.has(i) || done.has(i)) ? 'fig-accent' : 'fig-ink');
+          const extra = (hi.has(i) || danger.has(i)) ? ' stroke-width="2.4"' : '';
+          const dash = (done.has(i) && !hi.has(i) && !danger.has(i)) ? ' stroke-dasharray="4 2"' : '';
+          out += '<rect class="' + cls + '"' + extra + dash + ' x="' + f(x) + '" y="' + arrY + '" width="' + f(cw) + '" height="34" rx="4"/>';
+          out += '<text class="fig-text" x="' + f(x + cw / 2) + '" y="' + (arrY + 22) + '" text-anchor="middle">' + esc(val) + '</text>';
+          out += '<text class="fig-muted" x="' + f(x + cw / 2) + '" y="' + (arrY + 49) + '" text-anchor="middle" font-size="11">' + (i + idxBase) + '</text>';
+        });
+        (st.groups || []).forEach((g) => {
+          for (let j = 0; j + 1 < g.length; j++) {
+            const x1 = startX + g[j] * (cw + gap) + cw / 2, x2 = startX + g[j + 1] * (cw + gap) + cw / 2;
+            out += '<path class="fig-accent" d="M' + f(x1) + ',' + (arrY + 53) + ' Q' + f((x1 + x2) / 2) + ',' + (arrY + 66) + ' ' + f(x2) + ',' + (arrY + 53) + '"/>';
+          }
+        });
+        if (hasAux) {
+          const aux = st.aux || [], auxHi = new Set(st.auxHi || []), auxLbl = st.auxLabel || spec.auxLabel || '임시';
+          out += '<text class="fig-muted" x="12" y="' + (auxY + 22) + '">' + esc(auxLbl) + '</text>';
+          const m = Math.max(aux.length, n, 1);
+          const aw = Math.min(50, (avail - Math.max(0, m - 1) * gap) / m);
+          const ax0 = 64 + Math.max(0, (avail - (m * aw + Math.max(0, m - 1) * gap)) / 2);
+          for (let i = 0; i < m; i++) {
+            const x = ax0 + i * (aw + gap);
+            const filled = i < aux.length && aux[i] !== null && aux[i] !== '';
+            out += '<rect class="' + ((auxHi.has(i) || filled) ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="' + auxY + '" width="' + f(aw) + '" height="32" rx="4"/>';
+            if (filled) out += '<text class="fig-text" x="' + f(x + aw / 2) + '" y="' + (auxY + 21) + '" text-anchor="middle">' + esc(aux[i]) + '</text>';
+          }
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. 배열: [' + arr.join(', ') + ']. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderRadix(spec, k) {
+        const st = spec.steps[k], arr = st.arr || [], arrHi = new Set(st.arrHi || []);
+        const buckets = st.buckets || [], bHi = new Set(st.bucketHi || []), bDng = new Set(st.bucketDanger || []);
+        let maxDepth = 3;
+        spec.steps.forEach((s) => (s.buckets || []).forEach((b) => { if (b.length > maxDepth) maxDepth = b.length; }));
+        const slotH = 22, bTop = 98, bH = maxDepth * slotH + 10;
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        const rl = st.vars || st.activeDigit || '';
+        if (rl) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(rl) + '</text>';
+        out += '<text class="fig-muted" x="12" y="57">리스트</text>';
+        const n = Math.max(arr.length, 1), gap = 4, cw = Math.min(48, (520 - (n - 1) * gap) / n);
+        arr.forEach((val, i) => {
+          const x = 68 + i * (cw + gap);
+          out += '<rect class="' + (arrHi.has(i) ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="36" width="' + f(cw) + '" height="30" rx="4"/>';
+          out += '<text class="fig-text" x="' + f(x + cw / 2) + '" y="56" text-anchor="middle" font-size="11.5">' + esc(val) + '</text>';
+        });
+        out += '<text class="fig-muted" x="12" y="' + (bTop + 18) + '">버킷</text>';
+        for (let bi = 0; bi < 10; bi++) {
+          const x = 68 + bi * 52;
+          const cls = bDng.has(bi) ? 'fig-danger' : (bHi.has(bi) ? 'fig-accent' : 'fig-ink');
+          out += '<rect class="' + cls + '" x="' + f(x) + '" y="' + bTop + '" width="48" height="' + bH + '" rx="4"/>';
+          (buckets[bi] || []).forEach((val, di) => {
+            const iy = bTop + 5 + di * slotH;
+            out += '<rect class="' + cls + '" x="' + f(x + 4) + '" y="' + iy + '" width="40" height="' + (slotH - 3) + '" rx="3"/>';
+            out += '<text class="fig-text" x="' + f(x + 24) + '" y="' + (iy + 14) + '" text-anchor="middle" font-size="11">' + esc(val) + '</text>';
+          });
+          out += '<text class="fig-muted" x="' + f(x + 24) + '" y="' + (bTop + bH + 16) + '" text-anchor="middle" font-size="11">' + bi + '</text>';
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderHash(spec, k) {
+        const st = spec.steps[k], size = spec.size, spb = Number(spec.slotsPerBucket || 1), mode = spec.mode || 'open';
+        const tbl = st.table || [], hi = new Set(st.hi || []), probe = new Set(st.probe || []);
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        let topY = 34;
+        if (st.curKey) { out += '<text class="fig-accent" x="12" y="40" font-size="12">' + esc(st.curKey) + '</text>'; topY = 54; }
+        if (mode === 'chain') {
+          let maxC = 2;
+          spec.steps.forEach((s) => (s.table || []).forEach((c) => {
+            const len = Array.isArray(c) ? c.length : (c !== null && c !== '' ? 1 : 0);
+            if (len > maxC) maxC = len;
+          }));
+          const rowH = 26;
+          for (let bi = 0; bi < size; bi++) {
+            const ry = topY + bi * rowH;
+            const bcls = hi.has(bi) ? 'fig-accent' : (probe.has(bi) ? 'fig-danger' : 'fig-ink');
+            out += '<rect class="' + bcls + '" x="16" y="' + ry + '" width="36" height="22" rx="3"/>';
+            out += '<text class="fig-muted" x="34" y="' + (ry + 15) + '" text-anchor="middle" font-size="11">' + bi + '</text>';
+            const cell = tbl[bi];
+            const items = Array.isArray(cell) ? cell : (cell !== null && cell !== '' ? [cell] : []);
+            if (!items.length) {
+              out += '<text class="fig-muted" x="64" y="' + (ry + 15) + '" font-size="11">NULL</text>';
+            } else {
+              const nw = Math.min(68, (500 - maxC * 14) / Math.max(1, maxC));
+              items.forEach((val, ci) => {
+                const nx = 68 + ci * (nw + 16);
+                out += '<line class="' + bcls + '" x1="' + f(nx - 14) + '" y1="' + (ry + 11) + '" x2="' + f(nx) + '" y2="' + (ry + 11) + '"/>';
+                out += '<rect class="' + bcls + '" x="' + f(nx) + '" y="' + ry + '" width="' + f(nw) + '" height="22" rx="3"/>';
+                out += '<text class="fig-text" x="' + f(nx + nw / 2) + '" y="' + (ry + 15) + '" text-anchor="middle" font-size="11">' + esc(val) + '</text>';
+              });
+            }
+          }
+        } else {
+          const avail = 568, gap = 3.5, cw = Math.min(48, (avail - (size - 1) * gap) / size);
+          const startX = 16 + Math.max(0, (avail - (size * cw + (size - 1) * gap)) / 2), slotH = 30;
+          for (let bi = 0; bi < size; bi++) {
+            const x = startX + bi * (cw + gap), isHi = hi.has(bi), isProbe = probe.has(bi);
+            const cell = tbl[bi];
+            const vals = Array.isArray(cell) ? cell : (cell !== null && cell !== '' ? [cell] : []);
+            for (let si = 0; si < spb; si++) {
+              const sy = topY + si * (slotH + 3);
+              const cls = isHi ? 'fig-accent' : (isProbe ? 'fig-danger' : 'fig-ink');
+              const dash = (isProbe && !isHi) ? ' stroke-dasharray="4 2"' : '';
+              out += '<rect class="' + cls + '"' + dash + ' x="' + f(x) + '" y="' + sy + '" width="' + f(cw) + '" height="' + slotH + '" rx="4"/>';
+              if (si < vals.length && vals[si] !== null && vals[si] !== '') {
+                const fs = String(vals[si]).length >= 5 ? '10' : '11.5';
+                out += '<text class="fig-text" x="' + f(x + cw / 2) + '" y="' + (sy + 19) + '" text-anchor="middle" font-size="' + fs + '">' + esc(vals[si]) + '</text>';
+              }
+            }
+            out += '<text class="fig-muted" x="' + f(x + cw / 2) + '" y="' + (topY + spb * (slotH + 3) + 15) + '" text-anchor="middle" font-size="11">' + bi + '</text>';
+          }
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderStep(spec, k) {
+        if (spec.kind === 'heap-trace') return renderHeap(spec, k);
+        if (spec.kind === 'huffman-trace') return renderHuffman(spec, k);
+        if (spec.kind === 'graph-trace') return renderGraph(spec, k);
+        if (spec.kind === 'sort-trace') return renderSort(spec, k);
+        if (spec.kind === 'radix-trace') return renderRadix(spec, k);
+        if (spec.kind === 'hash-trace') return renderHash(spec, k);
+        return null;
+      }
+      document.querySelectorAll('.widget[data-widget][data-widget-id]').forEach((root) => {
         const spec = specs[root.dataset.widgetId];
         if (!spec || !Array.isArray(spec.steps) || !spec.steps.length) return;
         const svg = root.querySelector('svg[data-widget-svg]');
@@ -1690,6 +2010,7 @@
         let step = 0;
         function draw() {
           const r = renderStep(spec, step);
+          if (!r) return;
           svg.innerHTML = r.inner;
           svg.setAttribute('aria-label', r.aria);
           out.textContent = r.readout;

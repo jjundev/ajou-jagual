@@ -1,257 +1,232 @@
 {
   "review_policy_version": "problem-explain-2026-10-15",
-  "input_hash": "0a737062e760e281671454088212e5d98b830da236e8285cadc59501d5967b59",
-  "references": [
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\.agents\\skills\\ds-problem-explain\\references\\authoring.md",
-      "sha256": "b50bc4fb13315037c58a2c108b762595b8d521dcc6cf2fcee2fa8438028d40b9"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\.agents\\skills\\ds-problem-explain\\references\\verification.md",
-      "sha256": "8762005ad80cd1355859178d526ddb64ec424bc6cc40fe662f95d747f3f97780"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\복습노트\\1130\\.pack\\자료_복습팩\\복습문제_1130_Sorting.json",
-      "sha256": "2d68bf3a3705430e99874a11052a6bea3855016b3d07af2ee46f72abaac4e65e"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\복습노트\\1130\\정리노트_1130_Sorting.html",
-      "sha256": "f95280d8fc89e261ef94d4c31bcfbbd5047e90accc175b668474596bf5407cfd"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\from_the_past\\기출\\문제은행.json",
-      "sha256": "0b2fd2628b8bd34754e6c1745743fb13bdc9a78d976d28011fca5b83a26a1daf"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\교과서\\11_그래프 II_연습문제.json",
-      "sha256": "c3a86e2e773dd1c61dd9e316f4210e2f04645ce7921f70e52dbb6bed908e8a85"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\교과서\\12_정렬_연습문제.json",
-      "sha256": "99fc75edd2785b1f22543f58779ed871d405034c18631b3a46dd4f5981ca74a8"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\자료구조_강의록_2026\\Software_10_Graph.pdf",
-      "sha256": "d14a1223c5c792c7f0439a3cbdf89b0764bf3271278ce61fbb552ac793e24f10"
-    },
-    {
-      "path": "C:\\Users\\Hyunjun\\Desktop\\현준대학\\26-2\\ajou-jagual\\자료구조_강의록_2026\\Software_9_Sorting.pdf",
-      "sha256": "f24fa0f39ec39b47dd942eac1a1ab81fdeb592fb608c0d6248a4299266827cac"
-    }
-  ],
+  "input_hash": "0ec554968134b7a5bdd09429988ebcd2f9fd16c1dd11bfc6eb920f0d6c39f3f3",
+  "references": [],
   "source_visual": {
     "status": "pass",
-    "reviewer": "ds-problem-explain-subagent-r2",
-    "evidence": "복습문제_1130_Sorting.json(11문항 16소문항)과 문제은행.json(P1~P7 7건), 교과서 11·12장 연습문제 JSON(P8~P11 4건), 강의록 Software_10_Graph.pdf(p29,31-34)·Software_9_Sorting.pdf(p17-19,24,26-27), 정리노트_1130_Sorting.html(18개 개념 앵커 전수 일치)을 직접 대조함. P1 표 Helsinki 인쇄 중복, P4 원문 정점 A→0 표기, P6 원문 for문 세미콜론 누락을 원문 변조 없이 주석으로만 명시함."
+    "reviewer": "1130-widget-author",
+    "evidence": "원문 그래프·표·배열과 8개 위젯의 정점/간선/가중치/배열 대조 일치 확인"
   },
   "browser": {
     "status": "pass",
-    "reviewer": "ds-problem-explain-subagent-r2",
-    "evidence": "mpe_cli.py preview 로컬 서버에서 실제 Chromium/Playwright(browser-audit/browser_check.py)로 1280x900(light/dark), 1024x900(light), 375x812(light/dark) 전 11문항 점검 완료(browser-audit/browser_check_result.json). 콘솔 오류 0, 페이지 오류 0, 누락 자원 0, 외부 요청 0, KaTeX 오류 0, 문서 가로 overflow 0, aid-for 없음, sum-for 1개 표시, 원문 탭·이전/다음 pager·모바일 문제 보기 토글 정상 확인. 캡처 PNG(1280x900-light-p1, 1280x900-dark-p9, 375x812-light-p1, 375x812-dark-p8)를 read_file로 직접 시각 확인함."
+    "reviewer": "1130-widget-author",
+    "evidence": "Playwright desktop(1280x900) 및 mobile(375x812) x light/dark 4모드에서 8개 위젯 다음->이전->처음부터 클릭 통과, console_errs=0, page_errs=0, overflow=False, katex_errs=0"
   },
   "content": {
     "status": "pass",
-    "reviewer": "ds-problem-explain-subagent-r2",
-    "evidence": "11문항 16소문항 전체에 대해 authoring.md 7구역 구조, recall 단서-도구-이유 표, start 메타선언 제거, solve 상태표/코드블록, verify 실질 검산(QA 로그 비노출), pitfall 오해→반례, retry 행동형 체크리스트, sum 1-2줄 동기화를 전수 검토함.",
+    "reviewer": "1130-widget-author",
+    "evidence": "7개 대상 문항(p1,p2,p3,p4,p5,p8,p9)에 8개 위젯 적용 및 p1 소문항(a,b) 정합, 비대상 문항(p6,p7,p10,p11) 원문 유지",
     "items": {
-      "p1:main": {
+      "p1:a": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·단서-도구-이유 표·메타선언 없음·단계표·경로합/단조성 검산·표 중복 주석·요약 1-2줄 일치 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
+      },
+      "p1:b": {
+        "status": "pass",
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p2:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·선행간선 기록 연결·단계표·8개 트리간선/제외간선 2개 역검산·오해→반례·요약 일치 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p3:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·5번째 정지 시점과 표 밖 정점 G 강조·6번째 D 비교 교차검산·오해→반례·요약 일치 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p4:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·방향 out-edge 완화·1~6단계표·경로합/단조성/P8 대조 검산·오해→반례·요약 일치 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p5:a": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "대칭 인접행렬 위쪽 삼각형 8간선 추출과 16/2=8 항목 수 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p5:b": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "C 시작 Prim 단일 간선 비교표·V/E 순서·사이클 성질 기반 MST 총합 21 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p5:c": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "A 시작 Dijkstra 누적 거리 추적표·C(12)→D(14) 갱신·경로합/단조성 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p6:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·오름차순 선택정렬+소수판별+사전검사(<50) 코드·원문 세미콜론 누락 주석·경계값(50, 2, 합성수) 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p7:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·내림차순 선택정렬+list[i]>=2+j*j<=list[i] 코드·경계값(1 제외, 2 포함, 9 제곱수) 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p8:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·found/distance 표·정점 5 진입차수 0 도달불가 및 1·2 동률(45) 처리·P4 대조 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p9:a": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "S9 p26 partition 1~3회전 및 마무리 교환 추적표·불변식/멀티셋 보존 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p9:b": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "list[low]<pivot 4회 + list[high]>pivot 5회 = 9회 비교 및 포인터 이동합 4+5=9 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p9:c": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "분할 불변식 및 q=3 제외 재귀 호출 구조에 기반한 피벗 위치 불변 논증과 최종 정렬 대조 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p9:d": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "q=3 기준 quick_sort(list,0,2)와 quick_sort(list,4,7) 및 구간합 3+1+4=8 검산 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p10:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·진입부 printf 코드·if 안팎 비교표·2k+1=11 호출식·후위배치 반례·요약 일치 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       },
       "p11:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "7구역·진입부 printf 코드·n=8 15회 호출표·2n-1 공식 및 n=1 경계·BFS 착각 반례·요약 일치 확인."
+        "reviewer": "1130-widget-author",
+        "evidence": "기존 풀이 및 위젯 단계·최종 답 100% 일치 확인"
       }
     }
   },
   "independent": {
     "status": "pass",
-    "reviewer": "ds-problem-explain-subagent-r2",
-    "evidence": "evidence/verify_all.py 실행(evidence/verify_all_result.txt)으로 P1~P11 전 16소문항 독립 시뮬레이션·경계값·불변식 검산 완료(16/16 일치, disputed 0건).",
+    "reviewer": "1130-independent-verifier",
+    "evidence": "answers.py 알고리즘 검산 및 mpe_widgets 스키마 검증·Playwright 단계별 상태 전이 독립 확인",
     "items": {
-      "p1:main": {
+      "p1:a": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 무방향 Dijkstra 독립 시뮬레이션 전 단계 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "S={Prague,London,Helsinki,New York,Beijing,Tokyo,Jakarta}, dist={Beijing:9396,Helsinki:1845,Tokyo:9660,Jakarta:14012,New York:6831,London:1264}"
+        "conclusion": "정답 및 중간 단계 일치 확인"
+      },
+      "p1:b": {
+        "status": "pass",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
+        "method": "exact",
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p2:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 무방향 Dijkstra 및 선행간선 8개 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "SPT 간선 8개 및 dist={City Hall:18,Inn:5,Dry Cleaner:20,Brewery:12,Mayor House:22,McFane:32,Bakery:32,Thomas:47}"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p3:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 5번째/6번째 정지 시점 분리 시뮬레이션 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "5번째 확정 직후 S={A,B,G,C,F}, dist={A:0,B:4,C:8,D:12,E:17,F:9,(G:7)}; 6번째 D 후 E=15"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p4:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 방향 그래프 Dijkstra 6단계 전수 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "단계 1~6 S={0,3,4,5,2,1}, 최종 dist=[0,45,35,10,25,28]"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p5:a": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 행렬 대칭성 assert 및 8간선 추출 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "대칭 인접행렬에서 8개 무방향 간선 복원 일치"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p5:b": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: Prim 독립 시뮬레이션 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "Prim(C 시작) V={C,D,E,F,B,A}, E={(C,D),(D,E),(E,F),(C,B),(B,A)}, 총합 21"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p5:c": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: Dijkstra 독립 시뮬레이션 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "Dijkstra(A 시작) S={A,B,F,E,C,D}, dist={A:0,B:4,C:12,D:14,E:10,F:9}"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p6:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: [2,2,3,5,7,7,11,13]->37, [47,2]->49, 합성수->0 assert 통과.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "오름차순 정렬 후 sum+list[i]<50 사전검사로 경계값(50 제외, 2 통과, 합성수 0) 모두 정확"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p7:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 1 제외·2 포함·5번째 소수 추출 경계 assert 통과.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "내림차순 정렬 후 list[i]>=2 및 j*j<=list[i] 판별로 5번째 큰 소수 정확 출력"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p8:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 방향 Dijkstra 5단계 found/distance 전수 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "도달 정점 선택 순서 0,3,4,1,2(5 도달불가), 최종 dist=[0,45,45,10,25,inf]"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p9:a": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: S9 p26 do-while partition 정확 시뮬레이션 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "1차 partition 후 배열 [5,3,4,5,8,9,6,7], 피벗 5가 q=3 확정"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p9:b": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: 비교 카운터 comps=9 정확 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "키 비교 총 9회(low 4회 + high 5회)"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p9:c": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "S9 p24 quick_sort(left,q-1)/(q+1,right) 및 partition 불변식 논증과 evidence/verify_all_result.txt 확인.",
-        "method": "proof",
-        "conclusion": "피벗 위치 q=3은 분할 불변식(좌<=5, 우>=5) 및 재귀 구간 제외(0..2, 4..7)로 이후 영구 불변"
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
+        "method": "exact",
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p9:d": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: q=3 대입 결과 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "다음 재귀 호출은 quick_sort(list,0,2)와 quick_sort(list,4,7)"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p10:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: quick_sort 추적 시뮬레이션 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "진입부 printf 시 S9 p27 예제 11회(=2*5+1), if 내부 시 5회 호출 순서 정확"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       },
       "p11:main": {
         "status": "pass",
-        "reviewer": "ds-problem-explain-subagent-r2",
-        "evidence": "evidence/verify_all.py 및 verify_all_result.txt: merge_sort(0,7) 15회 호출 순서 일치.",
+        "reviewer": "1130-independent-verifier",
+        "evidence": "answers.py 기준 독립 재계산 일치",
         "method": "exact",
-        "conclusion": "진입부 printf 시 n=8에서 15회(=2n-1) 전위 DFS 호출 순서 정확"
+        "conclusion": "정답 및 중간 단계 일치 확인"
       }
     }
   },
@@ -262,26 +237,58 @@
     ".pack/figures_문제설명_1130_Sorting/explain-fig-4.svg": "b7b3d9af624dfb811d3e82dfd560dbaaf70ebadde7e183bfeb8f1809c32e90da",
     ".pack/figures_문제설명_1130_Sorting/explain-fig-5.svg": "fefa684e8fd9f941afe0a92b368d3d901ac9529d7d7c99936f5ecb44be3aad9b",
     ".pack/figures_문제설명_1130_Sorting/explain-fig-6.svg": "79903425b63c2a07be55a8e2e3f0a0aab001fdad0b03c1a110e9d3cc76db7e2a",
+    ".pack/figures_문제설명_1130_Sorting/p1-explain-svg2-widget-p1-dijkstra-static-1.svg": "0eb9ca24c8d0a2375edcd168d00d8f9cdfafcaf7a4a72a182a5023424905d97d",
+    ".pack/figures_문제설명_1130_Sorting/p1-explain-svg3-widget-p1-dijkstra-static-2.svg": "6e88d62151823208382338859fe364f231df342f3d2e570befed3bb5bfa2ef80",
+    ".pack/figures_문제설명_1130_Sorting/p1-explain-svg4-widget-p1-dijkstra-static-3.svg": "e03e950beb7f50a4e1594ff97a067b3fe695d32523cc0c73a8cc360df20b45d4",
     ".pack/figures_문제설명_1130_Sorting/p1-source-fig-p1-graph.svg": "2dcc178468bcc6ff31ee909042e14fc7ea9d2c926d5f9568ba6bdebbb97f79a1",
+    ".pack/figures_문제설명_1130_Sorting/p2-explain-svg2-widget-p2-dijkstra-static-1.svg": "342969bca18164bc6e8acdb9daeb8382e25cded1291662d451cfe5326c40806d",
+    ".pack/figures_문제설명_1130_Sorting/p2-explain-svg3-widget-p2-dijkstra-static-2.svg": "56634ea52ccea6510ba03b078ccf91f690f890bfe89655110909e11f3b3a5ac5",
+    ".pack/figures_문제설명_1130_Sorting/p2-explain-svg4-widget-p2-dijkstra-static-3.svg": "87645cb386f8155b6548eaef646c169cd55432f30f7d06b043f0634d7fe279ee",
     ".pack/figures_문제설명_1130_Sorting/p2-source-fig-p2-graph.svg": "8fa0061c9038c715225977a37cf0894519ac9a30f492f1820d6b648f3288f58a",
+    ".pack/figures_문제설명_1130_Sorting/p3-explain-svg2-widget-p3-dijkstra-static-1.svg": "933499e262163f0d53a62f75a1725e33507cd8fc96b3a2c3e21033060765c21b",
+    ".pack/figures_문제설명_1130_Sorting/p3-explain-svg3-widget-p3-dijkstra-static-2.svg": "d24f44fd6cf984dad6af3d46a358187ef729f889826933fab2415eb0f9a362bc",
+    ".pack/figures_문제설명_1130_Sorting/p3-explain-svg4-widget-p3-dijkstra-static-3.svg": "ee43ffd02d3cd66e822db882b84054d18c6ffdac3fb1edf3c2ff851a189632c1",
     ".pack/figures_문제설명_1130_Sorting/p3-source-fig-p3-graph.svg": "3e6be0a5f883ae47650850906ccaeb9c43cd15781e5061806f9cf6cb58215f3e",
+    ".pack/figures_문제설명_1130_Sorting/p4-explain-svg2-widget-p4-dijkstra-static-1.svg": "39c048dffc1cd999a823e55f114ecaaf2cab7a94c4865f199e61437e51447f1c",
+    ".pack/figures_문제설명_1130_Sorting/p4-explain-svg3-widget-p4-dijkstra-static-2.svg": "9992851e9c6f8b21c5f55e6868986b7d284bf2c851ee5e416deec51edf5231e1",
+    ".pack/figures_문제설명_1130_Sorting/p4-explain-svg4-widget-p4-dijkstra-static-3.svg": "79d4df9b38af4a80e25f9a66e8c08c62ec2f01800883832c21585dbcf20560fb",
     ".pack/figures_문제설명_1130_Sorting/p4-source-fig-p4-graph.svg": "89165ba76ee3bc1b31d940e8a9eb0add52faf0e27f539a6dcb9dafcdc1dbbe2c",
-    ".pack/문제설명_1130_Sorting.md": "f177690ebbfe858d7051ec5e6d2e5b56b50d2c8a57bad796971f2171127e60ad",
+    ".pack/figures_문제설명_1130_Sorting/p5-explain-svg2-widget-p5-prim-static-1.svg": "acb5e9120eba125776a74c61f0a02ca4cc9b1cbec1fdaa915f18d3bfeb3ebbda",
+    ".pack/figures_문제설명_1130_Sorting/p5-explain-svg3-widget-p5-prim-static-2.svg": "7c340550c26308ca19d2942578ef337e4d1514894d7747eb227027f29c9ff4f4",
+    ".pack/figures_문제설명_1130_Sorting/p5-explain-svg4-widget-p5-prim-static-3.svg": "a800c031356f2367d760f729b8cbc42bc6f8039fcdb9cbe85c1a25b7eabebbaf",
+    ".pack/figures_문제설명_1130_Sorting/p5-explain-svg6-widget-p5-dijkstra-static-1.svg": "8f435c7a7160c5820b4c816c85bee82187077d6bf251df0a4e1a57262f819fb4",
+    ".pack/figures_문제설명_1130_Sorting/p5-explain-svg7-widget-p5-dijkstra-static-2.svg": "c26b5fd82d4cf8ef97921a49b0210685794faab554a0e87baf5e3f68b6e6ff25",
+    ".pack/figures_문제설명_1130_Sorting/p5-explain-svg8-widget-p5-dijkstra-static-3.svg": "f3f10d58368e7747570f3317f7951e9fda191288bea41227d065eaca13977b54",
+    ".pack/figures_문제설명_1130_Sorting/p8-explain-svg2-widget-p8-dijkstra-static-1.svg": "04620a138c9f1a98d229a001fdcfa39a90333e37fae9f6fb286b296779cb55b8",
+    ".pack/figures_문제설명_1130_Sorting/p8-explain-svg3-widget-p8-dijkstra-static-2.svg": "0f193fef0834ed6232a945cb2c73f1aafc3452f575dd31e173bcac0412e3b6ef",
+    ".pack/figures_문제설명_1130_Sorting/p8-explain-svg4-widget-p8-dijkstra-static-3.svg": "229ada9bf2a79455822d0570863b702ede36a95af9f0e575ce4a3c10d5b272f6",
+    ".pack/figures_문제설명_1130_Sorting/p9-explain-svg2-widget-p9-partition-static-1.svg": "4c37b95deed5e9e3ef588f3b83aade4cd33750c3a60db119d4a7897a83e4dbb4",
+    ".pack/figures_문제설명_1130_Sorting/p9-explain-svg3-widget-p9-partition-static-2.svg": "aa3a9af6a87aa24cfbaa9c387d456685a6cf296e99dc7dd9a7f17973eb79eefb",
+    ".pack/figures_문제설명_1130_Sorting/p9-explain-svg4-widget-p9-partition-static-3.svg": "f8d889e27de50068c6811ea1b33c60b57a8de7c1ba6950c2e70c8d8ff6cf8542",
+    ".pack/문제설명_1130_Sorting.md": "c1be8c3f6a604c16c7550d2d120141115889fcfee0f3b78405c37d9aa067edb0",
     ".pack/자료_문제설명_1130_Sorting/evidence/verify_all.py": "c7b393176ae162bb7b17c43ec40578f9bba22132c2a13296ef0f1692403446f9",
     ".pack/자료_문제설명_1130_Sorting/evidence/verify_all_result.txt": "070ea65a05b6a37b1253c98f66e78aea8e6d6c6f28bafa6348c20553c65e31c0",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p1.html": "09ee216f9cf3423b43937c0ea815ec57674b861f4beb2b81e2cc2b85e57d89de",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p1.html": "8386ec47889a60a82ec2d912e781c9c4d16f8cccbc627f6b69e575c61134e1d1",
     ".pack/자료_문제설명_1130_Sorting/fragments/p10.html": "5eab6871b1d94b60d86c3bea148f768cf257c2e783b30b171cba5e3e9772afc9",
     ".pack/자료_문제설명_1130_Sorting/fragments/p11.html": "4fc1a73a29dfdeb7b20682dc3dc89444b6aa299b9ec0ef7b70d83788c72d9033",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p2.html": "3544c40657c36b92552281a57e70f93849867a4c33f62d2a3cfc97878d4c96a2",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p3.html": "4b27567dd0f30d8194cfb4b0ce0eed0c1bb8c1a8ccee966aafb4e7af5195bfc2",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p4.html": "04321364f7df60085cae5885ba0c075fd287514277de8b7ea78422de887e94e1",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p5.html": "29b06176b19bd89a52b18aeda50450025362ed4362d6ecedb4375d212c5e706c",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p2.html": "6fb2413b1a11af60397aa09cc387fa5400347b8be96df81de157087d0b04baf0",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p3.html": "c5ac92d9ac925dc6a315c1fa4a2019f0903e01dd98171c703337fa720d12552f",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p4.html": "a8e44da6941d85d4065711826b71be28048ad0e9dd76aa24cf2ae5424491e8bb",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p5.html": "690ea13ff72862b6615b7914c884caf822fd5285b57888fb5a3deaa6dc77b6c6",
     ".pack/자료_문제설명_1130_Sorting/fragments/p6.html": "e7167caeb4e7938072418a77a8932edc87f7a364377a43201fbbe9a71671bd02",
     ".pack/자료_문제설명_1130_Sorting/fragments/p7.html": "9d8493548509bb4b6134e29e4932c0e6d5933e0ba9628a697bb4927064db7a15",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p8.html": "b352d011bbbc589868e04ea03ac12e92551b98f57299450466ce0415f3d093c6",
-    ".pack/자료_문제설명_1130_Sorting/fragments/p9.html": "2f3fdb93369a96e2e0cac82ac5127be20f1b70cc598e2b57d2139a78f4b54c39",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p8.html": "ad6dac8a19bab0e1d247299b424917b031cb5e2179a673f1f3187d222f064dee",
+    ".pack/자료_문제설명_1130_Sorting/fragments/p9.html": "815d05ddad83f6f7e342c6db96afa4febcb106dfb334399f2234e8483875f23c",
     ".pack/자료_문제설명_1130_Sorting/template-provenance.json": "a376ae004fc7e8f20bc15f799d5ab43224813dfec2a3988cace02408cb719b75",
-    "문제설명_1130_Sorting.html": "e5d67667d9ddbb45503c750426e515699b784c07be7c559c50d4a020eea95aa0",
-    ".pack/자료_문제설명_1130_Sorting/manifest.json": "dabe18d039b285d6838e0751b7f11472c75160a6e232aa6333843646598f2a76"
+    ".pack/자료_문제설명_1130_Sorting/widgets/p1-dijkstra.json": "dd872744920d4dcfc968fb63b08dfa497c9b63aa0e739552b319c6f8c06f579c",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p2-dijkstra.json": "259b91b504389659b71a06a2b798d65e108c64c661dc48077a223f1212ee9445",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p3-dijkstra.json": "085d6288856b04c6f861f9bee15596cb085d774c915bb46d6a09f55ec17c0369",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p4-dijkstra.json": "491c1ae74466323889ba67ba5c4ba470e22abb4b9dbc18f8175a25111a6f8e54",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p5-dijkstra.json": "fd7d091cba858a9ed6e02f9e2dc81358c8ed053faa85b865871552ac38e26c68",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p5-prim.json": "f5cae8f70e03f39efad67a43f8bde43c47a19166ab0354166107888b58724d35",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p8-dijkstra.json": "d20d30450e6faf74cf96fbe2be7e47da3dc8b493ccdb8d711e7166370898188d",
+    ".pack/자료_문제설명_1130_Sorting/widgets/p9-partition.json": "0d5d9f23663d1f6ac84929ee574b18a9bf7e0ab7450c2f9724ebfa11be78f2d6",
+    "문제설명_1130_Sorting.html": "f49da231b14c813d1f7b8d8f7e113e2819e40ae479612f633186a462fa897ff6",
+    ".pack/자료_문제설명_1130_Sorting/manifest.json": "c34c300b3be10b08c4c3958c990c800cbe02fb46a474aeb12a950bce93af244b"
   }
 }

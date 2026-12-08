@@ -41,64 +41,25 @@
 
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="main">
-    <h5>1) 고정 길이 코드</h5>
+  <div data-subpart="a">
+    <h5>(A) 고정 길이 코드</h5>
     <p>표의 글자는 A~H로 8종이에요. $2^2 = 4$로는 모자라고 $2^3 = 8$이면 8종(원문 오기 7종 기준도 $4 &lt; 7 \le 8$)을 모두 구별하므로 글자당 3 bit, 전체 $100 \times 3 = 300$ bit예요.</p>
-    <h5>2) 허프만 트리 병합 (굵은 두 값이 다음 단계 후보)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>꺼낸 최소 둘</th><th>합</th><th>병합 후 남은 빈도 (다음 최소 둘 강조)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>D 1, H 2</td><td>3</td><td><b>3</b>, <b>5</b>, 8, 9, 15, 20, 40</td></tr>
-          <tr><td>2</td><td>3, E 5</td><td>8</td><td><b>8</b>, <b>8</b>, 9, 15, 20, 40 <em>(동점 8 둘이 함께 묶임)</em></td></tr>
-          <tr><td>3</td><td>B 8, 8</td><td>16</td><td><b>9</b>, <b>15</b>, 16, 20, 40 <em>(새 16보다 9·15가 작음)</em></td></tr>
-          <tr><td>4</td><td>G 9, A 15</td><td>24</td><td><b>16</b>, <b>20</b>, 24, 40 <em>(새 24보다 16·20이 작음)</em></td></tr>
-          <tr><td>5</td><td>16, C 20</td><td>36</td><td><b>24</b>, <b>36</b>, 40</td></tr>
-          <tr><td>6</td><td>24, 36</td><td>60</td><td><b>40</b>, <b>60</b></td></tr>
-          <tr><td>7</td><td>F 40, 60</td><td>100</td><td>100</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>3단계의 동점 8 둘은 남은 최솟값이 둘뿐이라 어느 쪽을 먼저 꺼내도 함께 묶여요. 합친 관계를 트리로 묶고 왼쪽 0, 오른쪽 1을 붙인 결과는 다음과 같아요(채점 답안 배치 기준이며, 같은 부모의 좌우를 바꿔도 코드 길이와 총 비트는 같아요).</p>
-    <pre><code>[100]
-├─0─ F 40
-└─1─ [60]
-     ├─0─ [24]
-     │    ├─0─ A 15
-     │    └─1─ G 9
-     └─1─ [36]
-          ├─0─ C 20
-          └─1─ [16]
-               ├─0─ B 8
-               └─1─ [8]
-                    ├─0─ E 5
-                    └─1─ [3]
-                         ├─0─ H 2
-                         └─1─ D 1</code></pre>
-    <h5>2) code 표와 총 비트</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>글자</th><th>빈도</th><th>code</th><th>길이</th><th>비트 수</th></tr></thead>
-        <tbody>
-          <tr><td>A</td><td>15</td><td>100</td><td>3</td><td>45</td></tr>
-          <tr><td>B</td><td>8</td><td>1110</td><td>4</td><td>32</td></tr>
-          <tr><td>C</td><td>20</td><td>110</td><td>3</td><td>60</td></tr>
-          <tr><td>D</td><td>1</td><td>111111</td><td>6</td><td>6</td></tr>
-          <tr><td>E</td><td>5</td><td>11110</td><td>5</td><td>25</td></tr>
-          <tr><td>F</td><td>40</td><td>0</td><td>1</td><td>40</td></tr>
-          <tr><td>G</td><td>9</td><td>101</td><td>3</td><td>27</td></tr>
-          <tr><td>H</td><td>2</td><td>111110</td><td>6</td><td>12</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>총 비트 $= 45 + 32 + 60 + 6 + 25 + 40 + 27 + 12 = \mathbf{247}$ bit (고정 길이 300 bit 대비 53 bit 절약).</p>
+  </div>
+  <div data-subpart="b">
+    <h5>(B) 허프만 트리 병합과 코드·총 비트</h5>
+    <div class="widget-slot" data-widget-id="p1-huffman"></div>
+    <p>3단계의 동점 8 둘은 남은 최솟값이 둘뿐이라 함께 묶이고, 4단계에서는 새 16보다 <code>G 9</code>·<code>A 15</code>가 작아 먼저 묶여요. 완성 코드(왼쪽 0, 오른쪽 1)는 <code>F 0, A 100, G 101, C 110, B 1110, E 11110, H 111110, D 111111</code>이며, 총 비트는 $40+45+27+60+32+25+12+6 = \mathbf{247}$ bit예요(고정 길이 300 bit 대비 53 bit 절약).</p>
   </div>
 </div>
 
 <div class="layer formal" data-explanation="verify">
   <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 1) 3 bit, 300 bit(원문 “7가지”는 오기, 실제 8종) / 2) 247 bit, 위 트리 및 code(F 0, A 100, G 101, C 110, B 1110, E 11110, H 111110, D 111111; 좌우 배치와 무관하게 길이 F 1, A·C·G 3, B 4, E 5, D·H 6과 247 bit 불변).</p>
+  <div data-subpart="a">
+    <p><strong>(A) 완성 답</strong>: 글자당 3 bit, 총 300 bit(원문 “7가지”는 오기, 실제 8종).</p>
+    <p><strong>검산</strong>: $2^2 = 4 &lt; 8 \le 2^3 = 8$ 이고 빈도 합 $15+8+20+1+5+40+9+2 = 100$ 이므로 $100 \times 3 = 300$ bit예요.</p>
+  </div>
+  <div data-subpart="b">
+    <p><strong>(B) 완성 답</strong>: 247 bit, 위 트리 및 code(F 0, A 100, G 101, C 110, B 1110, E 11110, H 111110, D 111111; 좌우 배치와 무관하게 길이 F 1, A·C·G 3, B 4, E 5, D·H 6과 247 bit 불변).</p>
     <ul>
       <li><strong>루트 합 일치</strong>: $15+8+20+1+5+40+9+2 = 100$ 으로 루트 값과 같아요.</li>
       <li><strong>내부 노드 합 = 총 비트</strong>: $3+8+16+24+36+60+100 = \mathbf{247}$ 로 코드 표의 비트 합과 일치해요.</li>

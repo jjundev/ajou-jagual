@@ -37,40 +37,13 @@
   </div>
   <div data-subpart="b">
     <p><strong>(b) Prim MST (정점 <code>C</code> 시작)</strong>: 현재 트리 집합 $V$에서 바깥 정점으로 나가는 <strong>단일 간선</strong> 중 최소 가중치를 차례로 고를게요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>단계</th><th>현재 트리 $V$</th><th>바깥으로 나가는 후보 간선(가중치)</th><th>선택 간선·정점</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>초기</td><td>{C}</td><td>(C,D)=<b>2</b>, (C,B)=8</td><td><b>(C, D)</b>, D 추가</td></tr>
-          <tr><td>2</td><td>{C, D}</td><td>(D,E)=<b>6</b>, (D,F)=7, (C,B)=8</td><td><b>(D, E)</b>, E 추가</td></tr>
-          <tr><td>3</td><td>{C, D, E}</td><td>(E,F)=<b>1</b>, (D,F)=7, (C,B)=8</td><td><b>(E, F)</b>, F 추가</td></tr>
-          <tr><td>4</td><td>{C, D, E, F}</td><td>(C,B)=<b>8</b>, (F,A)=9, (F,B)=11</td><td><b>(C, B)</b>, B 추가</td></tr>
-          <tr><td>5</td><td>{C, D, E, F, B}</td><td>(B,A)=<b>4</b>, (F,A)=9</td><td><b>(B, A)</b>, A 추가</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="widget-slot" data-widget-id="p5-prim"></div>
     <p><strong>(b) 완성 답</strong>: <code>V = {C, D, E, F, B, A}</code>, <code>E = {(C,D), (D,E), (E,F), (C,B), (B,A)}</code> (총 가중치 $2+6+1+8+4 = 21$).</p>
   </div>
   <div data-subpart="c">
-    <p><strong>(c) Dijkstra (정점 <code>A</code> 시작)</strong>: 시작점 <code>A</code>로부터의 <strong>누적 거리</strong>가 최소인 미확정 정점(굵게 표시)을 차례로 $S$에 넣어요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>단계</th><th>확정 정점</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>갱신 내역</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>초기</td><td>A (0)</td><td>0</td><td><b>4</b></td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td>9</td><td>A–B(4), A–F(9)</td></tr>
-          <tr><td>1</td><td>B (4)</td><td>0</td><td>4</td><td>12</td><td> $\infty$ </td><td> $\infty$ </td><td><b>9</b></td><td>B–C: $4+8=12$, B–F: $4+11=15 \gt 9$ 유지</td></tr>
-          <tr><td>2</td><td>F (9)</td><td>0</td><td>4</td><td>12</td><td>16</td><td><b>10</b></td><td>9</td><td>F–E: $9+1=10$, F–D: $9+7=16$</td></tr>
-          <tr><td>3</td><td>E (10)</td><td>0</td><td>4</td><td><b>12</b></td><td>16</td><td>10</td><td>9</td><td>E–D: $10+6=16$ (유지)</td></tr>
-          <tr><td>4</td><td>C (12)</td><td>0</td><td>4</td><td>12</td><td><b>14</b></td><td>10</td><td>9</td><td>C–D: $\min(16, 12+2)=14$ 갱신!</td></tr>
-          <tr><td>5</td><td>D (14)</td><td>0</td><td>4</td><td>12</td><td>14</td><td>10</td><td>9</td><td>모든 정점 확정 완료</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><strong>(c) 완성 답</strong>: $S = \{A, B, F, E, C, D\}$, <code>distance</code>: <code>A=0, B=4, C=12, D=14, E=10, F=9</code>.</p>
+    <p><strong>(c) Dijkstra (정점 <code>A</code> 시작)</strong>: 시작점 <code>A</code>로부터의 <strong>누적 거리</strong>가 최소인 미확정 정점을 차례로 $S$에 넣어요.</p>
+    <div class="widget-slot" data-widget-id="p5-dijkstra"></div>
+    <p><strong>(c) 완성 답</strong>: 4단계 <code>C(12)</code>에서 <code>D</code>가 $16 \to 14$로 갱신되어 최종 $S = \{A, B, F, E, C, D\}$, <code>distance</code> $= [\text{A:0, B:4, C:12, D:14, E:10, F:9}]$예요.</p>
   </div>
 </div>
 

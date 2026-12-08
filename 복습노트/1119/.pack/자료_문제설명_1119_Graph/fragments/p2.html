@@ -33,35 +33,13 @@
   <div data-subpart="main">
     <ol>
       <li><strong>DFS(0)</strong>
-        <div class="table-wrap"><table class="cmp">
-          <thead><tr><th>방문</th><th>트리 간선</th><th>그 전에 확인한 이웃</th><th>호출 스택</th></tr></thead>
-          <tbody>
-            <tr><td> $0$ </td><td>시작</td><td>-</td><td>[0]</td></tr>
-            <tr><td> $2$ </td><td><b>0-2</b></td><td>-</td><td>[0, 2]</td></tr>
-            <tr><td> $6$ </td><td><b>2-6</b></td><td>0(방문함)</td><td>[0, 2, 6]</td></tr>
-            <tr><td> $4$ </td><td><b>6-4</b></td><td>2(방문함)</td><td>[0, 2, 6, 4]</td></tr>
-            <tr><td> $3$ </td><td><b>4-3</b></td><td>-</td><td>[0, 2, 6, 4, 3]</td></tr>
-            <tr><td> $5$ </td><td><b>3-5</b></td><td>4(방문함)</td><td>[0, 2, 6, 4, 3, 5]</td></tr>
-            <tr><td> $7$ </td><td><b>4-7</b></td><td>5의 이웃 0, 3, 4 모두 방문 → 5, 3 반환, 4로 복귀 → 4의 5, 6 방문함</td><td>[0, 2, 6, 4, 7]</td></tr>
-            <tr><td> $1$ </td><td><b>7-1</b></td><td>0(방문함)</td><td>[0, 2, 6, 4, 7, 1]</td></tr>
-          </tbody>
-        </table></div>
-        <p>방문 순서 0, 2, 6, 4, 3, 5, 7, 1 · 트리 간선 0-2, 2-6, 6-4, 4-3, 3-5, 4-7, 7-1.</p>
+        <div class="widget-slot" data-widget-id="p2-dfs"></div>
+        <p>방문 순서 <strong>0, 2, 6, 4, 3, 5, 7, 1</strong> · 트리 간선 <strong>0-2, 2-6, 6-4, 4-3, 3-5, 4-7, 7-1</strong> (제외: 0-5, 0-7, 4-5).</p>
         <figure class="figure"><svg id="fig-p2-dfs" viewBox="0 0 370 310" role="img" aria-label="DFS(0) 신장 트리. 굵은 선은 트리 간선 0-2, 2-6, 6-4, 4-3, 3-5, 4-7, 7-1, 점선은 트리에 들지 않은 간선 0-5, 0-7, 4-5"><line class="fig-accent" stroke-width="5" x1="71.0" y1="40.0" x2="189.0" y2="40.0"/><line class="fig-ink" stroke-dasharray="5 5" x1="50.0" y1="61.0" x2="50.0" y2="249.0"/><line class="fig-ink" stroke-dasharray="5 5" x1="67.8" y1="51.1" x2="172.2" y2="115.9"/><line class="fig-accent" stroke-width="5" x1="124.0" y1="127.0" x2="169.0" y2="127.0"/><line class="fig-accent" stroke-width="5" x1="226.9" y1="52.5" x2="310.1" y2="114.5"/><line class="fig-accent" stroke-width="5" x1="132.0" y1="212.7" x2="175.0" y2="255.3"/><line class="fig-accent" stroke-width="5" x1="102.7" y1="213.4" x2="64.3" y2="254.6"/><line class="fig-ink" stroke-dasharray="5 5" x1="169.0" y1="270.0" x2="71.0" y2="270.0"/><line class="fig-accent" stroke-width="5" x1="204.5" y1="254.8" x2="312.5" y2="142.2"/><line class="fig-accent" stroke-width="5" x1="190.0" y1="249.0" x2="190.0" y2="148.0"/><circle class="fig-ink" cx="50" cy="40" r="21"/><text class="fig-text" x="50" y="46" text-anchor="middle" font-size="17">0</text><circle class="fig-ink" cx="103" cy="127" r="21"/><text class="fig-text" x="103" y="133" text-anchor="middle" font-size="17">1</text><circle class="fig-ink" cx="210" cy="40" r="21"/><text class="fig-text" x="210" y="46" text-anchor="middle" font-size="17">2</text><circle class="fig-ink" cx="117" cy="198" r="21"/><text class="fig-text" x="117" y="204" text-anchor="middle" font-size="17">3</text><circle class="fig-ink" cx="190" cy="270" r="21"/><text class="fig-text" x="190" y="276" text-anchor="middle" font-size="17">4</text><circle class="fig-ink" cx="50" cy="270" r="21"/><text class="fig-text" x="50" y="276" text-anchor="middle" font-size="17">5</text><circle class="fig-ink" cx="327" cy="127" r="21"/><text class="fig-text" x="327" y="133" text-anchor="middle" font-size="17">6</text><circle class="fig-ink" cx="190" cy="127" r="21"/><text class="fig-text" x="190" y="133" text-anchor="middle" font-size="17">7</text></svg><figcaption>DFS(0) 신장 트리: 굵은 선이 트리 간선(0-2, 2-6, 6-4, 4-3, 3-5, 4-7, 7-1), 점선은 트리에 들지 않은 간선(0-5, 0-7, 4-5)이에요.</figcaption></figure>
       </li>
       <li><strong>BFS(0)</strong>
-        <div class="table-wrap"><table class="cmp">
-          <thead><tr><th>꺼낸 정점</th><th>새로 방문(트리 간선)</th><th>큐(앞→뒤)</th></tr></thead>
-          <tbody>
-            <tr><td>시작</td><td>0</td><td>[0]</td></tr>
-            <tr><td> $0$ </td><td><b>2 (0-2), 5 (0-5), 7 (0-7)</b></td><td>[2, 5, 7]</td></tr>
-            <tr><td> $2$ </td><td><b>6 (2-6)</b></td><td>[5, 7, 6]</td></tr>
-            <tr><td> $5$ </td><td><b>3 (5-3), 4 (5-4)</b></td><td>[7, 6, 3, 4]</td></tr>
-            <tr><td> $7$ </td><td><b>1 (7-1)</b> · 4는 이미 표시됨</td><td>[6, 3, 4, 1]</td></tr>
-            <tr><td>6, 3, 4, 1</td><td>없음</td><td>[] 종료</td></tr>
-          </tbody>
-        </table></div>
-        <p>방문 순서 0, 2, 5, 7, 6, 3, 4, 1 · 트리 간선 0-2, 0-5, 0-7, 2-6, 5-3, 5-4, 7-1.</p>
+        <div class="widget-slot" data-widget-id="p2-bfs"></div>
+        <p>방문 순서 <strong>0, 2, 5, 7, 6, 3, 4, 1</strong> · 트리 간선 <strong>0-2, 0-5, 0-7, 2-6, 5-3, 5-4, 7-1</strong> (제외: 3-4, 4-6, 4-7).</p>
         <figure class="figure"><svg id="fig-p2-bfs" viewBox="0 0 370 310" role="img" aria-label="BFS(0) 신장 트리. 굵은 선은 트리 간선 0-2, 0-5, 0-7, 2-6, 5-3, 5-4, 7-1, 점선은 트리에 들지 않은 간선 3-4, 4-6, 4-7"><line class="fig-accent" stroke-width="5" x1="71.0" y1="40.0" x2="189.0" y2="40.0"/><line class="fig-accent" stroke-width="5" x1="50.0" y1="61.0" x2="50.0" y2="249.0"/><line class="fig-accent" stroke-width="5" x1="67.8" y1="51.1" x2="172.2" y2="115.9"/><line class="fig-accent" stroke-width="5" x1="124.0" y1="127.0" x2="169.0" y2="127.0"/><line class="fig-accent" stroke-width="5" x1="226.9" y1="52.5" x2="310.1" y2="114.5"/><line class="fig-ink" stroke-dasharray="5 5" x1="132.0" y1="212.7" x2="175.0" y2="255.3"/><line class="fig-accent" stroke-width="5" x1="102.7" y1="213.4" x2="64.3" y2="254.6"/><line class="fig-accent" stroke-width="5" x1="169.0" y1="270.0" x2="71.0" y2="270.0"/><line class="fig-ink" stroke-dasharray="5 5" x1="204.5" y1="254.8" x2="312.5" y2="142.2"/><line class="fig-ink" stroke-dasharray="5 5" x1="190.0" y1="249.0" x2="190.0" y2="148.0"/><circle class="fig-ink" cx="50" cy="40" r="21"/><text class="fig-text" x="50" y="46" text-anchor="middle" font-size="17">0</text><circle class="fig-ink" cx="103" cy="127" r="21"/><text class="fig-text" x="103" y="133" text-anchor="middle" font-size="17">1</text><circle class="fig-ink" cx="210" cy="40" r="21"/><text class="fig-text" x="210" y="46" text-anchor="middle" font-size="17">2</text><circle class="fig-ink" cx="117" cy="198" r="21"/><text class="fig-text" x="117" y="204" text-anchor="middle" font-size="17">3</text><circle class="fig-ink" cx="190" cy="270" r="21"/><text class="fig-text" x="190" y="276" text-anchor="middle" font-size="17">4</text><circle class="fig-ink" cx="50" cy="270" r="21"/><text class="fig-text" x="50" y="276" text-anchor="middle" font-size="17">5</text><circle class="fig-ink" cx="327" cy="127" r="21"/><text class="fig-text" x="327" y="133" text-anchor="middle" font-size="17">6</text><circle class="fig-ink" cx="190" cy="127" r="21"/><text class="fig-text" x="190" y="133" text-anchor="middle" font-size="17">7</text></svg><figcaption>BFS(0) 신장 트리: 굵은 선이 트리 간선(0-2, 0-5, 0-7, 2-6, 5-3, 5-4, 7-1), 점선은 트리에 들지 않은 간선(3-4, 4-6, 4-7)이에요.</figcaption></figure>
       </li>
     </ol>

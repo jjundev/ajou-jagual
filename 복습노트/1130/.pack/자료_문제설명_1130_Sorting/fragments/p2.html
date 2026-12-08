@@ -33,32 +33,9 @@ distance[Inn] = 5 (간선 Library–Inn), distance[City Hall] = 18 (간선 Libra
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <p>각 단계에서 미확정 정점 중 최소 <code>distance</code>(굵게 표시)를 확정하고, 그 정점을 마지막으로 갱신한 간선을 최단 경로 간선으로 확정해요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>단계</th><th>확정 정점</th><th>확정 간선</th><th>City Hall</th><th>Inn</th><th>Dry Cl.</th><th>Brewery</th><th>Mayor's</th><th>McFane's</th><th>Bakery</th><th>Thomas</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>초기</td><td>Library (0)</td><td>-</td><td>18</td><td><b>5</b></td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td></tr>
-          <tr><td>1</td><td>Inn (5)</td><td>Library–Inn</td><td>18</td><td>5</td><td>20</td><td><b>12</b></td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td></tr>
-          <tr><td>2</td><td>Brewery (12)</td><td>Inn–Brewery</td><td><b>18</b></td><td>5</td><td>20</td><td>12</td><td>22</td><td>32</td><td> $\infty$ </td><td> $\infty$ </td></tr>
-          <tr><td>3</td><td>City Hall (18)</td><td>Library–City Hall</td><td>18</td><td>5</td><td><b>20</b></td><td>12</td><td>22</td><td>32</td><td> $\infty$ </td><td> $\infty$ </td></tr>
-          <tr><td>4</td><td>Dry Cleaner (20)</td><td>Inn–Dry Cleaner</td><td>18</td><td>5</td><td>20</td><td>12</td><td><b>22</b></td><td>32</td><td> $\infty$ </td><td> $\infty$ </td></tr>
-          <tr><td>5</td><td>Mayor's House (22)</td><td>Brewery–Mayor's</td><td>18</td><td>5</td><td>20</td><td>12</td><td>22</td><td>32</td><td><b>32</b></td><td> $\infty$ </td></tr>
-          <tr><td>6</td><td>Bakery (32)</td><td>Mayor's–Bakery</td><td>18</td><td>5</td><td>20</td><td>12</td><td>22</td><td><b>32</b></td><td>32</td><td> $\infty$ </td></tr>
-          <tr><td>7</td><td>McFane's Farm (32)</td><td>Brewery–McFane's</td><td>18</td><td>5</td><td>20</td><td>12</td><td>22</td><td>32</td><td>32</td><td><b>47</b></td></tr>
-          <tr><td>8</td><td>Thomas Farm (47)</td><td>McFane's–Thomas</td><td>18</td><td>5</td><td>20</td><td>12</td><td>22</td><td>32</td><td>32</td><td>47</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ol>
-      <li><strong>1~2단계(Inn 5 → Brewery 12)</strong>: Inn에서 Dry Cleaner $= 5 + 15 = 20$, Brewery $= 5 + 7 = 12$가 열려요. Brewery(12)에서 Mayor's House $= 12 + 10 = 22$, McFane's Farm $= 12 + 20 = 32$가 열려요.</li>
-      <li><strong>3단계(City Hall 18)</strong>: City Hall–Dry Cleaner는 $18 + 5 = 23 \gt 20$이므로 Dry Cleaner는 기존 <code>Inn–Dry Cleaner</code>(20)를 유지해요.</li>
-      <li><strong>5~7단계(Mayor's 22 → Bakery 32, McFane's 32)</strong>: Mayor's House에서 Bakery $= 22 + 10 = 32$가 열려 McFane's Farm(32)과 동률이 돼요. 두 정점 사이 간선 <code>Bakery–McFane's</code>(12)는 어느 쪽에서 가도 $32 + 12 = 44 \gt 32$이므로 채택되지 않아요.</li>
-      <li><strong>8단계(Thomas Farm 47)</strong>: McFane's Farm(32)에서 $32 + 15 = 47$로 확정돼요.</li>
-    </ol>
-    <p><strong>완성 답</strong>: 최종 <code>distance</code> — City Hall 18, Inn 5, Dry Cleaner 20, Brewery 12, Mayor's House 22, McFane's Farm 32, Bakery 32, Thomas Farm 47 / 최단 경로 간선 8개 — <code>Library–Inn</code>, <code>Library–City Hall</code>, <code>Inn–Dry Cleaner</code>, <code>Inn–Brewery</code>, <code>Brewery–Mayor's House</code>, <code>Brewery–McFane's Farm</code>, <code>Mayor's House–Bakery</code>, <code>McFane's Farm–Thomas Farm</code>.</p>
+    <p>각 단계에서 미확정 정점 중 최소 <code>distance</code>를 확정하고, 그 정점을 마지막으로 갱신한 간선을 최단 경로 트리 간선으로 채택해요.</p>
+    <div class="widget-slot" data-widget-id="p2-dijkstra"></div>
+    <p><strong>완성 답</strong>: 최종 <code>distance</code> — City Hall 18, Inn 5, Dry Cleaner 20, Brewery 12, Mayor's House 22, McFane's Farm 32, Bakery 32, Thomas Farm 47 / 최단 경로 간선 8개 — <code>Library–Inn</code>, <code>Library–City Hall</code>, <code>Inn–Dry Cleaner</code>, <code>Inn–Brewery</code>, <code>Brewery–Mayor's House</code>, <code>Brewery–McFane's Farm</code>, <code>Mayor's House–Bakery</code>, <code>McFane's Farm–Thomas Farm</code> (제외 간선 2개: <code>City Hall–Dry Cleaner</code>, <code>Bakery–McFane's Farm</code>).</p>
   </div>
 </div>
 

@@ -41,54 +41,9 @@
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <h5>1) 병합 순서 (굵은 두 값이 다음 단계 후보)</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>단계</th><th>꺼낸 최소 둘</th><th>합</th><th>병합 후 남은 빈도 (다음 최소 둘 강조)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>a 1, b 1</td><td>2</td><td><b>2</b>, <b>2</b>, 3, 5, 8, 13, 21</td></tr>
-          <tr><td>2</td><td>c 2, 2</td><td>4</td><td><b>3</b>, <b>4</b>, 5, 8, 13, 21</td></tr>
-          <tr><td>3</td><td>d 3, 4</td><td>7</td><td><b>5</b>, <b>7</b>, 8, 13, 21</td></tr>
-          <tr><td>4</td><td>e 5, 7</td><td>12</td><td><b>8</b>, <b>12</b>, 13, 21</td></tr>
-          <tr><td>5</td><td>f 8, 12</td><td>20</td><td><b>13</b>, <b>20</b>, 21</td></tr>
-          <tr><td>6</td><td>g 13, 20</td><td>33</td><td><b>21</b>, <b>33</b></td></tr>
-          <tr><td>7</td><td>h 21, 33</td><td>54</td><td>54</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>2단계에서 <code>c 2</code>와 합친 노드 <code>2</code>는 둘뿐인 최솟값이라 어느 쪽을 먼저 꺼내도 함께 묶여요. 그 뒤로는 합(4, 7, 12, 20)이 그다음 글자(5, 8, 13, 21)보다 1 작으므로 매번 한쪽으로만 길게 뻗는 사다리 트리가 돼요(먼저 꺼낸 쪽 0, 나중 쪽 1 기준).</p>
-    <pre><code>[54]
-├─0─ h 21
-└─1─ [33]
-     ├─0─ g 13
-     └─1─ [20]
-          ├─0─ f 8
-          └─1─ [12]
-               ├─0─ e 5
-               └─1─ [7]
-                    ├─0─ d 3
-                    └─1─ [4]
-                         ├─0─ c 2
-                         └─1─ [2]
-                              ├─0─ a 1
-                              └─1─ b 1</code></pre>
-    <h5>2) 코드와 참고 총 비트</h5>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><th>글자</th><th>빈도</th><th>코드 예 (왼 0 / 오른 1)</th><th>길이</th><th>비트 수</th></tr></thead>
-        <tbody>
-          <tr><td>h</td><td>21</td><td>0</td><td>1</td><td>21</td></tr>
-          <tr><td>g</td><td>13</td><td>10</td><td>2</td><td>26</td></tr>
-          <tr><td>f</td><td>8</td><td>110</td><td>3</td><td>24</td></tr>
-          <tr><td>e</td><td>5</td><td>1110</td><td>4</td><td>20</td></tr>
-          <tr><td>d</td><td>3</td><td>11110</td><td>5</td><td>15</td></tr>
-          <tr><td>c</td><td>2</td><td>111110</td><td>6</td><td>12</td></tr>
-          <tr><td>a</td><td>1</td><td>1111110</td><td>7</td><td>7</td></tr>
-          <tr><td>b</td><td>1</td><td>1111111</td><td>7</td><td>7</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>참고 총 비트 $= 21+26+24+20+15+12+7+7 = \mathbf{132}$ bit예요(8종 고정 길이 3비트면 $54 \times 3 = 162$ bit). 좌우 배치를 바꿔도 코드 길이(h 1, g 2, f 3, e 4, d 5, c 6, a·b 7)와 132 bit는 같아요.</p>
+    <h5>피보나치 빈도 허프만 트리 병합과 코드</h5>
+    <div class="widget-slot" data-widget-id="p5-huffman"></div>
+    <p>병합 합 <code>2, 4, 7, 12, 20, 33, 54</code>가 매번 다음 글자(<code>5, 8, 13, 21</code>)보다 1 작아 한쪽으로 길게 뻗는 사다리 트리가 돼요. 먼저 꺼낸 쪽 0·나중 쪽 1 기준 코드는 <code>h 0, g 10, f 110, e 1110, d 11110, c 111110, a 1111110, b 1111111</code>(길이 1~7, a·b 7), 참고 총 비트는 $\mathbf{132}$ bit예요(고정 3비트 162 bit 대비 30 bit 절약).</p>
   </div>
 </div>
 

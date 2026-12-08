@@ -32,26 +32,8 @@
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
     <p>매 단계에서 <code>found == F</code>인 정점 중 <code>distance</code>가 최소인 정점을 골라 <code>found</code>를 <code>T</code>로 바꾸고, 그 정점에서 나가는 방향 간선만 검사해요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>단계</th><th>선택 정점</th><th>found 배열 (0..5)</th><th>distance 배열 (0..5)</th><th>갱신 확인</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>0</td><td>[T, F, F, F, F, F]</td><td>[0, 50, 45, <b>10</b>, $\infty$, $\infty$]</td><td>초기화: 0→1(50), 0→2(45), 0→3(10)</td></tr>
-          <tr><td>2</td><td>3</td><td>[T, F, F, T, F, F]</td><td>[0, 50, 45, 10, <b>25</b>, $\infty$]</td><td>3→4: $10 + 15 = 25$</td></tr>
-          <tr><td>3</td><td>4</td><td>[T, F, F, T, T, F]</td><td>[0, <b>45</b>, 45, 10, 25, $\infty$]</td><td>4→1: $\min(50, 25+20)=45$, 4→2: $60 \gt 45$ 유지</td></tr>
-          <tr><td>4</td><td>1</td><td>[T, T, F, T, T, F]</td><td>[0, 45, <b>45</b>, 10, 25, $\infty$]</td><td>1→2: $45+10=55 \gt 45$ 유지 (1·2 동률 45)</td></tr>
-          <tr><td>5</td><td>2</td><td>[T, T, T, T, T, F]</td><td>[0, 45, 45, 10, 25, $\infty$]</td><td>2→4는 이미 확정, 정점 5는 $\infty$ 유지</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ol>
-      <li><strong>2단계(정점 3, 10)</strong>: <code>3→4</code>(15)로 <code>distance[4]</code> $= 10 + 15 = 25$가 돼요.</li>
-      <li><strong>3단계(정점 4, 25)</strong>: <code>4→1</code>(20)로 <code>distance[1]</code>이 $\min(50, 25 + 20) = 45$로 줄어들어요. <code>4→2</code>(35)는 $25 + 35 = 60 \gt 45$라 유지되고, 5와는 <code>5→4</code> 방향이라 갱신할 수 없어요.</li>
-      <li><strong>4~5단계(정점 1 → 정점 2)</strong>: <code>1</code>과 <code>2</code>가 모두 45로 동률이므로 번호가 작은 <code>1</code>을 먼저 선택하고, 다음 단계에 <code>2</code>를 선택해요. 정점 <code>5</code>는 <code>distance[5]</code> $= \infty$이므로 도달할 수 없어요.</li>
-    </ol>
-    <p><strong>완성 답</strong>: 도달 가능 정점 선택 순서 <code>0, 3, 4, 1, 2</code> (정점 5 도달 불가), 최종 <code>distance</code> $= [0, 45, 45, 10, 25, \infty]$.</p>
+    <div class="widget-slot" data-widget-id="p8-dijkstra"></div>
+    <p><strong>완성 답</strong>: 3단계 정점 4(25)에서 <code>distance[1]</code>이 $50 \to 45$로 줄어 <code>1·2</code>가 동률(번호 작은 <code>1</code> 우선)이 되고, <code>5→4</code> 단방향 간선 때문에 정점 5는 끝까지 도달 불가예요. 선택 순서 <code>0, 3, 4, 1, 2</code>, 최종 <code>distance</code> $= [0, 45, 45, 10, 25, \infty]$.</p>
   </div>
 </div>
 

@@ -32,21 +32,9 @@
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="a">
-    <p><strong>(a) 1차 <code>partition</code> 단계별 추적</strong></p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>회전</th><th><code>low</code> 이동(비교)</th><th><code>high</code> 이동(비교)</th><th>판정·교환</th><th>배열 상태</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1회전</td><td>0→1: <code>7 &lt; 5</code> 거짓 (1)</td><td>8→7: <code>3 &gt; 5</code> 거짓 (2)</td><td><code>low(1) &lt; high(7)</code> → <code>7 ↔ 3</code></td><td>[5, <b>3</b>, 4, 9, 8, 5, 6, <b>7</b>]</td></tr>
-          <tr><td>2회전</td><td>1→2: <code>4 &lt; 5</code> 참 (3)<br>2→3: <code>9 &lt; 5</code> 거짓 (4)</td><td>7→6: <code>6 &gt; 5</code> 참 (5)<br>6→5: <code>5 &gt; 5</code> 거짓 (6)</td><td><code>low(3) &lt; high(5)</code> → <code>9 ↔ 5</code></td><td>[5, 3, 4, <b>5</b>, 8, <b>9</b>, 6, 7]</td></tr>
-          <tr><td>3회전</td><td>3→4: <code>8 &lt; 5</code> 거짓 (7)</td><td>5→4: <code>8 &gt; 5</code> 참 (8)<br>4→3: <code>5 &gt; 5</code> 거짓 (9)</td><td><code>low(4) &gt; high(3)</code> 교차 → 루프 종료</td><td>[5, 3, 4, 5, 8, 9, 6, 7]</td></tr>
-          <tr><td>마무리</td><td>-</td><td>-</td><td><code>SWAP(list[0], list[3])</code> (5 ↔ 5)</td><td>[5, 3, 4, <b>5</b>, 8, 9, 6, 7]</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><strong>(a) 완성 답</strong>: <code>[5, 3, 4, 5, 8, 9, 6, 7]</code> (피벗 <code>5</code>가 인덱스 <code>q = 3</code>에 확정).</p>
+    <p><strong>(a) 1차 <code>partition</code> 단계별 추적</strong>: <code>pivot = 5</code>, <code>low = 0</code>, <code>high = 8</code>에서 엄격 부등호(<code>&lt; 5</code>, <code>&gt; 5</code>)로 두 포인터를 좁히고 교환하는 과정을 직접 따라가 보세요.</p>
+    <div class="widget-slot" data-widget-id="p9-partition"></div>
+    <p><strong>(a) 완성 답</strong>: 1회전 <code>7↔3</code>, 2회전 <code>9↔5</code>, 3회전 교차 후 <code>SWAP(list[0], list[3])</code>로 최종 배열은 <code>[5, 3, 4, 5, 8, 9, 6, 7]</code>(피벗 <code>5</code>가 인덱스 <code>q = 3</code>에 확정)이에요.</p>
   </div>
   <div data-subpart="b">
     <p><strong>(b) 비교 연산 횟수</strong>: 위 표의 괄호 번호 (1)~(9)처럼 <code>list[low] &lt; pivot</code> 비교 4회(인덱스 1, 2, 3, 4)와 <code>list[high] &gt; pivot</code> 비교 5회(인덱스 7, 6, 5, 4, 3)를 합쳐 총 <strong>9번</strong>이에요(<code>low=4</code>와 <code>high=4</code>에서 인덱스 4의 값 <code>8</code>이 한 번씩, 교차 직전 <code>high=3</code>의 값 <code>5</code>가 한 번 더 비교돼요).</p>

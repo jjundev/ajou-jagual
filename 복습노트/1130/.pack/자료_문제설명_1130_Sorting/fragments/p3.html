@@ -32,28 +32,9 @@ distance: A=0, B=4, C=∞, D=∞, E=∞, F=9, G=∞</code></pre>
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <p><code>G</code>를 포함한 7개 정점을 모두 추적하며 5번째 정점이 확정되고 갱신이 끝나는 순간 멈춰요.</p>
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th>순서</th><th>확정 정점</th><th>집합 $S$</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>(G)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1번째</td><td>A (0)</td><td>{A}</td><td>0</td><td><b>4</b></td><td> $\infty$ </td><td> $\infty$ </td><td> $\infty$ </td><td>9</td><td> $\infty$ </td></tr>
-          <tr><td>2번째</td><td>B (4)</td><td>{A, B}</td><td>0</td><td>4</td><td>9</td><td> $\infty$ </td><td> $\infty$ </td><td>9</td><td><b>7</b></td></tr>
-          <tr><td>3번째</td><td>G (7)</td><td>{A, B, G}</td><td>0</td><td>4</td><td><b>8</b></td><td>12</td><td> $\infty$ </td><td>9</td><td>7</td></tr>
-          <tr><td>4번째</td><td>C (8)</td><td>{A, B, G, C}</td><td>0</td><td>4</td><td>8</td><td>12</td><td> $\infty$ </td><td><b>9</b></td><td>7</td></tr>
-          <tr><td>5번째</td><td>F (9)</td><td>{A, B, G, C, F}</td><td>0</td><td>4</td><td>8</td><td>12</td><td>17</td><td>9</td><td>7</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ol>
-      <li><strong>2번째 확정(B, 4)</strong>: <code>B–G</code>(3)로 $G = 4 + 3 = 7$, <code>B–C</code>(5)로 $C = 4 + 5 = 9$, <code>B–F</code>(9)는 $4 + 9 = 13 \gt 9$라 F는 9 유지.</li>
-      <li><strong>3번째 확정(G, 7)</strong>: <code>G–C</code>(1)로 $C = \min(9,\ 7 + 1) = 8$ 갱신! <code>G–D</code>(5)로 $D = 7 + 5 = 12$, <code>G–F</code>(8)는 $7 + 8 = 15 \gt 9$라 F는 9 유지.</li>
-      <li><strong>4번째 확정(C, 8)</strong>: <code>C–D</code>(8)는 $8 + 8 = 16 \gt 12$라 D는 12 유지.</li>
-      <li><strong>5번째 확정(F, 9)</strong>: <code>F–D</code>(6)는 $9 + 6 = 15 \gt 12$라 D는 12 유지, <code>F–E</code>(8)로 $E = 9 + 8 = 17$로 처음 유한 값이 기록돼요. 여기서 6번째 정점 <code>D</code>(12)를 넣기 전에 멈춰요.</li>
-    </ol>
-    <p><strong>완성 답</strong>: $S = \{A, B, G, C, F\}$, 표의 <code>distance</code> 배열 <code>A=0, B=4, C=8, D=12, E=17, F=9</code> (표 밖 <code>G=7</code>).</p>
+    <p><code>G</code>를 포함한 7개 정점을 모두 추적하며 5번째 정점 <code>F</code>가 확정되고 갱신이 끝나는 순간(6번째 <code>D</code> 진입 전) 멈춰요.</p>
+    <div class="widget-slot" data-widget-id="p3-dijkstra"></div>
+    <p><strong>완성 답</strong>: $S = \{A, B, G, C, F\}$(5번째 <code>F</code>에서 <code>E = 9 + 8 = 17</code> 기록 직후 정지), 표의 <code>distance</code> 배열 <code>A=0, B=4, C=8, D=12, E=17, F=9</code> (표 밖 <code>G=7</code>).</p>
   </div>
 </div>
 

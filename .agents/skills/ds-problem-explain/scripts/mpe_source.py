@@ -140,16 +140,22 @@ def subparts(ask: str, original: str) -> tuple[str, ...]:
         actual = subparts(ask, '')
         original_parts = subparts(original, '')
         if original_parts != ('main',) and original_parts != actual:
-            raise ExplainError('질문·원문 소문항 표지 불일치')
+            same_count_num_to_alpha = (
+                len(original_parts) == len(actual)
+                and all(p.isdigit() for p in original_parts)
+                and all(p.isalpha() for p in actual)
+            )
+            if not same_count_num_to_alpha:
+                raise ExplainError('질문·원문 소문항 표지 불일치')
         return actual
     root = parse(ask or original)
-    label_pattern = r'\s*\(([a-z]|[1-9]\d*)\)'
+    label_pattern = r'\s*\(([A-Za-z]|[1-9]\d*)\)'
     marked = [n for n in root.find_all(lambda n: 'part' in n.classes or (n.tag == 'p' and re.match(label_pattern, n.text())))
               if not choice_container(n,root) and not any('part' in a.classes or a.tag in ('li', 'pre', 'code') for a in ancestors(n, root))]
     labels = []
     for node in marked:
         # Transcribed originals can preserve several labelled lines in one paragraph.
-        matches = re.findall(r'(?m)^' + label_pattern, node.text())
+        matches = [m.lower() for m in re.findall(r'(?m)^' + label_pattern, node.text())]
         if not matches: raise ExplainError('소문항 표지 모호함')
         labels.extend(matches)
     lists = [n for n in root.find_all(lambda n: n.tag in ('ol','ul'))
@@ -162,7 +168,7 @@ def subparts(ask: str, original: str) -> tuple[str, ...]:
             operations = [operation_item(c.text()) for c in items]
             if all(operations): continue
             if any(operations): raise ExplainError('질문과 연산 소문항 경계 모호함')
-            found = [m[1] for m in matches]
+            found = [m[1].lower() for m in matches]
             if labels and labels != found: raise ExplainError('소문항 표지 불일치')
             if not labels: labels = found
         elif len(items)>1 and any(re.search(r'구하|설명하|증명하|계산하|\?\s*$',c.text()) for c in items):

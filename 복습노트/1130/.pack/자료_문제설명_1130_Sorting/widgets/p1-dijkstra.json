@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "id": "p1-dijkstra",
+  "kind": "graph-trace",
+  "title": "P1. 세계 도시 간 최단 거리 (Prague 시작 Dijkstra)",
+  "help": "다음 버튼으로 Prague에서 매 단계 최소 distance 도시를 S에 확정하고 이웃 거리를 완화하는 과정을 따라가 보세요. (약어: PRG=Prague, LON=London, HEL=Helsinki, NYC=New York, BJS=Beijing, TYO=Tokyo, JKT=Jakarta)",
+  "directed": false,
+  "graphHeight": 265,
+  "nodeRadius": 17,
+  "nodes": [
+    {
+      "id": "Prague",
+      "label": "PRG",
+      "x": 170,
+      "y": 95
+    },
+    {
+      "id": "Helsinki",
+      "label": "HEL",
+      "x": 290,
+      "y": 48
+    },
+    {
+      "id": "London",
+      "label": "LON",
+      "x": 155,
+      "y": 192
+    },
+    {
+      "id": "New York",
+      "label": "NYC",
+      "x": 58,
+      "y": 238
+    },
+    {
+      "id": "Beijing",
+      "label": "BJS",
+      "x": 365,
+      "y": 168
+    },
+    {
+      "id": "Tokyo",
+      "label": "TYO",
+      "x": 535,
+      "y": 98
+    },
+    {
+      "id": "Jakarta",
+      "label": "JKT",
+      "x": 472,
+      "y": 236
+    }
+  ],
+  "edges": [
+    {
+      "u": "Prague",
+      "v": "Helsinki",
+      "w": 1845
+    },
+    {
+      "u": "Prague",
+      "v": "London",
+      "w": 1264
+    },
+    {
+      "u": "Helsinki",
+      "v": "Tokyo",
+      "w": 7815
+    },
+    {
+      "u": "London",
+      "v": "New York",
+      "w": 5567
+    },
+    {
+      "u": "London",
+      "v": "Beijing",
+      "w": 8132
+    },
+    {
+      "u": "London",
+      "v": "Tokyo",
+      "w": 9566
+    },
+    {
+      "u": "Beijing",
+      "v": "Tokyo",
+      "w": 1303
+    },
+    {
+      "u": "Beijing",
+      "v": "Jakarta",
+      "w": 4616
+    },
+    {
+      "u": "Tokyo",
+      "v": "Jakarta",
+      "w": 5782
+    },
+    {
+      "u": "Beijing",
+      "v": "New York",
+      "w": 11550
+    },
+    {
+      "u": "Tokyo",
+      "v": "New York",
+      "w": 10838
+    }
+  ],
+  "tableCols": [
+    "BJS",
+    "HEL",
+    "TYO",
+    "JKT",
+    "NYC",
+    "LON"
+  ],
+  "tableRows": [
+    "dist",
+    "확정"
+  ],
+  "auxLabel": "집합 S",
+  "steps": [
+    {
+      "tag": "초기",
+      "key": true,
+      "vars": "u = Prague (0)",
+      "msg": "Prague를 S에 넣고 직접 이웃 London(1264), Helsinki(1845)를 초기화해요. 다음 최소는 London(1264)예요.",
+      "activeNodes": [
+        "Prague"
+      ],
+      "doneNodes": [
+        "Prague"
+      ],
+      "activeEdges": [
+        "Prague-London",
+        "Prague-Helsinki"
+      ],
+      "doneEdges": [],
+      "rows": [
+        [
+          "∞",
+          "1845",
+          "∞",
+          "∞",
+          "∞",
+          "1264"
+        ],
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        [
+          1,
+          5
+        ],
+        []
+      ],
+      "aux": [
+        "PRG"
+      ],
+      "summary": "S={PRG}, LON=1264, HEL=1845"
+    },
+    {
+      "tag": "1단계: LON",
+      "vars": "u = London (1264)",
+      "msg": "London(1264) 확정! 미확정 이웃 NYC=6831, BJS=9396, TYO=10830을 모두 갱신해요.",
+      "activeNodes": [
+        "London"
+      ],
+      "doneNodes": [
+        "Prague",
+        "London"
+      ],
+      "activeEdges": [
+        "London-New York",
+        "London-Beijing",
+        "London-Tokyo"
+      ],
+      "doneEdges": [
+        "Prague-London"
+      ],
+      "rows": [
+        [
+          "9396",
+          "1845",
+          "10830",
+          "∞",
+          "6831",
+          "1264"
+        ],
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "aux": [
+        "PRG",
+        "LON"
+      ],
+      "summary": "S={PRG,LON}, NYC=6831, BJS=9396, TYO=10830"
+    },
+    {
+      "tag": "2단계: HEL",
+      "key": true,
+      "vars": "u = Helsinki (1845)",
+      "msg": "Helsinki(1845) 확정! HEL–TYO(7815)로 Tokyo가 10830 → 9660으로 더 짧아져요.",
+      "activeNodes": [
+        "Helsinki"
+      ],
+      "doneNodes": [
+        "Prague",
+        "London",
+        "Helsinki"
+      ],
+      "activeEdges": [
+        "Helsinki-Tokyo"
+      ],
+      "doneEdges": [
+        "Prague-London",
+        "Prague-Helsinki"
+      ],
+      "rows": [
+        [
+          "9396",
+          "1845",
+          "9660",
+          "∞",
+          "6831",
+          "1264"
+        ],
+        [
+          "-",
+          "O",
+          "-",
+          "-",
+          "-",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "aux": [
+        "PRG",
+        "LON",
+        "HEL"
+      ],
+      "summary": "S={PRG,LON,HEL}, TYO: 10830→9660"
+    },
+    {
+      "tag": "3단계: NYC",
+      "vars": "u = New York (6831)",
+      "msg": "New York(6831) 확정! NYC–BJS(18381>9396), NYC–TYO(17669>9660)는 기존보다 커서 변화가 없어요.",
+      "activeNodes": [
+        "New York"
+      ],
+      "doneNodes": [
+        "Prague",
+        "London",
+        "Helsinki",
+        "New York"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Prague-London",
+        "Prague-Helsinki",
+        "London-New York"
+      ],
+      "dangerEdges": [
+        "Beijing-New York",
+        "Tokyo-New York"
+      ],
+      "rows": [
+        [
+          "9396",
+          "1845",
+          "9660",
+          "∞",
+          "6831",
+          "1264"
+        ],
+        [
+          "-",
+          "O",
+          "-",
+          "-",
+          "O",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [],
+        [
+          4
+        ]
+      ],
+      "aux": [
+        "PRG",
+        "LON",
+        "HEL",
+        "NYC"
+      ],
+      "summary": "S={PRG,LON,HEL,NYC}, 갱신 없음"
+    },
+    {
+      "tag": "4단계: BJS",
+      "vars": "u = Beijing (9396)",
+      "msg": "Beijing(9396) 확정! BJS–JKT(4616)로 Jakarta = 9396 + 4616 = 14012가 처음 열려요. BJS–TYO(10699>9660)는 유지해요.",
+      "activeNodes": [
+        "Beijing"
+      ],
+      "doneNodes": [
+        "Prague",
+        "London",
+        "Helsinki",
+        "New York",
+        "Beijing"
+      ],
+      "activeEdges": [
+        "Beijing-Jakarta"
+      ],
+      "doneEdges": [
+        "Prague-London",
+        "Prague-Helsinki",
+        "London-New York",
+        "London-Beijing"
+      ],
+      "dangerEdges": [
+        "Beijing-Tokyo"
+      ],
+      "rows": [
+        [
+          "9396",
+          "1845",
+          "9660",
+          "14012",
+          "6831",
+          "1264"
+        ],
+        [
+          "O",
+          "O",
+          "-",
+          "-",
+          "O",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [
+          3
+        ],
+        [
+          0
+        ]
+      ],
+      "aux": [
+        "PRG",
+        "LON",
+        "HEL",
+        "NYC",
+        "BJS"
+      ],
+      "summary": "S={…,BJS}, JKT=14012"
+    },
+    {
+      "tag": "5단계: TYO",
+      "vars": "u = Tokyo (9660)",
+      "msg": "Tokyo(9660) 확정! TYO–JKT(5782)는 9660 + 5782 = 15442 > 14012이므로 Jakarta 14012를 유지해요.",
+      "activeNodes": [
+        "Tokyo"
+      ],
+      "doneNodes": [
+        "Prague",
+        "London",
+        "Helsinki",
+        "New York",
+        "Beijing",
+        "Tokyo"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Prague-London",
+        "Prague-Helsinki",
+        "London-New York",
+        "London-Beijing",
+        "Helsinki-Tokyo"
+      ],
+      "dangerEdges": [
+        "Tokyo-Jakarta"
+      ],
+      "rows": [
+        [
+          "9396",
+          "1845",
+          "9660",
+          "14012",
+          "6831",
+          "1264"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "-",
+          "O",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [],
+        [
+          2
+        ]
+      ],
+      "aux": [
+        "PRG",
+        "LON",
+        "HEL",
+        "NYC",
+        "BJS",
+        "TYO"
+      ],
+      "summary": "S={…,TYO}, JKT=14012 유지"
+    },
+    {
+      "tag": "6단계: JKT",
+      "key": true,
+      "vars": "완료 (7개 도시 모두 확정)",
+      "msg": "마지막 Jakarta(14012) 확정! 최종 순서 {Prague, London, Helsinki, New York, Beijing, Tokyo, Jakarta}로 완료됐어요.",
+      "activeNodes": [
+        "Jakarta"
+      ],
+      "doneNodes": [
+        "Prague",
+        "London",
+        "Helsinki",
+        "New York",
+        "Beijing",
+        "Tokyo",
+        "Jakarta"
+      ],
+      "activeEdges": [],
+      "doneEdges": [
+        "Prague-London",
+        "Prague-Helsinki",
+        "London-New York",
+        "London-Beijing",
+        "Helsinki-Tokyo",
+        "Beijing-Jakarta"
+      ],
+      "rows": [
+        [
+          "9396",
+          "1845",
+          "9660",
+          "14012",
+          "6831",
+          "1264"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ]
+      ],
+      "rowHi": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "aux": [
+        "PRG",
+        "LON",
+        "HEL",
+        "NYC",
+        "BJS",
+        "TYO",
+        "JKT"
+      ],
+      "summary": "완료: BJS 9396, HEL 1845, TYO 9660, JKT 14012, NYC 6831, LON 1264"
+    }
+  ]
+}

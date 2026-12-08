@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "id": "p8-topo-book",
+  "kind": "graph-trace",
+  "title": "과목 그래프(cs1~cs8) 위상 정렬",
+  "help": "다음 버튼을 눌러 진입 차수(inDeg)가 0인 과목 중 번호가 가장 작은 과목을 꺼내고 나가는 화살표를 지우는 과정을 확인하세요.",
+  "directed": true,
+  "graphHeight": 245,
+  "nodeRadius": 16,
+  "nodes": [
+    {
+      "id": "cs1",
+      "x": 55,
+      "y": 145,
+      "label": "cs1"
+    },
+    {
+      "id": "cs2",
+      "x": 160,
+      "y": 145,
+      "label": "cs2"
+    },
+    {
+      "id": "cs3",
+      "x": 245,
+      "y": 54,
+      "label": "cs3"
+    },
+    {
+      "id": "cs4",
+      "x": 245,
+      "y": 220,
+      "label": "cs4"
+    },
+    {
+      "id": "cs5",
+      "x": 320,
+      "y": 145,
+      "label": "cs5"
+    },
+    {
+      "id": "cs6",
+      "x": 415,
+      "y": 108,
+      "label": "cs6"
+    },
+    {
+      "id": "cs7",
+      "x": 455,
+      "y": 186,
+      "label": "cs7"
+    },
+    {
+      "id": "cs8",
+      "x": 552,
+      "y": 68,
+      "label": "cs8"
+    }
+  ],
+  "edges": [
+    {
+      "u": "cs1",
+      "v": "cs2"
+    },
+    {
+      "u": "cs2",
+      "v": "cs3"
+    },
+    {
+      "u": "cs2",
+      "v": "cs4"
+    },
+    {
+      "u": "cs2",
+      "v": "cs5"
+    },
+    {
+      "u": "cs3",
+      "v": "cs8"
+    },
+    {
+      "u": "cs4",
+      "v": "cs7"
+    },
+    {
+      "u": "cs5",
+      "v": "cs6"
+    },
+    {
+      "u": "cs5",
+      "v": "cs7"
+    },
+    {
+      "u": "cs6",
+      "v": "cs8"
+    },
+    {
+      "u": "cs7",
+      "v": "cs8"
+    }
+  ],
+  "tableCols": [
+    "cs1",
+    "cs2",
+    "cs3",
+    "cs4",
+    "cs5",
+    "cs6",
+    "cs7",
+    "cs8"
+  ],
+  "tableRows": [
+    "inDeg"
+  ],
+  "auxLabel": "출력 순서",
+  "steps": [
+    {
+      "tag": "초기",
+      "msg": "초기 진입 차수는 (0, 1, 1, 1, 1, 1, 2, 3)이에요. 진입 차수 0인 첫 후보는 cs1뿐이에요.",
+      "vars": "후보 {cs1}",
+      "rows": [
+        [
+          "0",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "rowHi": [
+        [
+          0
+        ]
+      ],
+      "aux": [],
+      "summary": "후보 {cs1}",
+      "key": true
+    },
+    {
+      "tag": "cs1 출력",
+      "msg": "cs1을 출력하고 cs1→cs2를 지워요. cs2의 차수가 0이 되어 다음 후보는 {cs2}예요.",
+      "vars": "후보 {cs2}",
+      "activeNodes": [
+        "cs1"
+      ],
+      "doneNodes": [
+        "cs1"
+      ],
+      "activeEdges": [
+        "cs1-cs2"
+      ],
+      "doneEdges": [
+        "cs1-cs2"
+      ],
+      "rows": [
+        [
+          "-",
+          "0",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "rowHi": [
+        [
+          1
+        ]
+      ],
+      "aux": [
+        "cs1"
+      ],
+      "summary": "cs1 출력 · 후보 {cs2}"
+    },
+    {
+      "tag": "cs2 출력",
+      "msg": "cs2를 출력하고 cs2→cs3, cs4, cs5를 지워요. 세 과목이 모두 0이 되어 후보는 {cs3, cs4, cs5}예요.",
+      "vars": "후보 {cs3, cs4, cs5}",
+      "activeNodes": [
+        "cs2"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2"
+      ],
+      "activeEdges": [
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "rowHi": [
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "aux": [
+        "cs1",
+        "cs2"
+      ],
+      "summary": "cs2 출력 · 후보 {cs3,cs4,cs5}"
+    },
+    {
+      "tag": "cs3 출력",
+      "msg": "후보 {cs3, cs4, cs5} 중 cs3을 출력하고 cs3→cs8을 지워요. cs8의 차수가 3에서 2로 줄어요.",
+      "vars": "후보 {cs4, cs5}",
+      "activeNodes": [
+        "cs3"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2",
+        "cs3"
+      ],
+      "activeEdges": [
+        "cs3-cs8"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5",
+        "cs3-cs8"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "-",
+          "0",
+          "0",
+          "1",
+          "2",
+          "2"
+        ]
+      ],
+      "rowHi": [
+        [
+          3,
+          4
+        ]
+      ],
+      "aux": [
+        "cs1",
+        "cs2",
+        "cs3"
+      ],
+      "summary": "cs3 출력 · 후보 {cs4,cs5}",
+      "key": true
+    },
+    {
+      "tag": "cs4 출력",
+      "msg": "후보 {cs4, cs5} 중 cs4를 출력하고 cs4→cs7을 지워요. cs7은 cs5→cs7이 남아 차수 1이에요.",
+      "vars": "후보 {cs5}",
+      "activeNodes": [
+        "cs4"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4"
+      ],
+      "activeEdges": [
+        "cs4-cs7"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5",
+        "cs3-cs8",
+        "cs4-cs7"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "0",
+          "1",
+          "1",
+          "2"
+        ]
+      ],
+      "rowHi": [
+        [
+          4
+        ]
+      ],
+      "aux": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4"
+      ],
+      "summary": "cs4 출력 · 후보 {cs5}"
+    },
+    {
+      "tag": "cs5 출력",
+      "msg": "cs5를 출력하고 cs5→cs6, cs7을 지워요. cs6과 cs7이 모두 0이 되어 후보는 {cs6, cs7}이에요.",
+      "vars": "후보 {cs6, cs7}",
+      "activeNodes": [
+        "cs5"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5"
+      ],
+      "activeEdges": [
+        "cs5-cs6",
+        "cs5-cs7"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5",
+        "cs3-cs8",
+        "cs4-cs7",
+        "cs5-cs6",
+        "cs5-cs7"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "0",
+          "0",
+          "2"
+        ]
+      ],
+      "rowHi": [
+        [
+          5,
+          6
+        ]
+      ],
+      "aux": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5"
+      ],
+      "summary": "cs5 출력 · 후보 {cs6,cs7}",
+      "key": true
+    },
+    {
+      "tag": "cs6 출력",
+      "msg": "후보 {cs6, cs7} 중 cs6을 출력하고 cs6→cs8을 지워요. cs8의 차수가 2에서 1로 줄어요.",
+      "vars": "후보 {cs7}",
+      "activeNodes": [
+        "cs6"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6"
+      ],
+      "activeEdges": [
+        "cs6-cs8"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5",
+        "cs3-cs8",
+        "cs4-cs7",
+        "cs5-cs6",
+        "cs5-cs7",
+        "cs6-cs8"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "0",
+          "1"
+        ]
+      ],
+      "rowHi": [
+        [
+          6
+        ]
+      ],
+      "aux": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6"
+      ],
+      "summary": "cs6 출력 · 후보 {cs7}"
+    },
+    {
+      "tag": "cs7 출력",
+      "msg": "cs7을 출력하고 cs7→cs8을 지워요. 이제 마지막 과목 cs8의 차수가 0이 돼요.",
+      "vars": "후보 {cs8}",
+      "activeNodes": [
+        "cs7"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6",
+        "cs7"
+      ],
+      "activeEdges": [
+        "cs7-cs8"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5",
+        "cs3-cs8",
+        "cs4-cs7",
+        "cs5-cs6",
+        "cs5-cs7",
+        "cs6-cs8",
+        "cs7-cs8"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "0"
+        ]
+      ],
+      "rowHi": [
+        [
+          7
+        ]
+      ],
+      "aux": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6",
+        "cs7"
+      ],
+      "summary": "cs7 출력 · 후보 {cs8}"
+    },
+    {
+      "tag": "cs8 출력 · 완료",
+      "msg": "마지막 과목 cs8을 출력해 8개 과목을 모두 정렬했어요. 완성 순서는 cs1~cs8이에요.",
+      "vars": "완료 (8/8)",
+      "activeNodes": [
+        "cs8"
+      ],
+      "doneNodes": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6",
+        "cs7",
+        "cs8"
+      ],
+      "doneEdges": [
+        "cs1-cs2",
+        "cs2-cs3",
+        "cs2-cs4",
+        "cs2-cs5",
+        "cs3-cs8",
+        "cs4-cs7",
+        "cs5-cs6",
+        "cs5-cs7",
+        "cs6-cs8",
+        "cs7-cs8"
+      ],
+      "rows": [
+        [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "rowHi": [
+        []
+      ],
+      "aux": [
+        "cs1",
+        "cs2",
+        "cs3",
+        "cs4",
+        "cs5",
+        "cs6",
+        "cs7",
+        "cs8"
+      ],
+      "summary": "완료: cs1..cs8",
+      "key": true
+    }
+  ]
+}

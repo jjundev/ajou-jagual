@@ -30,23 +30,10 @@ i=0: visited[0]==0 → count=1, dfs_mat(g,0)</code></pre>
 
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div class="table-wrap"><table class="cmp">
-    <thead><tr><th>단계</th><th>일어나는 일</th><th>출력 누적</th><th>visited[0..7]</th></tr></thead>
-    <tbody>
-      <tr><td>i=0</td><td>count=1, <code>dfs_mat(g,0)</code></td><td>0</td><td>1 0 0 0 0 0 0 0</td></tr>
-      <tr><td>0의 이웃</td><td>w=2 미방문 → <code>dfs_mat(g,2)</code></td><td>0 2</td><td>1 0 1 0 0 0 0 0</td></tr>
-      <tr><td>2의 이웃</td><td>0 방문함, w=5 → <code>dfs_mat(g,5)</code></td><td>0 2 5</td><td>1 0 1 0 0 1 0 0</td></tr>
-      <tr><td>복귀</td><td>5의 0, 2 방문함 → 반환, 0의 w=5도 방문함</td><td>0 2 5</td><td>1 0 1 0 0 1 0 0</td></tr>
-      <tr><td>i=1</td><td>미방문 → count=2, <code>dfs_mat(g,1)</code></td><td>0 2 5 1</td><td>1 2 1 0 0 1 0 0</td></tr>
-      <tr><td>1→3→6</td><td>3의 이웃 1 방문함, 6 → <code>dfs_mat(g,6)</code></td><td>0 2 5 1 3 6</td><td>1 2 1 2 0 1 2 0</td></tr>
-      <tr><td>6→4</td><td>6의 3 방문함, w=4 → <code>dfs_mat(g,4)</code></td><td>0 2 5 1 3 6 4</td><td>1 2 1 2 2 1 2 0</td></tr>
-      <tr><td>i=2..6</td><td>모두 0이 아니라 건너뜀</td><td>0 2 5 1 3 6 4</td><td>1 2 1 2 2 1 2 0</td></tr>
-      <tr><td>i=7</td><td>미방문 → count=3, <code>dfs_mat(g,7)</code>, 이웃 없음</td><td>0 2 5 1 3 6 4 7</td><td>1 2 1 2 2 1 2 3</td></tr>
-    </tbody>
-  </table></div>
-  <div data-subpart="a"><p>(a) 출력은 <strong>0 2 5 1 3 6 4 7</strong>이에요. 성분마다 DFS 방문 순서대로 찍혀요.</p></div>
-  <div data-subpart="b"><p>(b) <strong>visited = [1, 2, 1, 2, 2, 1, 2, 3]</strong>이에요. 정점 0, 2, 5는 성분 1, 정점 1, 3, 4, 6은 성분 2, 정점 7은 성분 3이에요.</p></div>
-  <div data-subpart="c"><p>(c) <strong>count = 3</strong>이에요. 연결 성분이 3개라는 뜻이고, 간선이 없는 정점 7도 혼자서 하나의 연결 성분이에요.</p></div>
+  <div class="widget-slot" data-widget-id="p10-components"></div>
+  <div data-subpart="a"><p>(A) 출력은 <strong>0 2 5 1 3 6 4 7</strong>이에요. 성분마다 DFS 방문 순서대로 찍혀요.</p></div>
+  <div data-subpart="b"><p>(B) <strong>visited = [1, 2, 1, 2, 2, 1, 2, 3]</strong>이에요. 정점 0, 2, 5는 성분 1, 정점 1, 3, 4, 6은 성분 2, 정점 7은 성분 3이에요.</p></div>
+  <div data-subpart="c"><p>(C) <strong>count = 3</strong>이에요. 연결 성분이 3개라는 뜻이고, 간선이 없는 정점 7도 혼자서 하나의 연결 성분이에요.</p></div>
 </div>
 
 <div class="layer formal" data-explanation="verify">
