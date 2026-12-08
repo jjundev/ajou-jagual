@@ -6,6 +6,7 @@
 
 <div class="layer formal" data-explanation="recall">
   <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
+  <p>중위+후위 복원에는 순회 정의(S7 p9~p12)에서 끌어낸 <em>수업 밖 보충 요령(번호표 + BST 삽입법)</em>을 써요.</p>
   <div class="table-wrap">
     <table class="cmp">
       <thead>
@@ -15,12 +16,12 @@
         <tr>
           <td>후위에 P 2회, F 0회</td>
           <td>두 순회의 글자 집합 비교</td>
-          <td>같은 트리이므로 노드 13개 집합이 일치해야 해요. 덩어리 경계로 어느 P가 F인지 확정해요.</td>
+          <td>같은 트리이므로 노드 13개 집합이 일치해야 해요. 루트 좌우 번호 범위로 어느 P가 F인지 확정해요.</td>
         </tr>
         <tr>
           <td>중위+후위로 트리 복원</td>
-          <td>후위 끝 = 루트, 중위 좌우 분할 (보충)</td>
-          <td>LRV·LVR 정의에서 유도한 절차예요(<a href="정리노트_1102_Tree.html#s1-postorder">정리노트</a>).</td>
+          <td>중위 <code>1~13</code> 번호표 + 후위 <strong>역순</strong> BST 삽입 (보충)</td>
+          <td>중위 번호가 좌우 대소 기준이 되고, 후위 역순(V→R→L)은 부모가 먼저 나와 숫자 비교만으로 복원돼요(<a href="정리노트_1102_Tree.html#s1-postorder">정리노트</a>). <em>전위+중위면 전위를 앞에서부터 정방향으로 삽입해요.</em></td>
         </tr>
         <tr>
           <td>1~40번 배열 표현</td>
@@ -35,31 +36,39 @@
 <div class="layer formal" data-explanation="start">
   <h4>종이에 쓰는 실제 첫 줄</h4>
   <pre><code>집합 대조: 중위에 F 있음, 후위에 P 2회  →  셋째 P를 F로 교정 (G, H, F, K, E, C, O, R, T, P, M, D, B)
-후위 끝 = B  →  [1] = B,  중위 분할: [G, F, H, E, K, C] | B | [D, O, M, R, P, T]</code></pre>
+중위 번호표: G(1) F(2) H(3) E(4) K(5) C(6) B(7) D(8) O(9) M(10) R(11) P(12) T(13)
+후위 역순 첫 삽입: B(7) = 루트 → [1] = B</code></pre>
 </div>
 
 <div class="layer formal" data-explanation="solve">
   <h4>왜 이렇게 푸는지 함께 따라가요</h4>
   <div data-subpart="main">
-    <h5>1) 오기 위치 확정 및 트리 복원</h5>
-    <p>두 P 중 <strong>셋째 자리</strong>를 F로 고치면 앞의 <code>[G, H, F]</code>가 중위 <code>[G, F, H]</code>와 3글자 집합이 맞물려 F 아래 G, H가 돼요. 반면 열째 자리를 F로 고치면 F가 B의 오른쪽 덩어리로 들어가 중위(<code>F</code>는 B 왼쪽)와 모순돼요.</p>
+    <h5>1) 오기 위치 확정 및 번호표 BST 삽입으로 트리 복원</h5>
+    <p>두 P 중 <strong>셋째 자리</strong>를 F로 고치면 앞의 <code>[G, H, F]</code>가 중위 <code>1~3</code>번(<code>G, F, H</code>)과 맞물려 B(7)의 왼쪽 서브트리에 들어가요. 반면 열째 자리를 F로 고치면 F(2)가 B(7)의 오른쪽 덩어리에 섞여 번호 범위와 모순돼요.</p>
+    <p>교정한 후위순회를 <strong>뒤에서부터</strong> 하나씩 꺼내 중위 번호표 <code>1~13</code>과 비교해 매달아요.</p>
     <div class="table-wrap">
       <table class="cmp">
         <thead>
-          <tr><th>서브트리 후위</th><th>루트</th><th>중위 분할 (왼쪽 | 루트 | 오른쪽)</th><th>자식</th></tr>
+          <tr><th>순서</th><th>넣을 노드(번호)</th><th>번호 비교 경로</th><th>확정 위치</th></tr>
         </thead>
         <tbody>
-          <tr><td>G H F K E C O R T P M D <b>B</b></td><td><b>B</b></td><td>G F H E K C (6) | B | D O M R P T (6)</td><td>L: C, R: D</td></tr>
-          <tr><td>G H F K E <b>C</b></td><td><b>C</b></td><td>G F H E K (5) | C | 없음</td><td>L: E, R: -</td></tr>
-          <tr><td>G H F K <b>E</b></td><td><b>E</b></td><td>G F H (3) | E | K (1)</td><td>L: F, R: K</td></tr>
-          <tr><td>G H <b>F</b></td><td><b>F</b></td><td>G (1) | F | H (1)</td><td>L: G, R: H</td></tr>
-          <tr><td>O R T P M <b>D</b></td><td><b>D</b></td><td>없음 | D | O M R P T (5)</td><td>L: -, R: M</td></tr>
-          <tr><td>O R T P <b>M</b></td><td><b>M</b></td><td>O (1) | M | R P T (3)</td><td>L: O, R: P</td></tr>
-          <tr><td>R T <b>P</b></td><td><b>P</b></td><td>R (1) | P | T (1)</td><td>L: R, R: T</td></tr>
+          <tr><td>1</td><td><b>B(7)</b></td><td>트리 비어 있음</td><td>루트</td></tr>
+          <tr><td>2</td><td><b>D(8)</b></td><td>8 &gt; 7 (B 오)</td><td>B의 오른쪽</td></tr>
+          <tr><td>3</td><td><b>M(10)</b></td><td>B(7) 오 → D(8) 오</td><td>D의 오른쪽</td></tr>
+          <tr><td>4</td><td><b>P(12)</b></td><td>B(7) 오 → D(8) 오 → M(10) 오</td><td>M의 오른쪽</td></tr>
+          <tr><td>5</td><td><b>T(13)</b></td><td>… → M(10) 오 → P(12) 오</td><td>P의 오른쪽</td></tr>
+          <tr><td>6</td><td><b>R(11)</b></td><td>… → M(10) 오 → P(12) 왼</td><td>P의 왼쪽</td></tr>
+          <tr><td>7</td><td><b>O(9)</b></td><td>B(7) 오 → D(8) 오 → M(10) 왼</td><td>M의 왼쪽</td></tr>
+          <tr><td>8</td><td><b>C(6)</b></td><td>6 &lt; 7 (B 왼)</td><td>B의 왼쪽</td></tr>
+          <tr><td>9</td><td><b>E(4)</b></td><td>B(7) 왼 → C(6) 왼</td><td>C의 왼쪽</td></tr>
+          <tr><td>10</td><td><b>K(5)</b></td><td>B(7) 왼 → C(6) 왼 → E(4) 오</td><td>E의 오른쪽</td></tr>
+          <tr><td>11</td><td><b>F(2)</b></td><td>B(7) 왼 → C(6) 왼 → E(4) 왼</td><td>E의 왼쪽</td></tr>
+          <tr><td>12</td><td><b>H(3)</b></td><td>… → E(4) 왼 → F(2) 오</td><td>F의 오른쪽</td></tr>
+          <tr><td>13</td><td><b>G(1)</b></td><td>… → E(4) 왼 → F(2) 왼</td><td>F의 왼쪽</td></tr>
         </tbody>
       </table>
     </div>
-    <figure class="figure"><svg viewBox="0 0 512 264" role="img" aria-label="복원한 이진 트리: 루트 B, B의 왼쪽 C 오른쪽 D, C의 왼쪽 E, D의 오른쪽 M, E의 왼쪽 F 오른쪽 K, M의 왼쪽 O 오른쪽 P, F의 왼쪽 G 오른쪽 H, P의 왼쪽 R 오른쪽 T"><g fill="none" stroke="currentColor" stroke-width="2"><line x1="246.0" y1="41.7" x2="228.0" y2="66.3"/><line x1="266.0" y1="41.7" x2="284.0" y2="66.3"/><line x1="204.0" y1="89.6" x2="156.0" y2="122.4"/><line x1="308.0" y1="89.6" x2="356.0" y2="122.4"/><line x1="128.0" y1="141.6" x2="80.0" y2="174.4"/><line x1="152.0" y1="145.7" x2="170.0" y2="170.3"/><line x1="360.0" y1="145.7" x2="342.0" y2="170.3"/><line x1="384.0" y1="141.6" x2="432.0" y2="174.4"/><line x1="56.0" y1="197.7" x2="38.0" y2="222.3"/><line x1="76.0" y1="197.7" x2="94.0" y2="222.3"/><line x1="436.0" y1="197.7" x2="418.0" y2="222.3"/><line x1="456.0" y1="197.7" x2="474.0" y2="222.3"/><circle cx="28" cy="236" r="17"/><circle cx="66" cy="184" r="17"/><circle cx="104" cy="236" r="17"/><circle cx="142" cy="132" r="17"/><circle cx="180" cy="184" r="17"/><circle cx="218" cy="80" r="17"/><circle cx="256" cy="28" r="17"/><circle cx="294" cy="80" r="17"/><circle cx="332" cy="184" r="17"/><circle cx="370" cy="132" r="17"/><circle cx="408" cy="236" r="17"/><circle cx="446" cy="184" r="17"/><circle cx="484" cy="236" r="17"/></g><g fill="currentColor" font-size="22" text-anchor="middle" dominant-baseline="central"><text x="28" y="236">G</text><text x="66" y="184">F</text><text x="104" y="236">H</text><text x="142" y="132">E</text><text x="180" y="184">K</text><text x="218" y="80">C</text><text x="256" y="28">B</text><text x="294" y="80">D</text><text x="332" y="184">O</text><text x="370" y="132">M</text><text x="408" y="236">R</text><text x="446" y="184">P</text><text x="484" y="236">T</text></g></svg><figcaption>노드를 중위 순서대로 왼쪽부터 놓은 그림이에요. C는 왼쪽 자식만, D는 오른쪽 자식만 있어요.</figcaption></figure>
+    <figure class="figure"><svg viewBox="0 0 512 264" role="img" aria-label="복원한 이진 트리: 루트 B, B의 왼쪽 C 오른쪽 D, C의 왼쪽 E, D의 오른쪽 M, E의 왼쪽 F 오른쪽 K, M의 왼쪽 O 오른쪽 P, F의 왼쪽 G 오른쪽 H, P의 왼쪽 R 오른쪽 T"><g fill="none" stroke="currentColor" stroke-width="2"><line x1="246.0" y1="41.7" x2="228.0" y2="66.3"/><line x1="266.0" y1="41.7" x2="284.0" y2="66.3"/><line x1="204.0" y1="89.6" x2="156.0" y2="122.4"/><line x1="308.0" y1="89.6" x2="356.0" y2="122.4"/><line x1="128.0" y1="141.6" x2="80.0" y2="174.4"/><line x1="152.0" y1="145.7" x2="170.0" y2="170.3"/><line x1="360.0" y1="145.7" x2="342.0" y2="170.3"/><line x1="384.0" y1="141.6" x2="432.0" y2="174.4"/><line x1="56.0" y1="197.7" x2="38.0" y2="222.3"/><line x1="76.0" y1="197.7" x2="94.0" y2="222.3"/><line x1="436.0" y1="197.7" x2="418.0" y2="222.3"/><line x1="456.0" y1="197.7" x2="474.0" y2="222.3"/><circle cx="28" cy="236" r="17"/><circle cx="66" cy="184" r="17"/><circle cx="104" cy="236" r="17"/><circle cx="142" cy="132" r="17"/><circle cx="180" cy="184" r="17"/><circle cx="218" cy="80" r="17"/><circle cx="256" cy="28" r="17"/><circle cx="294" cy="80" r="17"/><circle cx="332" cy="184" r="17"/><circle cx="370" cy="132" r="17"/><circle cx="408" cy="236" r="17"/><circle cx="446" cy="184" r="17"/><circle cx="484" cy="236" r="17"/></g><g fill="currentColor" font-size="22" text-anchor="middle" dominant-baseline="central"><text x="28" y="236">G</text><text x="66" y="184">F</text><text x="104" y="236">H</text><text x="142" y="132">E</text><text x="180" y="184">K</text><text x="218" y="80">C</text><text x="256" y="28">B</text><text x="294" y="80">D</text><text x="332" y="184">O</text><text x="370" y="132">M</text><text x="408" y="236">R</text><text x="446" y="184">P</text><text x="484" y="236">T</text></g></svg><figcaption>중위 번호표 1~13 순서대로 배치한 트리예요. C(6)는 왼쪽 자식만, D(8)는 오른쪽 자식만 있어요.</figcaption></figure>
     <h5>2) 배열 인덱스 매핑 ($2i$, $2i+1$)</h5>
     <div class="table-wrap">
       <table class="cmp">
@@ -93,22 +102,22 @@
 
 <div class="layer warn" data-explanation="pitfall">
   <h4>실수하면 답이 이렇게 망가져요</h4>
-  <p><strong>열째 P를 F로 고치면:</strong> F가 B의 오른쪽 서브트리에 배정되어 중위(F는 B의 왼쪽)와 충돌하므로 트리가 성립하지 않아요.</p>
+  <p><strong>열째 P를 F로 고치면:</strong> F(2)가 B(7)의 오른쪽 서브트리 구간에 배정되어 번호표(2 &lt; 7)와 충돌하므로 트리가 성립하지 않아요.</p>
   <p><strong>C·D의 빈 자식을 건너뛰고 M을 6번에 적으면:</strong> M이 D의 왼쪽 자식이 되고, P(13)·R(26)·T(27)까지 뒤쪽 인덱스가 전부 밀려 틀려요.</p>
 </div>
 
 <div class="layer formal" data-explanation="retry">
   <h4>해설을 가리고 스스로 확인해요</h4>
   <ol>
-    <li>두 순회의 글자 집합이 다르면 → 루트 기준 왼쪽/오른쪽 덩어리 경계 안에 어떤 글자가 있는지 대조해 오기 자리를 먼저 확정한다.</li>
-    <li>배열 번호를 매길 때 → 외자식 노드(C, D)의 빈 자리는 <code>(5), (6)</code>처럼 번호를 먼저 비워 두고 다음 자식을 적는다.</li>
-    <li>최대 인덱스 31을 적었으면 → $\lfloor i/2 \rfloor$ 로 루트 1까지 올라가며 짝수(L)/홀수(R)가 그림과 맞는지 확인한다.</li>
+    <li>두 순회의 글자 집합이 다르면 → 중위 번호표에서 루트 좌우 번호 범위를 확인해 오기 자리를 먼저 확정한다.</li>
+    <li>트리를 복원할 때 → <strong>중위 1~n 번호표</strong>를 적고 <strong>후위는 역방향</strong>(전위는 정방향)으로 번호를 비교해 끼워 넣는다.</li>
+    <li>배열 번호를 매길 때 → 외자식 노드(C, D)의 빈 칸 <code>(5), (6)</code>을 먼저 비워 두고, 최대 인덱스 31에서 $\lfloor i/2 \rfloor$ 로 루트 1까지 역산한다.</li>
   </ol>
 </div>
 
 <div class="sum" hidden>
-  <div class="summary-group"><h4>떠올릴 개념·공식</h4><p>글자 대조로 셋째 P→F 확정, 후위 끝=루트·중위 분할(보충), 배열 L $2i$ / R $2i+1$.</p></div>
-  <div class="summary-group"><h4>첫 줄</h4><p>셋째 P→F 교정 후 후위 끝 B를 <code>[1]=B</code>에 두고 <code>[6개] | B | [6개]</code>로 나눠요.</p></div>
+  <div class="summary-group"><h4>떠올릴 개념·공식</h4><p>글자 대조로 셋째 P→F 확정, 중위 <code>1~13</code> 번호표 + 후위 역순 BST 삽입(전위는 정방향), 배열 L $2i$ / R $2i+1$.</p></div>
+  <div class="summary-group"><h4>첫 줄</h4><p>셋째 P→F 교정 후 중위 <code>G(1)~T(13)</code> 번호표를 적고 후위 끝 <code>B(7)</code>을 <code>[1]=B</code>로 확정해요.</p></div>
   <div class="summary-group"><h4>핵심 답</h4><p><code>[1]B [2]C [3]D [4]E [7]M [8]F [9]K [14]O [15]P [16]G [17]H [30]R [31]T</code> (나머지 빈칸).</p></div>
   <div class="summary-group"><h4>검산</h4><p>$\lfloor 31/2 \rfloor=15 \to 7 \to 3$ 역산과 재순회 모두 일치, 19-1 복원본 답과 같아요.</p></div>
 </div>
