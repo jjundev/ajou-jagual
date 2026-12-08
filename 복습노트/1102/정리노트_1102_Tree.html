@@ -933,6 +933,20 @@ void postorder( TreeNode *root ){
       <li>a - (b × c) 후위(LRV): L(a)을 먼저 찍고, R 서브트리로 내려가 b → c → ×를 마친 뒤 마지막에 루트 <code>-</code>를 찍어 a b c × -가 돼요</li>
     </ol>
     <p>스택 단원에서 본 전위·중위·후위 표기법과 같은 구조이고, 이 내용은 그 단원의 연장선이에요.</p>
+    <p><strong>전위·중위·후위 표기를 빠르게 읽는 법</strong> — 세 표기법 모두 핵심 원리는 하나예요. <strong>연산자 1개 + 피연산자 2개</strong>를 묶어 괄호로 감싸면, 그 덩어리 전체가 <strong>피연산자 1개</strong>로 바뀌어요.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>표기법</th><th>읽는 방향</th><th>묶는 규칙</th></tr></thead>
+      <tbody>
+        <tr><td>전위 (<code>+ a b</code>)</td><td>뒤 → 앞</td><td>연산자를 만나면 바로 오른쪽 2개를 묶어요 (원래 순서 유지)</td></tr>
+        <tr><td>중위 (<code>a + b</code>)</td><td>앞 → 뒤</td><td>평소 수학처럼 괄호와 연산자 우선순위로 묶어요</td></tr>
+        <tr><td>후위 (<code>a b +</code>)</td><td>앞 → 뒤</td><td>연산자를 만나면 바로 왼쪽 2개를 묶어요</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>후위(앞 → 뒤) 예시:</strong> <code>a b c × -</code>는 <code>×</code>에서 앞 2개(<code>b</code>, <code>c</code>)를 묶어 <code>a (b × c) -</code>, 다음 <code>-</code>에서 앞 2개를 묶어 <code>a - (b × c)</code>가 돼요. 같은 방식으로 <code>a b &lt; c d &lt; or</code>는 <code>(a &lt; b) c d &lt; or</code> → <code>(a &lt; b) (c &lt; d) or</code> → <code>(a &lt; b) or (c &lt; d)</code>로 읽혀요.</li>
+      <li><strong>전위(뒤 → 앞) 예시:</strong> <code>- a × b c</code>는 뒤에서 <code>×</code>를 만나 오른쪽 2개(<code>b</code>, <code>c</code>)를 묶어 <code>- a (b × c)</code>, 다음 <code>-</code>에서 오른쪽 2개를 묶어 <code>a - (b × c)</code>가 돼요. <code>or &lt; a b &lt; c d</code>도 뒤에서부터 <code>or &lt; a b (c &lt; d)</code> → <code>or (a &lt; b) (c &lt; d)</code> → <code>(a &lt; b) or (c &lt; d)</code>로 바로 복원돼요.</li>
+      <li><strong>순서 주의(<code>-</code>, <code>/</code>):</strong> 전위를 뒤에서부터 읽더라도 묶을 때는 원래 적힌 왼쪽 → 오른쪽 순서를 그대로 유지해요. 그래서 <code>- a b</code>는 <code>b - a</code>가 아니라 <code>a - b</code>예요.</li>
+    </ul>
   </div>
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <p>스택에서 중위 표기법을 후위 표기법으로 바꾸고 계산한 과정이 수식 트리와 이어진다고 했어요. 이미 치른 시험의 전위·중위·후위 표기 문제가 이 순회로 쉽게 풀린다는 뜻이에요.</p>
@@ -948,7 +962,7 @@ void postorder( TreeNode *root ){
       <dt>연산자(operator)</dt><dd>비단말 노드에 와요.</dd>
       <dt>피연산자(operand)</dt><dd>단말 노드에 와요. 단말 노드에는 피연산자만 와요.</dd>
     </dl>
-    <div class="summary-group"><h4>조건·구분과 확인</h4><ul><li>a - (b × c)의 전위는 - a × b c, 후위는 a b c × -예요.</li><li>스택 단원의 전위·중위·후위 표기법의 연장선이에요.</li></ul></div>
+    <div class="summary-group"><h4>조건·구분과 확인</h4><ul><li>a - (b × c)의 전위는 - a × b c, 후위는 a b c × -예요.</li><li>빠른 읽기: 후위는 앞 → 뒤(왼쪽 2개 묶기), 전위는 뒤 → 앞(오른쪽 2개 묶기, 순서 유지)이에요.</li><li>스택 단원의 전위·중위·후위 표기법의 연장선이에요.</li></ul></div>
   </div>
 </article>
 <article class="topic" id="s2-evaluate"><h3>9. 수식 트리 계산 evaluate</h3><div class="tags"><span class="tag date">1102 수업</span><span class="tag slide">S7 p15</span></div>

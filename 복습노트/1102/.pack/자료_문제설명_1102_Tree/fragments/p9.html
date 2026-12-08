@@ -62,7 +62,7 @@
   <h4>완성 답과 검산</h4>
   <div data-subpart="main">
     <p><strong>완성 답</strong>: <strong>④ <code>A B / C * D * E +</code></strong> (교과서 인쇄 정답 미기재).</p>
-    <p><strong>괄호식 역산 검산</strong>: 후위 식을 앞에서부터 두 항씩 묶으면 <code>A B /</code> $\to (A/B)$, <code>C *</code> $\to ((A/B)*C)$, <code>D *</code> $\to (((A/B)*C)*D)$, <code>E +</code> $\to ((((A/B)*C)*D)+E)$ 로 그림의 트리 계층(깊은 <code>/</code>부터 바깥 <code>+</code>)과 정확히 일치해요.</p>
+    <p><strong>괄호식 역산 검산</strong>: 후위는 <strong>앞 → 뒤</strong>로 연산자를 만날 때마다 바로 앞 2개를 묶어요. <code>A B /</code> $\to (A/B)$, <code>C *</code> $\to ((A/B)*C)$, <code>D *</code> $\to (((A/B)*C)*D)$, <code>E +</code> $\to ((((A/B)*C)*D)+E)$ 로 그림의 트리 계층(깊은 <code>/</code>부터 바깥 <code>+</code>)과 정확히 일치해요. 반대로 보기 ①(전위 <code>+ * * / A B C D E</code>)을 <strong>뒤 → 앞</strong>으로 오른쪽 2개씩(순서 유지) 묶어도 <code>/ A B</code> $\to (A/B)$, <code>* (A/B) C</code> $\to ((A/B)*C)$, <code>* ((A/B)*C) D</code> $\to (((A/B)*C)*D)$, <code>+ (((A/B)*C)*D) E</code>로 같은 수식이 복원돼 전위 선지임을 바로 확인할 수 있어요.</p>
   </div>
 </div>
 
@@ -77,6 +77,7 @@
   <ol>
     <li>수식 트리의 후위 순회 선지를 보면 → 문자열 맨 끝이 트리의 루트 연산자(<code>+</code>)인지부터 확인해 전위·중위 선지를 즉시 지운다.</li>
     <li>연산자가 여러 층 겹치면 → 가장 깊은 단말 쌍(<code>A, B</code>)의 부모부터 <code>A B op</code> 덩어리로 치환하며 위로 올라간다.</li>
+    <li>선지를 역산 검산할 때 → 후위는 <strong>앞 → 뒤</strong>(바로 앞 2개 묶기), 전위는 <strong>뒤 → 앞</strong>(바로 오른쪽 2개 묶기, 순서 유지)으로 괄호를 씌워 원래 트리 계층과 대조한다.</li>
   </ol>
 </div>
 
@@ -84,5 +85,5 @@
   <div class="summary-group"><h4>떠올릴 개념·공식</h4><p>수식 트리 후위(LRV) = 왼쪽 + 오른쪽 + 연산자(후위 표기).</p></div>
   <div class="summary-group"><h4>첫 줄</h4><p>가장 깊은 <code>/</code>부터 <code>A B /</code>로 묶어 위로 한 층씩 합쳐요.</p></div>
   <div class="summary-group"><h4>핵심 답</h4><p><strong>④ <code>A B / C * D * E +</code></strong> (① 전위, ② 중위, ③ 불일치).</p></div>
-  <div class="summary-group"><h4>검산</h4><p>후위를 괄호식으로 복원하면 <code>((((A/B)*C)*D)+E)</code>로 그림과 일치.</p></div>
+  <div class="summary-group"><h4>검산</h4><p>후위는 앞→뒤, 전위(①)는 뒤→앞(순서 유지)으로 묶어 <code>((((A/B)*C)*D)+E)</code> 복원.</p></div>
 </div>

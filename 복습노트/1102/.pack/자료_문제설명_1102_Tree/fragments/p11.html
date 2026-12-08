@@ -77,7 +77,7 @@
     <p><strong>(b) 완성 답</strong>: <code>[/ a b]</code>. 큐 길이 보존 검산: 직전 큐 <code>[* /]</code>(길이 2)에서 <code>*</code> 1개를 빼고 자식 2개(<code>a, b</code>)를 넣었으므로 길이는 $2 - 1 + 2 = 3$ 이 되어야 맞고 S7 p13 그림과도 같아요.</p>
   </div>
   <div data-subpart="c">
-    <p><strong>(c) 완성 답</strong>: 전위 <code>+ * a b / c d</code>, 중위 <code>a * b + c / d</code>, 후위 <code>a b * c d / +</code>. 후위를 괄호식으로 읽으면 <code>(a*b) + (c/d)</code>로 원래 수식의 연산 우선순위와 일치해요.</p>
+    <p><strong>(c) 완성 답</strong>: 전위 <code>+ * a b / c d</code>, 중위 <code>a * b + c / d</code>, 후위 <code>a b * c d / +</code>. 후위는 <strong>앞 → 뒤</strong>로 왼쪽 2개씩 묶어 <code>(a*b) (c/d) +</code> → <code>(a*b) + (c/d)</code>, 전위는 <strong>뒤 → 앞</strong>으로 오른쪽 2개씩(순서 유지) 묶어 <code>+ (a*b) (c/d)</code> → <code>(a*b) + (c/d)</code>로 둘 다 원래 수식의 연산 우선순위와 일치해요.</p>
   </div>
 </div>
 
@@ -99,5 +99,5 @@
   <div class="summary-group"><h4>떠올릴 개념·공식</h4><p>레벨 순회=큐(FIFO, 표준 순회 아님). 수식 트리의 VLR/LVR/LRV=전위/중위/후위 표기.</p></div>
   <div class="summary-group"><h4>첫 줄</h4><p>초기 큐 <code>[+]</code>에서 시작해 1개씩 꺼내 방문하고 L·R 자식을 뒤에 넣어요.</p></div>
   <div class="summary-group"><h4>핵심 답</h4><p>(a) <code>+ * / a b c d</code> (b) <code>[/ a b]</code> (c) 전위 <code>+ * a b / c d</code>, 중위 <code>a * b + c / d</code>, 후위 <code>a b * c d / +</code>.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>(a) 층별 1+2+4=7, (b) 큐 길이 2−1+2=3, (c) 후위 복원 <code>(a*b)+(c/d)</code>.</p></div>
+  <div class="summary-group"><h4>검산</h4><p>(a) 층별 1+2+4=7, (b) 큐 길이 2−1+2=3, (c) 후위(앞→뒤)·전위(뒤→앞) 복원 <code>(a*b)+(c/d)</code>.</p></div>
 </div>

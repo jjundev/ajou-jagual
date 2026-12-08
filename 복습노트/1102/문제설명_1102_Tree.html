@@ -338,7 +338,7 @@
       border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: 700 var(--fs-panel)/1.2 var(--font); cursor: pointer; }
     .problem-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-ink); }
     @media (hover: hover) { .problem-toggle:hover, .panel-tabs [role="tab"]:hover { background: var(--surface); } }
-    .problem-pane img, .problem-pane svg.zoomable { cursor: zoom-in; }
+    :is(.problem-pane, .orig-tab) :is(img, svg.zoomable) { cursor: zoom-in; }
     .is-target { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
     .figure-sheet { width: min(96vw, 1100px); max-height: 90dvh; margin: auto; border-radius: 16px; }
     .figure-sheet img, .figure-sheet svg { display: block; width: 100%; max-width: 100%; height: auto; cursor: default; }
@@ -1330,7 +1330,7 @@
   <h4>완성 답과 검산</h4>
   <div data-subpart="main">
     <p><strong>완성 답</strong>: <strong>④ <code>A B / C * D * E +</code></strong> (교과서 인쇄 정답 미기재).</p>
-    <p><strong>괄호식 역산 검산</strong>: 후위 식을 앞에서부터 두 항씩 묶으면 <code>A B /</code> $\to (A/B)$, <code>C *</code> $\to ((A/B)*C)$, <code>D *</code> $\to (((A/B)*C)*D)$, <code>E +</code> $\to ((((A/B)*C)*D)+E)$ 로 그림의 트리 계층(깊은 <code>/</code>부터 바깥 <code>+</code>)과 정확히 일치해요.</p>
+    <p><strong>괄호식 역산 검산</strong>: 후위는 <strong>앞 → 뒤</strong>로 연산자를 만날 때마다 바로 앞 2개를 묶어요. <code>A B /</code> $\to (A/B)$, <code>C *</code> $\to ((A/B)*C)$, <code>D *</code> $\to (((A/B)*C)*D)$, <code>E +</code> $\to ((((A/B)*C)*D)+E)$ 로 그림의 트리 계층(깊은 <code>/</code>부터 바깥 <code>+</code>)과 정확히 일치해요. 반대로 보기 ①(전위 <code>+ * * / A B C D E</code>)을 <strong>뒤 → 앞</strong>으로 오른쪽 2개씩(순서 유지) 묶어도 <code>/ A B</code> $\to (A/B)$, <code>* (A/B) C</code> $\to ((A/B)*C)$, <code>* ((A/B)*C) D</code> $\to (((A/B)*C)*D)$, <code>+ (((A/B)*C)*D) E</code>로 같은 수식이 복원돼 전위 선지임을 바로 확인할 수 있어요.</p>
   </div>
 </div>
 
@@ -1345,6 +1345,7 @@
   <ol>
     <li>수식 트리의 후위 순회 선지를 보면 → 문자열 맨 끝이 트리의 루트 연산자(<code>+</code>)인지부터 확인해 전위·중위 선지를 즉시 지운다.</li>
     <li>연산자가 여러 층 겹치면 → 가장 깊은 단말 쌍(<code>A, B</code>)의 부모부터 <code>A B op</code> 덩어리로 치환하며 위로 올라간다.</li>
+    <li>선지를 역산 검산할 때 → 후위는 <strong>앞 → 뒤</strong>(바로 앞 2개 묶기), 전위는 <strong>뒤 → 앞</strong>(바로 오른쪽 2개 묶기, 순서 유지)으로 괄호를 씌워 원래 트리 계층과 대조한다.</li>
   </ol>
 </div>
 
@@ -1352,7 +1353,7 @@
   <div class="summary-group"><h4>떠올릴 개념·공식</h4><p>수식 트리 후위(LRV) = 왼쪽 + 오른쪽 + 연산자(후위 표기).</p></div>
   <div class="summary-group"><h4>첫 줄</h4><p>가장 깊은 <code>/</code>부터 <code>A B /</code>로 묶어 위로 한 층씩 합쳐요.</p></div>
   <div class="summary-group"><h4>핵심 답</h4><p><strong>④ <code>A B / C * D * E +</code></strong> (① 전위, ② 중위, ③ 불일치).</p></div>
-  <div class="summary-group"><h4>검산</h4><p>후위를 괄호식으로 복원하면 <code>((((A/B)*C)*D)+E)</code>로 그림과 일치.</p></div>
+  <div class="summary-group"><h4>검산</h4><p>후위는 앞→뒤, 전위(①)는 뒤→앞(순서 유지)으로 묶어 <code>((((A/B)*C)*D)+E)</code> 복원.</p></div>
 </div>
 </article><article class="topic" id="p10"><h3>P10. 재귀 함수 mystery의 반환값</h3><p class="panel-meta">textbook-ch08-q12 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1102_Tree-%EB%AC%B8%EC%A0%9C.pdf#page=10">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p10"><div class="layer formal" data-source-problem="p10"><div data-source-field="conditions"><p>다음 함수를 아래 이진 트리의 루트 노드로 부르면 어떤 값을 돌려주나요? <code>max</code>는 두 값 중 큰 값을 돌려준다고 봐요.</p><figure style="margin:16px 0"><div class="figure-scroll" style="max-width:100%;overflow-x:auto;background:white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="원문의 트리: 3, 5, 1, 4, 2, 8, 6" style="background:white;width:800px;max-width:none;height:auto"><title>원문의 트리: 3, 5, 1, 4, 2, 8, 6</title><g id="p10-source-p10-prob-1-ch08-q12-tree-edge-3-left"><line x1="400.0" y1="45" x2="200.0" y2="130" stroke="#26394a" stroke-width="2"/></g><g id="p10-source-p10-prob-1-ch08-q12-tree-edge-3-right"><line x1="400.0" y1="45" x2="600.0" y2="130" stroke="#26394a" stroke-width="2"/></g><g id="p10-source-p10-prob-1-ch08-q12-tree-edge-5-left"><line x1="200.0" y1="130" x2="100.0" y2="215" stroke="#26394a" stroke-width="2"/></g><g id="p10-source-p10-prob-1-ch08-q12-tree-edge-5-right"><line x1="200.0" y1="130" x2="300.0" y2="215" stroke="#26394a" stroke-width="2"/></g><g id="p10-source-p10-prob-1-ch08-q12-tree-edge-1-left"><line x1="600.0" y1="130" x2="500.0" y2="215" stroke="#26394a" stroke-width="2"/></g><g id="p10-source-p10-prob-1-ch08-q12-tree-edge-1-right"><line x1="600.0" y1="130" x2="700.0" y2="215" stroke="#26394a" stroke-width="2"/></g><g id="p10-source-p10-prob-1-ch08-q12-tree-3"><circle cx="400.0" cy="45" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="400.0" y="45" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">3</text></g><g id="p10-source-p10-prob-1-ch08-q12-tree-5"><circle cx="200.0" cy="130" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="200.0" y="130" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">5</text></g><g id="p10-source-p10-prob-1-ch08-q12-tree-1"><circle cx="600.0" cy="130" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="600.0" y="130" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">1</text></g><g id="p10-source-p10-prob-1-ch08-q12-tree-4"><circle cx="100.0" cy="215" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="100.0" y="215" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">4</text></g><g id="p10-source-p10-prob-1-ch08-q12-tree-2"><circle cx="300.0" cy="215" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="300.0" y="215" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">2</text></g><g id="p10-source-p10-prob-1-ch08-q12-tree-8"><circle cx="500.0" cy="215" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="500.0" y="215" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">8</text></g><g id="p10-source-p10-prob-1-ch08-q12-tree-6"><circle cx="700.0" cy="215" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="700.0" y="215" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">6</text></g></svg></div><figcaption>원문의 트리: 3, 5, 1, 4, 2, 8, 6 · 넓은 그림은 옆으로 스크롤해 보세요.</figcaption></figure><pre><code class="language-c">int mystery(TreeNode* p) {
     if (p == NULL) return 0;
@@ -1542,7 +1543,7 @@
     <p><strong>(b) 완성 답</strong>: <code>[/ a b]</code>. 큐 길이 보존 검산: 직전 큐 <code>[* /]</code>(길이 2)에서 <code>*</code> 1개를 빼고 자식 2개(<code>a, b</code>)를 넣었으므로 길이는 $2 - 1 + 2 = 3$ 이 되어야 맞고 S7 p13 그림과도 같아요.</p>
   </div>
   <div data-subpart="c">
-    <p><strong>(c) 완성 답</strong>: 전위 <code>+ * a b / c d</code>, 중위 <code>a * b + c / d</code>, 후위 <code>a b * c d / +</code>. 후위를 괄호식으로 읽으면 <code>(a*b) + (c/d)</code>로 원래 수식의 연산 우선순위와 일치해요.</p>
+    <p><strong>(c) 완성 답</strong>: 전위 <code>+ * a b / c d</code>, 중위 <code>a * b + c / d</code>, 후위 <code>a b * c d / +</code>. 후위는 <strong>앞 → 뒤</strong>로 왼쪽 2개씩 묶어 <code>(a*b) (c/d) +</code> → <code>(a*b) + (c/d)</code>, 전위는 <strong>뒤 → 앞</strong>으로 오른쪽 2개씩(순서 유지) 묶어 <code>+ (a*b) (c/d)</code> → <code>(a*b) + (c/d)</code>로 둘 다 원래 수식의 연산 우선순위와 일치해요.</p>
   </div>
 </div>
 
@@ -1564,7 +1565,7 @@
   <div class="summary-group"><h4>떠올릴 개념·공식</h4><p>레벨 순회=큐(FIFO, 표준 순회 아님). 수식 트리의 VLR/LVR/LRV=전위/중위/후위 표기.</p></div>
   <div class="summary-group"><h4>첫 줄</h4><p>초기 큐 <code>[+]</code>에서 시작해 1개씩 꺼내 방문하고 L·R 자식을 뒤에 넣어요.</p></div>
   <div class="summary-group"><h4>핵심 답</h4><p>(a) <code>+ * / a b c d</code> (b) <code>[/ a b]</code> (c) 전위 <code>+ * a b / c d</code>, 중위 <code>a * b + c / d</code>, 후위 <code>a b * c d / +</code>.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>(a) 층별 1+2+4=7, (b) 큐 길이 2−1+2=3, (c) 후위 복원 <code>(a*b)+(c/d)</code>.</p></div>
+  <div class="summary-group"><h4>검산</h4><p>(a) 층별 1+2+4=7, (b) 큐 길이 2−1+2=3, (c) 후위(앞→뒤)·전위(뒤→앞) 복원 <code>(a*b)+(c/d)</code>.</p></div>
 </div>
 </article><article class="topic" id="p12"><h3>P12. 노드 개수와 높이를 재귀로 구하기</h3><p class="panel-meta">lecture-s07-p16-count-height · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1102_Tree-%EB%AC%B8%EC%A0%9C.pdf#page=12">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p12"><div class="layer formal" data-source-problem="p12"><div data-source-field="conditions"><p><span class="badge">강의 예제 기반 자체 출제</span> S7 p16</p><p>이진 트리 노드 <code>TreeNode</code>와 두 함수 <code>get_node_count</code>, <code>get_height</code>가 아래처럼 정의돼 있어요. <code>max</code>는 C 표준 함수가 아니어서 함께 정의했어요. 빈 자리는 <code>NULL</code>이에요.</p><pre><code class="language-c">typedef struct TreeNode {
     char data;
@@ -2456,7 +2457,7 @@ int get_height(TreeNode *node)
           sheet.querySelector('.figure-sheet-body').replaceChildren(big);
           sheet.showModal();
         }
-        Object.values(panes).forEach((pane) => {
+        [...Object.values(panes), origTab].forEach((pane) => {
           // 지금 있는 SVG는 모두 원본 그림이다(KaTeX는 나중에 렌더링된다). 중첩 SVG는 바깥 것만.
           pane.querySelectorAll('svg').forEach((svg) => { if (!svg.parentElement.closest('svg')) svg.classList.add('zoomable'); });
           pane.addEventListener('click', (e) => {
