@@ -27,7 +27,7 @@
 
 ### P1. 세계 도시 간 최단 거리 구하기 (Dijkstra)
 
-2016-final-ljw-q8 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+2016-final-ljw-q8 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 무방향 가중치 그래프에서 `Prague`에서 시작해 나머지 6개 도시에 도달하는 최단 거리를 Dijkstra 알고리즘으로 구해 보세요. (만약 `distance`가 같은 도시가 나오면 이름의 알파벳 순서대로 선택해요.)
 
@@ -156,7 +156,7 @@ $S=\{\text{Prague}\}$, `London=1264`, `Helsinki=1845`, 나머지 $\infty$로 표
 
 ### P2. 마을 지도에서 최단 경로와 거리 배열 구하기
 
-2015-ljw-q7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+2015-ljw-q7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 무방향 가중치 그래프에서 `Library`에서 시작해 나머지 8개 장소에 도달하는 최단 거리를 Dijkstra 알고리즘으로 구해 보세요. 최단 경로를 이루는 그래프 간선을 표시하고, `Library`로부터 구한 최종 `distance` 배열을 완성해 보세요.
 
@@ -279,7 +279,7 @@ $S=\{\text{Library}\}$, `Inn=5`, `City Hall=18`과 두 간선부터 기록해요
 
 ### P3. 5번째 정점 확정 직후의 distance 배열 구하기
 
-2019-final-q7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+2019-final-q7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 무방향 가중치 그래프에서 Dijkstra 알고리즘으로 정점 `A`에서 다른 모든 정점까지의 최단 경로 길이를 구해요. 최단 경로가 발견된 정점을 집합 $S$에 차례로 넣을 때, 1번째 정점부터 5번째 정점까지만 $S$에 추가한 직후(6번째 정점이 $S$에 들어가기 전)의 `distance` 배열을 구해 보세요.
 
@@ -396,7 +396,7 @@ $S=\{A, B, G, C, F\}$까지 5개를 넣으면 `F`에서 `E=17`이 기록되며, 
 
 ### P4. 방향 가중치 그래프의 Dijkstra 단계별 추적
 
-2017-final2-q5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+2017-final2-q5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 방향 가중치 그래프에서 시작 정점 `0`(원문 표기 A)으로부터 다른 모든 정점으로 가는 최단 경로 길이를 Dijkstra 알고리즘으로 구해 보세요. 단계마다 최단 경로가 확정된 정점 집합 $S$(추가 순서 중요)와 `distance[]` 배열을 아래 표에 채워 보세요.
 
@@ -518,7 +518,7 @@ $S=\{A, B, G, C, F\}$까지 5개를 넣으면 `F`에서 `E=17`이 기록되며, 
 
 ### P5. 인접 행렬로 그래프 그리기, Prim MST와 Dijkstra 비교
 
-2017-final-kdh-q4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+2017-final-kdh-q4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래는 6개의 정점(`A, B, C, D, E, F`)으로 구성된 가중치 그래프를 인접 행렬로 표현한 것이에요.
 
@@ -681,7 +681,7 @@ Prim은 트리 경계의 최소 **단일 간선**을, Dijkstra는 출발점 기�
 
 ### P6. 난수 배열 정렬 후 작은 소수부터 합이 50 미만 되게 더하기
 
-2017-final2-q9 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+2017-final2-q9 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 C 코드에서 배열 `list`에는 2에서 50 사이의 난수 50개가 저장돼요. 배열 `list`에서 가장 작은 소수(prime number)부터 차례로 더했을 때, 합이 50을 넘지 않는(`< 50`) 가장 큰 합을 구해 출력하도록 빈칸을 완성해 보세요.
 
@@ -820,7 +820,7 @@ return 0;`
 
 ### P7. 난수 배열에서 5번째로 큰 소수 출력하기
 
-2017-final-kdh-q8 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+2017-final-kdh-q8 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 C 코드에서 배열 `list`에는 1에서 10000 사이의 난수 100개가 저장돼요. 배열 `list`에서 5번째로 큰 소수를 찾아 출력하는 프로그램을 완성해 보세요. (소수는 약수가 1과 자기 자신뿐인 2 이상의 자연수예요. 예: 2, 3, 5, 7, …)
 
@@ -955,7 +955,7 @@ for (i = 0; i < MAX_SIZE; i++) {
 
 ### P8. 방향 그래프의 Dijkstra 단계별 found·distance 표 채우기
 
-textbook-ch11-q05 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=8)
+textbook-ch11-q05 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 방향 그래프에서 정점 `0`부터 다른 모든 정점까지의 최단 경로 길이를 구해 보세요. 아래 표에 각 단계에서의 `distance` 배열 값과 선택된 정점, `found` 배열을 차례로 나타내 보세요.
 
@@ -1079,7 +1079,7 @@ P4와 달리 0→2가 45이고 5→4 방향이라 정점 5에 도달할 수 없�
 
 ### P9. 퀵 정렬 1차 partition 추적, 비교 횟수와 다음 재귀 호출
 
-textbook-ch12-q11 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=9)
+textbook-ch12-q11 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 퀵 정렬을 이용해 다음 정수 배열을 정렬하려고 해요. 가장 왼쪽 원소(`list[0] = 5`)를 피벗으로 삼는 수업의 `partition` 함수 기준으로 아래 물음에 답해 보세요.
 
@@ -1230,7 +1230,7 @@ S9 p26 `partition`은 엄격 부등호(`<`, `>`)로 양쪽 포인터를 좁히�
 
 ### P10. quick_sort() 재귀 호출 추적 출력 추가하기
 
-textbook-ch12-q17 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=10)
+textbook-ch12-q17 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 재귀 호출을 추적하기 위해 `quick_sort()` 함수가 호출될 때마다 아래와 같이 함수 이름과 인수의 값을 화면에 출력하도록 코드를 작성해 보세요.
 
@@ -1338,7 +1338,7 @@ quick_sort(0,1)
 
 ### P11. merge_sort() 재귀 호출 추적 출력 추가하기
 
-textbook-ch12-q19 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf#page=11)
+textbook-ch12-q19 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1130_Sorting-%EB%AC%B8%EC%A0%9C.pdf)
 
 합병 정렬에서의 재귀 호출을 추적하기 위해 함수 `merge_sort`가 호출될 때마다 함수 이름과 인수의 값을 화면에 출력하도록 변경해 보고, 예측한 순서대로 출력되는지 확인해 보세요.
 

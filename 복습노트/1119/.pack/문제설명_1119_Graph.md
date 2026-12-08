@@ -26,7 +26,7 @@
 
 ### P1. DFS(0)·BFS(0) 신장 트리 그리기 (1)
 
-2016-final-ljw-q6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+2016-final-ljw-q6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 그래프의 DFS(0) spanning tree와 BFS(0) spanning tree를 그려 보세요.
 
@@ -191,7 +191,7 @@ DFS 0-1, 1-3, 3-7, 7-4, 7-5, 5-2, 2-6 / BFS 0-1, 0-2, 1-3, 1-4, 2-5, 2-6, 3-7. �
 
 ### P2. DFS(0)·BFS(0) 신장 트리 그리기 (2)
 
-2015-ljw-q6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+2015-ljw-q6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 그래프의 DFS(0) spanning tree와 BFS(0) spanning tree를 그려 보세요. edge에 지그재그 선으로 진하게 나타내요.
 
@@ -354,7 +354,7 @@ DFS 0-2, 2-6, 6-4, 4-3, 3-5, 4-7, 7-1 / BFS 0-2, 0-5, 0-7, 2-6, 5-3, 5-4, 7-1. �
 
 ### P3. 인접 리스트로 BFS 방문 순서 구하기
 
-2017-final-kdh-q3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+2017-final-kdh-q3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음은 어떤 무방향 그래프(undirected graph)를 인접 리스트(adjacency list)로 표현한 거예요. 이것을 이용해 정점 0에서부터 breadth-first-search(너비 우선 탐색)를 하고 노드 방문 순서를 적어 보세요.
 
@@ -472,7 +472,7 @@ visited 0, 큐 [0].
 
 ### P4. 연결 그래프인지 판정하는 connected_graph
 
-2017-final-kdh-q7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+2017-final-kdh-q7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 코드에서 `connected_graph` 함수를 구현해 보세요. `connected_graph` 함수는 (무방향 그래프를 나타내는) 인접 행렬을 받아서 그래프가 연결 그래프(connected graph)이면 문자 `y`를 반환하고, 연결 그래프가 아니면 문자 `n`을 반환하는 함수예요.
 
@@ -610,7 +610,7 @@ DFS로 써도 돼요. `visited`를 채우는 재귀 함수를 0에서 한 번 �
 
 ### P5. 간선에 비용이 붙은 그래프
 
-2019-final-q1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+2019-final-q1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 간선에 비용이나 가중치가 할당된 그래프를 ( )(이)라고 해요. 빈칸에 들어갈 말을 써 보세요.
 
@@ -678,7 +678,7 @@ DFS로 써도 돼요. `visited`를 채우는 재귀 함수를 0에서 한 번 �
 
 ### P6. 큐를 쓰는 알고리즘
 
-textbook-ch10-q05 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+textbook-ch10-q05 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 중 큐를 사용하는 알고리즘은 무엇일까요?
 
@@ -781,7 +781,7 @@ BFS = 큐(FIFO), DFS = 재귀(스택, LIFO).
 
 ### P7. 시작 정점을 바꿔 가며 DFS·BFS 방문 순서 구하기
 
-textbook-ch10-q13 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+textbook-ch10-q13 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 그래프에 대해 답해 보세요. 그래프는 인접 행렬로 표현되어 있다고 가정해요.
 
@@ -1039,7 +1039,7 @@ DFS는 작은 이웃 쪽 덩어리를 끝까지 돈 뒤 복귀, BFS는 거리 �
 
 ### P8. 간선을 지우면 끊어지는 브리지 찾기
 
-textbook-ch10-q14 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=8)
+textbook-ch10-q14 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 연결된 그래프 G의 간선들 중에서, 그 간선을 제거하면 연결이 끊어지는 간선 (u, v)를 브리지(bridge)라고 해요. 주어진 그래프에서 브리지를 찾아내는 함수를 작성해 보세요.
 
@@ -1164,7 +1164,7 @@ int main(void) {
 
 ### P9. 정사각형 그래프의 신장 트리 모두 찾기
 
-textbook-ch11-q01 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=9)
+textbook-ch11-q01 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 그래프에서 가능한 신장 트리를 모두 나열해 보세요.
 
@@ -1254,7 +1254,7 @@ D ─ C`
 
 ### P10. count로 연결 성분 번호 붙이기
 
-lecture-s10-p17-connected-component · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=10)
+lecture-s10-p17-connected-component · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1119_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p17
 

@@ -27,7 +27,7 @@
 
 ### P1. 시작과 끝이 같은 단순 경로
 
-2019-final-q2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+2019-final-q2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 단순 경로의 시작 정점과 종료 정점이 동일한 경로를 ( )(이)라고 해요. 빈칸에 들어갈 말을 써 보세요.
 
@@ -102,7 +102,7 @@
 
 ### P2. 정점 10개짜리 무방향 완전 그래프의 간선 수
 
-2019-final-q5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+2019-final-q5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 10개의 정점을 가진 무방향 완전그래프의 간선의 수는 ( )개예요. 빈칸을 채워 보세요.
 
@@ -181,7 +181,7 @@
 
 ### P3. 주어진 경로가 사이클인지 확인하는 check_cycle
 
-2017-final2-q8 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+2017-final2-q8 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 그래프에서 주어진 경로가 사이클(cycle)인지를 확인하는 `check_cycle()` 함수를 구현해 보세요. `check_cycle()` 함수는 (무방향 그래프) 인접 행렬과 주어진 경로를 받아서, 주어진 경로가 사이클(cycle)이면 문자 `y`를 반환하고 아니면 문자 `n`을 반환하는 함수예요.
 
@@ -343,7 +343,7 @@ main 실행 `Cycle?: Yes`, `"02340"`은 y, `"0230"`·`"020"`·`"024"`는 n.
 
 ### P4. 인접 행렬을 인접 리스트로 바꾸기
 
-textbook-ch10-q02 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+textbook-ch10-q02 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 인접 행렬이 {0,1,0,0}, {1,0,1,1}, {0,1,0,0}, {0,1,0,0}이라면, 여기에 대응되는 인접 리스트를 그려 보세요. 정점 번호는 0부터 3까지예요.
 
@@ -429,7 +429,7 @@ textbook-ch10-q02 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C
 
 ### P5. 인접 행렬에서 한 정점의 차수 구하기
 
-textbook-ch10-q03 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+textbook-ch10-q03 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 정점의 개수를 n, 간선의 개수를 e라고 할 때, 인접 행렬에서 특정 정점의 차수를 계산하는 연산의 시간 복잡도는 무엇일까요? 보기에서 골라 보세요.
 
@@ -542,7 +542,7 @@ n=8에서 e=0, 8, 28 모두 본 칸 8개.
 
 ### P6. 인접 리스트에 들어가는 노드 수
 
-textbook-ch10-q04 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+textbook-ch10-q04 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 정점의 개수가 n, 간선의 개수가 e인 그래프를 인접 리스트로 표현하였을 경우, 인접 리스트 상의 총 노드의 개수는 몇 개일까요? 보기에서 골라 보세요.
 
@@ -655,7 +655,7 @@ G1: 간선 5, 노드 $3+2+3+2 = 10$. e = 0이면 노드 0.
 
 ### P7. 그림의 그래프를 행렬과 리스트로
 
-textbook-ch10-q06 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+textbook-ch10-q06 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 그래프를 인접 행렬과 인접 리스트로 표현해 보세요.
 
@@ -750,7 +750,7 @@ e0=(v0,v1), e1=(v1,v2), e2=(v1,v3), e3=(v3,v4), e4=(v2,v4), e5=(v0,v4).
 
 ### P8. 간선 집합으로 방향 그래프 그리기
 
-textbook-ch10-q08 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=8)
+textbook-ch10-q08 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 정점 V={1,2,3,4,5}이고, 간선 E={&lt;1,2&gt;, &lt;1,3&gt;, &lt;1,4&gt;, &lt;2,1&gt;, &lt;2,3&gt;, &lt;2,5&gt;, &lt;3,1&gt;, &lt;3,2&gt;, &lt;3,4&gt;, &lt;3,5&gt;, &lt;4,2&gt;, &lt;5,1&gt;, &lt;5,3&gt;}으로 정의되는 방향 그래프를 그려 보세요.
 
@@ -837,7 +837,7 @@ textbook-ch10-q08 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C
 
 ### P9. 인접 행렬로 진출·진입 차수와 간선 수 구하기
 
-textbook-ch10-q09 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=9)
+textbook-ch10-q09 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 정점이 n개인 방향 그래프 `a`가 n×n 인접 배열(인접 행렬)을 사용해 표현되어 있어요. 간선 `<i, j>`가 있으면 `a[i][j]`가 1, 없으면 0이에요.
 
@@ -968,7 +968,7 @@ G3 정점 1: 진출 2, 진입 1, 간선 3. 교과서 8번: 진출·진입 합 �
 
 ### P10. 정점 3·4·5개 완전 그래프 그리기
 
-textbook-ch10-q11 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=10)
+textbook-ch10-q11 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 3개, 4개, 5개의 정점으로 된 무방향 완전 그래프를 그려 보세요. n개의 정점을 갖는 완전 그래프의 간선의 개수가 $n(n-1)/2$인지 확인해 보세요.
 
@@ -1052,7 +1052,7 @@ n=3: 3, n=4: 6(변 4 + 대각선 2), n=5: 10(변 5 + 대각선 5).
 
 ### P11. 쾨니히스베르크 다리를 한 번씩 건너 돌아오기
 
-lecture-s10-p3-konigsberg · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=11)
+lecture-s10-p3-konigsberg · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p3
 

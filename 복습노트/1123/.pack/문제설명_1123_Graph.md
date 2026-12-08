@@ -24,7 +24,7 @@
 
 ### P1. 신장 트리와 봉우리
 
-lecture-s10-p21-mst-greedy · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+lecture-s10-p21-mst-greedy · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p21
 
@@ -103,7 +103,7 @@ Software_10 Graph · S10 p21
 
 ### P2. Kruskal로 간선 고르기
 
-lecture-s10-p22-kruskal · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+lecture-s10-p22-kruskal · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p22
 
@@ -232,7 +232,7 @@ DG는 D–C–B–G, EG는 E–D–C–B–G가 이미 있어서 제외해요.
 
 ### P3. Prim으로 트리 넓히기
 
-lecture-s10-p25-prim · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+lecture-s10-p25-prim · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p25
 
@@ -364,7 +364,7 @@ Prim은 경계만 비교하고 Kruskal은 전역 목록을 검사해요. 두 트
 
 ### P4. 선수 과목 순서 검증하기
 
-lecture-s10-p35-topo-order · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+lecture-s10-p35-topo-order · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p35
 
@@ -492,7 +492,7 @@ Software_10 Graph · S10 p35
 
 ### P5. 위상 정렬이 멈추는 이유
 
-lecture-s10-p37-topo-cycle · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+lecture-s10-p37-topo-cycle · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 **강의 예제 기반 자체 출제** S10 p37
 
@@ -609,7 +609,7 @@ Software_10 Graph · S10 p37
 
 ### P6. Kruskal로 교과서 네트워크 풀기
 
-textbook-ch11-q02 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+textbook-ch11-q02 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래 네트워크에 Kruskal의 MST 알고리즘을 적용해 최소 비용 신장 트리가 만들어지는 과정을 보여 주세요.
 
@@ -722,7 +722,7 @@ AD, CE, DF, AB, BE, EG가 정점 7개를 이어요. G에 연결하는 데 최소
 
 ### P7. Prim으로 교과서 네트워크 풀기
 
-textbook-ch11-q03 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+textbook-ch11-q03 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래 네트워크에 Prim의 MST 알고리즘을 적용해 최소 비용 신장 트리가 만들어지는 과정을 보여 주세요. A번 정점에서 시작해요.
 
@@ -829,7 +829,7 @@ AD, DF, AB, BE, CE, EG 순서로 골라 7개 정점을 연결해요. A에서 시
 
 ### P8. 과목 그래프를 위상 정렬하기
 
-textbook-ch11-q10 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=8)
+textbook-ch11-q10 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1123_Graph-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래 방향 그래프에 위상 정렬을 적용해 정점 순서를 구해 보세요.
 
