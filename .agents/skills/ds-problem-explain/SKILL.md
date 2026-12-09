@@ -5,7 +5,7 @@ description: 자구알의 기존 복습문제 원고로 문제 단서, 떠올릴
 
 # 자구알 문제풀이 입문 설명
 
-이론을 읽었지만 풀이 경험이 부족한 학생에게 문제의 단서 → 개념·공식 → 실제 첫 줄 → 단계별 이유 → 완성 답 → 검산을 보여 준다. 기존 복습문제 원고을 입력으로 사용하며 머신러닝기초 문제설명 템플릿과 로컬 KaTeX/Pretendard를 그대로 사용한다.
+이론을 읽었지만 풀이 경험이 부족한 학생에게 문제 풀이에 꼭 필요한 단서 → 첫 줄 → 핵심 풀이(주석 코드·2단 표) → 감점 주의만 문항 복잡도별 3-Tier 슬림 모드(`data-tier="1"|"2"|"3"`)로 기본 작성한다(기존 일곱 구역 형식도 하위 호환 유지). 기존 복습문제 원고를 입력으로 사용하며 머신러닝기초 문제설명 템플릿과 로컬 KaTeX/Pretendard를 그대로 사용한다.
 
 ## 대상과 보존
 
@@ -28,7 +28,7 @@ description: 자구알의 기존 복습문제 원고로 문제 단서, 떠올릴
    ```
 
 2. 대상 디렉터리의 `source.json`을 읽는다. 문항 ID·전체 문제·소문항·원문·그림·참고 풀이를 확인한다. 원 기출/문제은행(`from_the_past/기출/문제은행.json`), 강의록(`자료구조_강의록_2026/`), 관련 정리노트를 필요한 범위에서 실제로 읽고 원 페이지와 대조한다. STT는 필요한 경우 보조로 사용한다. 수업 밖 보충은 표시한다. `source.json`을 수동 수정하면 재추출 검사가 거부한다.
-3. [저작 규칙](references/authoring.md)을 읽고 `explanations/pN.html`을 작성한다. 일곱 직계 구역 `understand → recall → start → solve → verify → pitfall → retry`, 모든 소문항의 solve/verify 표지, 펼친 답과 우측 요약이 필요하다. recall은 문제의 어떤 단서에서 개념을 떠올렸는지, 정의·규칙·기호·조건·선택 이유를 연결한다. CLI는 설명을 자동 저작하지 않는다.
+3. [저작 규칙](references/authoring.md)을 읽고 `explanations/pN.html`을 작성한다. 기본은 **3-Tier 슬림 모드(`data-explanation="solve"`에 `data-tier="1"|"2"|"3"`)**이며 Tier 1·2는 `trigger → solve → [pitfall]`, Tier 3는 `trigger → start → solve → [pitfall]` 직계 구역과 모든 소문항 `solve` 표지, 펼친 답, 1~3줄 우측 요약(꼬리문제가 여러 개면 소문항별 `<p>` 줄바꿈)을 작성한다. 기존 일곱 구역(`understand → recall → start → solve → verify → pitfall → retry`)도 하위 호환으로 유지된다. CLI는 설명을 자동 저작하지 않는다.
 4. 독립 추적·시뮬레이션·컴파일 실행·논증으로 답을 확인하고 `evidence/`에 근거를 보관한다. C는 정의된 동작과 입력 가정을 먼저 확인한다. 원문 오타·UB·비종료·은행 충돌은 몰래 수정하거나 정상 답으로 승인하지 않고 disputed로 남긴다.
 5. 조립과 기계 검사를 실행한다. build는 새 stage를 만들고 검토 상태를 모두 `not_run`으로 초기화한다.
 

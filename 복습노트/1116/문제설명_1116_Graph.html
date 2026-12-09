@@ -133,11 +133,15 @@
     .controls { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--s2); font-size: var(--fs-small); }
     .controls label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
     .controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .widget-controls { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s3); }
+    .widget .widget-btn { justify-self: auto; min-width: 0; min-height: 40px; padding: 0 var(--s4); font-size: var(--fs-small); }
+    .widget .widget-btn.btn-ghost { border: 1px solid var(--line); }
+    .widget-step-count { margin-left: auto; font-size: var(--fs-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }
     .widget svg { width: 100%; height: auto; background: var(--bg); border-radius: var(--radius); }
     .readout { font-size: var(--fs-small); margin-top: var(--s2); }
     .legend { font-size: var(--fs-label); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: var(--s3); }
     .sw { display: inline-block; width: 14px; height: 4px; vertical-align: middle; margin-right: var(--s1); border-radius: 2px; }
-    .sw.truth { background: var(--ink-2); } .sw.fit { background: var(--accent); } .sw.train { background: var(--accent); height: 10px; width: 10px; border-radius: 50%; }
+    .sw.truth { background: var(--ink-2); } .sw.fit { background: var(--accent); } .sw.danger { background: var(--danger); } .sw.train { background: var(--accent); height: 10px; width: 10px; border-radius: 50%; }
     .sw.test { background: var(--warn); height: 10px; width: 10px; border-radius: 50%; } .sw.like { background: var(--accent); } .sw.prior { background: var(--prof); } .sw.post { background: var(--supp); }
     .axis { stroke: var(--line); stroke-width: 1.5; }
     .tick { fill: var(--ink-2); font-size: 11px; }
@@ -338,7 +342,7 @@
       border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: 700 var(--fs-panel)/1.2 var(--font); cursor: pointer; }
     .problem-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-ink); }
     @media (hover: hover) { .problem-toggle:hover, .panel-tabs [role="tab"]:hover { background: var(--surface); } }
-    .problem-pane img, .problem-pane svg.zoomable { cursor: zoom-in; }
+    :is(.problem-pane, .orig-tab) :is(img, svg.zoomable) { cursor: zoom-in; }
     .is-target { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
     .figure-sheet { width: min(96vw, 1100px); max-height: 90dvh; margin: auto; border-radius: 16px; }
     .figure-sheet img, .figure-sheet svg { display: block; width: 100%; max-width: 100%; height: auto; cursor: default; }
@@ -483,6 +487,8 @@
     }
     @media (max-width: 480px) { .panel-toggle { padding: 0 var(--s1); } }
     html:not(.js) .panel-toggle, html:not(.js) .panel-prob, html:not(.js) .panel-right, html:not(.js) .scrim { display: none; }
+    html:not(.js) .widget-controls, html:not(.js) .widget > svg[data-widget-svg], html:not(.js) .widget > .readout { display: none; }
+    html:not(.js) .widget .widget-static { display: block !important; }
     @media (prefers-reduced-motion: reduce) {
       .panel, .panel.is-open, .scrim, .scrim.is-on, .progress > span, .panel-toggle .strip { transition: none; }
       .panel.is-shown { animation: none; }
@@ -494,6 +500,8 @@
       .content { overflow: visible; }
       .panel, .scrim { display: none !important; }
       .verdict-card { break-inside: avoid; }
+      .widget-controls, .widget > svg[data-widget-svg], .widget > .readout { display: none !important; }
+      .widget .widget-static { display: block !important; }
     }
 
     .topic, .layer, .content, main { min-width: 0; }
@@ -565,154 +573,65 @@
       <h1>자료구조및알고리즘이해 복습 1116 문제설명</h1>
       <p>왼쪽 목차로 문항을 고르고, 오른쪽 문제를 보며 해설을 따라가요.</p>
     </div>
-<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 시작과 끝이 같은 단순 경로</h3><p class="panel-meta">2019-final-q2 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><div data-source-field="conditions"><p>단순 경로의 시작 정점과 종료 정점이 동일한 경로를 (          )(이)라고 해요. 빈칸에 들어갈 말을 써 보세요.</p></div></div><details class="original" data-original-problem="p1"><summary>기출 원문 보기</summary><p>2019 기말 2번 · 2점 · 출제자 미상</p><p>"2. 단순 경로의 시작 정점과 종료 정점이 동일한 경로를 (          ) 이라고 한다. (2점)"</p></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>“단순 경로 + 시작 정점 = 종료 정점”을 만족하는 경로의 이름을 빈칸에 써요.</p>
-  <ul>
-    <li><strong>단순 경로</strong>: 같은 정점을 두 번 지나지 않는 경로예요.</li>
-    <li><strong>시작 = 끝</strong>: 마지막에 출발 정점으로 되돌아와 고리가 닫혀요.</li>
-  </ul>
+<section id="problems"><h2>문항별 설명</h2><article class="topic" id="p1"><h3>P1. 시작과 끝이 같은 단순 경로</h3><p class="panel-meta">2019-final-q2 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=1">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p1"><div class="layer formal" data-source-problem="p1"><div data-source-field="conditions"><p>단순 경로의 시작 정점과 종료 정점이 동일한 경로를 (          )(이)라고 해요. 빈칸에 들어갈 말을 써 보세요.</p></div></div><details class="original" data-original-problem="p1"><summary>기출 원문 보기</summary><p>2019 기말 2번 · 2점 · 출제자 미상</p><p>"2. 단순 경로의 시작 정점과 종료 정점이 동일한 경로를 (          ) 이라고 한다. (2점)"</p></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>단순 경로 + 시작=끝 → 닫힌 단순 경로의 이름(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">정리노트</a>).</p>
 </div>
 
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 개념</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘경로’</td><td>경로(path) = 간선으로 이어진 정점의 나열</td><td>빈칸의 답도 정점 나열의 한 종류라서, 나열이 어떤 모양인지로 이름을 정해요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">정리노트</a>).</td></tr>
-        <tr><td>‘단순 경로’</td><td>정점이 반복되지 않는 경로</td><td>예: G1의 <code>0, 1, 2, 3</code>. 이 조건이 중간 정점의 겹침을 막아요.</td></tr>
-        <tr><td>‘시작 = 종료’</td><td>사이클(cycle)</td><td>단순 경로의 끝을 출발점으로 되돌리면 <code>0, 1, 2, 0</code>처럼 닫힌 고리가 돼요. 강의록 S10 p7이 이 둘을 나란히 보여 줘요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>단순 경로 예: 0, 1, 2, 3   (끝 ≠ 시작)
-끝을 시작으로: 0, 1, 2, 0   (끝 = 시작, 중간 정점 겹침 없음) → 이름은?</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li>경로는 정점을 차례로 늘어놓은 것이고, 단순 경로는 그중 같은 정점이 다시 나오지 않는 것이에요.</li>
-      <li>단순 경로 <code>0, 1, 2</code>에서 마지막에 간선 (2, 0)을 따라 시작 정점 0으로 돌아오면 <code>0, 1, 2, 0</code>이 돼요. 반복되는 것은 시작과 끝의 0 하나뿐이에요.</li>
-      <li>이렇게 시작과 끝이 같은 단순 경로를 <strong>사이클(cycle)</strong>이라고 불러요. 빈칸의 답은 <strong>사이클</strong>이에요.</li>
-    </ol>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 사이클(cycle)</p>
-    <ul>
-      <li><strong>정의에 대입</strong>: G1(간선 0–1, 0–2, 0–3, 1–2, 2–3)에서 <code>0, 1, 2, 0</code>은 간선 0–1, 1–2, 2–0이 모두 있고, 시작·끝이 0으로 같으며, 마지막 0을 빼면 <code>0, 1, 2</code>가 서로 달라요. 세 조건을 모두 만족해요.</li>
-      <li><strong>반대 사례로 경계 확인</strong>: <code>0, 1, 2, 3</code>은 끝이 3이라 사이클이 아니에요. <code>0, 1, 2, 0, 3, 2, 0</code>은 시작=끝이지만 중간에 0과 2가 다시 나와 단순 경로가 아니므로 사이클이 아니에요.</li>
-    </ul>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>조건</th><th>의미 · 예</th></tr></thead>
+        <tbody>
+          <tr><td>단순 경로</td><td>중간 정점 반복 없음 (예: <code>0, 1, 2, 3</code>)</td></tr>
+          <tr><td>시작 = 끝</td><td>출발 정점으로 닫힘 (예: <code>0, 1, 2, 0</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 사이클(cycle)</strong></p>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>“시작과 끝이 같으면 다 사이클”이라고 외우면</strong>: <code>0, 1, 2, 0, 3, 2, 0</code>처럼 시작=끝이어도 중간에 0·2를 다시 밟는 나열까지 사이클로 잘못 판정해요. ‘단순 경로’ 조건이 빠졌기 때문이에요.</li>
-    <li><strong>“경로의 길이”와 헷갈리면</strong>: 길이는 쓰인 간선 수(<code>0, 1, 2, 0</code>은 3)라는 숫자이고, 빈칸은 경로의 이름을 묻고 있어요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>정점 나열을 보면 → ① 시작=끝인지 ② 마지막을 뺀 정점이 모두 다른지 ③ 이웃한 두 정점마다 간선이 있는지 순서대로 체크해 보세요.</li>
-    <li><code>0, 2, 3, 0</code>이 G1에서 사이클인지 위 세 단계로 판정해 보세요.</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>시작=끝만 보고 판정하면 중간 정점이 겹치는 <code>0, 1, 2, 0, 3, 2, 0</code>까지 포함돼 틀려요. ‘단순 경로’ 조건이 필수예요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>떠올릴 개념</h4><p>경로 = 정점의 나열, 단순 경로 = 정점 반복 없음, 단순 경로 + 시작=끝 = 사이클.</p></div>
-  <div class="summary-group"><h4>첫 줄</h4><p>단순 경로 <code>0, 1, 2, 3</code>과 닫힌 <code>0, 1, 2, 0</code>을 나란히 적어 비교.</p></div>
-  <div class="summary-group"><h4>판단과 검산</h4><p>답은 사이클. <code>0, 1, 2, 0</code>은 세 조건 만족, 중간 정점이 반복되는 닫힌 나열은 사이클이 아님.</p></div>
+  <div class="summary-group"><h4>핵심</h4><p>단순 경로 + 시작=끝 = <strong>사이클(cycle)</strong>.</p></div>
 </div>
-</article><article class="topic" id="p2"><h3>P2. 정점 10개짜리 무방향 완전 그래프의 간선 수</h3><p class="panel-meta">2019-final-q5 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><div data-source-field="conditions"><p>10개의 정점을 가진 무방향 완전그래프의 간선의 수는 (          )개예요. 빈칸을 채워 보세요.</p></div></div><details class="original" data-original-problem="p2"><summary>기출 원문 보기</summary><p>2019 기말 5번 · 2점 · 출제자 미상</p><p>"5. 10개의 정점을 가진 무방향 완전그래프의 간선의 수는 (          )개 이다. (2점)"</p></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>정점 10개인 <strong>무방향 완전 그래프</strong>의 간선 수를 구해요.</p>
-  <ul>
-    <li><strong>완전 그래프</strong>: 서로 다른 모든 정점 쌍이 간선으로 <em>직접</em> 이어져 있어요.</li>
-    <li><strong>무방향</strong>: 간선 <code>(A, B)</code>와 <code>(B, A)</code>는 같은 간선 하나예요.</li>
-  </ul>
+</article><article class="topic" id="p2"><h3>P2. 정점 10개짜리 무방향 완전 그래프의 간선 수</h3><p class="panel-meta">2019-final-q5 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=2">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p2"><div class="layer formal" data-source-problem="p2"><div data-source-field="conditions"><p>10개의 정점을 가진 무방향 완전그래프의 간선의 수는 (          )개예요. 빈칸을 채워 보세요.</p></div></div><details class="original" data-original-problem="p2"><summary>기출 원문 보기</summary><p>2019 기말 5번 · 2점 · 출제자 미상</p><p>"5. 10개의 정점을 가진 무방향 완전그래프의 간선의 수는 (          )개 이다. (2점)"</p></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>무방향 완전 그래프($n=10$) → 모든 쌍 직접 연결, 간선 수 $\dfrac{n(n-1)}{2}$(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-complete">정리노트</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">종류</a>).</p>
 </div>
 
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘완전그래프’</td><td>모든 정점 쌍에 간선 1개</td><td>간선 수 = 서로 다른 두 정점을 고르는 쌍의 수예요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-complete">정리노트</a>).</td></tr>
-        <tr><td>‘무방향’</td><td> $(A,B) = (B,A)$ </td><td>한 쌍을 한 번만 세야 하므로 두 번 센 값을 2로 나눠요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">정리노트</a>).</td></tr>
-        <tr><td>정점 수 $n = 10$ </td><td> $\dfrac{n(n-1)}{2}$ </td><td>각 정점의 차수 $n-1$을 모두 더하면 $n(n-1)$, 간선마다 양 끝에서 두 번 세었으니 2로 나눠요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>정점 하나의 차수 = 10 - 1 = 9
-차수의 합 = 10 × 9 = 90  (간선 하나를 양 끝에서 두 번 셈)</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li>완전 그래프라 정점 하나는 자기를 뺀 나머지 9개 정점과 모두 직접 이어져요. 차수는 9예요.</li>
-      <li>10개 정점의 차수를 더하면 $10 \times 9 = 90$이에요.</li>
-      <li>무방향 간선 <code>(u, v)</code> 하나는 u의 차수에도, v의 차수에도 들어가요. 90은 간선을 두 번씩 센 값이므로 간선 수는 $90 / 2 = \mathbf{45}$예요.</li>
-      <li>일반식: $\dfrac{n(n-1)}{2}$에 $n = 10$을 넣으면 $\dfrac{10 \times 9}{2} = 45$로 같아요.</li>
-    </ol>
-    <p>주의: 수업 중 “직접 이어져 있지 않아도 건너 건너 도달하면 된다”는 설명은 <strong>연결 그래프</strong>에 해당해요. 이 문제는 표준 정의(모든 쌍 직접 연결)로 풀어요.</p>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 45개</p>
-    <ul>
-      <li><strong>쌍을 직접 세기</strong>: 정점 0은 1~9와 9개, 정점 1은 2~9와 8개, …, 정점 8은 9와 1개를 새로 이어요. $9+8+\cdots+1 = 45$로 같아요.</li>
-      <li><strong>작은 경계값</strong>: $n=1$이면 $1 \times 0 / 2 = 0$(간선 없음), $n=2$면 $2 \times 1 / 2 = 1$(선 하나), $n=3$이면 3(삼각형)으로 그림과 맞아요.</li>
-      <li><strong>상한 확인</strong>: 단순 무방향 그래프에서 간선은 쌍의 수를 넘을 수 없으니 45는 정점 10개 그래프가 가질 수 있는 최대 간선 수이기도 해요.</li>
-    </ul>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>식</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>차수 합 $= 10 \times (10 - 1) = 90$</td><td>각 정점이 자기 외 9개와 직접 연결</td></tr>
+          <tr><td>간선 수 $= \dfrac{90}{2} = \mathbf{45}$</td><td>무방향 간선 $(u,v)=(v,u)$를 양 끝에서 두 번 셈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 45</strong> (표준 정의 기준; 건너 건너 도달은 연결 그래프)</p>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>2로 나누는 것을 잊으면</strong>: $10 \times 9 = 90$을 답으로 써요. 이는 방향 그래프에서 모든 순서쌍 <code>&lt;u, v&gt;</code>를 센 값(방향 완전 그래프의 간선 수)이에요.</li>
-    <li><strong>“연결만 되면 완전 그래프”로 기억하면</strong>: 정점 10개를 일렬로 이은 연결 그래프는 간선이 9개뿐이라 45와 크게 달라요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“완전 그래프 간선 수”를 보면 → 정점 하나의 차수 $n-1$부터 적고, 무방향이면 2로 나누는지 확인해 보세요.</li>
-    <li>같은 10개 정점이 <em>방향</em> 완전 그래프라면 간선은 몇 개일까요?</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>2로 나누지 않은 90은 <em>방향</em> 완전 그래프의 간선 수예요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>공식</h4><p>무방향 완전 그래프 간선 수 $n(n-1)/2$ (모든 쌍 직접 연결). 건너 건너 도달은 연결 그래프의 뜻.</p></div>
-  <div class="summary-group"><h4>첫 줄</h4><p>차수 9, 차수 합 $10 \times 9 = 90$.</p></div>
-  <div class="summary-group"><h4>판단과 검산</h4><p>두 번 센 값이라 $90/2 = 45$. $9+8+\cdots+1 = 45$, $n=1,2,3$에서 0, 1, 3.</p></div>
+  <div class="summary-group"><h4>공식과 답</h4><p>무방향 완전 그래프 간선 수 $n(n-1)/2 = 10 \times 9 / 2 =$ <strong>45</strong>.</p></div>
 </div>
-</article><article class="topic" id="p3"><h3>P3. 주어진 경로가 사이클인지 확인하는 check_cycle</h3><p class="panel-meta">2017-final2-q8 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><div data-source-field="conditions"><p>그래프에서 주어진 경로가 사이클(cycle)인지를 확인하는 <code>check_cycle()</code> 함수를 구현해 보세요. <code>check_cycle()</code> 함수는 (무방향 그래프) 인접 행렬과 주어진 경로를 받아서, 주어진 경로가 사이클(cycle)이면 문자 <code>y</code>를 반환하고 아니면 문자 <code>n</code>을 반환하는 함수예요.</p><p>사이클(cycle): 단순 경로의 시작 정점과 종료 정점이 동일한 경로.</p><pre><code class="language-c">#include &lt;stdio.h&gt;
+</article><article class="topic" id="p3"><h3>P3. 주어진 경로가 사이클인지 확인하는 check_cycle</h3><p class="panel-meta">2017-final2-q8 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=3">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p3"><div class="layer formal" data-source-problem="p3"><div data-source-field="conditions"><p>그래프에서 주어진 경로가 사이클(cycle)인지를 확인하는 <code>check_cycle()</code> 함수를 구현해 보세요. <code>check_cycle()</code> 함수는 (무방향 그래프) 인접 행렬과 주어진 경로를 받아서, 주어진 경로가 사이클(cycle)이면 문자 <code>y</code>를 반환하고 아니면 문자 <code>n</code>을 반환하는 함수예요.</p><p>사이클(cycle): 단순 경로의 시작 정점과 종료 정점이 동일한 경로.</p><pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
 char check_cycle(int adj_matrix[6][6], char *path) {
     /* 빈칸: 함수 본문 */
@@ -742,766 +661,324 @@ char check_cycle(int adj_matrix[6][6], char *path) {
 
 int main(){
     int i, n;
-    int adj_matrix[6][6] = {</code></pre><p>(중략)"</p><p>생략한 부분: 6×6 인접 행렬의 여섯 행과, <code>check_cycle(adj_matrix, "0240")</code>이 <code>'y'</code>이면 <code>Cycle?: Yes</code>, 아니면 <code>Cycle?: No</code>를 출력하는 main의 나머지예요. 문제의 코드 틀과 같아요.</p><p>모범답안은 시작 정점과 끝 정점이 다르면 <code>n</code>, 이웃한 두 정점 사이에 간선이 없으면 <code>n</code>, 같은 간선을 두 번 지나면 <code>n</code>을 돌려주는 코드예요. 정점이 반복되는지는 검사하지 않아요.</p></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>무방향 그래프의 6×6 인접 행렬과 숫자 문자열 경로(예: <code>"0240"</code>)를 받아, 경로가 사이클이면 <code>'y'</code>, 아니면 <code>'n'</code>을 돌려주는 <code>check_cycle</code> 본문을 작성해요.</p>
-  <ul>
-    <li><strong>사이클 정의(문제 제시)</strong>: 단순 경로의 시작 정점과 종료 정점이 같은 경로예요. 그래서 “간선이 있다”, “시작=끝”, “정점이 반복되지 않는다”를 모두 검사해야 해요.</li>
-    <li><strong>입력 가정</strong>: 경로 문자열은 <code>'0'</code>~<code>'5'</code> 숫자로만 되어 있다고 둬요(다른 문자는 행렬 범위를 벗어나요).</li>
-    <li><strong>원 모범답안과의 차이</strong>: 원 모범답안은 시작=끝, 간선 존재, 같은 간선 재사용만 검사하고 <em>정점 반복은 검사하지 않아요</em>. 아래 풀이는 정의의 “단순 경로”까지 지키도록 정점 반복도 막아요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td> <code>adj_matrix[6][6]</code> </td><td>인접 행렬: 간선 (i, j)가 있으면 <code>M[i][j] = 1</code> </td><td>경로의 이웃한 두 정점 <code>s</code>, <code>e</code>가 실제로 이어졌는지 <code>adj_matrix[s][e]</code> 한 칸으로 확인해요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">정리노트</a>).</td></tr>
-        <tr><td>‘(무방향 그래프)’</td><td> $(s, e) = (e, s)$, 행렬 대칭</td><td>간선을 지났다고 표시할 때 <code>[s][e]</code>와 <code>[e][s]</code>를 함께 표시해야 반대 방향으로 되돌아가는 것도 막혀요.</td></tr>
-        <tr><td>‘단순경로의 시작정점과 종료정점이 동일’</td><td>사이클 = 시작=끝 + 정점 반복 없음</td><td>시작=끝은 <code>path[0]</code>과 <code>path[len-1]</code> 비교, 정점 반복은 방문 표시 배열로 검사해요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">정리노트</a>).</td></tr>
-        <tr><td> <code>char *path</code>, <code>"0240"</code> </td><td> <code>strlen</code>, 문자→번호 <code>path[i] - '0'</code> </td><td>문자 <code>'2'</code>를 행렬 인덱스 2로 바꿔야 행렬을 읽을 수 있어요.</td></tr>
-      </tbody>
-    </table>
-  </div>
+    int adj_matrix[6][6] = {</code></pre><p>(중략)"</p><p>생략한 부분: 6×6 인접 행렬의 여섯 행과, <code>check_cycle(adj_matrix, "0240")</code>이 <code>'y'</code>이면 <code>Cycle?: Yes</code>, 아니면 <code>Cycle?: No</code>를 출력하는 main의 나머지예요. 문제의 코드 틀과 같아요.</p><p>모범답안은 시작 정점과 끝 정점이 다르면 <code>n</code>, 이웃한 두 정점 사이에 간선이 없으면 <code>n</code>, 같은 간선을 두 번 지나면 <code>n</code>을 돌려주는 코드예요. 정점이 반복되는지는 검사하지 않아요.</p></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>무방향 <code>adj_matrix[6][6]</code> + 문자열 경로 <code>"0240"</code> → ① 시작=끝·길이 $\ge 4$ ② 간선 존재(<code>M[s][e]==1</code>) ③ 무방향 간선 재사용 금지(양쪽 마킹) ④ 출발 정점 반복 금지(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">인접 행렬</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">사이클</a>).</p>
 </div>
 
 <div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
+  <h4>실제 첫 줄</h4>
   <pre><code>len = (int)strlen(path);
-if (len &lt; 4 || path[0] != path[len - 1]) return 'n';</code></pre>
-  <p>“0240”이면 <code>len = 4</code>, <code>path[0] = path[3] = '0'</code>이라 이 줄을 통과해요. 무방향 단순 그래프에서 제자리로 오는 사이클은 간선이 3개 이상이라 문자도 4개 이상이어야 해요.</p>
+if (len &lt; 4 || path[0] != path[len - 1]) return 'n'; /* 최소 삼각형("0240")은 4글자 + 시작=끝 */</code></pre>
 </div>
 
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li><strong>조건 나누기</strong>: ① 시작=끝 ② 이웃한 두 정점 사이에 간선이 있음 ③ 같은 간선을 두 번 지나지 않음 ④ 마지막 정점을 빼면 같은 정점이 두 번 나오지 않음.</li>
-      <li><strong>①과 길이</strong>는 첫 줄에서 걸러요. <code>len &lt; 4</code>는 빈 문자열이나 <code>"0"</code> 같은 한 글자 경로도 막아요.</li>
-      <li><strong>②~④</strong>는 이웃한 두 글자 <code>s</code>, <code>e</code>를 차례로 보며 검사해요. 정점은 각 간선의 출발 쪽 <code>s</code>만 표시하므로, 마지막 글자(시작과 같은 정점)는 반복으로 세지 않아요.</li>
-    </ol>
     <pre><code>char check_cycle(int adj_matrix[6][6], char *path) {
     int len, i, s, e;
-    int used_edge[6][6] = { 0 };  /* 지나간 간선 표시 */
-    int seen[6] = { 0 };          /* 이미 지난 정점 표시 */
+    int used_edge[6][6] = { 0 };  /* 지난 간선 기록 */
+    int seen[6] = { 0 };          /* 지난 출발 정점 기록(단순 경로 보장) */
 
     len = (int)strlen(path);
     if (len &lt; 4 || path[0] != path[len - 1])
-        return 'n';   /* 간선이 3개보다 적거나 시작과 끝이 다름 */
+        return 'n';               /* 간선 3개 미만("0","020") 또는 시작≠끝 차단 */
 
     for (i = 0; i &lt; len - 1; i++) {
-        s = path[i] - '0';
+        s = path[i] - '0';        /* 문자 '0'~'5' → 행렬 인덱스 0~5 */
         e = path[i + 1] - '0';
-        if (adj_matrix[s][e] != 1) return 'n';  /* 간선이 없음 */
-        if (used_edge[s][e] == 1)  return 'n';  /* 간선을 또 지남 */
-        used_edge[s][e] = used_edge[e][s] = 1;
-        if (seen[s] == 1)          return 'n';  /* 정점을 또 지남 */
+        if (adj_matrix[s][e] != 1) return 'n';  /* ② 간선 없음 */
+        if (used_edge[s][e] == 1)  return 'n';  /* ③ 같은 간선 재사용 */
+        used_edge[s][e] = used_edge[e][s] = 1;  /* 무방향이라 대칭 두 칸 모두 표시 */
+        if (seen[s] == 1)          return 'n';  /* ④ 중간 정점 반복(마지막 글자 제외) */
         seen[s] = 1;
     }
     return 'y';
 }</code></pre>
-    <p><strong>주어진 <code>"0240"</code> 추적</strong> (행렬의 간선: 0–2, 0–4, 1–2, 2–3, 2–4, 3–4, 3–5)</p>
     <div class="table-wrap">
       <table class="cmp">
-        <thead><tr><th>i</th><th>s → e</th><th> <code>adj_matrix[s][e]</code> </th><th>간선 재사용?</th><th> <code>seen[s]</code> 전</th><th>결과</th></tr></thead>
+        <thead><tr><th>i</th><th>s → e</th><th> <code>M[s][e]</code> </th><th>재사용 · <code>seen[s]</code> </th><th>판정</th></tr></thead>
         <tbody>
-          <tr><td>0</td><td>0 → 2</td><td>1</td><td>아니오</td><td>0</td><td>통과, 간선 0–2·정점 0 표시</td></tr>
-          <tr><td>1</td><td>2 → 4</td><td>1</td><td>아니오</td><td>0</td><td>통과, 간선 2–4·정점 2 표시</td></tr>
-          <tr><td>2</td><td>4 → 0</td><td>1</td><td>아니오</td><td>0</td><td>통과, 간선 4–0·정점 4 표시</td></tr>
+          <tr><td>0</td><td>0 → 2</td><td>1</td><td>없음 · 0</td><td>간선 0–2, 정점 0 표시</td></tr>
+          <tr><td>1</td><td>2 → 4</td><td>1</td><td>없음 · 0</td><td>간선 2–4, 정점 2 표시</td></tr>
+          <tr><td>2</td><td>4 → 0</td><td>1</td><td>없음 · 0</td><td>간선 4–0, 정점 4 표시 → <b><code>'y'</code></b></td></tr>
         </tbody>
       </table>
     </div>
-    <p>반복문을 끝까지 돌아 <code>'y'</code>를 돌려주므로 main은 <strong><code>Cycle?: Yes</code></strong>를 출력해요.</p>
-    <p><strong>원 모범답안과의 차이</strong>: 원 모범답안은 간선 재사용만 막아요. 두 고리가 한 정점에서만 만나는 8자 모양 경로(예: 두 삼각형 0–1–2, 0–3–4가 정점 0을 공유하는 그래프의 <code>"0120340"</code>)는 간선이 겹치지 않아 모범답안에서 <code>'y'</code>가 되지만, 정점 0이 중간에 다시 나와 정의상 사이클이 아니에요. 또 한 글자 경로 <code>"0"</code>은 모범답안에서 반복문을 돌지 않고 <code>'y'</code>가 돼요. 이 문제의 main 입력 <code>"0240"</code>에서는 두 코드의 결과가 같아요.</p>
+    <p><strong>정답: 위 <code>check_cycle</code> 함수, main 출력 <code>Cycle?: Yes</code></strong> (참고: 원 모범답안은 <code>seen</code>과 <code>len &lt; 4</code>가 빠져 8자 경로 <code>"0120340"</code>·<code>"0"</code>을 통과시키지만, 이 문제의 <code>"0240"</code>에선 결과가 같아요.)</p>
   </div>
 </div>
 
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <ul>
+    <li><code>used_edge[s][e]</code> 한쪽만 표시하면 무방향 되돌아가기 <code>"020"</code>을 못 걸러요.</li>
+    <li><code>seen[e]</code>를 검사하면 정상 사이클 <code>"0240"</code>의 마지막 <code>0</code>에서 오탐(<code>'n'</code>)이 나므로 출발 쪽 <code>s</code>만 표시해요.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden="">
+  <div class="summary-group"><h4>핵심</h4><p><code>len &lt; 4 || path[0] != path[len-1]</code> 컷 → 반복마다 간선 존재·양방향 <code>used_edge</code>·출발 정점 <code>seen[s]</code> 검사. <code>"0240"</code> → <strong><code>Cycle?: Yes</code></strong>.</p></div>
+</div>
+</article><article class="topic" id="p4"><h3>P4. 인접 행렬을 인접 리스트로 바꾸기</h3><p class="panel-meta">textbook-ch10-q02 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=4">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><div data-source-field="conditions"><p>인접 행렬이 {0,1,0,0}, {1,0,1,1}, {0,1,0,0}, {0,1,0,0}이라면, 여기에 대응되는 인접 리스트를 그려 보세요. 정점 번호는 0부터 3까지예요.</p></div></div><details class="original" data-original-problem="p4"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 2번 · 책 392쪽</p><p>인접 행렬이 {0,1,0,0}, {1,0,1,1}, {0,1,0,0}, {0,1,0,0} 이라면 여기에 대응되는 인접 리스트를 그려라.</p><div class="options"></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>4×4 대칭 인접 행렬 → i행에서 값이 1인 열 번호를 그대로 i의 연결 리스트 노드로 연결(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">행렬</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list">리스트</a>).</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <p><strong>완성 답</strong>: 위 <code>check_cycle</code>(시작=끝·간선 존재·간선 재사용·정점 반복 검사), 주어진 main 출력 <code>Cycle?: Yes</code>.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>행(정점)</th><th>행 값</th><th>1인 열 → 인접 리스트</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td> <code>0 1 0 0</code> </td><td> <code>0 → 1 → NULL</code> </td></tr>
+          <tr><td>1</td><td> <code>1 0 1 1</code> </td><td> <code>1 → 0 → 2 → 3 → NULL</code> </td></tr>
+          <tr><td>2</td><td> <code>0 1 0 0</code> </td><td> <code>2 → 1 → NULL</code> </td></tr>
+          <tr><td>3</td><td> <code>0 1 0 0</code> </td><td> <code>3 → 1 → NULL</code> </td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 위 4줄 인접 리스트</strong> (한 리스트 안 노드 순서는 자유; 노드 수 6 = 행렬의 1 개수 6 = 2 × 간선 3).</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>인덱스는 0부터 시작(<code>0 1 0 0</code>의 1은 정점 1)이며, 무방향 간선은 양 끝 리스트 모두에 들어가 노드 수가 3이 아니라 6이에요.</p>
+</div>
+
+<div class="sum" hidden="">
+  <div class="summary-group"><h4>답</h4><p><code>0→1</code>, <code>1→0→2→3</code>, <code>2→1</code>, <code>3→1</code> (각 <code>NULL</code> 종료, 노드 6개).</p></div>
+</div>
+</article><article class="topic" id="p5"><h3>P5. 인접 행렬에서 한 정점의 차수 구하기</h3><p class="panel-meta">textbook-ch10-q03 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=5">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><div data-source-field="conditions"><p>정점의 개수를 n, 간선의 개수를 e라고 할 때, 인접 행렬에서 특정 정점의 차수를 계산하는 연산의 시간 복잡도는 무엇일까요? 보기에서 골라 보세요.</p><div class="options"><div class="option"><p>(A)</p><p>O(log₂ n)</p></div><div class="option"><p>(B)</p><p>O(n)</p></div><div class="option"><p>(C)</p><p>O(n+e)</p></div><div class="option"><p>(D)</p><p>O(e)</p></div></div></div></div><details class="original" data-original-problem="p5"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 3번 · 책 392쪽</p><p>정점의 개수를 n, 간선의 개수를 e라고 할 때, 인접 행렬에서 특정 정점의 차수를 계산하는 연산의 시간 복잡도는?</p><div class="options"><div class="option"><p>(1)</p><p>O(log₂ n)</p></div><div class="option"><p>(2)</p><p>O(n)</p></div><div class="option"><p>(3)</p><p>O(n+e)</p></div><div class="option"><p>(4)</p><p>O(e)</p></div></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>인접 행렬에서 정점 v의 차수 → v행의 1 개수 = <code>M[v][0..n-1]</code> n칸 순회(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">인접 행렬</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">차수</a>).</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>풀이</h4>
+  <div data-subpart="main">
+    <pre><code>for (j = 0; j &lt; n; j++) degree += M[v][j]; /* e와 무관하게 n칸 전부 확인 → O(n) */</code></pre>
     <ul>
-      <li><strong>실제 컴파일·실행</strong>: 문제의 main 그대로 <code>cc -std=c11 -Wall</code>로 컴파일하면 경고는 main의 쓰지 않는 변수 <code>i</code>, <code>n</code> 두 개뿐이고, 실행 결과는 <code>Cycle?: Yes</code>예요.</li>
-      <li><strong>다른 입력으로 각 조건 확인</strong>: <code>"02340"</code>(0–2–3–4–0, 사각형) → <code>y</code>, <code>"0230"</code>(간선 3–0 없음) → <code>n</code>, <code>"0242"</code>(끝≠시작) → <code>n</code>, <code>"020"</code>(간선 0–2 되돌아감, 길이 3) → <code>n</code>, <code>"024"</code>(끝≠시작) → <code>n</code>.</li>
-      <li><strong>전수 대조</strong>: 이 그래프에서 길이 1~8인 모든 걷기 9800개를 정의(시작=끝, 간선 존재, 정점 반복 없음, 간선 3개 이상)로 판정한 결과와 함수 결과가 모두 같았어요. 사이클로 판정된 것은 삼각형 0–2–4, 2–3–4와 사각형 0–2–3–4의 여러 출발점·방향 20개뿐이에요.</li>
+      <li>① $O(\log_2 n)$: 1의 위치에 정렬·규칙이 없어 이진 탐색 불가. 탈락.</li>
+      <li><strong>② $O(n)$: 한 행 n칸을 한 번씩 확인. 정답.</strong></li>
+      <li>③ $O(n+e)$: 인접 <em>리스트</em> 전체 순회 비용. 탈락.</li>
+      <li>④ $O(e)$: $e=0$이어도 0으로 채워진 n칸을 모두 봐야 함. 탈락.</li>
     </ul>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>간선 표시를 한쪽(<code>[s][e]</code>)만 하면</strong>: <code>"020"</code>에서 0→2를 표시한 뒤 2→0은 <code>[2][0]</code>을 보므로 “처음 지나는 간선”으로 통과해요. 무방향에서는 같은 간선을 되돌아간 것이라 사이클이 아니에요(길이 검사가 없으면 <code>'y'</code>가 나와요).</li>
-    <li><strong>정점 반복 검사를 마지막 글자까지 하면</strong>: <code>seen[e]</code>를 검사하면 <code>"0240"</code>의 마지막 0이 “이미 지난 정점”으로 잡혀 정상 사이클이 <code>'n'</code>이 돼요. 출발 쪽 <code>s</code>만 표시·검사해야 해요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“사이클인지 판정”을 보면 → 정의를 ①시작=끝 ②간선 존재 ③간선 재사용 금지 ④정점 반복 금지로 쪼개 각각 한 줄씩 적어 보세요.</li>
-    <li>무방향 그래프라는 단서를 보면 → 지난 간선 표시를 두 칸 모두에 하는지 확인해 보세요.</li>
-    <li>경로 <code>"23432"</code>를 위 함수로 추적하면 어느 줄에서 <code>'n'</code>이 나올까요?</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>차수=간선 수라고 해서 ④ $O(e)$를 고르기 쉽지만, 행렬은 간선이 없어도 n칸을 전부 읽어요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>떠올릴 개념</h4><p>사이클 = 단순 경로 + 시작=끝. 인접 행렬 <code>adj_matrix[s][e]</code>로 간선 확인, 무방향이라 간선 표시는 양쪽 칸.</p></div>
-  <div class="summary-group"><h4>첫 줄</h4><p> <code>len &lt; 4 || path[0] != path[len-1]</code>이면 <code>'n'</code>.</p></div>
-  <div class="summary-group"><h4>핵심 판단</h4><p>이웃 쌍마다 간선 존재·간선 재사용·출발 정점 반복 검사. <code>"0240"</code>은 세 간선 모두 통과 → <code>Cycle?: Yes</code>. 원 모범답안은 정점 반복을 검사하지 않음(이 입력에선 같은 결과).</p></div>
-  <div class="summary-group"><h4>검산</h4><p>main 실행 <code>Cycle?: Yes</code>, <code>"02340"</code>은 y, <code>"0230"</code>·<code>"020"</code>·<code>"024"</code>는 n.</p></div>
+  <div class="summary-group"><h4>답</h4><p><strong>② $O(n)$</strong> — v행 n칸 순회(간선 수 e와 무관).</p></div>
 </div>
-</article><article class="topic" id="p4"><h3>P4. 인접 행렬을 인접 리스트로 바꾸기</h3><p class="panel-meta">textbook-ch10-q02 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p4"><div class="layer formal" data-source-problem="p4"><div data-source-field="conditions"><p>인접 행렬이 {0,1,0,0}, {1,0,1,1}, {0,1,0,0}, {0,1,0,0}이라면, 여기에 대응되는 인접 리스트를 그려 보세요. 정점 번호는 0부터 3까지예요.</p></div></div><details class="original" data-original-problem="p4"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 2번 · 책 392쪽</p><p>인접 행렬이 {0,1,0,0}, {1,0,1,1}, {0,1,0,0}, {0,1,0,0} 이라면 여기에 대응되는 인접 리스트를 그려라.</p><div class="options"></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>4×4 인접 행렬 <code>{0,1,0,0}, {1,0,1,1}, {0,1,0,0}, {0,1,0,0}</code>을 정점 0~3의 인접 리스트로 바꿔 그려요.</p>
-  <ul>
-    <li><strong>i행 j열 = 1</strong>: 정점 i와 j 사이에 간선이 있어요.</li>
-    <li><strong>인접 리스트</strong>: 정점마다 헤드 하나, 그 뒤에 이웃 정점 노드를 연결 리스트로 이어요.</li>
-  </ul>
+</article><article class="topic" id="p6"><h3>P6. 인접 리스트에 들어가는 노드 수</h3><p class="panel-meta">textbook-ch10-q04 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=6">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p6"><div class="layer formal" data-source-problem="p6"><div data-source-field="conditions"><p>정점의 개수가 n, 간선의 개수가 e인 그래프를 인접 리스트로 표현하였을 경우, 인접 리스트 상의 총 노드의 개수는 몇 개일까요? 보기에서 골라 보세요.</p><div class="options"><div class="option"><p>(A)</p><p>e개</p></div><div class="option"><p>(B)</p><p>2e개</p></div><div class="option"><p>(C)</p><p>n개</p></div><div class="option"><p>(D)</p><p>2n개</p></div></div></div></div><details class="original" data-original-problem="p6"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 4번 · 책 392쪽</p><p>정점의 개수를 n, 간선의 개수가 e인 그래프를 인접 리스트로 표현하였을 경우, 인접 리스트 상의 총 노드의 개수는?</p><div class="options"><div class="option"><p>(1)</p><p>e개</p></div><div class="option"><p>(2)</p><p>2e개</p></div><div class="option"><p>(3)</p><p>n개</p></div><div class="option"><p>(4)</p><p>2n개</p></div></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>인접 리스트 총 노드 수(방향 표기 없음 → 무방향 가정, 헤드 n개 제외) → 간선 $(u,v)$ 하나가 양쪽 리스트에 노드 2개 생성(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list">인접 리스트</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">종류</a>).</p>
 </div>
 
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘인접 행렬’ 네 행</td><td>i행에서 1인 열 = i의 이웃</td><td>행 하나가 곧 리스트 하나가 돼요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">정리노트</a>).</td></tr>
-        <tr><td>‘인접 리스트를 그려라’</td><td>헤드 → 이웃 노드 → … → NULL</td><td>각 행에서 찾은 열 번호를 노드로 차례로 이어요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list">정리노트</a>).</td></tr>
-        <tr><td>행렬이 대각선 대칭</td><td>무방향 그래프, 노드 수 = 2 × 간선 수</td><td>간선 하나가 양 끝 정점의 리스트에 한 번씩 나타나 검산 기준이 돼요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>0행 0 1 0 0 → 1인 열: 1      → 0 → 1 → NULL</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li><strong>행마다 1인 열 찾기</strong>
-        <div class="table-wrap">
-          <table class="cmp">
-            <thead><tr><th>행</th><th>값</th><th>1인 열(이웃)</th><th>리스트</th></tr></thead>
-            <tbody>
-              <tr><td>0</td><td> <code>0 1 0 0</code> </td><td>1</td><td> <code>0 → 1 → NULL</code> </td></tr>
-              <tr><td>1</td><td> <code>1 0 1 1</code> </td><td>0, 2, 3</td><td> <code>1 → 0 → 2 → 3 → NULL</code> </td></tr>
-              <tr><td>2</td><td> <code>0 1 0 0</code> </td><td>1</td><td> <code>2 → 1 → NULL</code> </td></tr>
-              <tr><td>3</td><td> <code>0 1 0 0</code> </td><td>1</td><td> <code>3 → 1 → NULL</code> </td></tr>
-            </tbody>
-          </table>
-        </div>
-      </li>
-      <li><strong>그래프 모양</strong>: <code>M[i][j] = M[j][i]</code>가 모든 칸에서 성립해 무방향 그래프이고, 간선은 (0, 1), (1, 2), (1, 3) 세 개예요. 정점 1이 가운데에 있고 0, 2, 3이 1에만 매달린 모양이에요.</li>
-      <li><strong>노드 순서</strong>: 한 리스트 안의 노드 순서는 정해져 있지 않아요. 여기서는 열 번호가 작은 것부터 이었어요. <code>1 → 3 → 0 → 2 → NULL</code>처럼 순서만 다르면 같은 그래프예요.</li>
-    </ol>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong></p>
-    <pre><code>0 → 1 → NULL
-1 → 0 → 2 → 3 → NULL
-2 → 1 → NULL
-3 → 1 → NULL</code></pre>
     <ul>
-      <li><strong>개수 검산</strong>: 행렬의 1은 $1+3+1+1 = 6$개, 리스트 노드도 6개, 간선 3개의 두 배와 같아요.</li>
-      <li><strong>역변환</strong>: 리스트에서 “<code>1</code> 리스트에 0이 있으면 <code>M[1][0] = 1</code>”로 되돌려 쓰면 원래 네 행과 같은 행렬이 나와요. 또 0의 리스트에 1이 있으면 1의 리스트에도 0이 있는지(대칭) 확인하면 네 쌍 모두 맞아요.</li>
+      <li>① e개: 간선당 노드 1개를 넣는 <em>방향</em> 그래프의 값(방향 그래프라면 ①이 답). 탈락.</li>
+      <li><strong>② 2e개: 무방향 간선 e개 × 양 끝 리스트 2곳 = $2e$. 정답.</strong></li>
+      <li>③ n개: 정점별 헤드 수(간선 0개여도 노드는 0개). 탈락.</li>
+      <li>④ 2n개: 간선 수 e와 무관. 탈락.</li>
     </ul>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>열이 아니라 값의 위치를 1부터 세면</strong>: 0행 <code>0 1 0 0</code>의 1을 “첫 번째 정점”으로 읽어 <code>0 → 1</code> 대신 <code>0 → 2</code>를 쓰게 돼요. 정점 번호가 0부터라 두 번째 칸이 정점 1이에요.</li>
-    <li><strong>간선 3개니까 노드도 3개라고 생각하면</strong>: 한쪽 리스트에만 적어 <code>1 → 0 → 2 → 3</code>만 남기고 0, 2, 3의 리스트를 비워 둬요. 무방향 간선은 양 끝 리스트 모두에 들어가 노드가 6개여야 해요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>인접 행렬을 보면 → 행마다 “1인 열 번호”를 먼저 옆에 적고, 그 목록을 그대로 리스트로 이어 보세요.</li>
-    <li>다 그린 뒤 → 노드 수가 행렬의 1의 개수와 같은지 세어 보세요.</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>정점별 헤드 포인터 n개는 노드 수에 포함하지 않으며, 방향 그래프일 때만 ① e개예요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>떠올릴 개념</h4><p>행렬 i행의 1인 열 = 정점 i의 이웃 = i의 리스트 노드.</p></div>
-  <div class="summary-group"><h4>첫 줄</h4><p>0행 <code>0 1 0 0</code> → <code>0 → 1 → NULL</code>.</p></div>
-  <div class="summary-group"><h4>답과 검산</h4><p> <code>0→1</code>, <code>1→0→2→3</code>, <code>2→1</code>, <code>3→1</code> (각 NULL로 끝, 순서 자유). 노드 6 = 1의 개수 6 = 2 × 간선 3.</p></div>
+  <div class="summary-group"><h4>답</h4><p><strong>② $2e$개</strong> (무방향 가정, 헤드 제외; 방향 그래프는 $e$개).</p></div>
 </div>
-</article><article class="topic" id="p5"><h3>P5. 인접 행렬에서 한 정점의 차수 구하기</h3><p class="panel-meta">textbook-ch10-q03 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p5"><div class="layer formal" data-source-problem="p5"><div data-source-field="conditions"><p>정점의 개수를 n, 간선의 개수를 e라고 할 때, 인접 행렬에서 특정 정점의 차수를 계산하는 연산의 시간 복잡도는 무엇일까요? 보기에서 골라 보세요.</p><div class="options"><div class="option"><p>(1)</p><p>O(log₂ n)</p></div><div class="option"><p>(2)</p><p>O(n)</p></div><div class="option"><p>(3)</p><p>O(n+e)</p></div><div class="option"><p>(4)</p><p>O(e)</p></div></div></div></div><details class="original" data-original-problem="p5"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 3번 · 책 392쪽</p><p>정점의 개수를 n, 간선의 개수를 e라고 할 때, 인접 행렬에서 특정 정점의 차수를 계산하는 연산의 시간 복잡도는?</p><div class="options"><div class="option"><p>(1)</p><p>O(log₂ n)</p></div><div class="option"><p>(2)</p><p>O(n)</p></div><div class="option"><p>(3)</p><p>O(n+e)</p></div><div class="option"><p>(4)</p><p>O(e)</p></div></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>인접 행렬로 저장된 그래프에서 <strong>정점 하나의 차수</strong>를 구하는 데 걸리는 시간 복잡도를 보기 ①~④ 중 <strong>하나</strong> 골라요(긍정형 단일 선택).</p>
-  <ul>
-    <li>n = 정점 수, e = 간선 수예요.</li>
-    <li>인접 행렬은 n×n 칸이고, 간선이 없는 칸에도 0이 저장돼 있어요.</li>
-  </ul>
+</article><article class="topic" id="p7"><h3>P7. 그림의 그래프를 행렬과 리스트로</h3><p class="panel-meta">textbook-ch10-q06 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=7">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p7"><div class="layer formal" data-source-problem="p7"><div data-source-field="conditions"><p>주어진 그래프를 인접 행렬과 인접 리스트로 표현해 보세요.</p><figure style="margin:16px 0"><div class="figure-scroll" style="max-width:100%;overflow-x:auto;background:white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-label="원문의 그래프" style="background:white;width:800px;max-width:none;height:auto"><title>원문의 그래프</title><g id="p7-source-p7-prob-1-ch10-q06-graph-e0"><line x1="380" y1="70" x2="130" y2="190" stroke="#26394a" stroke-width="2"/><text x="255.0" y="118.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e0</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e1"><line x1="130" y1="190" x2="610" y2="150" stroke="#26394a" stroke-width="2"/><text x="370.0" y="158.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e1</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e2"><line x1="130" y1="190" x2="290" y2="350" stroke="#26394a" stroke-width="2"/><text x="210.0" y="258.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e2</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e3"><line x1="290" y1="350" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="400.0" y="323.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e3</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e4"><line x1="610" y1="150" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="560.0" y="223.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e4</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e5"><path d="M 380 70 Q 924.0970726666814 -54.130477786674334 510 320" fill="none" stroke="#26394a" stroke-width="2"/><text x="710" y="105" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e5</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v0"><circle cx="380" cy="70" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="380" y="70" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v0</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v1"><circle cx="130" cy="190" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="130" y="190" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v1</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v2"><circle cx="610" cy="150" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="610" y="150" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v2</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v3"><circle cx="290" cy="350" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="290" y="350" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v3</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v4"><circle cx="510" cy="320" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="510" y="320" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v4</text></g></svg></div><figcaption>원문의 그래프 · 넓은 그림은 옆으로 스크롤해 보세요.</figcaption></figure></div></div><details class="original" data-original-problem="p7"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 6번 · 책 392쪽</p><p>다음 그래프를 인접 행렬과 인접 리스트로 표현해보자.</p><figure style="margin:16px 0"><div class="figure-scroll" style="max-width:100%;overflow-x:auto;background:white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-label="원문의 그래프" style="background:white;width:800px;max-width:none;height:auto"><title>원문의 그래프</title><g id="p7-original-p7-orig-1-ch10-q06-graph-e0"><line x1="380" y1="70" x2="130" y2="190" stroke="#26394a" stroke-width="2"/><text x="255.0" y="118.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e0</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e1"><line x1="130" y1="190" x2="610" y2="150" stroke="#26394a" stroke-width="2"/><text x="370.0" y="158.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e1</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e2"><line x1="130" y1="190" x2="290" y2="350" stroke="#26394a" stroke-width="2"/><text x="210.0" y="258.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e2</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e3"><line x1="290" y1="350" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="400.0" y="323.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e3</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e4"><line x1="610" y1="150" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="560.0" y="223.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e4</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e5"><path d="M 380 70 Q 924.0970726666814 -54.130477786674334 510 320" fill="none" stroke="#26394a" stroke-width="2"/><text x="710" y="105" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e5</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v0"><circle cx="380" cy="70" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="380" y="70" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v0</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v1"><circle cx="130" cy="190" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="130" y="190" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v1</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v2"><circle cx="610" cy="150" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="610" y="150" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v2</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v3"><circle cx="290" cy="350" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="290" y="350" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v3</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v4"><circle cx="510" cy="320" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="510" y="320" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v4</text></g></svg></div><figcaption>원문의 그래프 · 넓은 그림은 옆으로 스크롤해 보세요.</figcaption></figure><div class="options"></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>무방향 그래프(v0~v4, 간선 6개) → 간선 양 끝 먼저 읽기 → 대칭 칸 <code>M[i][j]=M[j][i]=1</code> → 각 행의 1을 리스트로(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">행렬</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list">리스트</a>).</p>
 </div>
 
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 개념</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘인접 행렬’</td><td>n×n 2차원 배열, v의 이웃 = v행의 1</td><td>차수를 알려면 v행의 칸을 봐야 해요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">정리노트</a>).</td></tr>
-        <tr><td>‘차수’</td><td>정점에 연결된 간선 수</td><td>v행에 있는 1의 개수가 곧 차수예요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">정리노트</a>).</td></tr>
-        <tr><td>‘시간 복잡도’, n과 e</td><td>반복문이 보는 칸 수</td><td>어느 1이 있는지 미리 알 수 없어 행 전체 n칸을 봐야 하고, 그 수가 e와 무관한지 따져요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>for (j = 0; j &lt; n; j++) degree += M[v][j];   /* 칸 n개를 한 번씩 */</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li>v행의 칸 <code>M[v][0]</code>~<code>M[v][n-1]</code>을 하나씩 보며 1을 세요. 반복이 정확히 n번 돌아요. 그래서 $O(n)$이에요.</li>
-      <li>간선이 0개여도, 모든 쌍에 있어도 v행은 n칸 그대로라 반복 횟수가 바뀌지 않아요.</li>
-    </ol>
-    <p><strong>보기별 판정</strong></p>
-    <ul>
-      <li>① $O(\log_2 n)$: 1이 어느 칸에 있는지 순서·규칙이 없어 칸을 절반씩 건너뛸 수 없어요. 탈락.</li>
-      <li><strong>② $O(n)$</strong>: 한 행 n칸을 한 번씩 보는 반복과 맞아요. <strong>정답.</strong></li>
-      <li>③ $O(n+e)$: 인접 <em>리스트</em>에서 그래프 전체를 훑는 비용의 모양이에요. 행렬에서 한 정점의 차수는 e에 따라 늘지 않아요. 탈락.</li>
-      <li>④ $O(e)$: 간선 수에 비례한다는 뜻인데, 간선이 0개여도 행렬은 n칸을 다 봐야 해요. 또 한 정점의 차수만 보는데 전체 간선 e가 기준일 이유가 없어요. 탈락.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: ② $O(n)$</p>
-    <ul>
-      <li><strong>e를 바꿔 보는 검산</strong>: 정점 8개 그래프에서 간선이 0개, 8개, 28개(완전 그래프)일 때 정점 0의 차수는 0, 2, 7로 달라지지만, 본 칸 수는 세 경우 모두 8이에요. n=16이면 세 경우 모두 16칸이에요. e가 아니라 n에 비례해요.</li>
-      <li><strong>수업 예</strong>: G1의 0행 <code>0 1 1 1</code>에서 칸 4개를 보고 1을 세 개 세어 차수 3이 나와요.</li>
-      <li><strong>방향 그래프여도</strong>: 진출 차수는 v행, 진입 차수는 v열, 둘 다 n칸이라 $O(n)$이 유지돼요.</li>
-    </ul>
+    <pre><code>간선 6개: e0=(v0,v1), e1=(v1,v2), e2=(v1,v3), e3=(v3,v4), e4=(v2,v4), e5=(v0,v4)</code></pre>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>정점</th><th>v0</th><th>v1</th><th>v2</th><th>v3</th><th>v4</th><th>인접 리스트 (순서 자유)</th></tr></thead>
+        <tbody>
+          <tr><th>v0</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td> <code>v0 → v1 → v4 → NULL</code> </td></tr>
+          <tr><th>v1</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td> <code>v1 → v0 → v2 → v3 → NULL</code> </td></tr>
+          <tr><th>v2</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td> <code>v2 → v1 → v4 → NULL</code> </td></tr>
+          <tr><th>v3</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td> <code>v3 → v1 → v4 → NULL</code> </td></tr>
+          <tr><th>v4</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td> <code>v4 → v0 → v2 → v3 → NULL</code> </td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 위 5×5 대칭 인접 행렬 및 5줄 인접 리스트</strong> (1의 개수 12 = 노드 12 = $2e$).</p>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>“차수 = 간선 수니까 e에 비례”라고 연결하면</strong>: ④를 고르게 돼요. 그러나 간선 0개인 그래프(e = 0)에서도 정점 1000개면 0행 1000칸을 다 확인해야 차수 0을 알 수 있어요.</li>
-    <li><strong>인접 리스트의 비용을 섞으면</strong>: 리스트에서는 v의 리스트 노드 수(차수)만큼만 보면 되지만, 문제는 행렬이라 0인 칸까지 모두 봐야 해요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“인접 행렬에서 ~의 시간 복잡도”를 보면 → 반복문이 행 하나(n칸)인지, 행렬 전체(n²칸)인지부터 적어 보세요.</li>
-    <li>같은 질문이 인접 리스트였다면 한 정점의 차수를 셀 때 몇 개의 노드를 보게 될까요?</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>길게 가로지르는 <code>e1</code>은 v0–v2가 아니라 <b>v1–v2</b>이며, 무방향이므로 대칭 칸 두 곳을 모두 1로 채워야 해요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>떠올릴 개념</h4><p>인접 행렬 v행의 1의 개수 = 차수. 0인 칸도 저장돼 있어 한 행 n칸을 모두 봄.</p></div>
-  <div class="summary-group"><h4>판정</h4><p>② $O(n)$. ① 건너뛸 수 없음, ③ 리스트 전체 순회 꼴, ④ e = 0이어도 n칸 확인.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>n=8에서 e=0, 8, 28 모두 본 칸 8개.</p></div>
+  <div class="summary-group"><h4>답</h4><p>간선: (0,1)(1,2)(1,3)(3,4)(2,4)(0,4). 행렬 대칭(1이 12개), 리스트 <code>v0:1,4 / v1:0,2,3 / v2:1,4 / v3:1,4 / v4:0,2,3</code>.</p></div>
 </div>
-</article><article class="topic" id="p6"><h3>P6. 인접 리스트에 들어가는 노드 수</h3><p class="panel-meta">textbook-ch10-q04 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p6"><div class="layer formal" data-source-problem="p6"><div data-source-field="conditions"><p>정점의 개수가 n, 간선의 개수가 e인 그래프를 인접 리스트로 표현하였을 경우, 인접 리스트 상의 총 노드의 개수는 몇 개일까요? 보기에서 골라 보세요.</p><div class="options"><div class="option"><p>(1)</p><p>e개</p></div><div class="option"><p>(2)</p><p>2e개</p></div><div class="option"><p>(3)</p><p>n개</p></div><div class="option"><p>(4)</p><p>2n개</p></div></div></div></div><details class="original" data-original-problem="p6"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 4번 · 책 392쪽</p><p>정점의 개수를 n, 간선의 개수가 e인 그래프를 인접 리스트로 표현하였을 경우, 인접 리스트 상의 총 노드의 개수는?</p><div class="options"><div class="option"><p>(1)</p><p>e개</p></div><div class="option"><p>(2)</p><p>2e개</p></div><div class="option"><p>(3)</p><p>n개</p></div><div class="option"><p>(4)</p><p>2n개</p></div></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>정점 n개, 간선 e개인 그래프를 인접 리스트로 나타낼 때 리스트에 들어가는 노드의 총 개수를 보기 ①~④ 중 <strong>하나</strong> 골라요(긍정형 단일 선택).</p>
-  <ul>
-    <li><strong>필요한 가정</strong>: 문제에 방향이 적혀 있지 않아 <strong>무방향 그래프</strong>로 두고 풀어요. 방향 그래프라면 답은 e개(①)가 돼요.</li>
-    <li>세는 것은 이웃 정점을 나타내는 노드이고, 정점마다 있는 헤드(시작 포인터) n개는 넣지 않아요.</li>
-  </ul>
+</article><article class="topic" id="p8"><h3>P8. 간선 집합으로 방향 그래프 그리기</h3><p class="panel-meta">textbook-ch10-q08 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=8">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><div data-source-field="conditions"><p>정점 V={1,2,3,4,5}이고, 간선 E={&lt;1,2&gt;, &lt;1,3&gt;, &lt;1,4&gt;, &lt;2,1&gt;, &lt;2,3&gt;, &lt;2,5&gt;, &lt;3,1&gt;, &lt;3,2&gt;, &lt;3,4&gt;, &lt;3,5&gt;, &lt;4,2&gt;, &lt;5,1&gt;, &lt;5,3&gt;}으로 정의되는 방향 그래프를 그려 보세요.</p></div></div><details class="original" data-original-problem="p8"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 8번 · 책 393쪽</p><p>정점 V={1,2,3,4,5}이고, 간선 E={&lt;1,2&gt;, &lt;1,3&gt;, &lt;1,4&gt;, &lt;2,1&gt;, &lt;2,3&gt;, &lt;2,5&gt;, &lt;3,1&gt;, &lt;3,2&gt;, &lt;3,4&gt;, &lt;3,5&gt;, &lt;4,2&gt;, &lt;5,1&gt;, &lt;5,3&gt;}으로 정의되는 방향 그래프를 그려라.</p><div class="options"></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>꺾쇠괄호 <code>&lt;a,b&gt;</code> 13개 → 방향 간선($\langle a,b\rangle \ne \langle b,a\rangle$)이므로 출발 정점별로 도착 목록을 묶어 화살표로 그리기(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">정리노트</a>).</p>
 </div>
 
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 개념</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘인접 리스트’</td><td>정점마다 헤드 + 이웃 노드 연결 리스트</td><td>노드 하나 = (어느 정점의 리스트에 있는) 이웃 하나예요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list">정리노트</a>).</td></tr>
-        <tr><td>방향 표시 없음</td><td>무방향 간선 $(u, v) = (v, u)$ </td><td>간선 하나가 u의 리스트에 v, v의 리스트에 u로 두 번 나타나요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">정리노트</a>).</td></tr>
-        <tr><td>‘총 노드의 개수’</td><td>차수의 합 = $2e$ </td><td>정점 v의 리스트 길이 = v의 차수이므로, 리스트 길이를 모두 더하면 차수의 합이에요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>간선 (u, v) 하나 → u의 리스트에 v 노드 1개 + v의 리스트에 u 노드 1개 = 2개</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li>무방향 간선 하나가 노드 2개를 만들고, 간선끼리 노드를 나눠 쓰지 않아요. 간선이 e개면 노드는 $2e$개예요.</li>
-      <li>정점 수 n은 헤드의 개수일 뿐이라 노드 수를 정하지 않아요. 간선이 없는 정점은 헤드만 있고 노드는 0개예요.</li>
-    </ol>
-    <p><strong>보기별 판정</strong> (무방향 가정)</p>
-    <ul>
-      <li>① e개: 간선 하나를 한쪽 리스트에만 넣는 <em>방향</em> 그래프의 노드 수예요. 무방향에서는 반만 센 값이라 탈락. (방향 그래프로 읽으면 이 보기가 답이에요.)</li>
-      <li><strong>② 2e개</strong>: 간선마다 양 끝 리스트에 하나씩. <strong>정답.</strong></li>
-      <li>③ n개: 헤드 수예요. 노드 수와는 무관해요. 간선이 없는 그래프에서도 n은 그대로인데 노드는 0개라 탈락.</li>
-      <li>④ 2n개: 정점 수에 묶인 값이라 간선이 늘어나도 변하지 않아요. 정점 4개짜리 G1(간선 5)의 노드 10개는 2n = 8과 달라 탈락.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: ② 2e개 (무방향 가정, 방향이면 e개)</p>
-    <ul>
-      <li><strong>수업 G1</strong>: 간선 (0, 1), (0, 2), (0, 3), (1, 2), (2, 3) 5개. 리스트는 <code>0→1→2→3</code>, <code>1→0→2</code>, <code>2→0→1→3</code>, <code>3→0→2</code>로 노드가 $3+2+3+2 = 10 = 2 \times 5$예요. 같은 그래프에서 n = 4, 2n = 8이라 ③·④와도 구별돼요.</li>
-      <li><strong>경계값</strong>: 간선 0개(e = 0)면 노드 0개 = $2 \times 0$. 간선 1개짜리 정점 2개 그래프는 <code>0→1</code>, <code>1→0</code>으로 노드 2개 = $2 \times 1$.</li>
-      <li><strong>방향 그래프 대조</strong>: 수업 G3(<code>&lt;0,1&gt;</code>, <code>&lt;1,0&gt;</code>, <code>&lt;1,2&gt;</code>)는 <code>0→1</code>, <code>1→0→2</code>, <code>2</code>(빈 리스트)로 노드 3개 = e예요.</li>
-    </ul>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>출발</th><th>도착(나가는 화살표)</th><th>진출 차수</th><th>쌍 분류</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2, 3, 4</td><td>3</td><td>양방향(2개씩): <b>1–2, 1–3, 2–3, 3–5</b></td></tr>
+          <tr><td>2</td><td>1, 3, 5</td><td>3</td><td>단방향(1개씩): <code>&lt;1,4&gt;</code>, <code>&lt;2,5&gt;</code>, <code>&lt;3,4&gt;</code>, <code>&lt;4,2&gt;</code>, <code>&lt;5,1&gt;</code></td></tr>
+          <tr><td>3</td><td>1, 2, 4, 5</td><td>4</td><td>간선 없음: <b>4–5</b></td></tr>
+          <tr><td>4</td><td>2</td><td>1</td><td>합계: $4\times 2 + 5 = 13$개</td></tr>
+          <tr><td>5</td><td>1, 3</td><td>2</td><td>진출 합 $3+3+4+1+2 = 13$</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="figure"><svg id="p8-explain-fig-p8-digraph-ex" viewBox="0 0 360 310" role="img" aria-label="정점 1부터 5까지의 방향 그래프. 1에서 2, 3, 4로, 2에서 1, 3, 5로, 3에서 1, 2, 4, 5로, 4에서 2로, 5에서 1, 3으로 화살표가 있음. 1과 2, 1과 3, 2와 3, 3과 5 사이에는 서로 반대 방향 화살표 두 개가 나란히 있음"><line class="fig-ink" x1="191.6" y1="59.6" x2="275.8" y2="120.8"/><path class="fig-ink" d="M 266.0 119.0 L 275.8 120.8 L 271.1 112.0"/><line class="fig-ink" x1="180.8" y1="63.7" x2="239.9" y2="245.6"/><path class="fig-ink" d="M 233.0 238.3 L 239.9 245.6 L 241.3 235.6"/><line class="fig-ink" x1="174.4" y1="62.1" x2="115.3" y2="244.0"/><path class="fig-ink" d="M 114.0 234.1 L 115.3 244.0 L 122.3 236.8"/><line class="fig-ink" x1="282.5" y1="113.3" x2="198.3" y2="52.1"/><path class="fig-ink" d="M 208.2 53.9 L 198.3 52.1 L 203.0 60.9"/><line class="fig-ink" x1="283.8" y1="143.5" x2="251.7" y2="242.5"/><path class="fig-ink" d="M 250.3 232.6 L 251.7 242.5 L 258.6 235.2"/><line class="fig-ink" x1="276.1" y1="127.9" x2="84.9" y2="127.9"/><path class="fig-ink" d="M 93.9 123.6 L 84.9 127.9 L 93.9 132.3"/><line class="fig-ink" x1="249.7" y1="243.4" x2="190.6" y2="61.5"/><path class="fig-ink" d="M 197.5 68.7 L 190.6 61.5 L 189.3 71.4"/><line class="fig-ink" x1="260.9" y1="246.5" x2="293.0" y2="147.5"/><path class="fig-ink" d="M 294.4 157.4 L 293.0 147.5 L 286.1 154.8"/><line class="fig-ink" x1="232.5" y1="262.1" x2="128.5" y2="262.1"/><path class="fig-ink" d="M 137.5 257.7 L 128.5 262.1 L 137.5 266.4"/><line class="fig-ink" x1="238.9" y1="247.5" x2="84.2" y2="135.0"/><path class="fig-ink" d="M 94.0 136.8 L 84.2 135.0 L 88.9 143.9"/><line class="fig-ink" x1="124.0" y1="251.5" x2="278.8" y2="139.1"/><path class="fig-ink" d="M 274.0 147.9 L 278.8 139.1 L 268.9 140.9"/><line class="fig-ink" x1="80.4" y1="117.3" x2="164.6" y2="56.2"/><path class="fig-ink" d="M 159.9 65.0 L 164.6 56.2 L 154.8 57.9"/><line class="fig-ink" x1="77.5" y1="142.5" x2="232.2" y2="255.0"/><path class="fig-ink" d="M 222.4 253.2 L 232.2 255.0 L 227.5 246.1"/><circle class="fig-ink" cx="180.0" cy="45.0" r="18"/><text class="fig-text" x="180.0" y="50.0" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="294.1" cy="127.9" r="18"/><text class="fig-text" x="294.1" y="132.9" text-anchor="middle" font-size="14">2</text><circle class="fig-ink" cx="250.5" cy="262.1" r="18"/><text class="fig-text" x="250.5" y="267.1" text-anchor="middle" font-size="14">3</text><circle class="fig-ink" cx="109.5" cy="262.1" r="18"/><text class="fig-text" x="109.5" y="267.1" text-anchor="middle" font-size="14">4</text><circle class="fig-ink" cx="65.9" cy="127.9" r="18"/><text class="fig-text" x="65.9" y="132.9" text-anchor="middle" font-size="14">5</text></svg><figcaption>방향 그래프(총 13개 화살표; 양방향 쌍은 반대 화살표 두 개).</figcaption></figure>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>“간선 하나 = 노드 하나”로 생각하면</strong>: ①을 골라요. G1에서 간선은 5개지만 리스트 노드는 10개라 맞지 않아요.</li>
-    <li><strong>헤드까지 노드로 세면</strong>: G1에서 $10 + 4 = 14$처럼 $2e + n$이 되어 어느 보기와도 맞지 않아요. 헤드는 리스트의 시작을 가리키는 칸이에요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“인접 리스트 노드 수”를 보면 → 먼저 방향/무방향을 적고, 간선 하나가 몇 개 리스트에 들어가는지(2 또는 1)를 써 보세요.</li>
-    <li>정점 5개, 간선 6개인 무방향 그래프(교과서 6번 그림)의 리스트 노드 수를 계산부터 하고 그림으로 확인해 보세요.</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>양방향 쌍(1–2 등)을 화살표 없는 선 하나로 합치면 무방향과 섞여 간선 수가 9개처럼 보여요. 반드시 두 화살표로 그려요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>가정과 개념</h4><p>방향 표시 없음 → 무방향 가정. 간선 하나가 양 끝 리스트에 노드 1개씩, 헤드 n개는 세지 않음.</p></div>
-  <div class="summary-group"><h4>판정</h4><p>② 2e. ①은 방향 그래프일 때의 값, ③ n은 헤드 수, ④ 2n은 간선과 무관.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>G1: 간선 5, 노드 $3+2+3+2 = 10$. e = 0이면 노드 0.</p></div>
+  <div class="summary-group"><h4>답</h4><p>1→2,3,4 / 2→1,3,5 / 3→1,2,4,5 / 4→2 / 5→1,3 (양방향 4쌍 + 단방향 5개 = 13, 4–5 없음).</p></div>
 </div>
-</article><article class="topic" id="p7"><h3>P7. 그림의 그래프를 행렬과 리스트로</h3><p class="panel-meta">textbook-ch10-q06 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p7"><div class="layer formal" data-source-problem="p7"><div data-source-field="conditions"><p>다음 그래프를 인접 행렬과 인접 리스트로 표현해 보세요.</p><figure style="margin:16px 0"><div class="figure-scroll" style="max-width:100%;overflow-x:auto;background:white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-label="원문의 그래프" style="background:white;width:800px;max-width:none;height:auto"><title>원문의 그래프</title><g id="p7-source-p7-prob-1-ch10-q06-graph-e0"><line x1="380" y1="70" x2="130" y2="190" stroke="#26394a" stroke-width="2"/><text x="255.0" y="118.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e0</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e1"><line x1="130" y1="190" x2="610" y2="150" stroke="#26394a" stroke-width="2"/><text x="370.0" y="158.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e1</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e2"><line x1="130" y1="190" x2="290" y2="350" stroke="#26394a" stroke-width="2"/><text x="210.0" y="258.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e2</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e3"><line x1="290" y1="350" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="400.0" y="323.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e3</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e4"><line x1="610" y1="150" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="560.0" y="223.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e4</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-e5"><path d="M 380 70 Q 924.0970726666814 -54.130477786674334 510 320" fill="none" stroke="#26394a" stroke-width="2"/><text x="710" y="105" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e5</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v0"><circle cx="380" cy="70" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="380" y="70" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v0</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v1"><circle cx="130" cy="190" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="130" y="190" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v1</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v2"><circle cx="610" cy="150" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="610" y="150" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v2</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v3"><circle cx="290" cy="350" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="290" y="350" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v3</text></g><g id="p7-source-p7-prob-1-ch10-q06-graph-v4"><circle cx="510" cy="320" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="510" y="320" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v4</text></g></svg></div><figcaption>원문의 그래프 · 넓은 그림은 옆으로 스크롤해 보세요.</figcaption></figure></div></div><details class="original" data-original-problem="p7"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 6번 · 책 392쪽</p><p>다음 그래프를 인접 행렬과 인접 리스트로 표현해보자.</p><figure style="margin:16px 0"><div class="figure-scroll" style="max-width:100%;overflow-x:auto;background:white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-label="원문의 그래프" style="background:white;width:800px;max-width:none;height:auto"><title>원문의 그래프</title><g id="p7-original-p7-orig-1-ch10-q06-graph-e0"><line x1="380" y1="70" x2="130" y2="190" stroke="#26394a" stroke-width="2"/><text x="255.0" y="118.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e0</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e1"><line x1="130" y1="190" x2="610" y2="150" stroke="#26394a" stroke-width="2"/><text x="370.0" y="158.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e1</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e2"><line x1="130" y1="190" x2="290" y2="350" stroke="#26394a" stroke-width="2"/><text x="210.0" y="258.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e2</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e3"><line x1="290" y1="350" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="400.0" y="323.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e3</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e4"><line x1="610" y1="150" x2="510" y2="320" stroke="#26394a" stroke-width="2"/><text x="560.0" y="223.0" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e4</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-e5"><path d="M 380 70 Q 924.0970726666814 -54.130477786674334 510 320" fill="none" stroke="#26394a" stroke-width="2"/><text x="710" y="105" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="19" fill="#17212b">e5</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v0"><circle cx="380" cy="70" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="380" y="70" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v0</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v1"><circle cx="130" cy="190" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="130" y="190" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v1</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v2"><circle cx="610" cy="150" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="610" y="150" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v2</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v3"><circle cx="290" cy="350" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="290" y="350" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v3</text></g><g id="p7-original-p7-orig-1-ch10-q06-graph-v4"><circle cx="510" cy="320" r="22" fill="#fff" stroke="#26394a" stroke-width="2"/><text x="510" y="320" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="22" fill="#17212b">v4</text></g></svg></div><figcaption>원문의 그래프 · 넓은 그림은 옆으로 스크롤해 보세요.</figcaption></figure><div class="options"></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>그림의 무방향 그래프(정점 v0~v4, 간선 e0~e5)를 인접 행렬과 인접 리스트 두 가지로 나타내요.</p>
-  <ul>
-    <li>간선에 화살표가 없어 무방향이에요. 곡선 e5도 v0과 v4를 잇는 보통 간선이에요.</li>
-    <li>먼저 간선 6개의 양 끝을 정확히 읽는 것이 전부의 출발점이에요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘인접 행렬’, 무방향</td><td>간선 (vi, vj) → <code>M[i][j] = M[j][i] = 1</code> </td><td>간선 하나마다 대칭인 두 칸을 채우면 5×5 행렬이 완성돼요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">정리노트</a>).</td></tr>
-        <tr><td>‘인접 리스트’</td><td>i행의 1인 열 → vi의 리스트 노드</td><td>행렬을 먼저 만들면 리스트는 행을 그대로 읽으면 돼요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list">정리노트</a>).</td></tr>
-        <tr><td>간선 6개</td><td>1의 개수 = 노드 수 = $2e = 12$ </td><td>두 표현을 서로 검산하는 기준이에요.</td></tr>
-      </tbody>
-    </table>
-  </div>
+</article><article class="topic" id="p9"><h3>P9. 인접 행렬로 진출·진입 차수와 간선 수 구하기</h3><p class="panel-meta">textbook-ch10-q09 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=9">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p9"><div class="layer formal" data-source-problem="p9"><div data-source-field="conditions"><p>정점이 n개인 방향 그래프 <code>a</code>가 n×n 인접 배열(인접 행렬)을 사용해 표현되어 있어요. 간선 <code>&lt;i, j&gt;</code>가 있으면 <code>a[i][j]</code>가 1, 없으면 0이에요.</p><ol><li>(A) 주어진 정점의 진출차수(out-degree)를 계산하는 함수를 작성해 보세요. 진출차수란 어떤 정점에서 출발하여 외부로 나가는 간선의 개수예요. 이 함수의 시간 복잡도는 무엇일까요?</li><li>(B) 주어진 정점의 진입차수(in-degree)를 계산하는 함수를 작성해 보세요. 진입차수란 어떤 정점으로 들어오는 간선의 개수예요. 이 함수의 시간 복잡도는 무엇일까요?</li><li>(C) 그래프 안에 있는 간선들의 개수를 계산하는 함수를 작성해 보세요. 이 함수의 시간 복잡도는 무엇일까요?</li></ol></div></div><details class="original" data-original-problem="p9"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 9번 · 책 393쪽</p><p>크기가 n×n인 방향 그래프 a가 n×n 인접 배열을 사용하여 표현되어 있다.</p><div class="subquestions"><div><p>(1)</p><p>주어진 정점의 진출차수(out-degree)을 계산하는 함수를 작성하라. 진출차수란 어떤 정점에서 출발하여 외부가 나가는 간선의 개수이다. 이 함수의 시간 복잡도는?</p></div><div><p>(2)</p><p>주어진 정점의 진입차수(in-degree)을 계산하는 함수를 작성하라. 진입차수란 어떤 정점으로 들어오는 간선의 개수이다. 이 함수의 시간 복잡도는?</p></div><div><p>(3)</p><p>그래프 안에 있는 간선들의 개수를 계산하는 함수를 작성하라. 이 함수의 시간 복잡도는?</p></div></div><div class="options"></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>방향 그래프 n×n 인접 행렬 <code>a[출발][도착]</code> → (A) 진출=v행 합, (B) 진입=v열 합, (C) 간선 수=전체 합(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">정리노트</a>).</p>
 </div>
 
 <div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>e0=(v0,v1)  e1=(v1,v2)  e2=(v1,v3)  e3=(v3,v4)  e4=(v2,v4)  e5=(v0,v4)</code></pre>
+  <h4>실제 첫 줄</h4>
+  <pre><code>out(v) = sum(a[v][0..n-1]);  /* v행 고정 */
+in(v)  = sum(a[0..n-1][v]);  /* v열 고정 */</code></pre>
 </div>
 
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="main">
-    <ol>
-      <li><strong>간선 읽기</strong>: 각 선의 양 끝 원을 확인해요. e1은 v1에서 오른쪽 v2까지 길게 가는 선이고, e5는 위쪽 v0에서 오른쪽을 돌아 v4로 내려오는 곡선이에요.</li>
-      <li><strong>인접 행렬</strong>: 간선마다 두 칸에 1을 쓰고, 자기 자신으로 가는 간선이 없으니 대각선은 0이에요.
-        <div class="table-wrap">
-          <table class="cmp">
-            <thead><tr><th>행＼열</th><th>v0</th><th>v1</th><th>v2</th><th>v3</th><th>v4</th><th>1의 출처</th></tr></thead>
-            <tbody>
-              <tr><th>v0</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>e0, e5</td></tr>
-              <tr><th>v1</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>e0, e1, e2</td></tr>
-              <tr><th>v2</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>e1, e4</td></tr>
-              <tr><th>v3</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>e2, e3</td></tr>
-              <tr><th>v4</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>e5, e4, e3</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </li>
-      <li><strong>인접 리스트</strong>: 각 행의 1인 열을 번호 순서로 이어요(리스트 안 순서는 바뀌어도 같은 답이에요).
-        <pre><code>v0 → v1 → v4 → NULL
-v1 → v0 → v2 → v3 → NULL
-v2 → v1 → v4 → NULL
-v3 → v1 → v4 → NULL
-v4 → v0 → v2 → v3 → NULL</code></pre>
-      </li>
-    </ol>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 행렬 행 순서대로 <code>0 1 0 0 1</code> / <code>1 0 1 1 0</code> / <code>0 1 0 0 1</code> / <code>0 1 0 0 1</code> / <code>1 0 1 1 0</code>, 리스트는 위 다섯 줄.</p>
-    <ul>
-      <li><strong>대칭 검사</strong>: <code>M[0][4] = M[4][0] = 1</code>, <code>M[1][3] = M[3][1] = 1</code>, <code>M[2][4] = M[4][2] = 1</code> 등 모든 칸이 대각선에 대해 같아요.</li>
-      <li><strong>개수 일치</strong>: 행렬의 1은 $2+3+2+2+3 = 12$개, 리스트 노드도 12개, 간선 6개의 두 배예요.</li>
-      <li><strong>역변환</strong>: 행렬 위쪽 삼각형의 1을 읽으면 (0,1), (0,4), (1,2), (1,3), (2,4), (3,4)로 그림의 e0~e5 여섯 개와 정확히 같아요.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>간선 라벨 위치로 끝점을 짐작하면</strong>: 길게 가로지르는 e1을 v0–v2로 읽으면 <code>M[0][2] = 1</code>, <code>M[1][2] = 0</code>이 돼 v0의 차수가 3, v1의 차수가 2로 바뀌어요. 선이 실제로 닿는 원을 확인해야 해요.</li>
-    <li><strong>한 칸만 채우면</strong>: 간선마다 <code>M[i][j]</code>만 쓰고 <code>M[j][i]</code>를 빠뜨리면 1이 6개만 남아 방향 그래프 행렬이 돼요. 무방향은 대칭이어야 해요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>그림 그래프를 보면 → 행렬부터 그리지 말고 “간선 = (양 끝)” 목록을 한 줄로 먼저 적어 보세요.</li>
-    <li>행렬을 다 채운 뒤 → 1의 개수가 간선 수의 두 배인지, 대각선 대칭인지 두 가지를 점검해 보세요.</li>
-  </ol>
-</div>
-
-<div class="sum" hidden="">
-  <div class="summary-group"><h4>첫 줄</h4><p>e0=(v0,v1), e1=(v1,v2), e2=(v1,v3), e3=(v3,v4), e4=(v2,v4), e5=(v0,v4).</p></div>
-  <div class="summary-group"><h4>답</h4><p>행렬 <code>01001 / 10110 / 01001 / 01001 / 10110</code>. 리스트 v0: v1,v4 / v1: v0,v2,v3 / v2: v1,v4 / v3: v1,v4 / v4: v0,v2,v3.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>대각선 대칭, 1의 개수 12 = 노드 12 = 2 × 간선 6.</p></div>
-</div>
-</article><article class="topic" id="p8"><h3>P8. 간선 집합으로 방향 그래프 그리기</h3><p class="panel-meta">textbook-ch10-q08 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p8"><div class="layer formal" data-source-problem="p8"><div data-source-field="conditions"><p>정점 V={1,2,3,4,5}이고, 간선 E={&lt;1,2&gt;, &lt;1,3&gt;, &lt;1,4&gt;, &lt;2,1&gt;, &lt;2,3&gt;, &lt;2,5&gt;, &lt;3,1&gt;, &lt;3,2&gt;, &lt;3,4&gt;, &lt;3,5&gt;, &lt;4,2&gt;, &lt;5,1&gt;, &lt;5,3&gt;}으로 정의되는 방향 그래프를 그려 보세요.</p></div></div><details class="original" data-original-problem="p8"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 8번 · 책 393쪽</p><p>정점 V={1,2,3,4,5}이고, 간선 E={&lt;1,2&gt;, &lt;1,3&gt;, &lt;1,4&gt;, &lt;2,1&gt;, &lt;2,3&gt;, &lt;2,5&gt;, &lt;3,1&gt;, &lt;3,2&gt;, &lt;3,4&gt;, &lt;3,5&gt;, &lt;4,2&gt;, &lt;5,1&gt;, &lt;5,3&gt;}으로 정의되는 방향 그래프를 그려라.</p><div class="options"></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>정점 1~5와 방향 간선 13개로 정의된 <strong>방향 그래프</strong>를 그려요.</p>
-  <ul>
-    <li><code>&lt;a, b&gt;</code>는 a에서 b로 가는 화살표 하나예요. <code>&lt;a, b&gt;</code>와 <code>&lt;b, a&gt;</code>는 서로 다른 간선이에요.</li>
-    <li>정점의 위치는 자유이고, 화살표의 출발·도착만 맞으면 같은 그래프예요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 개념</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>꺾쇠괄호 <code>&lt;1,2&gt;</code> </td><td>방향 간선, $\langle A,B\rangle \ne \langle B,A\rangle$ </td><td>원소 하나가 화살표 하나예요. 양방향 쌍은 화살표 두 개로 그려야 해요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">정리노트</a>).</td></tr>
-        <tr><td> $V$, $E$ 집합</td><td> $G = (V, E)$ </td><td>V의 원소가 원(정점), E의 원소가 화살표(간선)로 바로 대응해요.</td></tr>
-        <tr><td>간선 13개</td><td>진출 차수 합 = 간선 수</td><td>정점별로 나가는 화살표를 묶어 세면 그린 화살표 수를 검산할 수 있어요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>1 → 2, 3, 4      (&lt;1,2&gt;, &lt;1,3&gt;, &lt;1,4&gt;)</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <div data-subpart="main">
-    <ol>
-      <li><strong>출발 정점별로 묶기</strong>
-        <div class="table-wrap">
-          <table class="cmp">
-            <thead><tr><th>정점</th><th>나가는 화살표(도착)</th><th>진출 차수</th><th>들어오는 화살표(출발)</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>2, 3, 4</td><td>3</td><td>2, 3, 5</td></tr>
-              <tr><td>2</td><td>1, 3, 5</td><td>3</td><td>1, 3, 4</td></tr>
-              <tr><td>3</td><td>1, 2, 4, 5</td><td>4</td><td>1, 2, 5</td></tr>
-              <tr><td>4</td><td>2</td><td>1</td><td>1, 3</td></tr>
-              <tr><td>5</td><td>1, 3</td><td>2</td><td>2, 3</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </li>
-      <li><strong>쌍별로 정리</strong>: 두 방향이 모두 있는 쌍은 <b>1–2, 1–3, 2–3, 3–5</b>로 화살표를 두 개씩 그려요. 한 방향만 있는 것은 <code>&lt;1,4&gt;</code>, <code>&lt;2,5&gt;</code>, <code>&lt;3,4&gt;</code>, <code>&lt;4,2&gt;</code>, <code>&lt;5,1&gt;</code> 다섯 개예요. 4와 5 사이에는 간선이 없어요.</li>
-      <li><strong>그리기</strong>: 정점 다섯 개를 오각형으로 놓고 위 목록대로 화살표를 그어요. 양방향 쌍은 나란한 두 화살표로 그려요.</li>
-    </ol>
-    <figure class="figure"><svg id="p8-explain-fig-p8-digraph-ex" viewBox="0 0 360 310" role="img" aria-label="정점 1부터 5까지의 방향 그래프. 1에서 2, 3, 4로, 2에서 1, 3, 5로, 3에서 1, 2, 4, 5로, 4에서 2로, 5에서 1, 3으로 화살표가 있음. 1과 2, 1과 3, 2와 3, 3과 5 사이에는 서로 반대 방향 화살표 두 개가 나란히 있음"><line class="fig-ink" x1="191.6" y1="59.6" x2="275.8" y2="120.8"/><path class="fig-ink" d="M 266.0 119.0 L 275.8 120.8 L 271.1 112.0"/><line class="fig-ink" x1="180.8" y1="63.7" x2="239.9" y2="245.6"/><path class="fig-ink" d="M 233.0 238.3 L 239.9 245.6 L 241.3 235.6"/><line class="fig-ink" x1="174.4" y1="62.1" x2="115.3" y2="244.0"/><path class="fig-ink" d="M 114.0 234.1 L 115.3 244.0 L 122.3 236.8"/><line class="fig-ink" x1="282.5" y1="113.3" x2="198.3" y2="52.1"/><path class="fig-ink" d="M 208.2 53.9 L 198.3 52.1 L 203.0 60.9"/><line class="fig-ink" x1="283.8" y1="143.5" x2="251.7" y2="242.5"/><path class="fig-ink" d="M 250.3 232.6 L 251.7 242.5 L 258.6 235.2"/><line class="fig-ink" x1="276.1" y1="127.9" x2="84.9" y2="127.9"/><path class="fig-ink" d="M 93.9 123.6 L 84.9 127.9 L 93.9 132.3"/><line class="fig-ink" x1="249.7" y1="243.4" x2="190.6" y2="61.5"/><path class="fig-ink" d="M 197.5 68.7 L 190.6 61.5 L 189.3 71.4"/><line class="fig-ink" x1="260.9" y1="246.5" x2="293.0" y2="147.5"/><path class="fig-ink" d="M 294.4 157.4 L 293.0 147.5 L 286.1 154.8"/><line class="fig-ink" x1="232.5" y1="262.1" x2="128.5" y2="262.1"/><path class="fig-ink" d="M 137.5 257.7 L 128.5 262.1 L 137.5 266.4"/><line class="fig-ink" x1="238.9" y1="247.5" x2="84.2" y2="135.0"/><path class="fig-ink" d="M 94.0 136.8 L 84.2 135.0 L 88.9 143.9"/><line class="fig-ink" x1="124.0" y1="251.5" x2="278.8" y2="139.1"/><path class="fig-ink" d="M 274.0 147.9 L 278.8 139.1 L 268.9 140.9"/><line class="fig-ink" x1="80.4" y1="117.3" x2="164.6" y2="56.2"/><path class="fig-ink" d="M 159.9 65.0 L 164.6 56.2 L 154.8 57.9"/><line class="fig-ink" x1="77.5" y1="142.5" x2="232.2" y2="255.0"/><path class="fig-ink" d="M 222.4 253.2 L 232.2 255.0 L 227.5 246.1"/><circle class="fig-ink" cx="180.0" cy="45.0" r="18"/><text class="fig-text" x="180.0" y="50.0" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="294.1" cy="127.9" r="18"/><text class="fig-text" x="294.1" y="132.9" text-anchor="middle" font-size="14">2</text><circle class="fig-ink" cx="250.5" cy="262.1" r="18"/><text class="fig-text" x="250.5" y="267.1" text-anchor="middle" font-size="14">3</text><circle class="fig-ink" cx="109.5" cy="262.1" r="18"/><text class="fig-text" x="109.5" y="267.1" text-anchor="middle" font-size="14">4</text><circle class="fig-ink" cx="65.9" cy="127.9" r="18"/><text class="fig-text" x="65.9" y="132.9" text-anchor="middle" font-size="14">5</text></svg><figcaption>방향 그래프. 나란한 두 화살표는 서로 반대 방향 간선 두 개예요.</figcaption></figure>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 위 그림(1 → 2, 3, 4 / 2 → 1, 3, 5 / 3 → 1, 2, 4, 5 / 4 → 2 / 5 → 1, 3).</p>
-    <ul>
-      <li><strong>화살표 수</strong>: 진출 차수 합 $3+3+4+1+2 = 13$, 진입 차수 합 $3+3+3+2+2 = 13$으로 둘 다 E의 원소 수와 같아요.</li>
-      <li><strong>쌍 기준 재계산</strong>: 양방향 쌍 4개 × 2 + 한 방향 5개 = $8 + 5 = 13$이에요.</li>
-      <li><strong>빠진 쌍 확인</strong>: 가능한 무순서 쌍 10개 중 간선이 걸린 쌍은 9개이고, 남은 하나가 4–5라서 그림에 4와 5 사이 선이 없어야 해요.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>양방향 쌍을 화살표 없는 선 하나로 그리면</strong>: 1–2를 선 하나로 그리면 화살표가 13개가 아니라 9개처럼 보이고, 무방향 간선과 구별되지 않아요. <code>&lt;1,2&gt;</code>와 <code>&lt;2,1&gt;</code>은 별개의 간선이에요.</li>
-    <li><strong>화살촉 방향을 거꾸로 붙이면</strong>: <code>&lt;4,2&gt;</code>를 2 → 4로 그리면 4의 진출 차수가 0, 2의 진출 차수가 4가 되어 위 표와 맞지 않아요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>꺾쇠괄호 간선 목록을 보면 → 그리기 전에 “출발 → 도착들” 표를 먼저 만들어 보세요.</li>
-    <li>다 그린 뒤 → 화살표 수가 목록의 원소 수(13)와 같은지, 진출 차수 합으로 세어 보세요.</li>
-  </ol>
-</div>
-
-<div class="sum" hidden="">
-  <div class="summary-group"><h4>떠올릴 개념</h4><p> <code>&lt;a,b&gt;</code> = a에서 b로 가는 화살표 하나, <code>&lt;a,b&gt;</code>와 <code>&lt;b,a&gt;</code>는 다른 간선.</p></div>
-  <div class="summary-group"><h4>첫 줄과 답</h4><p>1 → 2,3,4 / 2 → 1,3,5 / 3 → 1,2,4,5 / 4 → 2 / 5 → 1,3. 양방향 쌍 1–2, 1–3, 2–3, 3–5, 4–5는 간선 없음.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>진출·진입 차수 합 모두 13 = $4 \times 2 + 5$.</p></div>
-</div>
-</article><article class="topic" id="p9"><h3>P9. 인접 행렬로 진출·진입 차수와 간선 수 구하기</h3><p class="panel-meta">textbook-ch10-q09 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p9"><div class="layer formal" data-source-problem="p9"><div data-source-field="conditions"><p>정점이 n개인 방향 그래프 <code>a</code>가 n×n 인접 배열(인접 행렬)을 사용해 표현되어 있어요. 간선 <code>&lt;i, j&gt;</code>가 있으면 <code>a[i][j]</code>가 1, 없으면 0이에요.</p><ol><li>(1) 주어진 정점의 진출차수(out-degree)를 계산하는 함수를 작성해 보세요. 진출차수란 어떤 정점에서 출발하여 외부로 나가는 간선의 개수예요. 이 함수의 시간 복잡도는 무엇일까요?</li><li>(2) 주어진 정점의 진입차수(in-degree)를 계산하는 함수를 작성해 보세요. 진입차수란 어떤 정점으로 들어오는 간선의 개수예요. 이 함수의 시간 복잡도는 무엇일까요?</li><li>(3) 그래프 안에 있는 간선들의 개수를 계산하는 함수를 작성해 보세요. 이 함수의 시간 복잡도는 무엇일까요?</li></ol></div></div><details class="original" data-original-problem="p9"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 9번 · 책 393쪽</p><p>크기가 n×n인 방향 그래프 a가 n×n 인접 배열을 사용하여 표현되어 있다.</p><div class="subquestions"><div><p>(1)</p><p>주어진 정점의 진출차수(out-degree)을 계산하는 함수를 작성하라. 진출차수란 어떤 정점에서 출발하여 외부가 나가는 간선의 개수이다. 이 함수의 시간 복잡도는?</p></div><div><p>(2)</p><p>주어진 정점의 진입차수(in-degree)을 계산하는 함수를 작성하라. 진입차수란 어떤 정점으로 들어오는 간선의 개수이다. 이 함수의 시간 복잡도는?</p></div><div><p>(3)</p><p>그래프 안에 있는 간선들의 개수를 계산하는 함수를 작성하라. 이 함수의 시간 복잡도는?</p></div></div><div class="options"></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>방향 그래프가 n×n 인접 행렬 <code>a</code>로 주어질 때 (1) 진출 차수, (2) 진입 차수, (3) 전체 간선 수를 세는 함수를 쓰고 각각의 시간 복잡도를 답해요.</p>
-  <ul>
-    <li><code>a[i][j] = 1</code>은 간선 <code>&lt;i, j&gt;</code>(i에서 j로)가 있다는 뜻이에요. 행 = 출발, 열 = 도착이에요.</li>
-    <li>원문의 “크기가 n×n인 방향 그래프”는 정점이 n개라는 뜻으로 읽어요(행렬이 n×n).</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>(1) ‘진출차수’ = 나가는 간선</td><td>v행의 합 $\sum_{j} a[v][j]$ </td><td> <code>&lt;v, j&gt;</code>는 모두 v행에 있어요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix">정리노트</a>).</td></tr>
-        <tr><td>(2) ‘진입차수’ = 들어오는 간선</td><td>v열의 합 $\sum_{i} a[i][v]$ </td><td> <code>&lt;i, v&gt;</code>는 모두 v열에 있어요. 방향 그래프는 행렬이 대칭이 아니라 행과 열의 합이 달라요.</td></tr>
-        <tr><td>(3) ‘간선들의 개수’</td><td>행렬 전체 합</td><td>방향 간선 하나가 1 한 칸이라 1의 총개수가 곧 간선 수예요.</td></tr>
-        <tr><td>‘시간 복잡도’</td><td>반복문이 보는 칸 수</td><td>한 행·한 열은 n칸, 전체는 $n^2$칸이에요. 1이 몇 개인지와 상관없이 칸을 모두 봐요.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>out(v) = a[v][0] + a[v][1] + ... + a[v][n-1]    /* v행 */
-in(v)  = a[0][v] + a[1][v] + ... + a[n-1][v]    /* v열 */</code></pre>
-</div>
-
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
-  <p>세 함수는 행렬을 <code>int a[][MAX_VERTICES]</code>로 받고 실제 정점 수 <code>n</code>을 따로 받아요.</p>
-  <div data-subpart="1">
-    <p><strong>(1) 진출 차수</strong>: <code>j</code>를 0부터 <code>n-1</code>까지 돌며 <code>a[v][j]</code>를 더해요.</p>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>풀이</h4>
+  <div data-subpart="a">
     <pre><code>#define MAX_VERTICES 50
 
-int out_degree(int a[][MAX_VERTICES], int n, int v)
-{
+/* (A) 진출 차수: v행의 n칸 합 → 시간 복잡도 O(n) */
+int out_degree(int a[][MAX_VERTICES], int n, int v) {
     int j, count = 0;
     for (j = 0; j &lt; n; j++)
-        count += a[v][j];
+        count += a[v][j];   /* &lt;v, j&gt; 간선 합산 */
     return count;
 }</code></pre>
-    <p>반복이 n번이고 한 번에 상수 시간이라 <strong>$O(n)$</strong>이에요.</p>
+    <p><strong>(A) 정답: v행 합, $O(n)$</strong></p>
   </div>
-  <div data-subpart="2">
-    <p><strong>(2) 진입 차수</strong>: 이번에는 열을 고정하고 <code>i</code>를 돌려 <code>a[i][v]</code>를 더해요.</p>
-    <pre><code>int in_degree(int a[][MAX_VERTICES], int n, int v)
-{
+  <div data-subpart="b">
+    <pre><code>/* (B) 진입 차수: v열의 n칸 합 → 시간 복잡도 O(n) */
+int in_degree(int a[][MAX_VERTICES], int n, int v) {
     int i, count = 0;
     for (i = 0; i &lt; n; i++)
-        count += a[i][v];
+        count += a[i][v];   /* &lt;i, v&gt; 간선 합산 (방향 행렬은 비대칭) */
     return count;
 }</code></pre>
-    <p>역시 칸 n개라 <strong>$O(n)$</strong>이에요.</p>
+    <p><strong>(B) 정답: v열 합, $O(n)$</strong></p>
   </div>
-  <div data-subpart="3">
-    <p><strong>(3) 간선 수</strong>: 이중 반복문으로 n×n칸을 모두 더해요.</p>
-    <pre><code>int edge_count(int a[][MAX_VERTICES], int n)
-{
+  <div data-subpart="c">
+    <pre><code>/* (C) 전체 간선 수: n×n칸 전체 합 → 시간 복잡도 O(n^2) */
+int edge_count(int a[][MAX_VERTICES], int n) {
     int i, j, count = 0;
     for (i = 0; i &lt; n; i++)
         for (j = 0; j &lt; n; j++)
-            count += a[i][j];
+            count += a[i][j]; /* 방향 간선은 1칸에 한 번만 저장 → 2로 나누지 않음 */
     return count;
 }</code></pre>
-    <p>바깥 n번 × 안쪽 n번이라 <strong>$O(n^2)$</strong>이에요. 방향 그래프라 합을 2로 나누지 않아요. (무방향 그래프였다면 간선 하나가 대칭인 두 칸에 들어가 합/2가 간선 수예요.)</p>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="1">
-    <p><strong>(1) 완성 답</strong>: v행의 합, $O(n)$. 수업 G3(<code>&lt;0,1&gt;</code>, <code>&lt;1,0&gt;</code>, <code>&lt;1,2&gt;</code>, 행렬 <code>{0,1,0}, {1,0,1}, {0,0,0}</code>)에서 정점 1의 진출 차수는 1행 <code>1 0 1</code>의 합 2이고, 실제로 1에서 나가는 화살표도 1→0, 1→2 두 개예요. 정점 2는 0(나가는 간선 없음, 경계값)이에요.</p>
-  </div>
-  <div data-subpart="2">
-    <p><strong>(2) 완성 답</strong>: v열의 합, $O(n)$. G3에서 정점 1의 진입 차수는 1열 <code>1, 0, 0</code>의 합 1(0→1 하나)이에요. 진출 2와 달라서 행과 열을 바꿔 쓰면 틀린다는 것이 드러나요.</p>
-  </div>
-  <div data-subpart="3">
-    <p><strong>(3) 완성 답</strong>: 행렬 전체 합, $O(n^2)$. G3은 $1 + 2 + 0 = 3$으로 간선 3개와 같아요. 또 교과서 8번 그래프(간선 13개)에서는 진출 차수 합 $3+3+4+1+2$와 진입 차수 합 $3+3+3+2+2$가 모두 13이고, 전체 합도 13이에요. 위 세 함수를 <code>cc -std=c11 -Wall</code>로 컴파일해 두 그래프에 돌린 결과도 같았어요. 간선이 0개인 행렬과 모든 칸이 1인 행렬에서도 본 칸 수는 n, n, $n^2$으로 같았어요.</p>
+    <p><strong>(C) 정답: 행렬 전체 합, $O(n^2)$</strong></p>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>무방향 습관대로 행 합을 진입 차수로도 쓰면</strong>: G3의 정점 2는 행 합 0이지만 1→2가 들어와 진입 차수는 1이에요. 방향 그래프 행렬은 대칭이 아니에요.</li>
-    <li><strong>간선 수에서도 2로 나누면</strong>: G3에서 $3 / 2 = 1$(정수 나눗셈)이 되어 간선 3개와 어긋나요. 방향 간선은 한 칸에만 들어가요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“진출/진입”을 보면 → <code>a[출발][도착]</code>을 먼저 적고, 고정할 인덱스가 행인지 열인지 정해 보세요.</li>
-    <li>“간선 수” 함수를 쓰면 → 방향인지 확인해 2로 나눌지 결정하고, 이중 반복이라 $O(n^2)$인지 점검해 보세요.</li>
-    <li>같은 세 질문을 인접 리스트로 바꾸면 (1)의 비용은 어떻게 달라질까요?</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>방향 그래프 행렬은 비대칭이라 진입 차수에 행 합을 쓰면 틀리고, 간선 수를 무방향처럼 2로 나누면 반토막 나요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>떠올릴 개념</h4><p> <code>a[i][j]=1</code> ⇔ <code>&lt;i,j&gt;</code>. 행 = 출발, 열 = 도착, 방향 그래프 행렬은 비대칭.</p></div>
-  <div class="summary-group"><h4>답</h4><p>(1) v행 합 $O(n)$ (2) v열 합 $O(n)$ (3) 전체 합 $O(n^2)$, 방향이라 2로 나누지 않음.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>G3 정점 1: 진출 2, 진입 1, 간선 3. 교과서 8번: 진출·진입 합 모두 13.</p></div>
-</div>
-</article><article class="topic" id="p10"><h3>P10. 정점 3·4·5개 완전 그래프 그리기</h3><p class="panel-meta">textbook-ch10-q11 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p10"><div class="layer formal" data-source-problem="p10"><div data-source-field="conditions"><p>3개, 4개, 5개의 정점으로 된 무방향 완전 그래프를 그려 보세요. n개의 정점을 갖는 완전 그래프의 간선의 개수가 $n(n-1)/2$인지 확인해 보세요.</p></div></div><details class="original" data-original-problem="p10"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 11번 · 책 393쪽</p><p>3개, 4개, 5개의 정점으로 된 무방향 완전 그래프를 그려보라. n개의 정점을 갖는 완전 그래프의 간선의 개수가 n(n−1)/2인지를 확인하라.</p><div class="options"></div></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>정점 3개, 4개, 5개인 <strong>무방향 완전 그래프</strong>를 그리고, 그린 간선 수가 $n(n-1)/2$와 같은지 확인해요.</p>
-  <ul>
-    <li><strong>완전 그래프(표준 정의)</strong>: 서로 다른 모든 정점 쌍이 간선으로 직접 이어져 있어요.</li>
-    <li>수업 중 “건너 건너 도달하면 된다”는 설명은 연결 그래프의 뜻이라 여기서 쓰지 않아요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>‘완전 그래프를 그려라’</td><td>정점을 원 위에 놓고 모든 쌍을 잇기</td><td>원 위에 놓으면 변과 대각선을 빠짐없이 그리기 쉬워요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-complete">정리노트</a>).</td></tr>
-        <tr><td>‘n(n−1)/2인지 확인’</td><td>차수 합 $= n(n-1)$, 간선은 두 번 셈</td><td>정점마다 차수 $n-1$, 무방향 간선 하나는 양 끝 차수에 한 번씩 들어가 2로 나눠요.</td></tr>
-        <tr><td>‘무방향’</td><td> $(A,B) = (B,A)$ </td><td>쌍 하나에 선 하나만 그려요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">정리노트</a>).</td></tr>
-      </tbody>
-    </table>
+  <div class="summary-group">
+    <h4>답</h4>
+    <p>(A) v행 합, $O(n)$</p>
+    <p>(B) v열 합, $O(n)$</p>
+    <p>(C) 전체 합, $O(n^2)$ (방향이라 <code>/2</code> 없음)</p>
   </div>
 </div>
-
-<div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
-  <pre><code>n=3: 정점 0, 1, 2 → 쌍 (0,1) (0,2) (1,2) → 삼각형</code></pre>
+</article><article class="topic" id="p10"><h3>P10. 정점 3·4·5개 완전 그래프 그리기</h3><p class="panel-meta">textbook-ch10-q11 · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=10">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p10"><div class="layer formal" data-source-problem="p10"><div data-source-field="conditions"><p>3개, 4개, 5개의 정점으로 된 무방향 완전 그래프를 그려 보세요. n개의 정점을 갖는 완전 그래프의 간선의 개수가 $n(n-1)/2$인지 확인해 보세요.</p></div></div><details class="original" data-original-problem="p10"><summary>교과서 원문 보기</summary><p>10장 그래프 I · 11번 · 책 393쪽</p><p>3개, 4개, 5개의 정점으로 된 무방향 완전 그래프를 그려보라. n개의 정점을 갖는 완전 그래프의 간선의 개수가 n(n−1)/2인지를 확인하라.</p><div class="options"></div></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>무방향 완전 그래프($n=3,4,5$) → 정점을 원 위에 두고 모든 쌍을 직접 연결, 간선 수 = 차수 합 $n(n-1)$의 절반 $\dfrac{n(n-1)}{2}$(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-complete">정리노트</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-kinds">종류</a>).</p>
 </div>
 
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
   <div data-subpart="main">
-    <ol>
-      <li><strong>그리기</strong>: 정점을 원 위에 놓고 모든 쌍을 이어요.
-        <figure class="figure"><svg id="p10-explain-fig-p10-kn-ex" viewBox="0 0 660 210" role="img" aria-label="무방향 완전 그래프 세 개. 왼쪽은 정점 3개와 간선 3개, 가운데는 정점 4개와 간선 6개, 오른쪽은 정점 5개와 간선 10개이고, 모든 정점 쌍이 선으로 이어져 있음"><line class="fig-ink" x1="119.0" y1="35.6" x2="163.4" y2="112.4"/><line class="fig-ink" x1="101.0" y1="35.6" x2="56.6" y2="112.4"/><line class="fig-ink" x1="154.4" y1="128.0" x2="65.6" y2="128.0"/><circle class="fig-ink" cx="110.0" cy="20.0" r="18"/><text class="fig-text" x="110.0" y="25.0" text-anchor="middle" font-size="14">0</text><circle class="fig-ink" cx="172.4" cy="128.0" r="18"/><text class="fig-text" x="172.4" y="133.0" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="47.6" cy="128.0" r="18"/><text class="fig-text" x="47.6" y="133.0" text-anchor="middle" font-size="14">2</text><text class="fig-text" x="110.0" y="202.0" text-anchor="middle" font-size="14">정점 3개 · 간선 3개</text><line class="fig-ink" x1="342.7" y1="32.7" x2="389.3" y2="79.3"/><line class="fig-ink" x1="330.0" y1="38.0" x2="330.0" y2="146.0"/><line class="fig-ink" x1="317.3" y1="32.7" x2="270.7" y2="79.3"/><line class="fig-ink" x1="389.3" y1="104.7" x2="342.7" y2="151.3"/><line class="fig-ink" x1="384.0" y1="92.0" x2="276.0" y2="92.0"/><line class="fig-ink" x1="317.3" y1="151.3" x2="270.7" y2="104.7"/><circle class="fig-ink" cx="330.0" cy="20.0" r="18"/><text class="fig-text" x="330.0" y="25.0" text-anchor="middle" font-size="14">0</text><circle class="fig-ink" cx="402.0" cy="92.0" r="18"/><text class="fig-text" x="402.0" y="97.0" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="330.0" cy="164.0" r="18"/><text class="fig-text" x="330.0" y="169.0" text-anchor="middle" font-size="14">2</text><circle class="fig-ink" cx="258.0" cy="92.0" r="18"/><text class="fig-text" x="258.0" y="97.0" text-anchor="middle" font-size="14">3</text><text class="fig-text" x="330.0" y="202.0" text-anchor="middle" font-size="14">정점 4개 · 간선 6개</text><line class="fig-ink" x1="564.6" y1="30.6" x2="603.9" y2="59.2"/><line class="fig-ink" x1="555.6" y1="37.1" x2="586.8" y2="133.1"/><line class="fig-ink" x1="544.4" y1="37.1" x2="513.2" y2="133.1"/><line class="fig-ink" x1="535.4" y1="30.6" x2="496.1" y2="59.2"/><line class="fig-ink" x1="612.9" y1="86.9" x2="597.9" y2="133.1"/><line class="fig-ink" x1="603.9" y1="80.3" x2="522.2" y2="139.7"/><line class="fig-ink" x1="600.5" y1="69.8" x2="499.5" y2="69.8"/><line class="fig-ink" x1="574.3" y1="150.2" x2="525.7" y2="150.2"/><line class="fig-ink" x1="577.8" y1="139.7" x2="496.1" y2="80.3"/><line class="fig-ink" x1="502.1" y1="133.1" x2="487.1" y2="86.9"/><circle class="fig-ink" cx="550.0" cy="20.0" r="18"/><text class="fig-text" x="550.0" y="25.0" text-anchor="middle" font-size="14">0</text><circle class="fig-ink" cx="618.5" cy="69.8" r="18"/><text class="fig-text" x="618.5" y="74.8" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="592.3" cy="150.2" r="18"/><text class="fig-text" x="592.3" y="155.2" text-anchor="middle" font-size="14">2</text><circle class="fig-ink" cx="507.7" cy="150.2" r="18"/><text class="fig-text" x="507.7" y="155.2" text-anchor="middle" font-size="14">3</text><circle class="fig-ink" cx="481.5" cy="69.8" r="18"/><text class="fig-text" x="481.5" y="74.8" text-anchor="middle" font-size="14">4</text><text class="fig-text" x="550.0" y="202.0" text-anchor="middle" font-size="14">정점 5개 · 간선 10개</text></svg><figcaption>정점 3개, 4개, 5개 완전 그래프 — 모든 정점 쌍이 직접 이어져 있어요.</figcaption></figure>
-      </li>
-      <li><strong>그림에서 세기</strong>
-        <div class="table-wrap">
-          <table class="cmp">
-            <thead><tr><th>n</th><th>그림에서 센 간선</th><th>차수 $n-1$ </th><th>차수 합 $n(n-1)$ </th><th> $n(n-1)/2$ </th></tr></thead>
-            <tbody>
-              <tr><td>3</td><td>삼각형 변 3</td><td>2</td><td>6</td><td><b>3</b></td></tr>
-              <tr><td>4</td><td>사각형 변 4 + 대각선 2 = 6</td><td>3</td><td>12</td><td><b>6</b></td></tr>
-              <tr><td>5</td><td>오각형 변 5 + 대각선 5 = 10</td><td>4</td><td>20</td><td><b>10</b></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </li>
-      <li><strong>왜 공식이 맞는지</strong>: 정점마다 나머지 $n-1$개와 직접 이어지니 차수 합이 $n(n-1)$이에요. 무방향 간선 하나는 양 끝 두 정점의 차수에 한 번씩 들어가므로, 간선 수는 그 절반 $n(n-1)/2$예요. 이 논증은 특정 n에 기대지 않아 모든 n에서 성립하고, 세 그림은 그 확인이에요.</li>
-    </ol>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="main">
-    <p><strong>완성 답</strong>: 위 세 그림, 간선 3개·6개·10개로 모두 $n(n-1)/2$와 같아요.</p>
-    <ul>
-      <li><strong>정점을 하나씩 더하는 검산</strong>: n개 완전 그래프에 정점 하나를 더하면 새 정점이 기존 n개와 이어져 간선이 n개 늘어요. $3 + 3 = 6$, $6 + 4 = 10$으로 표와 맞아요.</li>
-      <li><strong>경계값</strong>: $n = 1$이면 $1 \times 0/2 = 0$(점 하나), $n = 2$면 $2 \times 1/2 = 1$(선 하나)로 그림과 맞아요.</li>
-    </ul>
+    <figure class="figure"><svg id="p10-explain-fig-p10-kn-ex" viewBox="0 0 660 210" role="img" aria-label="무방향 완전 그래프 세 개. 왼쪽은 정점 3개와 간선 3개, 가운데는 정점 4개와 간선 6개, 오른쪽은 정점 5개와 간선 10개이고, 모든 정점 쌍이 선으로 이어져 있음"><line class="fig-ink" x1="119.0" y1="35.6" x2="163.4" y2="112.4"/><line class="fig-ink" x1="101.0" y1="35.6" x2="56.6" y2="112.4"/><line class="fig-ink" x1="154.4" y1="128.0" x2="65.6" y2="128.0"/><circle class="fig-ink" cx="110.0" cy="20.0" r="18"/><text class="fig-text" x="110.0" y="25.0" text-anchor="middle" font-size="14">0</text><circle class="fig-ink" cx="172.4" cy="128.0" r="18"/><text class="fig-text" x="172.4" y="133.0" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="47.6" cy="128.0" r="18"/><text class="fig-text" x="47.6" y="133.0" text-anchor="middle" font-size="14">2</text><text class="fig-text" x="110.0" y="202.0" text-anchor="middle" font-size="14">정점 3개 · 간선 3개</text><line class="fig-ink" x1="342.7" y1="32.7" x2="389.3" y2="79.3"/><line class="fig-ink" x1="330.0" y1="38.0" x2="330.0" y2="146.0"/><line class="fig-ink" x1="317.3" y1="32.7" x2="270.7" y2="79.3"/><line class="fig-ink" x1="389.3" y1="104.7" x2="342.7" y2="151.3"/><line class="fig-ink" x1="384.0" y1="92.0" x2="276.0" y2="92.0"/><line class="fig-ink" x1="317.3" y1="151.3" x2="270.7" y2="104.7"/><circle class="fig-ink" cx="330.0" cy="20.0" r="18"/><text class="fig-text" x="330.0" y="25.0" text-anchor="middle" font-size="14">0</text><circle class="fig-ink" cx="402.0" cy="92.0" r="18"/><text class="fig-text" x="402.0" y="97.0" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="330.0" cy="164.0" r="18"/><text class="fig-text" x="330.0" y="169.0" text-anchor="middle" font-size="14">2</text><circle class="fig-ink" cx="258.0" cy="92.0" r="18"/><text class="fig-text" x="258.0" y="97.0" text-anchor="middle" font-size="14">3</text><text class="fig-text" x="330.0" y="202.0" text-anchor="middle" font-size="14">정점 4개 · 간선 6개</text><line class="fig-ink" x1="564.6" y1="30.6" x2="603.9" y2="59.2"/><line class="fig-ink" x1="555.6" y1="37.1" x2="586.8" y2="133.1"/><line class="fig-ink" x1="544.4" y1="37.1" x2="513.2" y2="133.1"/><line class="fig-ink" x1="535.4" y1="30.6" x2="496.1" y2="59.2"/><line class="fig-ink" x1="612.9" y1="86.9" x2="597.9" y2="133.1"/><line class="fig-ink" x1="603.9" y1="80.3" x2="522.2" y2="139.7"/><line class="fig-ink" x1="600.5" y1="69.8" x2="499.5" y2="69.8"/><line class="fig-ink" x1="574.3" y1="150.2" x2="525.7" y2="150.2"/><line class="fig-ink" x1="577.8" y1="139.7" x2="496.1" y2="80.3"/><line class="fig-ink" x1="502.1" y1="133.1" x2="487.1" y2="86.9"/><circle class="fig-ink" cx="550.0" cy="20.0" r="18"/><text class="fig-text" x="550.0" y="25.0" text-anchor="middle" font-size="14">0</text><circle class="fig-ink" cx="618.5" cy="69.8" r="18"/><text class="fig-text" x="618.5" y="74.8" text-anchor="middle" font-size="14">1</text><circle class="fig-ink" cx="592.3" cy="150.2" r="18"/><text class="fig-text" x="592.3" y="155.2" text-anchor="middle" font-size="14">2</text><circle class="fig-ink" cx="507.7" cy="150.2" r="18"/><text class="fig-text" x="507.7" y="155.2" text-anchor="middle" font-size="14">3</text><circle class="fig-ink" cx="481.5" cy="69.8" r="18"/><text class="fig-text" x="481.5" y="74.8" text-anchor="middle" font-size="14">4</text><text class="fig-text" x="550.0" y="202.0" text-anchor="middle" font-size="14">정점 5개 · 간선 10개</text></svg><figcaption>정점 3·4·5개 완전 그래프(모든 정점 쌍 직접 연결).</figcaption></figure>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>n</th><th>그림 간선 수</th><th> $n(n-1)/2$ </th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td>변 3</td><td><b>3</b></td></tr>
+          <tr><td>4</td><td>변 4 + 대각선 2 = 6</td><td><b>6</b></td></tr>
+          <tr><td>5</td><td>변 5 + 대각선 5 = 10</td><td><b>10</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 위 세 그림(간선 3, 6, 10)</strong> — 정점마다 차수 $n-1$, 양 끝 중복을 2로 나누므로 모든 $n$에서 $n(n-1)/2$가 성립해요.</p>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>“연결만 되면 완전”이라고 그리면</strong>: n=5에서 오각형 테두리 5개만 그리면 모든 정점이 건너 건너 이어지지만(연결 그래프) 대각선 5개가 빠져 10이 아닌 5가 돼요.</li>
-    <li><strong>대각선을 정점마다 따로 세면</strong>: n=5에서 각 정점에서 대각선 2개씩 $5 \times 2 = 10$개라고 세면, 대각선 하나를 양 끝에서 두 번 센 것이라 실제 대각선은 5개예요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“n개 정점 완전 그래프”를 보면 → 정점 하나의 차수 $n-1$을 먼저 쓰고, 차수 합을 2로 나눠 보세요.</li>
-    <li>정점 6개 완전 그래프의 간선 수를 공식과 “앞 그래프 + 5” 두 방법으로 구해 보세요.</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>오각형 테두리 5개만 그리면 ‘연결 그래프’일 뿐 완전 그래프가 아니에요(대각선 5개 누락).</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>공식</h4><p>무방향 완전 그래프(모든 쌍 직접 연결) 간선 수 $n(n-1)/2$ = 차수 합 $n(n-1)$의 절반. 건너 건너 도달은 연결 그래프.</p></div>
-  <div class="summary-group"><h4>답</h4><p>n=3: 3, n=4: 6(변 4 + 대각선 2), n=5: 10(변 5 + 대각선 5).</p></div>
-  <div class="summary-group"><h4>검산</h4><p>정점 추가 시 n개씩 증가: $3+3=6$, $6+4=10$. $n=1,2$에서 0, 1.</p></div>
+  <div class="summary-group"><h4>답</h4><p>$n=3 \to 3$, $n=4 \to 6$, $n=5 \to 10$ (모두 $n(n-1)/2$와 일치).</p></div>
 </div>
-</article><article class="topic" id="p11"><h3>P11. 쾨니히스베르크 다리를 한 번씩 건너 돌아오기</h3><p class="panel-meta">lecture-s10-p3-konigsberg · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p11"><div class="layer formal" data-source-problem="p11"><div data-source-field="conditions"><p><span class="badge">강의 예제 기반 자체 출제</span> S10 p3</p><p>강으로 나뉜 도시에 땅이 네 곳 있어요. <code>A</code>는 강 가운데의 섬이고 <code>B</code>, <code>C</code>, <code>D</code>는 강가의 땅이에요. 땅 사이에는 다리 7개가 놓여 있어요.</p><p>다리 <code>a</code>, <code>b</code>: A–B 사이 두 개. 다리 <code>c</code>, <code>d</code>: A–C 사이 두 개. 다리 <code>e</code>: A–D. 다리 <code>f</code>: B–D. 다리 <code>g</code>: C–D.</p><figure class="figure"><svg id="p11-source-fig-p11-bridges" viewBox="0 0 380 330" role="img" aria-label="땅 A, B, C, D를 정점으로, 다리를 간선으로 그린 그래프. A와 C 사이에 다리 c와 d, A와 B 사이에 다리 a와 b, A와 D 사이에 다리 e, C와 D 사이에 다리 g, B와 D 사이에 다리 f가 있음"><path class="fig-ink" d="M 98.5 151.2 Q 60.0 105.0 98.5 58.8"/><path class="fig-ink" d="M 121.5 151.2 Q 160.0 105.0 121.5 58.8"/><path class="fig-ink" d="M 98.5 178.8 Q 60.0 225.0 98.5 271.2"/><path class="fig-ink" d="M 121.5 178.8 Q 160.0 225.0 121.5 271.2"/><line class="fig-ink" x1="128.0" y1="165.0" x2="312.0" y2="165.0"/><line class="fig-ink" x1="125.8" y1="53.6" x2="314.2" y2="156.4"/><line class="fig-ink" x1="125.8" y1="276.4" x2="314.2" y2="173.6"/><text class="fig-muted" x="72.0" y="109.0" text-anchor="middle" font-size="13">c</text><text class="fig-muted" x="148.0" y="109.0" text-anchor="middle" font-size="13">d</text><text class="fig-muted" x="72.0" y="229.0" text-anchor="middle" font-size="13">a</text><text class="fig-muted" x="148.0" y="229.0" text-anchor="middle" font-size="13">b</text><text class="fig-muted" x="220.0" y="158.0" text-anchor="middle" font-size="13">e</text><text class="fig-muted" x="228.0" y="96.0" text-anchor="middle" font-size="13">g</text><text class="fig-muted" x="228.0" y="242.0" text-anchor="middle" font-size="13">f</text><circle class="fig-ink" cx="110.0" cy="45.0" r="18"/><text class="fig-text" x="110.0" y="50.0" text-anchor="middle" font-size="14">C</text><circle class="fig-ink" cx="110.0" cy="165.0" r="18"/><text class="fig-text" x="110.0" y="170.0" text-anchor="middle" font-size="14">A</text><circle class="fig-ink" cx="110.0" cy="285.0" r="18"/><text class="fig-text" x="110.0" y="290.0" text-anchor="middle" font-size="14">B</text><circle class="fig-ink" cx="330.0" cy="165.0" r="18"/><text class="fig-text" x="330.0" y="170.0" text-anchor="middle" font-size="14">D</text></svg><figcaption>땅은 정점, 다리는 간선이에요. A와 C, A와 B 사이에는 다리가 두 개씩 있어요.</figcaption></figure><p>땅을 정점, 다리를 간선으로 보아요. 한 정점의 차수는 그 정점에 붙은 간선(다리)의 개수예요. 같은 두 땅 사이에 다리가 두 개면 두 번 세요.</p></div><h4>구할 것</h4><div data-source-field="ask" data-labeled=""><ol><li>(a) 이 그래프의 정점과 간선은 각각 몇 개인가요?</li><li>(b) 정점 <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>의 차수를 각각 구해 보세요.</li><li>(c) 어느 땅에서 출발하든, 모든 다리를 한 번씩만 건너 처음 출발한 땅으로 돌아올 수 있을까요? 차수를 써서 이유를 설명해 보세요.</li></ol></div></div><details class="original" data-original-problem="p11"><summary>강의 예제 보기</summary><p>S10 p3 · 그래프 역사(쾨니히스베르크 다리) · 추가 근거 p7</p><p>원 자료(p3): "1800년대 오일러에 의하여 창안", "오일러 문제: 모든 다리를 한 번만 건너서 처음 출발했던 장소로 돌아오는 문제", "문제의 핵심만을 표현 · 위치: 정점(node) · 다리: 간선(edge)", "오일러 경로: 정점에 연결된 간선의 개수가 짝수이면 존재". 그림 (a)는 다리 지도, (b)는 땅 A·B·C·D와 다리 a–g를 정점·간선으로 옮긴 그래프예요. (b)의 간선은 A–B에 a, b, A–C에 c, d, A–D에 e, B–D에 f, C–D에 g예요.</p><p>추가 근거(p7): "차수(degree)는 그 정점에 연결된 다른 정점의 개수 · 정점 0의 차수는 3". 이 그래프는 같은 두 땅 사이에 다리가 두 개인 곳이 있어서, 문제에서는 차수를 "붙은 간선의 개수"로 정했어요. 이 기준으로 A의 차수는 5예요(이웃한 땅은 B, C, D 세 곳).</p><p>자체 출제 부분: (a)~(c) 질문과 그래프 그림은 이 문제를 위해 만들었어요. 원 자료에는 코드가 없어요. 검산은 다리 7개를 건너는 모든 순서(7! = 5040가지)와 네 출발점을 전부 따라가 보는 Python 탐색으로, 제자리로 돌아오는 순서가 하나도 없음을 확인했어요.</p></details></div><div class="layer eli5" data-explanation="understand">
-  <h4>핵심 조건과 구할 것</h4>
-  <p>땅 A·B·C·D를 정점, 다리 a~g를 간선으로 볼 때 (a) 정점·간선 수, (b) 각 정점의 차수, (c) 모든 다리를 한 번씩 건너 출발한 땅으로 돌아올 수 있는지를 차수로 판단해요.</p>
-  <ul>
-    <li><strong>차수의 정의(문제 제시)</strong>: 그 정점에 붙은 간선(다리)의 개수예요. 같은 두 땅 사이 다리가 두 개(A–B의 a, b / A–C의 c, d)면 <strong>두 번 세요</strong>. 강의록 S10 p7의 “연결된 다른 정점의 개수”와 달리, 이 그래프는 다중 간선이 있어서 문제가 이렇게 정했어요.</li>
-    <li>(c)처럼 출발점으로 돌아오는 길은 엄밀히는 <strong>오일러 회로</strong>라고 불러요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="recall">
-  <h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4>
-  <div class="table-wrap">
-    <table class="cmp">
-      <thead><tr><th>문제 단서</th><th>꺼낼 도구·공식</th><th>이 문제에 쓰는 이유</th></tr></thead>
-      <tbody>
-        <tr><td>(a) 땅 = 정점, 다리 = 간선</td><td>그래프 $G = (V, E)$ </td><td>위치와 연결만 남겨 핵심을 표현해요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-euler">정리노트</a>).</td></tr>
-        <tr><td>(b) ‘붙은 간선의 개수’</td><td>차수, 차수 합 $= 2 \times$ 간선 수</td><td>다리 하나가 양 끝 땅에 한 번씩 붙어 있어 검산 기준이 돼요(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">정리노트</a>).</td></tr>
-        <tr><td>(c) ‘한 번씩만 건너 처음 땅으로’</td><td>오일러 회로 조건: 이어진 그래프에서 모든 정점 차수가 짝수</td><td>지나가는 땅마다 들어오는 다리와 나가는 다리가 짝을 이뤄야 해서, 홀수 차수 정점이 하나라도 있으면 불가능해요(강의록 S10 p3).</td></tr>
-      </tbody>
-    </table>
-  </div>
+</article><article class="topic" id="p11"><h3>P11. 쾨니히스베르크 다리를 한 번씩 건너 돌아오기</h3><p class="panel-meta">lecture-s10-p3-konigsberg · <a href="%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1116_Graph-%EB%AC%B8%EC%A0%9C.pdf#page=11">원 문제 보기</a></p><div class="problem-pane" data-problem-for="p11"><div class="layer formal" data-source-problem="p11"><div data-source-field="conditions"><p><span class="badge">강의 예제 기반 자체 출제</span> S10 p3</p><p>강으로 나뉜 도시에 땅이 네 곳 있어요. <code>A</code>는 강 가운데의 섬이고 <code>B</code>, <code>C</code>, <code>D</code>는 강가의 땅이에요. 땅 사이에는 다리 7개가 놓여 있어요.</p><p>다리 <code>a</code>, <code>b</code>: A–B 사이 두 개. 다리 <code>c</code>, <code>d</code>: A–C 사이 두 개. 다리 <code>e</code>: A–D. 다리 <code>f</code>: B–D. 다리 <code>g</code>: C–D.</p><figure class="figure"><svg id="p11-source-fig-p11-bridges" viewBox="0 0 380 330" role="img" aria-label="땅 A, B, C, D를 정점으로, 다리를 간선으로 그린 그래프. A와 C 사이에 다리 c와 d, A와 B 사이에 다리 a와 b, A와 D 사이에 다리 e, C와 D 사이에 다리 g, B와 D 사이에 다리 f가 있음"><path class="fig-ink" d="M 98.5 151.2 Q 60.0 105.0 98.5 58.8"/><path class="fig-ink" d="M 121.5 151.2 Q 160.0 105.0 121.5 58.8"/><path class="fig-ink" d="M 98.5 178.8 Q 60.0 225.0 98.5 271.2"/><path class="fig-ink" d="M 121.5 178.8 Q 160.0 225.0 121.5 271.2"/><line class="fig-ink" x1="128.0" y1="165.0" x2="312.0" y2="165.0"/><line class="fig-ink" x1="125.8" y1="53.6" x2="314.2" y2="156.4"/><line class="fig-ink" x1="125.8" y1="276.4" x2="314.2" y2="173.6"/><text class="fig-muted" x="72.0" y="109.0" text-anchor="middle" font-size="13">c</text><text class="fig-muted" x="148.0" y="109.0" text-anchor="middle" font-size="13">d</text><text class="fig-muted" x="72.0" y="229.0" text-anchor="middle" font-size="13">a</text><text class="fig-muted" x="148.0" y="229.0" text-anchor="middle" font-size="13">b</text><text class="fig-muted" x="220.0" y="158.0" text-anchor="middle" font-size="13">e</text><text class="fig-muted" x="228.0" y="96.0" text-anchor="middle" font-size="13">g</text><text class="fig-muted" x="228.0" y="242.0" text-anchor="middle" font-size="13">f</text><circle class="fig-ink" cx="110.0" cy="45.0" r="18"/><text class="fig-text" x="110.0" y="50.0" text-anchor="middle" font-size="14">C</text><circle class="fig-ink" cx="110.0" cy="165.0" r="18"/><text class="fig-text" x="110.0" y="170.0" text-anchor="middle" font-size="14">A</text><circle class="fig-ink" cx="110.0" cy="285.0" r="18"/><text class="fig-text" x="110.0" y="290.0" text-anchor="middle" font-size="14">B</text><circle class="fig-ink" cx="330.0" cy="165.0" r="18"/><text class="fig-text" x="330.0" y="170.0" text-anchor="middle" font-size="14">D</text></svg><figcaption>땅은 정점, 다리는 간선이에요. A와 C, A와 B 사이에는 다리가 두 개씩 있어요.</figcaption></figure><p>땅을 정점, 다리를 간선으로 보아요. 한 정점의 차수는 그 정점에 붙은 간선(다리)의 개수예요. 같은 두 땅 사이에 다리가 두 개면 두 번 세요.</p></div><h4>구할 것</h4><div data-source-field="ask"><ol><li>(A) 이 그래프의 정점과 간선은 각각 몇 개인가요?</li><li>(B) 정점 <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>의 차수를 각각 구해 보세요.</li><li>(C) 어느 땅에서 출발하든, 모든 다리를 한 번씩만 건너 처음 출발한 땅으로 돌아올 수 있을까요? 차수를 써서 이유를 설명해 보세요.</li></ol></div></div><details class="original" data-original-problem="p11"><summary>강의 예제 보기</summary><p>S10 p3 · 그래프 역사(쾨니히스베르크 다리) · 추가 근거 p7</p><p>원 자료(p3): "1800년대 오일러에 의하여 창안", "오일러 문제: 모든 다리를 한 번만 건너서 처음 출발했던 장소로 돌아오는 문제", "문제의 핵심만을 표현 · 위치: 정점(node) · 다리: 간선(edge)", "오일러 경로: 정점에 연결된 간선의 개수가 짝수이면 존재". 그림 (a)는 다리 지도, (b)는 땅 A·B·C·D와 다리 a–g를 정점·간선으로 옮긴 그래프예요. (b)의 간선은 A–B에 a, b, A–C에 c, d, A–D에 e, B–D에 f, C–D에 g예요.</p><p>추가 근거(p7): "차수(degree)는 그 정점에 연결된 다른 정점의 개수 · 정점 0의 차수는 3". 이 그래프는 같은 두 땅 사이에 다리가 두 개인 곳이 있어서, 문제에서는 차수를 "붙은 간선의 개수"로 정했어요. 이 기준으로 A의 차수는 5예요(이웃한 땅은 B, C, D 세 곳).</p><p>자체 출제 부분: (a)~(c) 질문과 그래프 그림은 이 문제를 위해 만들었어요. 원 자료에는 코드가 없어요. 검산은 다리 7개를 건너는 모든 순서(7! = 5040가지)와 네 출발점을 전부 따라가 보는 Python 탐색으로, 제자리로 돌아오는 순서가 하나도 없음을 확인했어요.</p></details></div><div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>땅=정점, 다리=간선(다중 간선 각각 셈) + 모든 다리 한 번씩 건너 출발점 복귀 → <b>오일러 회로 조건(모든 정점 차수가 짝수)</b>(<a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s1-euler">오일러</a>, <a href="%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s2-terms">차수</a>).</p>
 </div>
 
 <div class="layer formal" data-explanation="start">
-  <h4>종이에 쓰는 실제 첫 줄</h4>
+  <h4>실제 첫 줄</h4>
   <pre><code>V = {A, B, C, D}
 E = {a(A-B), b(A-B), c(A-C), d(A-C), e(A-D), f(B-D), g(C-D)}</code></pre>
 </div>
 
-<div class="layer formal" data-explanation="solve">
-  <h4>왜 이렇게 푸는지 함께 따라가요</h4>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>풀이</h4>
   <div data-subpart="a">
-    <p><strong>(a)</strong> 땅 A, B, C, D가 정점이라 <strong>정점 4개</strong>, 다리 a~g가 간선이라 <strong>간선 7개</strong>예요. 같은 두 땅 사이 다리 두 개도 각각 별개의 간선이에요.</p>
+    <p><strong>(a) 정답: 정점 4개(A, B, C, D), 간선 7개(a~g)</strong> — 같은 두 땅 사이 다리 두 개도 별개 간선으로 세요.</p>
   </div>
   <div data-subpart="b">
-    <p><strong>(b)</strong> 정점마다 붙은 다리를 나열해 세요.</p>
     <div class="table-wrap">
       <table class="cmp">
-        <thead><tr><th>정점</th><th>붙은 다리</th><th>차수</th><th>짝/홀</th></tr></thead>
+        <thead><tr><th>정점</th><th>붙은 다리(다중 간선 포함)</th><th>차수</th><th>짝/홀</th></tr></thead>
         <tbody>
           <tr><td>A</td><td>a, b, c, d, e</td><td><b>5</b></td><td>홀</td></tr>
           <tr><td>B</td><td>a, b, f</td><td><b>3</b></td><td>홀</td></tr>
@@ -1510,53 +987,35 @@ E = {a(A-B), b(A-B), c(A-C), d(A-C), e(A-D), f(B-D), g(C-D)}</code></pre>
         </tbody>
       </table>
     </div>
-    <p>A는 이웃한 땅이 B, C, D 세 곳이지만 다리는 다섯 개라 문제의 정의로 차수는 5예요.</p>
+    <p><strong>(b) 정답: A=5, B=3, C=3, D=3</strong> (차수 합 $14 = 2 \times 7$).</p>
   </div>
   <div data-subpart="c">
-    <p><strong>(c)</strong></p>
-    <ol>
-      <li>모든 다리를 한 번씩 건너 제자리로 오는 길이 있다고 가정해요.</li>
-      <li>길 중간에 어떤 땅을 지날 때마다 들어오는 다리 하나와 나가는 다리 하나를 짝으로 써요. 출발한 땅은 처음 나가는 다리와 마지막에 들어오는 다리가 짝이 돼요.</li>
-      <li>모든 다리가 정확히 한 번씩 쓰이므로, 각 땅에 붙은 다리는 전부 짝으로 묶여요. 그러면 모든 땅의 차수가 짝수여야 해요.</li>
-      <li>그런데 (b)의 차수 5, 3, 3, 3은 모두 홀수예요. 가정과 모순이므로 <strong>어느 땅에서 출발해도 불가능</strong>해요.</li>
-    </ol>
-    <p>보충: 돌아오지 않아도 되는 길(오일러 경로)은 홀수 차수 정점이 0개나 2개일 때만 가능해요. 이 그래프는 홀수 차수 정점이 4개라 그것도 불가능해요.</p>
-  </div>
-</div>
-
-<div class="layer formal" data-explanation="verify">
-  <h4>완성 답과 검산</h4>
-  <div data-subpart="a">
-    <p><strong>(a) 완성 답</strong>: 정점 4개, 간선 7개. 그림의 원 4개, 선 7개(곡선 a, b, c, d 포함)와 같아요.</p>
-  </div>
-  <div data-subpart="b">
-    <p><strong>(b) 완성 답</strong>: A=5, B=3, C=3, D=3. 차수 합 $5+3+3+3 = 14 = 2 \times 7$로, 다리 하나가 양 끝에서 한 번씩 세어진다는 관계와 맞아요. 만약 다중 간선을 한 번만 세면(이웃 땅 수) A=3, B=2, C=2, D=3이 되어 합 10이 간선 수 7의 두 배와 맞지 않아요. 문제 정의(두 번 세기)를 따라야 하는 이유예요.</p>
-  </div>
-  <div data-subpart="c">
-    <p><strong>(c) 완성 답</strong>: 불가능(홀수 차수 정점 4개). 다리 7개를 건너는 모든 순서 $7! = 5040$가지 × 출발 땅 4곳을 하나하나 따라가 보면, 다리 7개를 모두 한 번씩 건너는 길 자체가 하나도 없어요. 제자리로 돌아오는 길도 당연히 0개라 차수 논증과 맞아요.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>판정 단계</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>복귀 경로 존재 가정</td><td>모든 땅에서 들어오는 다리·나가는 다리가 1:1 짝을 이뤄야 함(출발 땅도 첫 출발과 마지막 복귀가 짝)</td></tr>
+          <tr><td>필요조건 도출</td><td>모든 정점의 차수가 짝수여야 함</td></tr>
+          <tr><td>모순 확인</td><td>차수가 5, 3, 3, 3으로 <b>홀수 정점이 4개</b> → <strong>어느 땅에서 출발해도 불가능</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>(c) 정답: 불가능</strong> (참고: 돌아오지 않는 오일러 경로도 홀수 정점이 0·2개일 때만 가능해 역시 불가능).</p>
   </div>
 </div>
 
 <div class="layer warn" data-explanation="pitfall">
-  <h4>오해하기 쉬운 이유와 반례</h4>
-  <ul>
-    <li><strong>강의록의 “연결된 다른 정점의 개수”를 그대로 쓰면</strong>: A=3, B=2, C=2, D=3이 되어 홀수 정점이 A, D 두 개뿐인 것처럼 보이고 “돌아오지 않는 길은 가능”이라는 잘못된 결론이 나와요. 다리를 한 번씩 건너는 문제는 간선(다리) 수로 세야 해요.</li>
-    <li><strong>“몇 번 해 봐도 안 되니 불가능”으로 끝내면</strong>: 시도한 몇 경로가 실패한 것은 근거가 아니에요. 홀수 차수 정점이 있으면 들어오고 나가는 다리를 짝지을 수 없다는 논증이 이유예요.</li>
-  </ul>
-</div>
-
-<div class="layer formal" data-explanation="retry">
-  <h4>해설을 닫고 스스로 확인해요</h4>
-  <ol>
-    <li>“모든 다리를 한 번씩 건너 돌아오기”를 보면 → 정점마다 붙은 간선 수(다중 간선은 따로)를 표로 쓰고 홀수가 있는지부터 보세요.</li>
-    <li>A–D 사이에 다리를 하나 더 놓으면 각 차수와 (c)의 답은 어떻게 바뀔까요? 돌아오지 않아도 되는 길은 가능해질까요?</li>
-  </ol>
+  <h4>감점 주의</h4>
+  <p>다중 간선을 1번만 세어(이웃 땅 수: A=3, B=2, C=2, D=3) 풀거나 “몇 번 해 보니 안 됨”으로 답하면 감점돼요. 반드시 붙은 다리 수와 짝수 차수 조건으로 논증해요.</p>
 </div>
 
 <div class="sum" hidden="">
-  <div class="summary-group"><h4>개념</h4><p>땅 = 정점, 다리 = 간선. 차수 = 붙은 다리 수(다중 간선은 따로 셈). 출발점 복귀(오일러 회로)는 모든 차수가 짝수여야 가능.</p></div>
-  <div class="summary-group"><h4>답</h4><p>(a) 정점 4, 간선 7 (b) A=5, B=3, C=3, D=3 (c) 홀수 차수 정점 4개 → 불가능.</p></div>
-  <div class="summary-group"><h4>검산</h4><p>차수 합 14 = 2 × 7. 5040 × 4 전수 추적에서 모든 다리를 한 번씩 건너는 길 0개.</p></div>
+  <div class="summary-group">
+    <h4>답</h4>
+    <p>(a) 정점 4개, 간선 7개</p>
+    <p>(b) A=5, B=3, C=3, D=3</p>
+    <p>(c) 홀수 차수 4개 → <strong>불가능</strong></p>
+  </div>
 </div>
 </article></section>
   </main>
@@ -2310,7 +1769,7 @@ E = {a(A-B), b(A-B), c(A-C), d(A-C), e(A-D), f(B-D), g(C-D)}</code></pre>
           sheet.querySelector('.figure-sheet-body').replaceChildren(big);
           sheet.showModal();
         }
-        Object.values(panes).forEach((pane) => {
+        [...Object.values(panes), origTab].forEach((pane) => {
           // 지금 있는 SVG는 모두 원본 그림이다(KaTeX는 나중에 렌더링된다). 중첩 SVG는 바깥 것만.
           pane.querySelectorAll('svg').forEach((svg) => { if (!svg.parentElement.closest('svg')) svg.classList.add('zoomable'); });
           pane.addEventListener('click', (e) => {
@@ -2558,6 +2017,457 @@ E = {a(A-B), b(A-B), c(A-C), d(A-C), e(A-D), f(B-D), g(C-D)}</code></pre>
       new MutationObserver(schedule).observe(document.querySelector('.probs'), {subtree:true, attributes:true, attributeFilter:['hidden']});
       document.fonts.ready.then(schedule);
       schedule();
+    })();
+  </script>
+  <script id="widget-player">
+    (function () {
+      const dataEl = document.getElementById('explain-widget-data');
+      if (!dataEl) return;
+      let specs = {};
+      try { specs = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }
+      const RAD = 15;
+      const POS = {
+        1: [300, 46],
+        2: [160, 100], 3: [440, 100],
+        4: [90, 154], 5: [230, 154], 6: [370, 154], 7: [510, 154],
+        8: [55, 208], 9: [125, 208], 10: [195, 208], 11: [265, 208],
+        12: [335, 208], 13: [405, 208], 14: [475, 208], 15: [545, 208]
+      };
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function f(v) {
+        const s = (Math.round(v * 10) / 10).toFixed(1);
+        return s.endsWith('.0') ? s.slice(0, -2) : s;
+      }
+      function label(spec, k) {
+        const t = spec.steps[k].tag;
+        return k === 0 ? t : k + '/' + (spec.steps.length - 1) + ' · ' + t;
+      }
+      function arrowPoly(x1, y1, x2, y2, cls, size) {
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+        const ux = dx / L, uy = dy / L;
+        const bx = x2 - ux * size, by = y2 - uy * size;
+        const px = -uy * (size * 0.45), py = ux * (size * 0.45);
+        return '<polygon class="' + cls + '" points="' + f(x2) + ',' + f(y2) + ' ' +
+          f(bx + px) + ',' + f(by + py) + ' ' + f(bx - px) + ',' + f(by - py) + '" fill="currentColor" stroke="none"/>';
+      }
+      function summaryText(spec, st) {
+        if (st.summary) return String(st.summary);
+        if (spec.kind === 'heap-trace') {
+          const active = typeof st.activeSize === 'number' ? st.activeSize : (st.arr || []).length;
+          return '[' + (st.arr || []).slice(0, active).join(', ') + ']';
+        }
+        if (spec.kind === 'sort-trace' || spec.kind === 'radix-trace') {
+          return '[' + (st.arr || []).join(', ') + ']';
+        }
+        if (spec.kind === 'huffman-trace') {
+          return (st.pool || []).join(', ') || '(완료)';
+        }
+        if (spec.kind === 'graph-trace') {
+          if (Array.isArray(st.aux)) return '[' + st.aux.join(', ') + ']';
+          if (Array.isArray(st.doneNodes) && st.doneNodes.length) return '확정: ' + st.doneNodes.join(', ');
+          return st.vars || '-';
+        }
+        if (spec.kind === 'hash-trace') {
+          const filled = [];
+          (st.table || []).forEach((v, i) => {
+            if (Array.isArray(v)) { if (v.length) filled.push(i + ':' + v.join('/')); }
+            else if (v !== null && v !== '') filled.push(i + ':' + v);
+          });
+          return filled.length ? filled.join(', ') : '(비어 있음)';
+        }
+        return '-';
+      }
+      function renderHeap(spec, k) {
+        const m = spec.maxSlots;
+        const hasOut = spec.steps.some((s) => Array.isArray(s.out));
+        const arrY = m <= 3 ? 148 : (m <= 7 ? 202 : 256);
+        const outY = arrY + 58;
+        const st = spec.steps[k], arr = st.arr || [];
+        const active = typeof st.activeSize === 'number' ? st.activeSize : arr.length;
+        const hi = new Set(st.hi || []), danger = new Set(st.danger || []);
+        const moving = st.moving, showZero = Boolean(spec.showZeroSlot);
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        if (active === 0) {
+          out += '<text class="fig-muted" x="300" y="' + (Math.floor(arrY / 2) + 6) + '" text-anchor="middle">(빈 힙)</text>';
+        } else {
+          for (let i = 2; i <= active; i++) {
+            const P = POS[i >> 1], C = POS[i], dx = C[0] - P[0], dy = C[1] - P[1], L = Math.hypot(dx, dy) || 1;
+            out += '<line class="fig-ink" x1="' + f(P[0] + dx / L * RAD) + '" y1="' + f(P[1] + dy / L * RAD) +
+                   '" x2="' + f(C[0] - dx / L * RAD) + '" y2="' + f(C[1] - dy / L * RAD) + '"/>';
+          }
+          for (let j = 1; j <= active; j++) {
+            const P = POS[j], cls = danger.has(j) ? 'fig-danger' : (hi.has(j) ? 'fig-accent' : 'fig-ink');
+            out += '<circle class="' + cls + '" cx="' + f(P[0]) + '" cy="' + f(P[1]) + '" r="' + RAD + '"/>';
+            if (moving === j) out += '<circle class="' + (danger.has(j) ? 'fig-danger' : 'fig-accent') + '" cx="' + f(P[0]) + '" cy="' + f(P[1]) + '" r="' + (RAD + 5) + '"/>';
+            out += '<text class="fig-text" x="' + f(P[0]) + '" y="' + f(P[1] + 4.5) + '" text-anchor="middle">' + esc(arr[j - 1]) + '</text>';
+            out += '<text class="fig-muted" x="' + f(j % 2 === 0 ? P[0] - 23 : P[0] + 23) + '" y="' + f(P[1] - 11) + '" text-anchor="middle">' + j + '</text>';
+          }
+        }
+        out += '<text class="fig-muted" x="12" y="' + (arrY + 21) + '">배열</text>';
+        const cols = m + (showZero ? 1 : 0), gap = 4, avail = 524;
+        const cellW = Math.min(42, (avail - (cols - 1) * gap) / Math.max(1, cols));
+        let colIdx = 0;
+        if (showZero) {
+          out += '<rect class="fig-ink" stroke-dasharray="4 3" x="64" y="' + arrY + '" width="' + f(cellW) + '" height="32" rx="4"/>';
+          out += '<text class="fig-muted" x="' + f(64 + cellW / 2) + '" y="' + (arrY + 47) + '" text-anchor="middle">0</text>';
+          colIdx = 1;
+        }
+        for (let c = 1; c <= m; c++) {
+          const x = 64 + colIdx * (cellW + gap); colIdx++;
+          const inActive = c <= active, inArr = c <= arr.length;
+          const cls = danger.has(c) ? 'fig-danger' : (hi.has(c) && inArr ? 'fig-accent' : 'fig-ink');
+          const dash = (!inActive && inArr) ? ' stroke-dasharray="4 3"' : '';
+          out += '<rect class="' + cls + '"' + dash + ' x="' + f(x) + '" y="' + arrY + '" width="' + f(cellW) + '" height="32" rx="4"/>';
+          if (inArr) out += '<text class="' + (inActive ? 'fig-text' : 'fig-muted') + '" x="' + f(x + cellW / 2) + '" y="' + (arrY + 21) + '" text-anchor="middle">' + esc(arr[c - 1]) + '</text>';
+          out += '<text class="fig-muted" x="' + f(x + cellW / 2) + '" y="' + (arrY + 47) + '" text-anchor="middle">' + c + '</text>';
+        }
+        if (hasOut) {
+          const outVals = st.out || [], outLabel = st.outLabel || spec.outLabel || '꺼낸 값';
+          out += '<text class="fig-muted" x="12" y="' + (outY + 21) + '">' + esc(outLabel) + '</text>';
+          const outSlots = Math.max(m, outVals.length, 1);
+          const outW = Math.min(42, (avail - (outSlots - 1) * gap) / outSlots);
+          for (let i = 0; i < outSlots; i++) {
+            const x = 64 + i * (outW + gap);
+            const filled = i < outVals.length && outVals[i] !== null && outVals[i] !== '';
+            out += '<rect class="' + (filled ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="' + outY + '" width="' + f(outW) + '" height="32" rx="4"/>';
+            if (filled) out += '<text class="fig-text" x="' + f(x + outW / 2) + '" y="' + (outY + 21) + '" text-anchor="middle">' + esc(outVals[i]) + '</text>';
+          }
+        }
+        const activeArr = arr.slice(0, active), arrText = '[' + activeArr.join(', ') + ']';
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. 힙 배열(1번부터): ' + (active ? activeArr.join(', ') : '비어 있음') + '. ' + st.msg,
+          readout: st.msg + ' 배열 ' + arrText
+        };
+      }
+      function renderHuffman(spec, k) {
+        const st = spec.steps[k];
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        const pool = st.pool || [], poolHi = new Set(st.poolHi || []), poolDanger = new Set(st.poolDanger || []);
+        if (pool.length) {
+          out += '<text class="fig-muted" x="12" y="48">최소 힙</text>';
+          const gap = 5, bw = Math.min(64, (516 - Math.max(0, pool.length - 1) * gap) / pool.length);
+          pool.forEach((item, i) => {
+            const x = 70 + i * (bw + gap);
+            const cls = poolDanger.has(i) ? 'fig-danger' : (poolHi.has(i) ? 'fig-accent' : 'fig-ink');
+            out += '<rect class="' + cls + '" x="' + f(x) + '" y="31" width="' + f(bw) + '" height="24" rx="4"/>';
+            out += '<text class="fig-text" x="' + f(x + bw / 2) + '" y="47" text-anchor="middle" font-size="11">' + esc(item) + '</text>';
+          });
+        }
+        const nodes = st.nodes || [], nmap = {};
+        nodes.forEach((n) => { nmap[String(n.id)] = n; });
+        const r = 15;
+        (st.edges || []).forEach((e) => {
+          const nf = nmap[String(e.from)], nt = nmap[String(e.to)];
+          if (!nf || !nt) return;
+          const dx = nt.x - nf.x, dy = nt.y - nf.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          const cls = e.danger ? 'fig-danger' : (e.hi ? 'fig-accent' : 'fig-ink');
+          out += '<line class="' + cls + '"' + (e.hi ? ' stroke-width="2.4"' : '') + ' x1="' + f(nf.x + ux * r) +
+                 '" y1="' + f(nf.y + uy * r) + '" x2="' + f(nt.x - ux * r) + '" y2="' + f(nt.y - uy * r) + '"/>';
+          if (e.bit !== undefined && e.bit !== null && String(e.bit) !== '') {
+            const mx = (nf.x + nt.x) / 2 + (nt.x < nf.x ? -9 : 9), my = (nf.y + nt.y) / 2 - 2;
+            out += '<text class="fig-muted" x="' + f(mx) + '" y="' + f(my) + '" text-anchor="middle" font-size="11">' + esc(e.bit) + '</text>';
+          }
+        });
+        nodes.forEach((n) => {
+          const cls = n.danger ? 'fig-danger' : (n.hi ? 'fig-accent' : 'fig-ink');
+          const lbl = String(n.label !== undefined ? n.label : n.id);
+          if (n.leaf) {
+            const w = Math.max(34, Math.min(58, lbl.length * 7.5 + 12));
+            out += '<rect class="' + cls + '" x="' + f(n.x - w / 2) + '" y="' + f(n.y - 13) + '" width="' + f(w) + '" height="26" rx="5"/>';
+          } else {
+            out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + r + '"/>';
+          }
+          out += '<text class="fig-text" x="' + f(n.x) + '" y="' + f(n.y + 4.5) + '" text-anchor="middle" font-size="11.5">' + esc(lbl) + '</text>';
+        });
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderGraph(spec, k) {
+        const gh = Number(spec.graphHeight || 230);
+        const tcols = spec.tableCols || [], trows = spec.tableRows || [];
+        const hasAux = spec.steps.some((s) => Array.isArray(s.aux));
+        const tableY = gh + 10, tableH = trows.length ? (20 + trows.length * 26) : 0;
+        const auxY = tableY + tableH + (trows.length ? 10 : 0);
+        const st = spec.steps[k], directed = Boolean(spec.directed);
+        const nodes = spec.nodes || [], nmap = {};
+        nodes.forEach((n) => { nmap[String(n.id)] = n; });
+        const actN = new Set((st.activeNodes || []).map(String));
+        const doneN = new Set((st.doneNodes || []).map(String));
+        const dngN = new Set((st.dangerNodes || []).map(String));
+        const actE = new Set((st.activeEdges || []).map(String));
+        const doneE = new Set((st.doneEdges || []).map(String));
+        const dngE = new Set((st.dangerEdges || []).map(String));
+        const nodeSub = st.nodeSub || {};
+        const r = Number(spec.nodeRadius || 15);
+        let out = '<text class="fig-muted" x="12" y="19">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="19" text-anchor="end">' + esc(st.vars) + '</text>';
+        (spec.edges || []).forEach((e) => {
+          const ek = String(e.id || (e.u + '-' + e.v)), ekRev = e.v + '-' + e.u;
+          const nu = nmap[String(e.u)], nv = nmap[String(e.v)];
+          if (!nu || !nv) return;
+          const dx = nv.x - nu.x, dy = nv.y - nu.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          const sx = nu.x + ux * r, sy = nu.y + uy * r;
+          const ex = nv.x - ux * (r + (directed ? 2 : 0)), ey = nv.y - uy * (r + (directed ? 2 : 0));
+          const isDng = dngE.has(ek) || (!directed && dngE.has(ekRev));
+          const isAct = actE.has(ek) || (!directed && actE.has(ekRev));
+          const isDone = doneE.has(ek) || (!directed && doneE.has(ekRev));
+          const cls = isDng ? 'fig-danger' : ((isAct || isDone) ? 'fig-accent' : 'fig-ink');
+          const extra = isDng ? ' stroke-dasharray="4 3" stroke-width="2.2"' : (isAct ? ' stroke-width="2.8"' : (isDone ? ' stroke-width="2.2"' : ' opacity="0.55"'));
+          out += '<line class="' + cls + '"' + extra + ' x1="' + f(sx) + '" y1="' + f(sy) + '" x2="' + f(ex) + '" y2="' + f(ey) + '"/>';
+          if (directed) out += arrowPoly(sx, sy, ex, ey, cls, 7);
+          if (e.w !== undefined && e.w !== null && String(e.w) !== '') {
+            const mx = (nu.x + nv.x) / 2 - uy * 9, my = (nu.y + nv.y) / 2 + ux * 9 + 3;
+            const wcls = isDng ? 'fig-danger' : ((isAct || isDone) ? 'fig-accent' : 'fig-muted');
+            out += '<text class="' + wcls + '" x="' + f(mx) + '" y="' + f(my) + '" text-anchor="middle" font-size="11">' + esc(e.w) + '</text>';
+          }
+        });
+        nodes.forEach((n) => {
+          const nid = String(n.id), lbl = String(n.label !== undefined ? n.label : nid);
+          const cls = dngN.has(nid) ? 'fig-danger' : ((actN.has(nid) || doneN.has(nid)) ? 'fig-accent' : 'fig-ink');
+          out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r) + '"/>';
+          if (actN.has(nid)) out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r + 4.5) + '"/>';
+          out += '<text class="fig-text" x="' + f(n.x) + '" y="' + f(n.y + 4) + '" text-anchor="middle" font-size="11.5">' + esc(lbl) + '</text>';
+          if (nodeSub[nid] !== undefined && String(nodeSub[nid]) !== '') {
+            out += '<text class="fig-muted" x="' + f(n.x) + '" y="' + f(n.y + r + 13) + '" text-anchor="middle" font-size="10.5">' + esc(nodeSub[nid]) + '</text>';
+          }
+        });
+        if (tcols.length && trows.length) {
+          const cw = 512 / tcols.length;
+          tcols.forEach((cn, ci) => {
+            out += '<text class="fig-muted" x="' + f(76 + ci * cw + cw / 2) + '" y="' + (tableY + 13) + '" text-anchor="middle" font-size="11">' + esc(cn) + '</text>';
+          });
+          const rowsData = st.rows || [], rowHi = st.rowHi || [];
+          trows.forEach((rn, ri) => {
+            const ry = tableY + 19 + ri * 26;
+            out += '<text class="fig-muted" x="12" y="' + (ry + 16) + '" font-size="11">' + esc(rn) + '</text>';
+            const vals = rowsData[ri] || [], hiSet = new Set(rowHi[ri] || []);
+            for (let ci = 0; ci < tcols.length; ci++) {
+              const x = 76 + ci * cw + 1.5;
+              out += '<rect class="' + (hiSet.has(ci) ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="' + ry + '" width="' + f(cw - 3) + '" height="23" rx="3"/>';
+              out += '<text class="fig-text" x="' + f(x + (cw - 3) / 2) + '" y="' + f(ry + 15.5) + '" text-anchor="middle" font-size="11">' + esc(ci < vals.length ? vals[ci] : '') + '</text>';
+            }
+          });
+        }
+        if (hasAux) {
+          const auxVals = st.aux || [], auxLbl = st.auxLabel || spec.auxLabel || '순서';
+          out += '<text class="fig-muted" x="12" y="' + (auxY + 18) + '" font-size="11">' + esc(auxLbl) + '</text>';
+          if (!auxVals.length) {
+            out += '<text class="fig-muted" x="76" y="' + (auxY + 18) + '" font-size="11">(비어 있음)</text>';
+          } else {
+            const gap = 4, bw = Math.min(48, (512 - Math.max(0, auxVals.length - 1) * gap) / auxVals.length);
+            auxVals.forEach((val, i) => {
+              const x = 76 + i * (bw + gap);
+              out += '<rect class="fig-accent" x="' + f(x) + '" y="' + (auxY + 2) + '" width="' + f(bw) + '" height="24" rx="4"/>';
+              out += '<text class="fig-text" x="' + f(x + bw / 2) + '" y="' + (auxY + 18) + '" text-anchor="middle" font-size="11">' + esc(val) + '</text>';
+            });
+          }
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderSort(spec, k) {
+        const hasPtrs = spec.steps.some((s) => s.pointers && (Array.isArray(s.pointers) ? s.pointers.length : Object.keys(s.pointers).length));
+        const hasAux = spec.steps.some((s) => Array.isArray(s.aux));
+        const hasGroups = spec.steps.some((s) => Array.isArray(s.groups) && s.groups.length);
+        const arrY = hasPtrs ? 66 : 46, auxY = arrY + (hasGroups ? 76 : 62);
+        const st = spec.steps[k], arr = st.arr || [], n = arr.length;
+        const idxBase = Number(spec.indexBase || 0);
+        const hi = new Set(st.hi || []), done = new Set(st.done || []), danger = new Set(st.danger || []);
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        const avail = 524, gap = 4;
+        const cw = Math.min(50, (avail - Math.max(0, n - 1) * gap) / Math.max(1, n));
+        const startX = 64 + Math.max(0, (avail - (n * cw + Math.max(0, n - 1) * gap)) / 2);
+        if (Array.isArray(st.range) && st.range.length === 2) {
+          const rx1 = startX + st.range[0] * (cw + gap), rx2 = startX + st.range[1] * (cw + gap) + cw, ry = arrY - 8;
+          out += '<path class="fig-accent" d="M' + f(rx1) + ',' + f(ry + 5) + ' L' + f(rx1) + ',' + f(ry) + ' L' + f(rx2) + ',' + f(ry) + ' L' + f(rx2) + ',' + f(ry + 5) + '"/>';
+        }
+        const ptrs = Array.isArray(st.pointers) ? st.pointers : Object.entries(st.pointers || {}).map(([ik, iv]) => ({ idx: Number(ik), label: iv }));
+        const byIdx = {};
+        ptrs.forEach((p) => { (byIdx[p.idx] = byIdx[p.idx] || []).push(String(p.label)); });
+        Object.entries(byIdx).forEach(([ik, labels]) => {
+          const pi = Number(ik);
+          if (pi >= 0 && pi < n) {
+            const cx = startX + pi * (cw + gap) + cw / 2;
+            out += '<text class="' + (danger.has(pi) ? 'fig-danger' : 'fig-accent') + '" x="' + f(cx) + '" y="' + (arrY - 14) + '" text-anchor="middle" font-size="11">' + esc(labels.join('/')) + '</text>';
+          }
+        });
+        out += '<text class="fig-muted" x="12" y="' + (arrY + 22) + '">배열</text>';
+        arr.forEach((val, i) => {
+          const x = startX + i * (cw + gap);
+          const cls = danger.has(i) ? 'fig-danger' : ((hi.has(i) || done.has(i)) ? 'fig-accent' : 'fig-ink');
+          const extra = (hi.has(i) || danger.has(i)) ? ' stroke-width="2.4"' : '';
+          const dash = (done.has(i) && !hi.has(i) && !danger.has(i)) ? ' stroke-dasharray="4 2"' : '';
+          out += '<rect class="' + cls + '"' + extra + dash + ' x="' + f(x) + '" y="' + arrY + '" width="' + f(cw) + '" height="34" rx="4"/>';
+          out += '<text class="fig-text" x="' + f(x + cw / 2) + '" y="' + (arrY + 22) + '" text-anchor="middle">' + esc(val) + '</text>';
+          out += '<text class="fig-muted" x="' + f(x + cw / 2) + '" y="' + (arrY + 49) + '" text-anchor="middle" font-size="11">' + (i + idxBase) + '</text>';
+        });
+        (st.groups || []).forEach((g) => {
+          for (let j = 0; j + 1 < g.length; j++) {
+            const x1 = startX + g[j] * (cw + gap) + cw / 2, x2 = startX + g[j + 1] * (cw + gap) + cw / 2;
+            out += '<path class="fig-accent" d="M' + f(x1) + ',' + (arrY + 53) + ' Q' + f((x1 + x2) / 2) + ',' + (arrY + 66) + ' ' + f(x2) + ',' + (arrY + 53) + '"/>';
+          }
+        });
+        if (hasAux) {
+          const aux = st.aux || [], auxHi = new Set(st.auxHi || []), auxLbl = st.auxLabel || spec.auxLabel || '임시';
+          out += '<text class="fig-muted" x="12" y="' + (auxY + 22) + '">' + esc(auxLbl) + '</text>';
+          const m = Math.max(aux.length, n, 1);
+          const aw = Math.min(50, (avail - Math.max(0, m - 1) * gap) / m);
+          const ax0 = 64 + Math.max(0, (avail - (m * aw + Math.max(0, m - 1) * gap)) / 2);
+          for (let i = 0; i < m; i++) {
+            const x = ax0 + i * (aw + gap);
+            const filled = i < aux.length && aux[i] !== null && aux[i] !== '';
+            out += '<rect class="' + ((auxHi.has(i) || filled) ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="' + auxY + '" width="' + f(aw) + '" height="32" rx="4"/>';
+            if (filled) out += '<text class="fig-text" x="' + f(x + aw / 2) + '" y="' + (auxY + 21) + '" text-anchor="middle">' + esc(aux[i]) + '</text>';
+          }
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. 배열: [' + arr.join(', ') + ']. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderRadix(spec, k) {
+        const st = spec.steps[k], arr = st.arr || [], arrHi = new Set(st.arrHi || []);
+        const buckets = st.buckets || [], bHi = new Set(st.bucketHi || []), bDng = new Set(st.bucketDanger || []);
+        let maxDepth = 3;
+        spec.steps.forEach((s) => (s.buckets || []).forEach((b) => { if (b.length > maxDepth) maxDepth = b.length; }));
+        const slotH = 22, bTop = 98, bH = maxDepth * slotH + 10;
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        const rl = st.vars || st.activeDigit || '';
+        if (rl) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(rl) + '</text>';
+        out += '<text class="fig-muted" x="12" y="57">리스트</text>';
+        const n = Math.max(arr.length, 1), gap = 4, cw = Math.min(48, (520 - (n - 1) * gap) / n);
+        arr.forEach((val, i) => {
+          const x = 68 + i * (cw + gap);
+          out += '<rect class="' + (arrHi.has(i) ? 'fig-accent' : 'fig-ink') + '" x="' + f(x) + '" y="36" width="' + f(cw) + '" height="30" rx="4"/>';
+          out += '<text class="fig-text" x="' + f(x + cw / 2) + '" y="56" text-anchor="middle" font-size="11.5">' + esc(val) + '</text>';
+        });
+        out += '<text class="fig-muted" x="12" y="' + (bTop + 18) + '">버킷</text>';
+        for (let bi = 0; bi < 10; bi++) {
+          const x = 68 + bi * 52;
+          const cls = bDng.has(bi) ? 'fig-danger' : (bHi.has(bi) ? 'fig-accent' : 'fig-ink');
+          out += '<rect class="' + cls + '" x="' + f(x) + '" y="' + bTop + '" width="48" height="' + bH + '" rx="4"/>';
+          (buckets[bi] || []).forEach((val, di) => {
+            const iy = bTop + 5 + di * slotH;
+            out += '<rect class="' + cls + '" x="' + f(x + 4) + '" y="' + iy + '" width="40" height="' + (slotH - 3) + '" rx="3"/>';
+            out += '<text class="fig-text" x="' + f(x + 24) + '" y="' + (iy + 14) + '" text-anchor="middle" font-size="11">' + esc(val) + '</text>';
+          });
+          out += '<text class="fig-muted" x="' + f(x + 24) + '" y="' + (bTop + bH + 16) + '" text-anchor="middle" font-size="11">' + bi + '</text>';
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderHash(spec, k) {
+        const st = spec.steps[k], size = spec.size, spb = Number(spec.slotsPerBucket || 1), mode = spec.mode || 'open';
+        const tbl = st.table || [], hi = new Set(st.hi || []), probe = new Set(st.probe || []);
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        let topY = 34;
+        if (st.curKey) { out += '<text class="fig-accent" x="12" y="40" font-size="12">' + esc(st.curKey) + '</text>'; topY = 54; }
+        if (mode === 'chain') {
+          let maxC = 2;
+          spec.steps.forEach((s) => (s.table || []).forEach((c) => {
+            const len = Array.isArray(c) ? c.length : (c !== null && c !== '' ? 1 : 0);
+            if (len > maxC) maxC = len;
+          }));
+          const rowH = 26;
+          for (let bi = 0; bi < size; bi++) {
+            const ry = topY + bi * rowH;
+            const bcls = hi.has(bi) ? 'fig-accent' : (probe.has(bi) ? 'fig-danger' : 'fig-ink');
+            out += '<rect class="' + bcls + '" x="16" y="' + ry + '" width="36" height="22" rx="3"/>';
+            out += '<text class="fig-muted" x="34" y="' + (ry + 15) + '" text-anchor="middle" font-size="11">' + bi + '</text>';
+            const cell = tbl[bi];
+            const items = Array.isArray(cell) ? cell : (cell !== null && cell !== '' ? [cell] : []);
+            if (!items.length) {
+              out += '<text class="fig-muted" x="64" y="' + (ry + 15) + '" font-size="11">NULL</text>';
+            } else {
+              const nw = Math.min(68, (500 - maxC * 14) / Math.max(1, maxC));
+              items.forEach((val, ci) => {
+                const nx = 68 + ci * (nw + 16);
+                out += '<line class="' + bcls + '" x1="' + f(nx - 14) + '" y1="' + (ry + 11) + '" x2="' + f(nx) + '" y2="' + (ry + 11) + '"/>';
+                out += '<rect class="' + bcls + '" x="' + f(nx) + '" y="' + ry + '" width="' + f(nw) + '" height="22" rx="3"/>';
+                out += '<text class="fig-text" x="' + f(nx + nw / 2) + '" y="' + (ry + 15) + '" text-anchor="middle" font-size="11">' + esc(val) + '</text>';
+              });
+            }
+          }
+        } else {
+          const avail = 568, gap = 3.5, cw = Math.min(48, (avail - (size - 1) * gap) / size);
+          const startX = 16 + Math.max(0, (avail - (size * cw + (size - 1) * gap)) / 2), slotH = 30;
+          for (let bi = 0; bi < size; bi++) {
+            const x = startX + bi * (cw + gap), isHi = hi.has(bi), isProbe = probe.has(bi);
+            const cell = tbl[bi];
+            const vals = Array.isArray(cell) ? cell : (cell !== null && cell !== '' ? [cell] : []);
+            for (let si = 0; si < spb; si++) {
+              const sy = topY + si * (slotH + 3);
+              const cls = isHi ? 'fig-accent' : (isProbe ? 'fig-danger' : 'fig-ink');
+              const dash = (isProbe && !isHi) ? ' stroke-dasharray="4 2"' : '';
+              out += '<rect class="' + cls + '"' + dash + ' x="' + f(x) + '" y="' + sy + '" width="' + f(cw) + '" height="' + slotH + '" rx="4"/>';
+              if (si < vals.length && vals[si] !== null && vals[si] !== '') {
+                const fs = String(vals[si]).length >= 5 ? '10' : '11.5';
+                out += '<text class="fig-text" x="' + f(x + cw / 2) + '" y="' + (sy + 19) + '" text-anchor="middle" font-size="' + fs + '">' + esc(vals[si]) + '</text>';
+              }
+            }
+            out += '<text class="fig-muted" x="' + f(x + cw / 2) + '" y="' + (topY + spb * (slotH + 3) + 15) + '" text-anchor="middle" font-size="11">' + bi + '</text>';
+          }
+        }
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
+      function renderStep(spec, k) {
+        if (spec.kind === 'heap-trace') return renderHeap(spec, k);
+        if (spec.kind === 'huffman-trace') return renderHuffman(spec, k);
+        if (spec.kind === 'graph-trace') return renderGraph(spec, k);
+        if (spec.kind === 'sort-trace') return renderSort(spec, k);
+        if (spec.kind === 'radix-trace') return renderRadix(spec, k);
+        if (spec.kind === 'hash-trace') return renderHash(spec, k);
+        return null;
+      }
+      document.querySelectorAll('.widget[data-widget][data-widget-id]').forEach((root) => {
+        const spec = specs[root.dataset.widgetId];
+        if (!spec || !Array.isArray(spec.steps) || !spec.steps.length) return;
+        const svg = root.querySelector('svg[data-widget-svg]');
+        const out = root.querySelector('[data-widget-out]');
+        const prev = root.querySelector('[data-widget-prev]');
+        const next = root.querySelector('[data-widget-next]');
+        const reset = root.querySelector('[data-widget-reset]');
+        const count = root.querySelector('[data-widget-count]');
+        if (!svg || !out) return;
+        const maxStep = spec.steps.length - 1;
+        let step = 0;
+        function draw() {
+          const r = renderStep(spec, step);
+          if (!r) return;
+          svg.innerHTML = r.inner;
+          svg.setAttribute('aria-label', r.aria);
+          out.textContent = r.readout;
+          if (count) count.textContent = step + '/' + maxStep;
+          if (prev) prev.disabled = step === 0;
+          if (reset) reset.disabled = step === 0;
+          if (next) next.disabled = step === maxStep;
+        }
+        if (next) next.addEventListener('click', () => { if (step < maxStep) { step++; draw(); } });
+        if (prev) prev.addEventListener('click', () => { if (step > 0) { step--; draw(); } });
+        if (reset) reset.addEventListener('click', () => { step = 0; draw(); });
+        draw();
+      });
     })();
   </script>
 </body>

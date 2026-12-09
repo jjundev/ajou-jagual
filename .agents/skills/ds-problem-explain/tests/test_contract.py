@@ -102,3 +102,31 @@ def test_code_dollar_is_not_math():
 def test_disputed_reviews_rejected():
     good=reviews(); good['content']['items']['p1:a']['status']='disputed'
     assert validate_reviews(pack(), {'p1':fragment()},good)
+
+def tiered_fragment(tier='1', include_start=False, include_pitfall=True):
+    parts = [
+        '<div class="layer eli5" data-explanation="trigger"><h4>단서와 도구</h4><p>제곱 단서 → $A^2 = A \\cdot A$.</p></div>'
+    ]
+    if include_start:
+        parts.append('<div class="layer formal" data-explanation="start"><h4>첫 줄</h4><pre><code>y = a * a;</code></pre></div>')
+    parts.append(
+        f'<div class="layer formal" data-explanation="solve" data-tier="{tier}"><h4>풀이</h4>'
+        '<div data-subpart="a"><p>(a) $1^2 = 1$</p></div>'
+        '<div data-subpart="b"><p>(b) $2^2 = 4$</p></div></div>'
+    )
+    if include_pitfall:
+        parts.append('<div class="layer warn" data-explanation="pitfall"><h4>주의</h4><p>부호 실수 주의: $(-2)^2 = 4$.</p></div>')
+    parts.append('<div class="sum" hidden><div class="summary-group"><h4>핵심</h4><p>(a) 1, (b) 4.</p></div></div>')
+    return ''.join(parts)
+
+def test_tiered_compact_fragments_pass_and_enforce_contract():
+    assert validate_fragment(problem(), tiered_fragment('1', include_start=False, include_pitfall=False)) == []
+    assert validate_fragment(problem(), tiered_fragment('2', include_start=False, include_pitfall=True)) == []
+    assert validate_fragment(problem(), tiered_fragment('3', include_start=True, include_pitfall=True)) == []
+    assert any('data-tier' in e for e in validate_fragment(problem(), tiered_fragment('4')))
+    assert any('필수' in e for e in validate_fragment(problem(), tiered_fragment('3', include_start=False)))
+    assert any('허용' in e for e in validate_fragment(problem(), tiered_fragment('1', include_start=True)))
+    missing_sub = tiered_fragment('1').replace('data-subpart="b"', 'data-subpart="a"', 1)
+    assert any('소문항' in e for e in validate_fragment(problem(), missing_sub))
+    bad_pitfall = tiered_fragment('1').replace('class="layer warn"', 'class="layer formal"')
+    assert any('warn' in e for e in validate_fragment(problem(), bad_pitfall))

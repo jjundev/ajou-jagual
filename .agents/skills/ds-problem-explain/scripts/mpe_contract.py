@@ -8,6 +8,12 @@ from urllib.parse import urlsplit
 from mpe_shared import Node, parse, math_delimiter_errors, prose_text
 
 KEYS = ('understand', 'recall', 'start', 'solve', 'verify', 'pitfall', 'retry')
+TIER_REQUIRED = {
+    '1': ('trigger', 'solve'),
+    '2': ('trigger', 'solve'),
+    '3': ('trigger', 'start', 'solve'),
+}
+TIER_OPTIONAL = ('pitfall',)
 
 def payload_hash(pack, fragments, widgets=None):
     payload = {'source_sha256': pack.sha256, 'fragments': fragments}
@@ -43,32 +49,67 @@ def _body_text(node):
         return ''
     return ''.join(_body_text(child) for child in node.children)
 
+def _validate_tiered_sections(problem, root, sections):
+    errors = []
+    tier_nodes = [n for n in sections if 'data-tier' in n.attrs]
+    if len(tier_nodes) != 1 or tier_nodes[0].attrs['data-explanation'] != 'solve' or tier_nodes[0].attrs['data-tier'] not in TIER_REQUIRED:
+        return ['유효한 data-tier(1, 2, 3)를 solve 구역에 한 번 지정하세요']
+    tier = tier_nodes[0].attrs['data-tier']
+    required = TIER_REQUIRED[tier]
+    allowed_order = required + TIER_OPTIONAL
+    names = tuple(n.attrs['data-explanation'] for n in sections)
+    if any(k not in allowed_order for k in names) or len(names) != len(set(names)):
+        errors.append(f"Tier {tier} 허용 설명 구역({', '.join(allowed_order)})만 각각 한 번 작성하세요")
+    if any(k not in names for k in required):
+        errors.append(f"Tier {tier} 필수 설명 구역({', '.join(required)})을 작성하세요")
+    if [k for k in allowed_order if k in names] != list(names):
+        errors.append(f"Tier {tier} 설명 구역 순서는 {'/'.join(allowed_order)}여야 해요")
+    for node in sections:
+        kind = node.attrs['data-explanation']
+        if node.parent is not root or 'layer' not in node.classes or not node.text().strip():
+            errors.append('설명 구역은 내용이 있는 직계 layer여야 해요')
+        if kind == 'trigger' and not _body_text(node).strip():
+            errors.append('trigger: 제목 외에 단서·도구 연결이 필요해요')
+        if kind == 'solve':
+            items = list(node.find_all(lambda n: 'data-subpart' in n.attrs))
+            if Counter(n.attrs['data-subpart'] for n in items) != Counter(problem.subparts) or any(not n.text().strip() for n in items):
+                errors.append('solve: 모든 소문항 풀이를 각각 한 번 작성하세요')
+        if kind == 'pitfall':
+            if 'warn' not in node.classes or not _body_text(node).strip():
+                errors.append('pitfall: 내용이 있는 warn layer여야 해요')
+    if not all(any(layer in node.classes for node in sections) for layer in ('eli5', 'formal')):
+        errors.append('eli5/formal 설명 층 필요')
+    return errors
+
 def validate_fragment(problem, fragment):
     root = parse(fragment)
     errors = markup_errors(root, allow_summary=True)
     sections = list(root.find_all(lambda n: 'data-explanation' in n.attrs))
-    counts = Counter(n.attrs['data-explanation'] for n in sections)
-    if counts != Counter(KEYS):
-        errors.append('일곱 설명 구역(understand/recall/start/solve/verify/pitfall/retry)을 각각 한 번 작성하세요')
-    if tuple(n.attrs['data-explanation'] for n in sections) != KEYS:
-        errors.append('설명 구역 순서는 understand/recall/start/solve/verify/pitfall/retry여야 해요')
-    for node in sections:
-        if node.attrs['data-explanation'] == 'recall':
-            body = _body_text(node)
-            if not body.strip():
-                errors.append('recall: 제목 외에 단서·개념·공식·적용 조건 설명이 필요해요')
-        if node.parent is not root or 'layer' not in node.classes or not node.text().strip():
-            errors.append('설명 구역은 내용이 있는 직계 layer여야 해요')
-        if node.attrs['data-explanation'] in ('solve', 'verify'):
-            items = list(node.find_all(lambda n: 'data-subpart' in n.attrs))
-            if Counter(n.attrs['data-subpart'] for n in items) != Counter(problem.subparts) or any(not n.text().strip() for n in items):
-                errors.append(f"{node.attrs['data-explanation']}: 모든 소문항 풀이·검산을 각각 한 번 작성하세요")
-        if node.attrs['data-explanation'] == 'retry':
-            items = list(node.find_all(lambda n: n.tag == 'li'))
-            if not 1 <= len(items) <= 3 or any(not n.text().strip() for n in items):
-                errors.append('retry: 비어 있지 않은 재풀이 항목 1~3개 필요')
-    if not all(any(layer in node.classes for node in sections) for layer in ('eli5', 'formal', 'warn')):
-        errors.append('eli5/formal/warn 설명 층 필요')
+    if any('data-tier' in n.attrs for n in sections):
+        errors.extend(_validate_tiered_sections(problem, root, sections))
+    else:
+        counts = Counter(n.attrs['data-explanation'] for n in sections)
+        if counts != Counter(KEYS):
+            errors.append('일곱 설명 구역(understand/recall/start/solve/verify/pitfall/retry)을 각각 한 번 작성하세요')
+        if tuple(n.attrs['data-explanation'] for n in sections) != KEYS:
+            errors.append('설명 구역 순서는 understand/recall/start/solve/verify/pitfall/retry여야 해요')
+        for node in sections:
+            if node.attrs['data-explanation'] == 'recall':
+                body = _body_text(node)
+                if not body.strip():
+                    errors.append('recall: 제목 외에 단서·개념·공식·적용 조건 설명이 필요해요')
+            if node.parent is not root or 'layer' not in node.classes or not node.text().strip():
+                errors.append('설명 구역은 내용이 있는 직계 layer여야 해요')
+            if node.attrs['data-explanation'] in ('solve', 'verify'):
+                items = list(node.find_all(lambda n: 'data-subpart' in n.attrs))
+                if Counter(n.attrs['data-subpart'] for n in items) != Counter(problem.subparts) or any(not n.text().strip() for n in items):
+                    errors.append(f"{node.attrs['data-explanation']}: 모든 소문항 풀이·검산을 각각 한 번 작성하세요")
+            if node.attrs['data-explanation'] == 'retry':
+                items = list(node.find_all(lambda n: n.tag == 'li'))
+                if not 1 <= len(items) <= 3 or any(not n.text().strip() for n in items):
+                    errors.append('retry: 비어 있지 않은 재풀이 항목 1~3개 필요')
+        if not all(any(layer in node.classes for node in sections) for layer in ('eli5', 'formal', 'warn')):
+            errors.append('eli5/formal/warn 설명 층 필요')
     summaries = list(root.find_all(lambda n: 'sum' in n.classes))
     if len(summaries) != 1 or summaries[0].parent is not root or 'hidden' not in summaries[0].attrs or not summaries[0].text().strip():
         errors.append('직계 sum[hidden] 요약 하나 필요')
