@@ -93,7 +93,13 @@ def read_pack(review: Path) -> Pack:
             raise PdfError(f'{pid}: missing problem/solution/answer')
         title=next(node.find_all(lambda n:n.tag=='h3'),None)
         source=node.attrs.get('data-source','')
-        kind='강의 코드' if node.attrs.get('data-source-kind')=='lecture-code' else '연습문제' if node.attrs.get('data-source-kind')=='textbook' else ('기출' if re.match(r'(?:\d{4}|unk)-(?:mid|final)-',source) or '기출' in source else '장말문제')
+        source_kind=node.attrs.get('data-source-kind','')
+        kind=(
+            '강의 코드' if source_kind=='lecture-code'
+            else '연습문제' if source_kind=='textbook'
+            else '기출' if source_kind=='past-exam' or re.match(r'(?:\d{4}|unk)-',source) or '기출' in source
+            else '장말문제'
+        )
         title=re.sub(r'^P\d+\.\s*','',title.text() if title else pid)
         cards.append(Card(pid,source,kind,title,blocks(problem),blocks(solution),markup(answer),
                           ''.join(markup(c) for c in hint.children if not isinstance(c,Node) or c.tag!='summary') if hint else ''))

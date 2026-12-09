@@ -42,6 +42,23 @@ class CardsTests(unittest.TestCase):
   pack=read_pack(review_paths(REPO/'복습노트/0914')[0])
   self.assertEqual(pack.cards[0].source,'2018-mid-c024-q8');self.assertEqual(pack.cards[0].kind,'기출')
 
+ def test_all_bank_sources_and_past_exam_cards_labeled_past(self):
+  bank=json.loads((REPO/'from_the_past/기출/문제은행.json').read_text(encoding='utf-8'))
+  with tempfile.TemporaryDirectory() as tmp:
+   for src in bank['sources']:
+    tag=f"{src['id']}-q1"
+    p=Path(tmp)/'복습문제_1119_Test.html'
+    p.write_text(f'<article class="card" id="p1" data-source="{tag}"><h3>P1. T</h3><div class="problem"><p>Q</p></div><details class="solution"><summary>S</summary><p class="answer">A</p></details></article>',encoding='utf-8')
+    self.assertEqual(read_pack(p).cards[0].kind,'기출',msg=f'{tag} should be 기출')
+  for review in discover_reviews(REPO,'all'):
+   sel_path=review.parent/'.pack/자료_복습팩/selection.json'
+   if not sel_path.is_file(): continue
+   sel=json.loads(sel_path.read_text(encoding='utf-8'))
+   past_ids={item['id'] for item in sel.get('selected',[]) if item.get('source_kind')=='past-exam'}
+   for card in read_pack(review).cards:
+    if card.id in past_ids:
+     self.assertEqual(card.kind,'기출',msg=f'{review.parent.name} {card.id} ({card.source}) should be 기출')
+
  def test_images_frozen_in_solution_answer_hint(self):
   from PIL import Image
   with tempfile.TemporaryDirectory() as tmp:
