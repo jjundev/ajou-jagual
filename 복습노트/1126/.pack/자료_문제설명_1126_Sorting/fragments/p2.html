@@ -30,19 +30,94 @@
     <h5>(B) 퀵 정렬 피벗 트리</h5>
     <p>피벗 트리의 모양은 순회 순서(층별 BFS vs 왼쪽 우선 DFS)와 무관하게 같아요. 아래 위젯은 정리노트 C 코드와 같은 <b>왼쪽 구간 우선 재귀(DFS)</b> 순서로 8개 피벗을 추적해요.</p>
     <div class="widget-slot" data-widget-id="p2-quicksort"></div>
-    <pre><code>9                 /* 실제 분할 피벗 8개, 길이 1 종료 잎(*) 5개 */
-├─ L 1*
-└─ R 42
-   ├─ L 30
-   │  ├─ L 17*
-   │  └─ R 32
-   │     └─ R 39*
-   └─ R 72
-      ├─ L 46*
-      └─ R 100
-         └─ L 73
-            └─ R 82
-               └─ L 80*</code></pre>
+    <figure class="figure">
+      <svg id="p2-explain-pivot-tree" viewBox="0 0 600 410" role="img" aria-label="퀵 정렬 피벗 트리. 루트 9의 왼쪽은 종료 잎 1*, 오른쪽은 42. 42의 왼쪽은 30(왼쪽 17*, 오른쪽 32→오른쪽 39*), 오른쪽은 72(왼쪽 46*, 오른쪽 100→왼쪽 73→오른쪽 82→왼쪽 80*). 실제 분할 피벗 8개, 길이 1 종료 잎 5개.">
+        <title>퀵 정렬 피벗 트리 (분할 피벗 8개 · 종료 잎 5개)</title>
+        <!-- 상단 범례 -->
+        <rect x="16" y="10" width="22" height="16" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+        <text class="fig-muted" x="45" y="22">실제 분할 피벗 (8개)</text>
+        <rect x="176" y="10" width="22" height="16" rx="4" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text class="fig-muted" x="205" y="22">길이 1 종료 잎 * (5개)</text>
+
+        <!-- 간선 -->
+        <g stroke="var(--ink-2)" stroke-width="1.6" fill="none">
+          <line x1="90" y1="76" x2="48" y2="100" stroke-dasharray="4 3"/>
+          <line x1="90" y1="76" x2="300" y2="100"/>
+          <line x1="300" y1="128" x2="174" y2="152"/>
+          <line x1="300" y1="128" x2="384" y2="152"/>
+          <line x1="174" y1="180" x2="132" y2="204" stroke-dasharray="4 3"/>
+          <line x1="174" y1="180" x2="216" y2="204"/>
+          <line x1="216" y1="232" x2="258" y2="256" stroke-dasharray="4 3"/>
+          <line x1="384" y1="180" x2="342" y2="204" stroke-dasharray="4 3"/>
+          <line x1="384" y1="180" x2="552" y2="204"/>
+          <line x1="552" y1="232" x2="426" y2="256"/>
+          <line x1="426" y1="284" x2="510" y2="308"/>
+          <line x1="510" y1="336" x2="468" y2="360" stroke-dasharray="4 3"/>
+        </g>
+
+        <!-- L / R 라벨 -->
+        <g class="fig-muted" font-size="11" text-anchor="middle">
+          <text x="60" y="84">L</text>
+          <text x="198" y="82">R</text>
+          <text x="230" y="134">L</text>
+          <text x="348" y="134">R</text>
+          <text x="144" y="188">L</text>
+          <text x="204" y="188">R</text>
+          <text x="246" y="240">R</text>
+          <text x="354" y="188">L</text>
+          <text x="472" y="185">R</text>
+          <text x="482" y="238">L</text>
+          <text x="474" y="290">R</text>
+          <text x="480" y="344">L</text>
+        </g>
+
+        <!-- 실제 분할 피벗 노드 (8개) -->
+        <g>
+          <rect x="69" y="48" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="90" y="67" text-anchor="middle" font-weight="700">9</text>
+
+          <rect x="279" y="100" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="300" y="119" text-anchor="middle" font-weight="700">42</text>
+
+          <rect x="153" y="152" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="174" y="171" text-anchor="middle" font-weight="700">30</text>
+
+          <rect x="363" y="152" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="384" y="171" text-anchor="middle" font-weight="700">72</text>
+
+          <rect x="195" y="204" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="216" y="223" text-anchor="middle" font-weight="700">32</text>
+
+          <rect x="531" y="204" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="552" y="223" text-anchor="middle" font-weight="700">100</text>
+
+          <rect x="405" y="256" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="426" y="275" text-anchor="middle" font-weight="700">73</text>
+
+          <rect x="489" y="308" width="42" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text class="fig-text" x="510" y="327" text-anchor="middle" font-weight="700">82</text>
+        </g>
+
+        <!-- 길이 1 종료 잎 노드 (5개) -->
+        <g>
+          <rect x="27" y="100" width="42" height="28" rx="6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text class="fig-muted" x="48" y="119" text-anchor="middle" font-size="13" font-weight="600">1*</text>
+
+          <rect x="111" y="204" width="42" height="28" rx="6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text class="fig-muted" x="132" y="223" text-anchor="middle" font-size="13" font-weight="600">17*</text>
+
+          <rect x="321" y="204" width="42" height="28" rx="6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text class="fig-muted" x="342" y="223" text-anchor="middle" font-size="13" font-weight="600">46*</text>
+
+          <rect x="237" y="256" width="42" height="28" rx="6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text class="fig-muted" x="258" y="275" text-anchor="middle" font-size="13" font-weight="600">39*</text>
+
+          <rect x="447" y="360" width="42" height="28" rx="6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text class="fig-muted" x="468" y="379" text-anchor="middle" font-size="13" font-weight="600">80*</text>
+        </g>
+      </svg>
+      <figcaption>퀵 정렬 피벗 트리 — 실선 상자는 실제 분할 피벗 8개, 점선 상자(<code>*</code>)는 길이 1 종료 잎 5개예요.</figcaption>
+    </figure>
     <p><strong>(B) 정답: 위 피벗 트리 (<code>9→1*,42 · 42→30,72 · 30→17*,32 · 32→39* · 72→46*,100 · 100→73 · 73→82 · 82→80*</code>)</strong></p>
   </div>
 </div>
