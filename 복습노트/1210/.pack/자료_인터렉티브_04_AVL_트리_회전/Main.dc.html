@@ -302,8 +302,9 @@ class Component extends DCLogic {
   basicData() {
     return {
       LL: {
-        code: 'LL 회전', sub: '단순 · 오른쪽 1회', count: 1,
-        summary: '왼쪽의 왼쪽에 삽입되어 A의 균형 인수가 +2예요. 오른쪽으로 1회 돌려 B를 올려요.',
+        code: 'LL 회전', sub: '단순 · 왼쪽 2칸 (L→L)', count: 1,
+        pathShort: 'L→L',
+        summary: 'A에서 무거운 쪽으로 2칸(L→L) 내려가요. 밟은 3개 중 가운데 B를 위로 올리고, 나머지 덩어리(T1·T2·T3)를 크기순으로 꽂아요(교과서: 오른쪽 1회).',
         rootBefore: 'A', rootAfter: 'B', bfA: '+2 → 0',
         inorderSym: ['T1', 'B', 'T2', 'A', 'T3'],
         inorderNum: ['10', '20', '25', '30', '40'],
@@ -324,8 +325,9 @@ class Component extends DCLogic {
         rotArc: { cx: 0.2, cy: 1.5, r: 1.35, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '오른쪽(시계) 회전' }
       },
       RR: {
-        code: 'RR 회전', sub: '단순 · 왼쪽 1회', count: 1,
-        summary: '오른쪽의 오른쪽에 삽입되어 A의 균형 인수가 -2예요. 왼쪽으로 1회 돌려 B를 올려요.',
+        code: 'RR 회전', sub: '단순 · 오른쪽 2칸 (R→R)', count: 1,
+        pathShort: 'R→R',
+        summary: 'A에서 무거운 쪽으로 2칸(R→R) 내려가요. 밟은 3개 중 가운데 B를 위로 올리고, 나머지 덩어리(T1·T2·T3)를 크기순으로 꽂아요(교과서: 왼쪽 1회).',
         rootBefore: 'A', rootAfter: 'B', bfA: '-2 → 0',
         inorderSym: ['T1', 'A', 'T2', 'B', 'T3'],
         inorderNum: ['10', '20', '25', '30', '40'],
@@ -346,8 +348,9 @@ class Component extends DCLogic {
         rotArc: { cx: -0.2, cy: 1.5, r: 1.35, a0: 0.59, a1: 2.69, ccw: true, dirLabel: '왼쪽(반시계) 회전' }
       },
       LR: {
-        code: 'LR 회전', sub: '복합 · RR → LL', count: 2,
-        summary: '왼쪽의 오른쪽으로 꺾였어요. 먼저 B를 왼쪽으로 돌려(RR) 편 뒤, A를 오른쪽으로 돌려(LL) C를 올려요.',
+        code: 'LR 회전', sub: '복합 · L→R (RR→LL)', count: 2,
+        pathShort: 'L→R',
+        summary: 'A에서 무거운 쪽으로 2칸(L→R) 내려가 A·B·C를 밟아요. 가운데 값 C를 위로 올리고 T1~T4를 크기순으로 꽂아요(교과서: RR→LL 2회).',
         rootBefore: 'A', rootAfter: 'C', bfA: '+2 → 0',
         inorderSym: ['T1', 'B', 'T2', 'C', 'T3', 'A', 'T4'],
         inorderNum: ['5', '10', '15', '20', '25', '30', '40'],
@@ -369,12 +372,14 @@ class Component extends DCLogic {
         edges2: [['C', 'B'], ['C', 'A'], ['B', 'T1'], ['B', 'T2'], ['A', 'T3'], ['A', 'T4']],
         handoff1: [{ child: 'T2', from: 'C', to: 'B' }],
         handoff2: [{ child: 'T3', from: 'C', to: 'A' }],
+        handoffAll: [{ child: 'T2', from: 'C', to: 'B' }, { child: 'T3', from: 'C', to: 'A' }],
         rotArc1: { cx: -1.1, cy: 0.2, r: 1.15, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '1차: B 기준 왼쪽(RR)' },
         rotArc2: { cx: 0.5, cy: 1.7, r: 1.35, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '2차: A 기준 오른쪽(LL)' }
       },
       RL: {
-        code: 'RL 회전', sub: '복합 · LL → RR', count: 2,
-        summary: '오른쪽의 왼쪽으로 꺾였어요. 먼저 B를 오른쪽으로 돌려(LL) 편 뒤, A를 왼쪽으로 돌려(RR) C를 올려요.',
+        code: 'RL 회전', sub: '복합 · R→L (LL→RR)', count: 2,
+        pathShort: 'R→L',
+        summary: 'A에서 무거운 쪽으로 2칸(R→L) 내려가 A·B·C를 밟아요. 가운데 값 C를 위로 올리고 T1~T4를 크기순으로 꽂아요(교과서: LL→RR 2회).',
         rootBefore: 'A', rootAfter: 'C', bfA: '-2 → 0',
         inorderSym: ['T1', 'A', 'T2', 'C', 'T3', 'B', 'T4'],
         inorderNum: ['5', '10', '15', '20', '25', '30', '40'],
@@ -396,6 +401,7 @@ class Component extends DCLogic {
         edges2: [['C', 'A'], ['C', 'B'], ['A', 'T1'], ['A', 'T2'], ['B', 'T3'], ['B', 'T4']],
         handoff1: [{ child: 'T3', from: 'C', to: 'B' }],
         handoff2: [{ child: 'T2', from: 'C', to: 'A' }],
+        handoffAll: [{ child: 'T3', from: 'C', to: 'B' }, { child: 'T2', from: 'C', to: 'A' }],
         rotArc1: { cx: 1.1, cy: 0.2, r: 1.15, a0: 2.59, a1: 0.49, ccw: false, dirLabel: '1차: B 기준 오른쪽(LL)' },
         rotArc2: { cx: -0.5, cy: 1.7, r: 1.35, a0: 0.59, a1: 2.69, ccw: true, dirLabel: '2차: A 기준 왼쪽(RR)' }
       }
@@ -405,7 +411,8 @@ class Component extends DCLogic {
   traceData() {
     return {
       rr9: {
-        id: 'rr9', title: '1) 9 삽입 → RR 회전', sub: '조상 7 (BF -2) · 1회', count: 1,
+        id: 'rr9', title: '1) 9 삽입 → RR 회전', sub: '조상 7 (R→R) · 1회', count: 1,
+        pathShort: 'R→R',
         anchorA: '7', pivot: '8', upperImbal: null, rotType: 'RR 회전', bfA: '-2 → 0',
         inorder: ['7', '8', '9'],
         nodes: {
@@ -422,7 +429,8 @@ class Component extends DCLogic {
         noteAfter: '8이 새 루트가 되고 모든 노드의 균형 인수가 0으로 회복됐어요.'
       },
       ll1: {
-        id: 'll1', title: '2) 1 삽입 → LL 회전', sub: '조상 7 (BF +2) · 8도 +2!', count: 1,
+        id: 'll1', title: '2) 1 삽입 → LL 회전', sub: '조상 7 (L→L) · 8도 +2!', count: 1,
+        pathShort: 'L→L',
         anchorA: '7', pivot: '2', upperImbal: '8', rotType: 'LL 회전', bfA: '+2 → 0',
         inorder: ['1', '2', '7', '8', '9'],
         nodes: {
@@ -441,7 +449,8 @@ class Component extends DCLogic {
         noteAfter: '2가 올라오며 서브트리 높이가 1 줄어, 위쪽 조상 8도 자동으로 +1로 회복돼요.'
       },
       lr5: {
-        id: 'lr5', title: '3) 5 삽입 → LR 회전', sub: '조상 8 (BF +2) · 2회 복합', count: 2,
+        id: 'lr5', title: '3) 5 삽입 → LR 회전', sub: '조상 8 (L→R) · 2회 복합', count: 2,
+        pathShort: 'L→R',
         anchorA: '8', pivot: '7', upperImbal: null, rotType: 'LR 회전 (RR→LL)', bfA: '+2 → 0',
         inorder: ['1', '2', '5', '7', '8', '9'],
         nodes: {
@@ -457,15 +466,18 @@ class Component extends DCLogic {
         edges2: [['7', '2'], ['7', '8'], ['2', '1'], ['2', '5'], ['8', '9']],
         handoff1: [{ child: '5', from: '7', to: '2' }],
         handoff2: [],
+        handoffAll: [{ child: '5', from: '7', to: '2' }],
         rotArc1: { cx: -0.9, cy: 0.2, r: 1.15, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '1차: 2 기준 왼쪽(RR)' },
         rotArc2: { cx: 0.5, cy: 1.6, r: 1.25, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '2차: 8 기준 오른쪽(LL)' },
-        noteBefore: '8 → 2(L) → 7(R)로 꺾여 LR 불균형이 생겼어요. 5는 7의 왼쪽 자식이에요.',
+        noteBefore: '8에서 무거운 쪽 2칸(L→R)으로 8·2·7을 밟아요 → LR! 5는 2 < 5 < 7 자리에 달려 있어요.',
         noteMid1: '1차(RR): 2를 왼쪽으로 돌려 7을 올리고, 5가 7의 왼쪽에서 2의 오른쪽으로 인계돼요!',
         noteMid2: '2차(LL): 일직선(8-7-2)을 오른쪽으로 돌려 7이 전체 루트로 올라가요.',
-        noteAfter: '7이 루트, 5는 2의 오른쪽 자식이 되어 모든 노드가 ±1 이내로 균형을 회복했어요.'
+        noteOneStep: '한 번에 재조립: 밟은 3개(8·2·7) 중 가운데 7을 꼭대기에 올리고, 2 < 5 < 7이므로 5를 2의 오른쪽 빈자리에 꽂아요!',
+        noteAfter: '7이 루트, 5는 2의 오른쪽(2 < 5 < 7)에 들어가 모든 노드가 ±1 이내로 회복됐어요.'
       },
       rl4: {
-        id: 'rl4', title: '4) 4 삽입 → RL 회전', sub: '조상 2 (BF -2) · 7도 +2!', count: 2,
+        id: 'rl4', title: '4) 4 삽입 → RL 회전', sub: '조상 2 (R→L) · 7도 +2!', count: 2,
+        pathShort: 'R→L',
         anchorA: '2', pivot: '3', upperImbal: '7', rotType: 'RL 회전 (LL→RR)', bfA: '-2 → 0',
         inorder: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
         nodes: {
@@ -484,12 +496,14 @@ class Component extends DCLogic {
         edges2: [['7', '8'], ['8', '9'], ['7', '3'], ['3', '2'], ['3', '5'], ['2', '1'], ['5', '4'], ['5', '6']],
         handoff1: [{ child: '4', from: '3', to: '5' }],
         handoff2: [],
+        handoffAll: [{ child: '4', from: '3', to: '5' }],
         rotArc1: { cx: -0.1, cy: -0.5, r: 1.05, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '1차: 5 기준 오른쪽(LL)' },
         rotArc2: { cx: -1.1, cy: 0.8, r: 1.15, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '2차: 2 기준 왼쪽(RR)' },
-        noteBefore: '2(-2)와 7(+2)이 동시에 불균형이지만 가장 가까운 조상 2에서 RL 회전을 적용해요.',
+        noteBefore: '가장 가까운 불균형 조상 2에서 무거운 쪽 2칸(R→L)으로 2·5·3을 밟아요 → RL! 4는 3 < 4 < 5 자리에 달려 있어요.',
         noteMid1: '1차(LL): 5를 오른쪽으로 돌려 3을 올리고, 4가 3의 오른쪽에서 5의 왼쪽으로 인계돼요!',
         noteMid2: '2차(RR): 일직선(2-3-5)을 왼쪽으로 돌려 3을 7의 왼쪽 자식으로 올려요.',
-        noteAfter: '3이 올라오며 최종 AVL 트리가 완성되고, 위쪽 루트 7도 BF +1로 자동 회복돼요.'
+        noteOneStep: '한 번에 재조립: 밟은 3개(2·5·3) 중 가운데 3을 7의 왼쪽에 올리고, 3 < 4 < 5이므로 4를 5의 왼쪽 빈자리에 꽂아요!',
+        noteAfter: '3이 올라오고 4는 5의 왼쪽(3 < 4 < 5)에 들어가며, 위쪽 루트 7도 BF +1로 자동 회복돼요.'
       }
     };
   }
@@ -534,19 +548,19 @@ class Component extends DCLogic {
       ],
       MISTAKES: {
         basic: [
-          { title: '단순은 반대 방향 ≠ 복합은 이름 순서', text: 'LL은 오른쪽(1회), RR은 왼쪽(1회)으로 삽입 반대 방향이에요. 반대로 RL은 오른쪽(LL)→왼쪽(RR), LR은 왼쪽(RR)→오른쪽(LL)으로 이름 순서 그대로 2회 돌려요.' },
-          { title: '안쪽 서브트리 T2는 버려지지 않아요', text: 'LL에서 B의 오른쪽 자식 T2는 B보다 크고 A보다 작아요. 그래서 회전 후 A의 왼쪽 빈 자리로 자연스럽게 옮겨 붙어요.' },
-          { title: '자리가 바뀌어도 대소 순서는 그대로', text: '회전은 모양만 낮추는 연산이에요. 하단 중위 순서 바처럼 어떤 순간에도 BST의 왼쪽 < 부모 < 오른쪽 규칙이 깨지지 않아요.' }
+          { title: '이름 = 무거운 쪽으로 2칸 내려간 길', text: 'LL·RR·RL·LR은 회전 방향이 아니라 조상 A에서 무거운 쪽으로 2칸 내려간 경로예요. 이 2칸에서 밟은 3개 노드가 그대로 재조립 대상이에요.' },
+          { title: '가운데 값 올리고 4덩어리 크기순 꽂기', text: '밟은 3개 중 가운데 값을 꼭대기에 올리면 아래 빈자리 4개가 생겨요. T1·T2·T3·T4를 왼쪽→오른쪽 크기순으로 꽂으면 2회 회전 결과와 100% 같아요.' },
+          { title: '교과서 용어: 단순 반대 1회, 복합 이름순 2회', text: '단답형 대비로 LL=오른쪽 1회, RR=왼쪽 1회, RL=LL→RR(2회), LR=RR→LL(2회)도 함께 기억해 두세요.' }
         ],
         trace: [
-          { title: '±2 조상이 둘이면 가장 가까운 A만!', text: '1 삽입 때는 7과 8이, 4 삽입 때는 2와 7이 동시에 ±2예요. 새 노드와 가장 가까운 조상(7, 2)을 돌려야 전체가 한 번에 맞아요.' },
-          { title: '5 삽입(LR)과 4 삽입(RL)의 자식 이동', text: 'LR에서 5는 7의 왼쪽에서 2의 오른쪽으로, RL에서 4는 3의 오른쪽에서 5의 왼쪽으로 옮겨 붙는 장면을 스크럽으로 꼭 확인하세요.' },
+          { title: '±2 조상이 둘이면 가장 가까운 A만!', text: '1 삽입 때는 7과 8이, 4 삽입 때는 2와 7이 동시에 ±2예요. 새 노드와 가장 가까운 조상(7, 2)에서 무거운 쪽 2칸만 잡으면 전체가 회복돼요.' },
+          { title: '안쪽 자식은 크기 부등식으로 단 한 자리!', text: 'LR(8·2·7)에서 5는 2 < 5 < 7이라 2의 오른쪽으로, RL(2·5·3)에서 4는 3 < 4 < 5라 5의 왼쪽으로 자동으로 들어가요.' },
           { title: '최종 트리 루트는 7이에요', text: '7, 8, 9, 2, 1, 5, 3, 6, 4를 모두 넣으면 7(좌 3, 우 8), 3(좌 2, 우 5), 5(좌 4, 우 6)로 마무리돼요.' }
         ]
       },
       TOGGLES: {
-        basic: [['showSubtrees', '서브트리'], ['showBF', '균형 인수'], ['showInorder', '중위 순서'], ['useNumbers', '숫자 예시']],
-        trace: [['showBF', '균형 인수'], ['showInorder', '중위 순서']]
+        basic: [['oneStepMode', '한 번에 재조립'], ['showSubtrees', '서브트리'], ['showBF', '균형 인수'], ['showInorder', '중위 순서'], ['useNumbers', '숫자 예시']],
+        trace: [['oneStepMode', '한 번에 재조립'], ['showBF', '균형 인수'], ['showInorder', '중위 순서']]
       },
       PAL: {
         light: {
@@ -569,6 +583,7 @@ class Component extends DCLogic {
     return {
       rotType: 'LL',
       traceCase: 'rr9',
+      oneStepMode: false,
       showSubtrees: true,
       showBF: true,
       showInorder: true,
@@ -601,6 +616,8 @@ class Component extends DCLogic {
     const pos = {};
     let t1 = 0, t2 = 0, phaseIdx = 0;
 
+    const oneStep = isDouble && st.oneStepMode;
+
     if (!isDouble) {
       t1 = this.sm(f / 10);
       phaseIdx = t1 < 0.85 ? 0 : 1;
@@ -611,6 +628,18 @@ class Component extends DCLogic {
       Object.keys(d.subs).forEach((id) => {
         const s = d.subs[id];
         pos[id] = this.arcLerp(s.p0, s.p1, t1, s.arc);
+      });
+    } else if (oneStep) {
+      t1 = this.sm(f / 10);
+      phaseIdx = t1 < 0.85 ? 0 : 2;
+      Object.keys(d.nodes).forEach((id) => {
+        const n = d.nodes[id];
+        const arc = n.role === 'C' ? [0, 0.55] : (n.role === 'A' ? [st.rotType === 'LR' ? 0.35 : -0.35, 0.25] : [st.rotType === 'LR' ? -0.3 : 0.3, -0.25]);
+        pos[id] = this.arcLerp(n.p0, n.p2, t1, arc);
+      });
+      Object.keys(d.subs).forEach((id) => {
+        const s = d.subs[id];
+        pos[id] = this.arcLerp(s.p0, s.p2, t1, s.role === 'move' ? [0, -0.4] : [0, 0]);
       });
     } else {
       if (f <= 5) {
@@ -643,10 +672,22 @@ class Component extends DCLogic {
       const arcAlpha = Math.sin(Math.PI * Math.min(1, Math.max(0.12, t1))) * 0.9;
       if (t1 < 0.96) {
         const ra = d.rotArc;
-        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: Math.max(0.25, arcAlpha) });
-        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+        if (!st.oneStepMode) {
+          I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: Math.max(0.25, arcAlpha) });
+          O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+        } else {
+          const midLbl = st.useNumbers ? d.symToNum.B : 'B';
+          O.push({ t: 'banner', p: [0, 0, 0], text: '한 번에 재조립: 가운데 ' + midLbl + ' 승진 · 크기순 배치', c: pal.pivot });
+        }
       } else {
         O.push({ t: 'banner', p: [0, 0, 0], text: '균형 회복 완료 (|BF| ≤ 1)', c: pal.ok });
+      }
+    } else if (oneStep) {
+      if (t1 < 0.96) {
+        const midLbl = st.useNumbers ? d.symToNum.C : 'C';
+        O.push({ t: 'banner', p: [0, 0, 0], text: '한 번에 재조립: 가운데 ' + midLbl + ' 승진 · 4덩어리 크기순 배치', c: pal.pivot });
+      } else {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '한 번에 재조립 완료 (|BF| ≤ 1)', c: pal.ok });
       }
     } else {
       if (f < 5.0) {
@@ -696,6 +737,7 @@ class Component extends DCLogic {
     };
 
     if (!isDouble) drawEdgeSet(d.edges0, d.edges1, d.handoff, t1);
+    else if (oneStep) drawEdgeSet(d.edges0, d.edges2, d.handoffAll, t1);
     else if (f <= 5) drawEdgeSet(d.edges0, d.edges1, d.handoff1, t1);
     else drawEdgeSet(d.edges1, d.edges2, d.handoff2, t2);
 
@@ -735,7 +777,7 @@ class Component extends DCLogic {
 
     // Ring on A at start
     if (f < 1.2) {
-      O.push({ t: 'ring', p: pos.A, text: '기준 조상 A' });
+      O.push({ t: 'ring', p: pos.A, text: '기준 A (' + d.pathShort + ')' });
     }
 
     // In-order invariant bar
@@ -752,12 +794,22 @@ class Component extends DCLogic {
     const pos = {};
     let t1 = 0, t2 = 0, phaseIdx = 0;
 
+    const oneStep = isDouble && st.oneStepMode;
+
     if (!isDouble) {
       t1 = this.sm(f / 10);
       phaseIdx = t1 < 0.85 ? 0 : 1;
       Object.keys(d.nodes).forEach((id) => {
         const n = d.nodes[id];
         pos[id] = this.arcLerp(n.p0, n.p1, t1, n.arc);
+      });
+    } else if (oneStep) {
+      t1 = this.sm(f / 10);
+      phaseIdx = t1 < 0.85 ? 0 : 2;
+      Object.keys(d.nodes).forEach((id) => {
+        const n = d.nodes[id];
+        const arc = id === d.pivot ? [0, 0.5] : (n.role === 'move' ? [0, -0.35] : [0, 0.15]);
+        pos[id] = this.arcLerp(n.p0, n.p2, t1, arc);
       });
     } else {
       if (f <= 5) {
@@ -782,10 +834,20 @@ class Component extends DCLogic {
       if (t1 < 0.96) {
         const ra = d.rotArc;
         const a = Math.max(0.28, Math.sin(Math.PI * Math.min(0.95, Math.max(0.15, t1))));
-        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
-        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+        if (!st.oneStepMode) {
+          I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
+          O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+        } else {
+          O.push({ t: 'banner', p: [0, 0, 0], text: '한 번에 재조립: 가운데 ' + d.pivot + ' 승진 · 크기순 배치', c: pal.pivot });
+        }
       } else {
         O.push({ t: 'banner', p: [0, 0, 0], text: '회전 완료 · 전체 균형 회복', c: pal.ok });
+      }
+    } else if (oneStep) {
+      if (t1 < 0.96) {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '한 번에 재조립: 가운데 ' + d.pivot + ' 승진 · 크기순 빈자리 배치', c: pal.pivot });
+      } else {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '한 번에 재조립 완료 · 전체 균형 회복', c: pal.ok });
       }
     } else {
       if (f < 5.0) {
@@ -832,6 +894,7 @@ class Component extends DCLogic {
     };
 
     if (!isDouble) drawEdgeSet(d.edges0, d.edges1, d.handoff, t1);
+    else if (oneStep) drawEdgeSet(d.edges0, d.edges2, d.handoffAll, t1);
     else if (f <= 5) drawEdgeSet(d.edges0, d.edges1, d.handoff1, t1);
     else drawEdgeSet(d.edges1, d.edges2, d.handoff2, t2);
 
@@ -861,7 +924,7 @@ class Component extends DCLogic {
     });
 
     if (f < 1.5) {
-      O.push({ t: 'ring', p: pos[d.anchorA], text: '가장 가까운 A=' + d.anchorA });
+      O.push({ t: 'ring', p: pos[d.anchorA], text: '기준 A=' + d.anchorA + ' (' + d.pathShort + ')' });
       if (d.upperImbal) {
         O.push({ p: pos[d.upperImbal], text: '위쪽 조상 (A 회전으로 자동 해소)', c: pal.upper, dx: 0, dy: -36, size: 11, lead: true });
       }
@@ -896,15 +959,24 @@ class Component extends DCLogic {
       tile1Val = bd.bfA;
       tile1Lab = '조상 A 균형 인수';
       tile2Val = bd.rootBefore + ' → ' + bd.rootAfter;
-      tile2Lab = '새 루트 (' + bd.count + '회 회전)';
+      tile2Lab = st.oneStepMode ? '새 루트 (한 번에 재조립)' : '새 루트 (' + bd.count + '회 회전)';
       if (bd.count === 1) {
         const dirText = st.rotType === 'LL' ? '오른쪽(시계 방향)' : '왼쪽(반시계 방향)';
-        const t2Move = st.rotType === 'LL' ? 'T2가 B의 오른쪽에서 A의 왼쪽으로 이동해요.' : 'T2가 B의 왼쪽에서 A의 오른쪽으로 이동해요.';
+        const t2Move = st.rotType === 'LL' ? 'T2는 B < T2 < A이므로 A의 왼쪽 빈자리로 들어가요.' : 'T2는 A < T2 < B이므로 A의 오른쪽 빈자리로 들어가요.';
         events = f < 1.2
-          ? [{ c: pal.imbal, text: '조상 A의 균형 인수가 ' + (st.rotType === 'LL' ? '+2' : '-2') + '로 기울었어요.' }, { c: pal.pivot, text: '▶ 재생을 누르거나 슬라이더를 끌어 ' + dirText + ' 회전을 확인하세요.' }]
+          ? [{ c: pal.imbal, text: 'A에서 무거운 쪽 2칸(' + bd.pathShort + ')으로 내려가 ' + bd.code + '이 결정돼요.' }, { c: pal.pivot, text: '▶ 재생을 누르거나 슬라이더를 끌어 ' + (st.oneStepMode ? '가운데 값 B 승진' : dirText + ' 회전') + '을 확인하세요.' }]
           : f < 9.2
-            ? [{ c: pal.pivot, text: 'B가 새 루트로 올라가고 A가 ' + (st.rotType === 'LL' ? '오른쪽' : '왼쪽') + ' 자식으로 내려가요.' }, { c: pal.move, text: t2Move }]
+            ? [{ c: pal.pivot, text: '가운데 값 B가 꼭대기로 올라가고 A가 ' + (st.rotType === 'LL' ? '오른쪽' : '왼쪽') + ' 자식으로 내려가요.' }, { c: pal.move, text: t2Move }]
             : [{ c: pal.ok, text: 'B가 루트가 되어 모든 노드의 균형 인수가 0이 됐어요.' }, { c: pal.pivot, text: '아래 중위 순서(' + (st.useNumbers ? bd.inorderNum : bd.inorderSym).join(' < ') + ')는 회전 전과 완전히 같아요.' }];
+      } else if (st.oneStepMode) {
+        const ineqText = st.rotType === 'LR'
+          ? 'B < T2 < C < T3 < A 순서 그대로, T2는 B의 오른쪽·T3는 A의 왼쪽 빈자리에 꽂혀요.'
+          : 'A < T2 < C < T3 < B 순서 그대로, T2는 A의 오른쪽·T3는 B의 왼쪽 빈자리에 꽂혀요.';
+        events = f < 1.2
+          ? [{ c: pal.imbal, text: 'A에서 무거운 쪽 2칸(' + bd.pathShort + ')으로 A·B·C를 밟아요 → ' + bd.code + '.' }, { c: pal.pivot, text: '두 번 돌리지 않고 가운데 값 C를 바로 꼭대기에 올린 뒤 4덩어리를 크기순으로 꽂아요.' }]
+          : f < 9.2
+            ? [{ c: pal.pivot, text: '밟은 3개 중 가운데 값 C가 꼭대기로 올라가고 양옆에 ' + (st.rotType === 'LR' ? 'B(왼)·A(오른)' : 'A(왼)·B(오른)') + '가 서요.' }, { c: pal.move, text: ineqText }]
+            : [{ c: pal.ok, text: '한 번에 재조립 완료! 교과서 2회 회전(' + bd.sub + ') 결과와 100% 같아요.' }, { c: pal.pivot, text: '중위 순서(' + (st.useNumbers ? bd.inorderNum : bd.inorderSym).join(' < ') + ')가 그대로 유지돼요.' }];
       } else {
         const firstText = st.rotType === 'LR'
           ? '1차(RR): B를 왼쪽으로 돌려 C를 올리고, T2를 B의 오른쪽으로 넘겨 일직선으로 펴요.'
@@ -913,23 +985,29 @@ class Component extends DCLogic {
           ? '2차(LL): 펴진 A-C-B를 오른쪽으로 돌려 C를 루트로 올리고, T3를 A의 왼쪽으로 넘겨요.'
           : '2차(RR): 펴진 A-C-B를 왼쪽으로 돌려 C를 루트로 올리고, T2를 A의 오른쪽으로 넘겨요.';
         events = f < 1.2
-          ? [{ c: pal.imbal, text: 'A-B-C가 꺾여 있어 단순 1회 회전으로는 풀리지 않아요.' }, { c: pal.pivot, text: '먼저 아래쪽을 펴고(1차), 전체를 돌려(2차) C를 루트로 올려요.' }]
+          ? [{ c: pal.imbal, text: 'A에서 무거운 쪽 2칸(' + bd.pathShort + ')이 꺾여 있어 교과서 방식은 2회 회전해요.' }, { c: pal.pivot, text: '왼쪽 보기 옵션의 [한 번에 재조립]을 켜면 3단계 직관 방식과 바로 비교할 수 있어요.' }]
           : f < 5.0
             ? [{ c: pal.pivot, text: firstText }]
             : f < 9.2
-              ? [{ c: pal.pivot, text: secondText }, { c: pal.move, text: 'C의 두 자식 T2·T3가 각각 B와 A의 빈 자리로 정확히 갈라져 붙어요.' }]
+              ? [{ c: pal.pivot, text: secondText }, { c: pal.move, text: 'C의 두 자식 T2·T3가 크기 순서대로 B와 A의 빈자리에 정확히 갈라져 붙어요.' }]
               : [{ c: pal.ok, text: '2회 회전으로 C가 새 루트가 되고 균형이 완전히 회복됐어요.' }, { c: pal.pivot, text: '중위 순서(' + (st.useNumbers ? bd.inorderNum : bd.inorderSym).join(' < ') + ')가 그대로 유지돼요.' }];
       }
     } else {
       tile1Val = 'A = ' + td.anchorA + ' (' + td.bfA + ')';
       tile1Lab = '가장 가까운 불균형 조상';
       tile2Val = td.rotType;
-      tile2Lab = '적용 회전 (새 축: ' + td.pivot + ')';
+      tile2Lab = st.oneStepMode ? '한 번에 재조립 (가운데: ' + td.pivot + ')' : '적용 회전 (새 축: ' + td.pivot + ')';
       if (td.count === 1) {
         events = f < 1.2
           ? [{ c: pal.imbal, text: td.noteBefore }]
           : f < 9.2
             ? [{ c: pal.pivot, text: td.noteMid }]
+            : [{ c: pal.ok, text: td.noteAfter }];
+      } else if (st.oneStepMode) {
+        events = f < 1.2
+          ? [{ c: pal.imbal, text: td.noteBefore }]
+          : f < 9.2
+            ? [{ c: pal.move, text: td.noteOneStep }]
             : [{ c: pal.ok, text: td.noteAfter }];
       } else {
         events = f < 1.2
