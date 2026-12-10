@@ -512,7 +512,52 @@ kruskal(G)
             then E_T ← E_T ∪ {e_iₖ}; ecounter ← ecounter+1
     return E_T</code></pre>
     <p><b><code>k</code>는 정렬 목록에서 검사한 간선 수이고, <code>ecounter</code>는 채택한 간선 수예요.</b> 간선을 제외한 단계에서도 <code>k</code>는 늘어요. <code>ecounter</code>가 $|V|-1$에 도달하면 반복을 마쳐요.</p>
-    <p><b>강의 예제는 정점 $a,b,c,d,e,f,g$를 간선 6개로 이어요.</b> 각 괄호 안의 수는 두 끝점을 잇는 간선의 가중치예요. 입력을 가중치 오름차순으로 놓으면 $af(10)$, $cd(12)$, $bg(15)$, $bc(16)$, $dg(18)$, $de(22)$, $eg(25)$, $ef(27)$, $ab(29)$예요.</p>
+    <p><b>강의 예제는 아래 그래프의 정점 7개($a\text{–}g$)를 간선 6개로 이어요.</b> 가중치가 작은 간선부터 오름차순으로 꺼내 사이클 여부를 확인해요.</p>
+    <figure class="figure">
+      <svg id="fig-kruskal-example-graph" viewBox="0 0 360 228" role="img" aria-label="정점 a부터 g까지 7개와 가중치 간선 9개로 이루어진 강의 예제 무방향 그래프: af(10), cd(12), bg(15), bc(16), dg(18), de(22), eg(25), ef(27), ab(29)">
+        <g class="fig-ink">
+          <line x1="71.8" y1="54.2" x2="52.2" y2="99.8"/>
+          <line x1="302.2" y1="126.0" x2="257.8" y2="180.0"/>
+          <line x1="258.6" y1="49.3" x2="193.4" y2="98.7"/>
+          <line x1="278.5" y1="53.6" x2="304.5" y2="100.4"/>
+          <line x1="238.3" y1="179.9" x2="190.7" y2="120.1"/>
+          <line x1="232.5" y1="192.0" x2="125.5" y2="192.0"/>
+          <line x1="120.0" y1="180.2" x2="171.0" y2="119.8"/>
+          <line x1="100.2" y1="180.0" x2="55.8" y2="126.0"/>
+          <line x1="93.5" y1="40.0" x2="255.5" y2="40.0"/>
+        </g>
+        <g class="fig-muted" text-anchor="middle" dominant-baseline="central" font-size="13">
+          <text x="47" y="68">10</text>
+          <text x="294" y="163">12</text>
+          <text x="216" y="62">15</text>
+          <text x="306" y="68">16</text>
+          <text x="228" y="141">18</text>
+          <text x="179" y="210">22</text>
+          <text x="132" y="141">25</text>
+          <text x="63" y="163">27</text>
+          <text x="174.5" y="25">29</text>
+        </g>
+        <g class="fig-ink">
+          <circle cx="78" cy="40" r="15"/>
+          <circle cx="271" cy="40" r="15"/>
+          <circle cx="312" cy="114" r="15"/>
+          <circle cx="248" cy="192" r="15"/>
+          <circle cx="110" cy="192" r="15"/>
+          <circle cx="46" cy="114" r="15"/>
+          <circle cx="181" cy="108" r="15"/>
+        </g>
+        <g class="fig-text" text-anchor="middle" font-size="14" font-weight="700">
+          <text x="78" y="45">a</text>
+          <text x="271" y="45">b</text>
+          <text x="312" y="119">c</text>
+          <text x="248" y="197">d</text>
+          <text x="110" y="197">e</text>
+          <text x="46" y="119">f</text>
+          <text x="181" y="113">g</text>
+        </g>
+      </svg>
+      <figcaption>정점 7개와 가중치 간선 9개로 이루어진 강의 예제 그래프. Kruskal은 이 간선들을 가중치 오름차순으로 검사해요.</figcaption>
+    </figure>
     <p><b>다섯 번째 후보 $dg(18)$는 앞서 고른 $cd(12), bg(15), bc(16)$으로 두 끝점 사이에 이미 길이 있어요.</b> $d,c,b,g$ 차례로 이어진 길에 $dg$를 더하면 사이클이 닫혀요. 그래서 이 단계에서 <code>k</code>는 5가 되고, <code>ecounter</code>는 4를 유지해요.</p>
 <div class="trace-block" data-trace="kruskal-1123" data-trace-sha="d3a501f1800e" data-trace-target="note">
 <div class="widget" id="widget-trace-kruskal-1123"><h4>직접 해 보기: 가중치 순서로 간선 선택</h4>
@@ -591,12 +636,47 @@ kruskal(G)
   <div class="layer formal">
     <span class="layer-title">정확히 말하면</span>
     <p><b>서로소 집합(disjoint sets)은 간선 집합 $E_T$와 별개로, 정점들을 겹치지 않게 묶는 집합이에요.</b> Kruskal은 큰 집합 하나를 나누는 방식이 아니라, 처음에 $E_T=\varnothing$이라 각 정점이 원소 1개짜리 집합($\{a\}, \{b\}, \{c\}, \{d\}, \{e\}, \{f\}, \{g\}$)에 따로 들어 있는 상태에서 시작해요. 이후 간선을 채택할 때마다 양 끝 정점이 속한 두 집합을 합쳐(union) 같은 연결 요소의 정점들을 한 집합으로 묶어요.</p>
-    <p><b>union-find는 정점이 어느 집합에 속하는지 찾는 연산(find)과 두 집합을 합치는 연산(union)을 제공해요.</b> Kruskal은 간선을 추가하기 전 두 끝점의 집합을 찾아 비교하고, 채택했을 때만 두 집합의 합집합을 만들어요.</p>
+    <p><b>union-find는 정점이 어느 집합에 속하는지 찾는 연산(find)과 두 집합을 합치는 연산(union)을 제공해요.</b> 각 집합에는 그 집합을 대표하는 정점(루트, root)이 하나 있어요. <code>find(u)</code>와 <code>find(v)</code>는 각각 정점 $u$와 $v$가 속한 집합의 대표 정점을 반환하므로, Kruskal은 간선 $(u,v)$를 추가하기 전에 두 대표값이 같은지 비교하고 다를 때만 채택한 뒤 두 집합을 합쳐요.</p>
     <ul>
-      <li><b>같은 집합</b>에 속하면 기존 경로와 새 간선이 사이클을 만들기 때문에 건너뛰어요. 예제의 $dg(18)$를 검사할 때 $d$와 $g$는 모두 $\{b,c,d,g\}$에 있어요. 간선을 건너뛰면 이 집합도 그대로예요.</li>
-      <li><b>다른 집합</b>에 속하면 두 끝점 사이에 아직 길이 없어서 간선을 채택해요. $bc(16)$를 검사할 때 $b$의 집합은 $\{b,g\}$이고 $c$의 집합은 $\{c,d\}$예요. 합집합 $\{b,g\}\cup\{c,d\}=\{b,c,d,g\}$이 채택 뒤의 새 연결 요소예요.</li>
+      <li><b>같은 집합(<code>find(u) == find(v)</code>)</b>에 속하면 이미 채택한 간선들로 이어진 기존 경로와 새 간선이 사이클을 만들기 때문에 건너뛰어요. 예제의 $dg(18)$를 검사할 때 $d$와 $g$는 모두 $\{b,c,d,g\}$에 있어 같은 대표를 반환해요. 간선을 건너뛰면 이 집합도 그대로예요.</li>
+      <li><b>다른 집합(<code>find(u) != find(v)</code>)</b>에 속하면 두 끝점 사이에 아직 길이 없어서 간선을 채택해요. $bc(16)$를 검사할 때 $b$의 집합은 $\{b,g\}$이고 $c$의 집합은 $\{c,d\}$로 대표가 달라요. 합집합 $\{b,g\}\cup\{c,d\}=\{b,c,d,g\}$이 채택 뒤의 새 연결 요소예요.</li>
     </ul>
+    <h4>강의 예제로 보는 find 추적</h4>
+    <ol class="steps">
+      <li>처음에는 정점마다 자기 자신이 대표인 7개 집합 $\{a\},\{b\},\{c\},\{d\},\{e\},\{f\},\{g\}$에서 시작해요.</li>
+      <li>$af(10)$, $cd(12)$, $bg(15)$는 양 끝의 <code>find</code> 결과가 달라 모두 채택하고 $\{a,f\}$, $\{c,d\}$, $\{b,g\}$로 합쳐요.</li>
+      <li>$bc(16)$도 <code>find(b)</code>와 <code>find(c)</code>가 달라 채택하고 $\{b,c,d,g\}$로 합쳐 대표를 하나로 통일해요(예: 대표 $c$).</li>
+      <li>$dg(18)$을 검사하면 <code>find(d)</code>와 <code>find(g)</code>가 모두 같은 대표($c$)를 반환해요. $d\text{–}c\text{–}b\text{–}g$ 경로가 이미 있으므로 사이클이 생겨 건너뛰어요.</li>
+    </ol>
+    <p><b>주의할 점은 두 가지예요.</b> 집합의 대표가 어떤 정점 번호인지는 중요하지 않고 <code>find(u)</code>와 <code>find(v)</code>가 같은지 다른지만 중요해요. 또한 union-find의 부모 연결 구조는 같은 연결 요소인지 빠르게 판별하기 위한 보조 구조일 뿐, 실제 채택된 MST 간선 모양과 같을 필요는 없어요.</p>
     <p>같은 두 연산은 여러 방법으로 구현할 수 있어요.</p>
+    <details class="more"><summary>더 보기 · parent[] 배열로 보는 find와 union</summary>
+    <p>정점마다 부모를 저장하는 배열 <code>parent[]</code>로 집합을 트리처럼 표현할 수 있어요. 루트 정점은 <code>parent[r] == -1</code>로 표시해요.</p>
+    <pre><code>// 정점 x가 속한 집합의 대표(루트)를 찾는 연산
+int find(int x) {
+    while (parent[x] != -1) { // 부모가 없는 루트까지 올라감
+        x = parent[x];
+    }
+    return x;
+}
+
+// 두 집합을 하나로 합치는 연산
+void union_set(int u, int v) {
+    int root_u = find(u);
+    int root_v = find(v);
+    if (root_u != root_v) {
+        parent[root_u] = root_v; // 한 집합의 루트를 다른 루트 아래에 붙임
+    }
+}
+
+// Kruskal 반복문 안에서의 사이클 판정
+int uset = find(u);
+int vset = find(v);
+if (uset != vset) {        // 대표가 다르면 사이클 없음
+    // 간선 (u, v)를 E_T에 추가
+    union_set(uset, vset); // 두 집합을 하나로 합침
+}</code></pre>
+    </details>
   </div>
 <p class="interactive-note" data-ds-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_%EC%B5%9C%EC%86%8C%EB%B9%84%EC%9A%A9%EC%8B%A0%EC%9E%A5%ED%8A%B8%EB%A6%AC.html">두 끝점이 속한 연결 요소와 기존 경로를 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_%EC%B5%9C%EC%86%8C%EB%B9%84%EC%9A%A9%EC%8B%A0%EC%9E%A5%ED%8A%B8%EB%A6%AC.html" target="_self">최소 비용 신장 트리</a>에서 확인해 보세요.</p>
 
@@ -609,7 +689,7 @@ kruskal(G)
     <p class="panel-label">용어</p>
     <dl class="terms">
       <dt>서로소 집합(disjoint sets)</dt><dd>간선이 아니라 정점들을 겹치지 않게 묶은 집합이에요. 정점마다 1개짜리 집합에서 시작해 간선을 채택할 때마다 합쳐요.</dd>
-      <dt>find</dt><dd>정점이 어느 집합에 속하는지 찾는 연산이에요.</dd>
+      <dt>find</dt><dd>정점이 속한 집합의 대표(루트)를 찾는 연산이에요. <code>find(u)==find(v)</code>이면 이미 길로 이어진 같은 집합이에요.</dd>
       <dt>union</dt><dd>다른 집합에 속한 두 끝점을 잇는 간선을 채택한 뒤, 두 집합을 합치는 연산이에요.</dd>
       <dt>사이클 판정</dt><dd>두 끝점이 같은 집합에 있으면 기존 경로와 새 간선이 사이클을 만들어요. 다른 집합에 있으면 두 집합을 잇는 새 간선을 채택해요.</dd>
       <dt>전체 구현</dt><dd>교수님은 union-find 전체 코드가 교과서에 있다고 안내했어요.</dd>
@@ -660,7 +740,52 @@ Prim(G, s)
             V_T ← V_T ∪ {v}; vcounter ← vcounter+1
         else 실패
     return V_T</code></pre>
-    <p><b>예제는 정점 $a$에서 시작해요.</b> $ab(29)$는 무방향 간선 $ab$의 비용이 $29$라는 뜻이에요. 전체 간선과 가중치는 $af(10)$, $cd(12)$, $bg(15)$, $bc(16)$, $dg(18)$, $de(22)$, $eg(25)$, $ef(27)$, $ab(29)$예요.</p>
+    <p><b>예제는 아래 그래프의 정점 $a$에서 시작해요.</b> 표의 $ab(29)$ 같은 표기는 두 정점을 잇는 무방향 간선의 가중치를 뜻해요.</p>
+    <figure class="figure">
+      <svg id="fig-prim-example-graph" viewBox="0 0 360 228" role="img" aria-label="정점 a부터 g까지 7개와 가중치 간선 9개로 이루어진 강의 예제 무방향 그래프: af(10), cd(12), bg(15), bc(16), dg(18), de(22), eg(25), ef(27), ab(29)">
+        <g class="fig-ink">
+          <line x1="71.8" y1="54.2" x2="52.2" y2="99.8"/>
+          <line x1="302.2" y1="126.0" x2="257.8" y2="180.0"/>
+          <line x1="258.6" y1="49.3" x2="193.4" y2="98.7"/>
+          <line x1="278.5" y1="53.6" x2="304.5" y2="100.4"/>
+          <line x1="238.3" y1="179.9" x2="190.7" y2="120.1"/>
+          <line x1="232.5" y1="192.0" x2="125.5" y2="192.0"/>
+          <line x1="120.0" y1="180.2" x2="171.0" y2="119.8"/>
+          <line x1="100.2" y1="180.0" x2="55.8" y2="126.0"/>
+          <line x1="93.5" y1="40.0" x2="255.5" y2="40.0"/>
+        </g>
+        <g class="fig-muted" text-anchor="middle" dominant-baseline="central" font-size="13">
+          <text x="47" y="68">10</text>
+          <text x="294" y="163">12</text>
+          <text x="216" y="62">15</text>
+          <text x="306" y="68">16</text>
+          <text x="228" y="141">18</text>
+          <text x="179" y="210">22</text>
+          <text x="132" y="141">25</text>
+          <text x="63" y="163">27</text>
+          <text x="174.5" y="25">29</text>
+        </g>
+        <g class="fig-ink">
+          <circle cx="78" cy="40" r="15"/>
+          <circle cx="271" cy="40" r="15"/>
+          <circle cx="312" cy="114" r="15"/>
+          <circle cx="248" cy="192" r="15"/>
+          <circle cx="110" cy="192" r="15"/>
+          <circle cx="46" cy="114" r="15"/>
+          <circle cx="181" cy="108" r="15"/>
+        </g>
+        <g class="fig-text" text-anchor="middle" font-size="14" font-weight="700">
+          <text x="78" y="45">a</text>
+          <text x="271" y="45">b</text>
+          <text x="312" y="119">c</text>
+          <text x="248" y="197">d</text>
+          <text x="110" y="197">e</text>
+          <text x="46" y="119">f</text>
+          <text x="181" y="113">g</text>
+        </g>
+      </svg>
+      <figcaption>정점 a에서 시작해 경계 간선 중 가장 가벼운 간선을 고르는 강의 예제 그래프.</figcaption>
+    </figure>
     <p><b>두 번째 선택 직전에는 $a$와 $f$가 트리 안에 있어요.</b> 그 경계를 잇는 후보는 $ab(29)$와 $ef(27)$예요. $27\lt29$이므로 $f$에서 $e$로 이어지는 간선을 골라 $e$를 추가해요.</p>
     <div class="table-wrap"><table>
       <caption>시작 정점 a에서 출발한 Prim의 전체 추적</caption>
@@ -878,13 +1003,18 @@ for i←0 to  do
 <li>4를 출력하고 5로 나가는 간선을 지우면 0, 2, 3, 5가 남아요. 각 진입 차수는 차례대로 1, 1, 2, 2라서 더 고를 수 없어요.</li>
 </ol>
 <p>남은 방향 간선 중 $0\to2\to5\to0$이 사이클을 이루어요.</p>
+<h4>시점에 따른 구분 · "진입 차수 0 없음"과 "사이클 존재"</h4>
+<ul>
+  <li><b>처음 한 순간만 볼 때는 같은 의미가 아니에요.</b> 정점이 1개 이상일 때 "진입 차수가 0인 정점이 없다 $\Rightarrow$ 사이클이 존재한다"는 참이지만, 그 역은 거짓이에요. 위 검산 예에서도 $0\to2\to5\to0$ 사이클이 있지만, 시작 시점에는 사이클 바깥의 정점 1이 진입 차수 0을 가져요.</li>
+  <li><b>제거 과정을 끝까지 볼 때는 같은 의미(동치)예요.</b> 사이클에 속한 정점은 서로를 기다려 절대 진입 차수가 0이 되지 못하므로, 사이클 바깥의 정점들(1, 4)이 모두 제거된 뒤에는 반드시 후보가 0개인 상태에 도달해요. 즉, "원래 그래프에 사이클이 존재한다 $\iff$ 정점이 남았는데 진입 차수 0인 후보가 없는 상태로 멈춘다"가 성립해요.</li>
+</ul>
 <details class="more"><summary>더 보기 · 반복문의 상한</summary><p><b>슬라이드의 <code>for i←0 to  do</code>에는 상한이 빠져 있어요.</b> 정점을 한 번에 하나씩 제거하므로 정점이 남은 동안 반복하면 돼요.</p></details>
 </div>
 <p class="interactive-note" data-ds-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%EC%9C%84%EC%83%81%EC%A0%95%EB%A0%AC%EA%B3%BC%EC%A7%84%EC%9E%85%EC%B0%A8%EC%88%98.html">사이클 추가 사례에서 어떤 정점이 남는지 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%EC%9C%84%EC%83%81%EC%A0%95%EB%A0%AC%EA%B3%BC%EC%A7%84%EC%9E%85%EC%B0%A8%EC%88%98.html" target="_self">위상 정렬과 진입 차수</a>로 확인해 보세요.</p>
 
 <div class="layer prof"><span class="layer-title">교수님 말씀</span><blockquote>모든 정점이 선행 정점을 가진다면 안 돼요.</blockquote></div>
 <div class="sum" hidden><p class="sum-lead">정점이 남았는데 진입 차수가 0인 정점이 없으면 위상 정렬 불가예요.</p>
-<p class="panel-label">용어</p><dl class="terms"><dt>성공</dt><dd>모든 정점을 출력하면 정렬을 마쳐요.</dd><dt>사이클(cycle)</dt><dd>사이클의 각 정점은 사이클 안에 선행 정점이 있어 먼저 제거할 수 없어요.</dd><dt>위상 정렬 불가</dt><dd>정점이 남아 있는데 진입 차수 0인 후보가 없는 상태예요.</dd><dt>반복 방식</dt><dd>수업에서는 ‘재귀적’이라고 설명했고, 슬라이드에서는 상한이 빠진 <code>for</code>로 표현했어요. 정점이 남은 동안 반복해요.</dd></dl>
+<p class="panel-label">용어</p><dl class="terms"><dt>성공</dt><dd>모든 정점을 출력하면 정렬을 마쳐요.</dd><dt>사이클(cycle)</dt><dd>사이클의 각 정점은 사이클 안에 선행 정점이 있어 먼저 제거할 수 없어요.</dd><dt>위상 정렬 불가</dt><dd>정점이 남아 있는데 진입 차수 0인 후보가 없는 상태예요. 처음엔 후보가 있어도 사이클이 있으면 바깥 정점이 제거된 뒤 결국 이 상태에 도달해요.</dd><dt>반복 방식</dt><dd>수업에서는 ‘재귀적’이라고 설명했고, 슬라이드에서는 상한이 빠진 <code>for</code>로 표현했어요. 정점이 남은 동안 반복해요.</dd></dl>
 </div>
 </article>
     </section>
