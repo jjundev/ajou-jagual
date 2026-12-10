@@ -1,7 +1,31 @@
-<div class="layer eli5" data-explanation="understand"><h4>문제의 단서</h4><p>키를 내림차순으로 삽입하면서 실제 교환 직후의 배열을 매번 적어요.</p><ul><li>한 번의 삽입에서 교환이 여러 번 일어날 수 있어요.</li></ul></div>
-<div class="layer formal" data-explanation="recall"><h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4><p>‘내림차순’과 ‘교환할 때마다’가 함께 나오므로 삽입 정렬(insertion sort)의 각 패스에서 새 키가 앞의 이웃보다 클 동안 두 키를 바꿔요. 왼쪽 접두부는 각 패스가 끝날 때마다 내림차순이에요.</p><p>정리노트 · <a href="정리노트_1126_Sorting.html#s0-insertion">삽입 정렬</a></p></div>
-<div class="layer formal" data-explanation="start"><h4>종이에 적을 첫 줄</h4><p><code>[7] | 4 9 6 3 8</code>에서 7 ≥ 4이므로 첫 삽입은 교환 없이 끝나요. 다음 키 9가 4보다 커서 첫 교환은 4↔9예요.</p></div>
-<div class="layer formal" data-explanation="solve"><h4>단계별 풀이</h4><div data-subpart="main"><div class="widget-slot" data-widget-id="p3-insertion"></div><p>총 7회 교환(<code>4↔9, 7↔9, 4↔6, 3↔8, 4↔8, 6↔8, 7↔8</code>)으로 최종 배열은 <code>9 8 7 6 4 3</code>이에요. 참고로 바깥 패스 완료 배열은 <code>7 4 9 6 3 8</code> → <code>9 7 4 6 3 8</code> → <code>9 7 6 4 3 8</code> → <code>9 7 6 4 3 8</code> → <code>9 8 7 6 4 3</code>이에요.</p></div></div>
-<div class="layer formal" data-explanation="verify"><h4>완성 답과 검산</h4><div data-subpart="main"><p>초기 배열에서 뒤의 9보다 작은 앞 키는 7·4, 뒤의 6보다 작은 앞 키는 4, 뒤의 8보다 작은 앞 키는 7·4·6·3이에요. 내림차순에 어긋나는 쌍은 2+1+4=7개이고 인접 교환마다 그런 쌍 하나가 없어져요. 두 기록 모두 최종 배열은 <code>9 8 7 6 4 3</code>이에요.</p></div></div>
-<div class="layer warn" data-explanation="pitfall"><h4>헷갈리는 지점</h4><ul><li>삽입 완료 때만 행을 추가하면 키 8이 3, 4, 6을 통과하는 중간 배열이 빠져요.</li></ul></div>
-<div class="layer formal" data-explanation="retry"><h4>해설 없이 다시 풀기</h4><ul><li>키를 집으면 바로 왼쪽 이웃과 부등호를 써 보고, 교환할 때 한 행을 추가해요.</li></ul></div><div class="sum" hidden><div class="summary-group"><h4>교환과 패스</h4><p>키 9의 2회, 6의 1회, 8의 4회를 각각 적어요. 보관 답안은 패스 단위로 기록해요.</p></div><div class="summary-group"><h4>검산</h4><p>어긋난 키 쌍 7개와 교환 7회가 일치해요.</p></div></div>
+<div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>삽입 정렬 + 내림차순 + 매 자리교환(swap)마다 기록 → 새 키가 왼쪽 이웃보다 클 동안(<code>a[j-1] &lt; a[j]</code>) 인접 교환하며 매번 행 추가(<a href="정리노트_1126_Sorting.html#s0-insertion">정리노트</a>).</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
+  <div data-subpart="main">
+    <div class="widget-slot" data-widget-id="p3-insertion"></div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>교환</th><th>쌍</th><th>교환 직후 배열</th></tr></thead>
+        <tbody>
+          <tr><td>1~2 (<code>9</code> 삽입)</td><td><code>4↔9</code>, <code>7↔9</code></td><td><code>7 9 4 6 3 8</code> → <code>9 7 4 6 3 8</code></td></tr>
+          <tr><td>3 (<code>6</code> 삽입)</td><td><code>4↔6</code></td><td><code>9 7 6 4 3 8</code></td></tr>
+          <tr><td>4~7 (<code>8</code> 삽입)</td><td><code>3↔8</code>, <code>4↔8</code>, <code>6↔8</code>, <code>7↔8</code></td><td><code>9 7 6 4 8 3</code> → <code>9 7 6 8 4 3</code> → <code>9 7 8 6 4 3</code> → <code>9 8 7 6 4 3</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 총 7회 교환, 최종 배열 <code>9 8 7 6 4 3</code></strong> (참고: <code>4</code>·<code>3</code> 삽입은 교환 0회이며, 모범답안은 패스 완료 배열 5줄로 요약했어요.)</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>패스가 끝날 때만 행을 적으면 <code>8</code>이 <code>3, 4, 6</code>을 차례로 지나가는 중간 교환 3줄이 빠져 감점돼요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group"><h4>답</h4><p>총 7회 교환(<code>9</code> 2회 · <code>6</code> 1회 · <code>8</code> 4회) → <strong><code>9 8 7 6 4 3</code></strong> (역전 쌍 $2+1+4=7$개 일치).</p></div>
+</div>

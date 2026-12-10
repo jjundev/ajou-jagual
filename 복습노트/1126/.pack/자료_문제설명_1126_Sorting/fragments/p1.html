@@ -1,7 +1,34 @@
-<div class="layer eli5" data-explanation="understand"><h4>문제의 단서</h4><p>맨 왼쪽 값을 피벗으로 잡고, 분할 단계마다 전체 배열과 다음 피벗을 적어요.</p><ul><li>초기 피벗은 27이에요.</li><li>길이가 0이나 1이면 분할이 끝나요.</li></ul></div>
-<div class="layer formal" data-explanation="recall"><h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4><p>‘맨 왼쪽’은 각 부분 배열의 시작 인덱스를 뜻해요. 분할(partition)은 양쪽에서 제자리를 벗어난 키를 찾아 바꾸고, 마지막에 피벗을 경계에 놓아요. 피벗 왼쪽에는 작은 키, 오른쪽에는 큰 키가 남아 그 양쪽만 재귀적으로 다뤄요.</p><p>정리노트 · <a href="정리노트_1126_Sorting.html#s1-partition">분할과 탐색</a></p></div>
-<div class="layer formal" data-explanation="start"><h4>종이에 적을 첫 줄</h4><p><code>pivot = 27, low = 1, high = 9</code> (0부터 번호를 매겨요). 4를 통과한 <code>low</code>는 37, <code>high</code>는 18에서 멈춰요.</p></div>
-<div class="layer formal" data-explanation="solve"><h4>단계별 풀이</h4><div data-subpart="main"><p>왼쪽은 피벗보다 작은 키 위를, 오른쪽은 피벗보다 큰 키 위를 지나가요. 두 위치가 엇갈리면 피벗과 <code>high</code> 자리의 키를 바꿔요.</p><div class="widget-slot" data-widget-id="p1-quicksort"></div><p>깊이별 단계 끝 배열은 차례로 <code>(12) 4 18 2 16 [27] (59) 62 49 37</code> → <code>(2) 4 [12] (18) 16 [27] (49) 37 [59] 62</code> → <code>[2] 4 [12] 16 [18] [27] 37 [49] [59] 62</code>예요.</p></div></div>
-<div class="layer formal" data-explanation="verify"><h4>완성 답과 검산</h4><div data-subpart="main"><p>초기 열 개 중 27보다 작은 값은 4, 2, 12, 16, 18 다섯 개이므로 27은 0부터 세어 5번 칸에 있어야 해요. 두 번째 깊이에서 12보다 작은 키는 해당 구간에 2개, 59보다 작은 키도 해당 구간에 2개여서 각각 2번과 8번이 맞아요. 최종 배열은 모든 인접 쌍에서 왼쪽이 작아요.</p></div></div>
-<div class="layer warn" data-explanation="pitfall"><h4>헷갈리는 지점</h4><ul><li>첫 분할이 끝났다고 왼쪽까지 정렬됐다고 생각하면 12 다음에 4가 남아 있는 첫 행을 설명할 수 없어요.</li></ul></div>
-<div class="layer formal" data-explanation="retry"><h4>해설 없이 다시 풀기</h4><ul><li>분할 문제에서 첫 값이 정해지면 <code>low</code>와 <code>high</code>가 처음 멈추는 두 키를 적어요.</li><li>다음 행을 쓰기 전에 길이가 2 이상인 양쪽 구간에만 ( )를 표시해요.</li></ul></div><div class="sum" hidden><div class="summary-group"><h4>피벗과 단계</h4><p>27을 확정한 뒤 12와 59를 분할하고, 그다음 2·18·49를 분할해요.</p></div><div class="summary-group"><h4>검산</h4><p>27보다 작은 키가 다섯 개라서 27은 여섯 번째 칸에 놓여요.</p></div></div>
+<div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>맨 왼쪽 피벗(초기 <code>27</code>) + 단계별 배열·새 피벗 <code>( )</code> → <code>low</code>(피벗보다 작은 값 통과)·<code>high</code>(큰 값 통과) 교차 후 피벗↔<code>high</code> 교환, 길이 $\ge 2$ 구간만 분할(<a href="정리노트_1126_Sorting.html#s1-partition">정리노트</a>). 이 표는 <b>같은 깊이(층)의 모든 피벗을 한 단계에 묶어 기록(층별 BFS)</b>하는 방식이에요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
+  <div data-subpart="main">
+    <div class="widget-slot" data-widget-id="p1-quicksort"></div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>단계 (깊이)</th><th>종료 시점 배열 (<code>[ ]</code> 확정 · <code>( )</code> 다음 층 피벗)</th></tr></thead>
+        <tbody>
+          <tr><td>1 (깊이 1)</td><td><code>(12) 4 18 2 16 [27] (59) 62 49 37</code></td></tr>
+          <tr><td>2 (깊이 2)</td><td><code>(2) 4 [12] (18) 16 [27] (49) 37 [59] 62</code></td></tr>
+          <tr><td>3 (깊이 3)</td><td><code>[2] 4 [12] 16 [18] [27] 37 [49] [59] 62</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 1단계 <code>(12) 4 18 2 16 27 (59) 62 49 37</code> / 2단계 <code>(2) 4 12 (18) 16 27 (49) 37 59 62</code> / 3단계 <code>2 4 12 16 18 27 37 49 59 62</code></strong></p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <ul>
+    <li>첫 분할 뒤 왼쪽 구간이 이미 정렬됐다고 착각하면 1단계의 <code>12 4 18 2 16</code> 순서를 틀려요. 분할은 피벗 <code>27</code>(5번 칸)의 자리만 확정해요.</li>
+    <li><b>정리노트(C 코드)와 순서가 달라 보이는 이유</b>: C 코드(<code>quick_sort</code>)는 왼쪽 구간을 바닥까지 먼저 끝내는 <b>왼쪽 우선(DFS)</b>이지만, 이 기출 표는 같은 깊이(층)의 피벗들을 한 단계로 묶어 적는 <b>층별(BFS)</b> 방식이에요. 피벗 기준 좌·우 구간은 서로 간섭하지 않아 어느 순서로 분할하든 각 구간 결과는 같아요.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group"><h4>답</h4><p>1단계 <code>(12) 4 18 2 16 [27] (59) 62 49 37</code> → 2단계 <code>(2) 4 [12] (18) 16 [27] (49) 37 [59] 62</code> → 3단계 <code>2 4 12 16 18 27 37 49 59 62</code>.</p></div>
+</div>

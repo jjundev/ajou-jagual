@@ -1,7 +1,36 @@
-<div class="layer eli5" data-explanation="understand"><h4>문제의 단서</h4><p>서로 다른 두 배열을 풀어요. (A)는 간격별 배열, (B)는 선택한 피벗의 부모·자식 관계를 적어요.</p><ul><li>(A) 간격은 5, 3, 1이에요.</li><li>(B) 초기 피벗은 9이고 각 구간의 맨 앞 값을 골라요.</li></ul></div>
-<div class="layer formal" data-explanation="recall"><h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4><p>(A) ‘gap’은 쉘 정렬(Shell sort)에서 건너뛸 인덱스 수예요. 같은 나머지를 가진 위치끼리 삽입 정렬하면 현재 간격에서 각 그룹이 오름차순이 돼요.</p><p>(B) ‘피벗을 트리로’는 퀵 정렬 분할에서 나뉜 왼쪽·오른쪽 구간을 그대로 가지로 그리라는 뜻이에요. 길이 1은 종료 잎으로 구분해요.</p><p>정리노트 · <a href="정리노트_1126_Sorting.html#s1-shell">쉘 정렬의 간격</a> · <a href="정리노트_1126_Sorting.html#s1-quick">퀵 정렬의 재귀</a></p></div>
-<div class="layer formal" data-explanation="start"><h4>종이에 적을 첫 줄</h4><p>(A) <code>gap = 5</code>의 첫 그룹은 인덱스 0과 5에 있는 <code>14, 31</code>이라 그대로 둬요.</p><p>(B) <code>pivot = 9</code>이며 73과 1이 양쪽 탐색에서 처음 멈춰 교환돼요.</p></div>
-<div class="layer formal" data-explanation="solve"><h4>단계별 풀이</h4><div data-subpart="a"><h5>(A) 쉘 정렬</h5><div class="widget-slot" data-widget-id="p2-shell"></div><p>간격별 완성 행은 <code>gap=5</code>: <code>14 5 43 6 18 31 37 88 27 35</code>, <code>gap=3</code>: <code>6 5 27 14 18 31 35 88 43 37</code>, <code>gap=1</code>: <code>5 6 14 18 27 31 35 37 43 88</code>이에요.</p></div><div data-subpart="b"><h5>(B) 퀵 정렬</h5><div class="widget-slot" data-widget-id="p2-quicksort"></div><p>실제 분할 피벗 8개와 길이 1 종료 잎(별표) 5개를 트리로 정리하면 다음과 같아요.</p><pre><code>9
+<div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>(A) <code>gap = 5, 3, 1</code> 쉘 정렬 → 같은 나머지 인덱스끼리 삽입 정렬(<a href="정리노트_1126_Sorting.html#s1-shell">쉘 정렬</a>). (B) 맨 앞 피벗(초기 <code>9</code>) 퀵 정렬 → 분할된 좌·우 구간의 피벗을 이진 트리로 연결(<a href="정리노트_1126_Sorting.html#s1-quick">퀵 정렬</a>).</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>실제 첫 줄</h4>
+  <pre><code>(A) gap = 5 → (0,5):(14,31), (1,6):(5,37), (2,7):(43,88), (3,8):(27,6)→교환, (4,9):(18,35)
+(B) pivot = 9 → low는 73, high는 1에서 멈춤 → 73↔1 후 9↔1 → [1] 9 [42 73 ... 17]</code></pre>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>풀이</h4>
+  <div data-subpart="a">
+    <h5>(A) 쉘 정렬</h5>
+    <div class="widget-slot" data-widget-id="p2-shell"></div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>gap</th><th>적용 후 배열</th></tr></thead>
+        <tbody>
+          <tr><td><code>5</code></td><td><code>14 5 43 6 18 31 37 88 27 35</code></td></tr>
+          <tr><td><code>3</code></td><td><code>6 5 27 14 18 31 35 88 43 37</code></td></tr>
+          <tr><td><code>1</code></td><td><code>5 6 14 18 27 31 35 37 43 88</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>(A) 정답: <code>14 5 43 6 18 31 37 88 27 35</code> / <code>6 5 27 14 18 31 35 88 43 37</code> / <code>5 6 14 18 27 31 35 37 43 88</code></strong></p>
+  </div>
+  <div data-subpart="b">
+    <h5>(B) 퀵 정렬 피벗 트리</h5>
+    <p>피벗 트리의 모양은 순회 순서(층별 BFS vs 왼쪽 우선 DFS)와 무관하게 같아요. 아래 위젯은 정리노트 C 코드와 같은 <b>왼쪽 구간 우선 재귀(DFS)</b> 순서로 8개 피벗을 추적해요.</p>
+    <div class="widget-slot" data-widget-id="p2-quicksort"></div>
+    <pre><code>9                 /* 실제 분할 피벗 8개, 길이 1 종료 잎(*) 5개 */
 ├─ L 1*
 └─ R 42
    ├─ L 30
@@ -13,7 +42,23 @@
       └─ R 100
          └─ L 73
             └─ R 82
-               └─ L 80*</code></pre></div></div>
-<div class="layer formal" data-explanation="verify"><h4>완성 답과 검산</h4><div data-subpart="a"><h5>(A) 쉘 정렬</h5><p>간격 3 행의 0,3,6,9 위치는 6 ≤ 14 ≤ 35 ≤ 37이에요. 1,4,7은 5 ≤ 18 ≤ 88이며, 2,5,8은 27 ≤ 31 ≤ 43이에요. 간격 1에서 전 배열이 오름차순이에요.</p></div><div data-subpart="b"><h5>(B) 퀵 정렬</h5><p>왼쪽→노드→오른쪽 순서로 읽으면 <code>1 9 17 30 32 39 42 46 72 73 80 82 100</code>이 돼요. 8개 피벗과 5개 종료 잎을 모두 읽어 초기 13개를 보존해요.</p></div></div>
-<div class="layer warn" data-explanation="pitfall"><h4>헷갈리는 지점</h4><ul><li>(A) 연속 5개를 한 그룹으로 묶으면 인덱스 3의 27과 8의 6을 비교하지 못해 첫 행이 틀려요.</li><li>(B) 1을 실제 분할 피벗으로 세면 분할 횟수가 8회에서 9회로 잘못 늘어나요.</li></ul></div>
-<div class="layer formal" data-explanation="retry"><h4>해설 없이 다시 풀기</h4><ul><li>(A) gap을 받으면 인덱스의 나머지별로 위치를 나눠 적어요.</li><li>(B) 피벗 가지에 연결하기 전에 구간 길이를 확인하고 길이 1은 종료 잎으로 표시해요.</li></ul></div><div class="sum" hidden><div class="summary-group"><h4>(A) 쉘 정렬</h4><p>같은 나머지의 위치를 gap마다 정렬해요. 간격 1에서 배열 전체가 오름차순이 돼요.</p></div><div class="summary-group"><h4>(B) 퀵 정렬</h4><p>9에서 42로 이어져 양쪽 가지를 분할해요. 실제 피벗 8개와 종료 잎 5개를 구분해요.</p></div></div>
+               └─ L 80*</code></pre>
+    <p><strong>(B) 정답: 위 피벗 트리 (<code>9→1*,42 · 42→30,72 · 30→17*,32 · 32→39* · 72→46*,100 · 100→73 · 73→82 · 82→80*</code>)</strong></p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <ul>
+    <li>(A) 연속 5개씩 묶으면 3번(<code>27</code>)과 8번(<code>6</code>)을 비교하지 못해 <code>gap=5</code> 행이 틀려요.</li>
+    <li>(B) 길이 1 종료 잎(<code>1, 17, 39, 46, 80</code>)을 실제 분할 피벗과 혼동하지 않도록 점선·별표로 구분해요.</li>
+  </ul>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>답</h4>
+    <p>(A) <code>gap=5</code>: <code>14 5 43 6 18 31 37 88 27 35</code> / <code>gap=3</code>: <code>6 5 27 14 18 31 35 88 43 37</code> / <code>gap=1</code>: <code>5 6 14 18 27 31 35 37 43 88</code></p>
+    <p>(B) 피벗 트리: <code>9→1*,42 · 42→30,72 · 30→17*,32 · 32→39* · 72→46*,100 · 100→73 · 73→82 · 82→80*</code> (분할 8 + 잎 5)</p>
+  </div>
+</div>

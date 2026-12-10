@@ -1,7 +1,31 @@
-<div class="layer eli5" data-explanation="understand"><h4>문제의 단서</h4><p>퀵 정렬의 실제 교환 직후마다 전체 배열을 적어요. 원문은 피벗 선택법과 가지의 처리 순서를 정하지 않았어요.</p><ul><li>이 풀이에서는 강의의 왼쪽 피벗과 왼쪽 구간 우선 재귀로 진행해요.</li></ul></div>
-<div class="layer formal" data-explanation="recall"><h4>이 문제를 봤을 때 떠올릴 개념과 공식</h4><p>‘퀵 정렬’에서는 분할(partition)마다 양쪽에서 피벗 기준을 어긴 두 값을 교환해요. 마지막에 피벗과 오른쪽 탐색이 멈춘 위치를 바꾸면 피벗의 최종 자리가 정해져요.</p><p>정리노트 · <a href="정리노트_1126_Sorting.html#s1-partition">분할과 탐색</a></p></div>
-<div class="layer formal" data-explanation="start"><h4>종이에 적을 첫 줄</h4><p><code>pivot = 25</code>이고 왼쪽 탐색은 50, 오른쪽 탐색은 15에서 멈춰 첫 교환은 50↔15예요.</p></div>
-<div class="layer formal" data-explanation="solve"><h4>단계별 풀이</h4><div data-subpart="main"><div class="widget-slot" data-widget-id="p4-quicksort"></div><p>처음 세 교환(<code>50↔15, 72↔9, 25↔9</code>)으로 25를 고정하고, 왼쪽에서 <code>9↔3</code>, 오른쪽에서 <code>72↔50, 50↔46</code>까지 총 6회 교환으로 <code>3 9 15 25 46 50 72</code>를 완성해요.</p></div></div>
-<div class="layer formal" data-explanation="verify"><h4>완성 답과 검산</h4><div data-subpart="main"><p>25보다 작은 키는 3, 9, 15이므로 25는 네 번째 칸에 도착해요. 가장 큰 72는 끝 칸으로 가고, 오른쪽의 남은 두 키에서는 46이 50 앞에 와요. 전체 배열은 <code>3 9 15 25 46 50 72</code>로 정렬돼요.</p></div></div>
-<div class="layer warn" data-explanation="pitfall"><h4>헷갈리는 지점</h4><ul><li>양쪽의 값만 교환하고 피벗을 그대로 두면 <code>25 3 15 9</code>에서 25가 여전히 앞에 있어요. 피벗 자체가 경계로 이동하는 교환도 기록해요.</li></ul></div>
-<div class="layer formal" data-explanation="retry"><h4>해설 없이 다시 풀기</h4><ul><li>분할을 시작할 때 채택한 피벗 규칙과 재귀 순서를 한 줄 적어요.</li><li>현재 구간의 피벗 위치가 확정되면 그 칸을 빼고 다음 구간을 표시해요.</li></ul></div><div class="sum" hidden><div class="summary-group"><h4>강의 방식으로 추적</h4><p>왼쪽 피벗을 골라 양쪽에서 탐색하고 총 6회의 교환을 적어요.</p></div><div class="summary-group"><h4>검산</h4><p>25의 왼쪽에는 세 값, 72의 오른쪽에는 값이 없어요.</p></div></div>
+<div class="layer eli5" data-explanation="trigger">
+  <h4>단서와 도구</h4>
+  <p>퀵 정렬 오름차순 + 매 자리교환(swap)마다 기록 → 강의 기준(맨 왼쪽 피벗·왼쪽 구간 우선)으로 양쪽 교환과 피벗↔<code>high</code> 교환을 모두 기록(<a href="정리노트_1126_Sorting.html#s1-partition">정리노트</a>).</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>풀이</h4>
+  <div data-subpart="main">
+    <div class="widget-slot" data-widget-id="p4-quicksort"></div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>교환</th><th>피벗 · 쌍</th><th>교환 직후 배열</th></tr></thead>
+        <tbody>
+          <tr><td>1~3</td><td>피벗 <code>25</code>: <code>50↔15</code>, <code>72↔9</code>, <code>25↔9</code></td><td><code>25 3 15 72 9 46 50</code> → <code>25 3 15 9 72 46 50</code> → <code>9 3 15 [25] 72 46 50</code></td></tr>
+          <tr><td>4</td><td>피벗 <code>9</code>: <code>9↔3</code></td><td><code>3 [9] 15 [25] 72 46 50</code></td></tr>
+          <tr><td>5~6</td><td>피벗 <code>72</code>: <code>72↔50</code> / 피벗 <code>50</code>: <code>50↔46</code></td><td><code>3 9 15 25 50 46 [72]</code> → <code>3 9 15 25 46 [50] 72</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>정답: 총 6회 교환, 최종 배열 <code>3 9 15 25 46 50 72</code></strong> (원문에 피벗·재귀 순서 명시가 없어 강의 기준 적용)</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><code>low</code>·<code>high</code> 교환만 적고 피벗과 <code>high</code>를 바꾸는 마지막 교환(3·4·5·6번)을 빠뜨리면 피벗이 제자리에 확정되지 않아요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group"><h4>답</h4><p>강의 기준(왼쪽 피벗) 6회 교환: <code>50↔15</code>, <code>72↔9</code>, <code>25↔9</code>, <code>9↔3</code>, <code>72↔50</code>, <code>50↔46</code> → <strong><code>3 9 15 25 46 50 72</code></strong>.</p></div>
+</div>

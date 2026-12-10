@@ -23,7 +23,7 @@
 
 ### P1. 핵심 이론 단답·선택 확인 (18점, 각 3점)
 
-lecture-mock-final-v2-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+lecture-mock-final-v2-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 기말고사 전 범위(트리·힙·그래프·정렬·해싱·탐색)의 핵심 개념에 대해 다음 물음에 간결히 답하시오.
 
@@ -117,7 +117,7 @@ lecture-mock-final-v2-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P2. 허프만 코딩 트리(Huffman Tree) 구축과 비트 수 계산 (14점)
 
-lecture-mock-final-v2-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+lecture-mock-final-v2-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 어떤 메시지에 6개의 글자가 다음 빈도로 나타난다. 가장 작은 두 빈도를 꺼내 합친 노드를 다시 넣는 과정을 반복하여 허프만 코딩 트리를 만든다.
 
@@ -200,7 +200,7 @@ $8 + 28 + 30 + 26 + 36 + 50 = 178$이에요. 합쳐서 만든 노드 값의 합 
 
 ### P3. 최소 비용 신장 트리: Kruskal과 Prim (14점)
 
-lecture-mock-final-v2-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+lecture-mock-final-v2-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래의 연결된 무방향 가중치 그래프(정점 `a`~`g`, 간선 11개)에 대해 물음에 답하시오.
 
@@ -287,7 +287,7 @@ lecture-mock-final-v2-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P4. 합병 정렬(Merge Sort) 단계 추적과 공간 복잡도 (14점)
 
-lecture-mock-final-v2-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+lecture-mock-final-v2-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 초기 배열을 `mid = (left + right) / 2`로 나누는 합병 정렬로 오름차순 정렬한다.
 
@@ -307,7 +307,7 @@ lecture-mock-final-v2-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 #### 핵심 단서와 도구
 
-`mid = (left + right) / 2`로 나누는 합병 정렬(Merge Sort) → 8칸은 $8 \to 4 \to 2 \to 1$로 나뉘어 합병이 세 층이에요. 합병은 두 부분 배열의 맨 앞끼리만 비교하고, 한쪽이 비면 나머지는 비교 없이 복사해요.
+`mid = (left + right) / 2`로 나누는 합병 정렬(Merge Sort) → 8칸은 $8 \to 4 \to 2 \to 1$로 나뉘어 합병이 세 층이에요. 합병은 두 부분 배열의 맨 앞끼리만 비교하고, 한쪽이 비면 나머지는 비교 없이 복사해요. 실제 C 재귀(`merge_sort`)는 왼쪽 절반을 바닥까지 먼저 끝내지만(DFS), 단계별 표는 같은 크기(층)의 합병을 한 줄에 묶어(BFS) 적어요.
 
 #### 첫 줄 잡기
 
@@ -353,6 +353,8 @@ lecture-mock-final-v2-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 **(a) 크기 2 단계에서 전체를 정렬해 버리기**: 크기 2 단계는 이웃한 두 칸끼리만 정렬해요. `7`은 아직 인덱스 2에 있고 맨 앞으로 오지 않아요.
 
+**(a) 재귀 호출 순서(DFS)와 표 기록(BFS) 혼동**: C 코드 `merge_sort`는 왼쪽 절반 `[0..3]`을 먼저 끝낸 뒤 오른쪽 `[4..7]`로 넘어가지만, 좌·우 구간이 독립이라 같은 크기(층)끼리 묶어 적은 표와 각 합병 결과는 같아요.
+
 **페이지 요약**
 
 #### P4 최종 답
@@ -369,7 +371,7 @@ lecture-mock-final-v2-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P5. 해싱(Hashing): 이차 조사법 vs 체이닝 (12점)
 
-lecture-mock-final-v2-p5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+lecture-mock-final-v2-p5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 크기가 $M = 11$인 해시 테이블(인덱스 `0`~`10`)에서 해시 함수 $h(k) = k \bmod 11$을 사용한다. 다음 6개의 키를 순서대로 삽입할 때 물음에 답하시오. 충돌 횟수는 이미 차 있는 버킷을 조사한 횟수로 센다.
 
@@ -437,7 +439,7 @@ $h(k) = k \bmod 11$ + 이차 조사법 → 조사 위치는 $h(k)$, $h(k)+1$, $h
 
 ### P6. 색인 순차 탐색(Indexed Sequential Search) 인덱스 설계와 비교 횟수 (14점)
 
-lecture-mock-final-v2-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+lecture-mock-final-v2-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 정렬된 크기 12의 주 자료 테이블 `list[0..11]`이 있다.
 
@@ -511,7 +513,7 @@ lecture-mock-final-v2-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P7. 기존 AVL 트리에 연속 삽입 · 최인접 불균형 조상 · 회전 (14점)
 
-lecture-mock-final-v2-p7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+lecture-mock-final-v2-p7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV2-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래 AVL 트리에 4개의 키를 순서대로 삽입한다. 균형 인수는 $\text{BF} = (\text{왼쪽 서브트리 높이}) - (\text{오른쪽 서브트리 높이})$이다.
 
