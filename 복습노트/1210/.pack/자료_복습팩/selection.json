@@ -1,0 +1,298 @@
+{
+  "range": "1210",
+  "mode": "new",
+  "taught_evidence": {
+    "stt": "STT/1210 자구알.md",
+    "slides": "자료구조_강의록_2026/Software_12_Search.pdf (S12 p1-19)",
+    "taught_chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "range_chapters": [
+      12
+    ]
+  },
+  "concept_overrides": {},
+  "selected": [
+    {
+      "id": "p1",
+      "source": "2016-final-ljw-q3",
+      "source_kind": "past-exam",
+      "original_id": "2016-final-ljw-q3",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "from_the_past/기출/문제은행.json",
+        "locator": "2016-final-ljw-q3",
+        "sha256": "0cada1b81b987d116d2a2694f9dc8f91ff2401a91663bfb8c21ef6eaa306b6b0"
+      },
+      "answer": "1) BST: 10(루트)→오른쪽 20(L:15, R:30)→30(R:40)→40(L:35, R:45). 2) Max Heap: [45, 30, 40, 10, 15, 20, 35]. 3) 중위 순회: ① 10 15 20 30 35 40 45 ② 10 30 15 45 20 40 35. 4) 삭제 과정: 45→[40,30,35,10,15,20], 40→[35,30,20,10,15], 35→[30,15,20,10], 30→[20,15,10], 20→[15,10], 15→[10], 10→빈 힙. 5) AVL: 30 삽입 시 RR 회전(10 기준), 35 삽입 시 RL 회전(30 기준); 최종 레벨 순서 20, 10, 35, 15, 30, 40, 45. 6) 탐색 복잡도: BST 평균 O(log n)·최악 O(n), AVL 항상 O(log n), Heap 탐색 O(n)(최댓값만 O(1)).",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p2",
+      "source": "2016-final-ljw-q7",
+      "source_kind": "past-exam",
+      "original_id": "2016-final-ljw-q7",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "from_the_past/기출/문제은행.json",
+        "locator": "2016-final-ljw-q7",
+        "sha256": "0cada1b81b987d116d2a2694f9dc8f91ff2401a91663bfb8c21ef6eaa306b6b0"
+      },
+      "answer": "① 이진 탐색 4회(인덱스 9→14→17→18) ② 보간 탐색 1회(인덱스 18 = 0 + (19-1)/(20-1)×19)",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p3",
+      "source": "2015-ljw-q1",
+      "source_kind": "past-exam",
+      "original_id": "2015-ljw-q1",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "from_the_past/기출/문제은행.json",
+        "locator": "2015-ljw-q1",
+        "sha256": "0cada1b81b987d116d2a2694f9dc8f91ff2401a91663bfb8c21ef6eaa306b6b0"
+      },
+      "answer": "1) 높이 h인 균형 이진 트리는 n ≈ 2^h - 1이므로 h ≈ log2(n+1), 탐색은 높이에 비례해 O(log n). 2) ① (-y - 6×3) ÷ z + 2 ② -5. 3) ① 이진 탐색 트리 ② O(log n) ③ 균형 인수(balance factor). 4) 삽입 정렬, 퀵 정렬. 5) 해싱 최악 O(n), max heap 최댓값 O(1), 트리 중위 순회 O(n), 힙 정렬 O(n log n), 순차탐색 삭제 O(n), 경사 BST 삽입 O(n), 해싱 일반 탐색 O(1). 6) 여러 키가 같은 주소로 해시되어 인접 버킷에 몰리는 집중(클러스터링)이 발생하며, 이차 조사법·이중 해싱·체이닝 등으로 완화한다.",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p4",
+      "source": "2017-final2-q7",
+      "source_kind": "past-exam",
+      "original_id": "2017-final2-q7",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "from_the_past/기출/문제은행.json",
+        "locator": "2017-final2-q7",
+        "sha256": "0cada1b81b987d116d2a2694f9dc8f91ff2401a91663bfb8c21ef6eaa306b6b0"
+      },
+      "answer": "(a) BST: 60(L:50, R:80), 50(L:20, R:55), 80(L:70, R:90), 20(L:10, R:40), 40(L:35). 35 방문 노드: 60, 50, 20, 40, 35. (b) AVL(LL→RR→RL→LR 회전): 레벨 순서 60, 40, 80, 20, 50, 70, 90, 10, 35, 55. 35 방문 노드: 60, 40, 20, 35.",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p5",
+      "source": "2017-final-kdh-q6",
+      "source_kind": "past-exam",
+      "original_id": "2017-final-kdh-q6",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "from_the_past/기출/문제은행.json",
+        "locator": "2017-final-kdh-q6",
+        "sha256": "0cada1b81b987d116d2a2694f9dc8f91ff2401a91663bfb8c21ef6eaa306b6b0"
+      },
+      "answer": "(a) BST: 55(L:3, R:72), 3(R:7), 7(R:9), 9(R:16). 16 방문 노드: 55, 3, 7, 9, 16. (b) AVL(7 삽입 시 LR 회전, 16 삽입 시 RL 회전): 레벨 순서 9, 7, 55, 3, 16, 72. 16 방문 노드: 9, 55, 16.",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p6",
+      "source": "2019-final-q3",
+      "source_kind": "past-exam",
+      "original_id": "2019-final-q3",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "from_the_past/기출/문제은행.json",
+        "locator": "2019-final-q3",
+        "sha256": "0cada1b81b987d116d2a2694f9dc8f91ff2401a91663bfb8c21ef6eaa306b6b0"
+      },
+      "answer": "균형 인수 (balance factor)",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p7",
+      "source": "lecture-s12-p4-seq-search2",
+      "source_kind": "lecture-code",
+      "original_id": "lecture-s12-p4-seq-search2",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "자료구조_강의록_2026/Software_12_Search.pdf",
+        "locator": "p4:seq_search2",
+        "sha256": "9ec164c3da932eac3690601f0458848422810ec77a4d9bd58abb6d2677bd3829"
+      },
+      "answer": "(a) key=8: list[5]=8 저장 후 i=0(9), 1(5), 2(8)에서 루프 종료. i(2) != high+1(5)이므로 인덱스 2 반환. (b) key=2: list[5]=2 저장 후 i=0..4를 지나 i=5(2)에서 종료. i == high+1(5)이므로 실패(-1) 반환. (c) 배열 끝 다음 칸 list[high+1]에 보초(key)를 쓰므로 배열 크기가 최소 n+1이어야 하며, 반복문 안의 배열 범위 검사(i<=high)와 if 분기를 없애 실제 실행 효율을 높인다.",
+      "verification": {
+        "method": "c-run",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p8",
+      "source": "lecture-s12-p7-indexed-search",
+      "source_kind": "lecture-code",
+      "original_id": "lecture-s12-p7-indexed-search",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "자료구조_강의록_2026/Software_12_Search.pdf",
+        "locator": "p7:indexed-sequential-search-55",
+        "sha256": "9ec164c3da932eac3690601f0458848422810ec77a4d9bd58abb6d2677bd3829"
+      },
+      "answer": "(a) 인덱스 테이블에서 3 < 55, 22 <= 55 < 67이므로 주 자료 리스트 구간 [3..5](22, 31, 55)로 좁혀지고, 인덱스 5에서 55를 찾는다(인덱스 비교 후 22를 이미 확인했으면 [4..5] 두 번만 추가 비교). (b) 주 자료 리스트와 인덱스 테이블이 모두 정렬되어 있어야 구간 판정이 성립한다. (c) 주 자료 크기 n, 인덱스 크기 m이면 한 구간이 약 n/m개로 줄어 전체 O(n) 순차 스캔 대신 O(m + n/m) 수준으로 비교 횟수를 줄인다.",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p9",
+      "source": "textbook-ch13-q02",
+      "source_kind": "textbook",
+      "original_id": "ch13-q02",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "교과서/extracted/ch13/questions.json",
+        "locator": "ch13-q02",
+        "sha256": "f0364b013b8a8345e973dbb08f24e7fcda52a3117541b256212f26200d6ed940"
+      },
+      "answer": "(1) 순차 탐색: 인덱스 0(8)부터 9(28)까지 차례로 비교 → 10회. (2) 이진 탐색: [0..15] mid=7(23) < 28 → [8..15] mid=11(31) > 28 → [8..10] mid=9(28) 일치 → 3회. (3) 보간 탐색: pos = floor((28-8)/(40-8) × (15-0) + 0) = floor(9.375) = 9, list[9]=28 일치 → 1회.",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p10",
+      "source": "textbook-ch13-q04",
+      "source_kind": "textbook",
+      "original_id": "ch13-q04",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "교과서/extracted/ch13/questions.json",
+        "locator": "ch13-q04",
+        "sha256": "88deb37982ba47337d96dfcd4f4cf5c7fdb77a375714b7593e0438e2aff0c91f"
+      },
+      "answer": "27회 (원소 수 n=100,000,000일 때 탐색 단계당 키 비교 1회 기준 최악 비교 횟수는 floor(log2(100,000,000)) + 1 = 26 + 1 = 27회)",
+      "verification": {
+        "method": "python",
+        "reference": "answers.py",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p11",
+      "source": "textbook-ch13-q01",
+      "source_kind": "textbook",
+      "original_id": "ch13-q01",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "교과서/extracted/ch13/questions.json",
+        "locator": "ch13-q01",
+        "sha256": "3a0f370920165a0ebc6d3fcbe21e691e3bfbda044fd468e9ebb56295f189cb45"
+      },
+      "answer": "(C) 피보나치 수열에 따라 다음에 비교할 대상을 선정하여 검색한다. (이진 탐색은 매 단계 중앙값 middle = (low+high)/2를 비교해 탐색 범위를 절반으로 줄인다.)",
+      "verification": {
+        "method": "lecture-reference",
+        "reference": "S12 p5-13",
+        "result": "pass"
+      }
+    },
+    {
+      "id": "p12",
+      "source": "textbook-ch13-q03",
+      "source_kind": "textbook",
+      "original_id": "ch13-q03",
+      "prerequisites": [
+        12
+      ],
+      "evidence": {
+        "path": "교과서/extracted/ch13/questions.json",
+        "locator": "ch13-q03",
+        "sha256": "e2a7e8ae33fcbf9a7f651eaad856fae5a68a891d20b2e7a06cc968162ceb6f33"
+      },
+      "answer": "(B) 삽입 후 (탐색은 일반 BST와 동일해 트리 구조가 변하지 않으며, 삽입·삭제 후 균형 인수가 ±2가 된 노드에서 회전이 일어난다.)",
+      "verification": {
+        "method": "lecture-reference",
+        "reference": "S12 p5-13",
+        "result": "pass"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "source": "2019-final-q8",
+      "reason": "원본 키 값 미복원(unverified) 및 미학습 AVL 삭제 포함"
+    },
+    {
+      "source": "unk-final-ltk-q7",
+      "reason": "미학습 AVL 삭제 연산(85 삭제 후 균형 조정) 포함"
+    },
+    {
+      "source": "textbook-ch13-q05",
+      "reason": "미학습 2-3 트리 소문항(c) 포함"
+    },
+    {
+      "source": "textbook-ch13-q06",
+      "reason": "미학습 2-3 트리 소문항(c) 포함"
+    },
+    {
+      "source": "textbook-ch13-q07",
+      "reason": "난수 실험 구현 과제형으로 기말 이론/추적 범위와 비중복 우선순위 낮음"
+    },
+    {
+      "source": "textbook-ch13-q08",
+      "reason": "BST 정렬 구현형으로 기존 기출·교과서로 핵심 범위 충족"
+    },
+    {
+      "source": "textbook-ch13-q09",
+      "reason": "알파벳 12개 AVL 삽입 추적은 기출 3문항(p1,p4,p5)과 12문항 균형 고려해 제외"
+    }
+  ]
+}

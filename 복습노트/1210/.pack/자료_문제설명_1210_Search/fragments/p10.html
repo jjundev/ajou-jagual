@@ -1,0 +1,28 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p>정렬된 $n = 100{,}000{,}000$개 원소의 이진 탐색 최악 비교 횟수 → 단계당 키 비교 1회 기준 $\lfloor \log_2 n \rfloor + 1$ 공식을 써요. · <a href="정리노트_1210_Search.html#s1-binary-search">정리노트: 이진 탐색</a></p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="main">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>계산과 근거</th></tr></thead>
+      <tbody>
+        <tr><td>2의 거듭제곱 범위</td><td>$2^{26} = 67{,}108{,}864 &lt; 100{,}000{,}000 &lt; 134{,}217{,}728 = 2^{27}$</td></tr>
+        <tr><td>최악 비교 횟수</td><td>$\lfloor \log_2(100{,}000{,}000) \rfloor + 1 = 26 + 1 =$ <b>27회</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>매 비교마다 구간이 절반 이하로 줄어들므로 26번 줄이면 최대 1~2칸이 남고, 마지막 1번을 더해 최대 <b>27회</b> 안에 탐색 성패가 결정돼요.</p>
+    <p><b>정답</b>: <b>27회</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>$\lfloor \log_2 n \rfloor = 26$에서 <code>+ 1</code>을 빼먹으면 구간 길이가 1이 되었을 때의 마지막 비교를 누락해요(예: $n = 1$일 때 $\lfloor \log_2 1 \rfloor + 1 = 1$회).</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>$2^{26} &lt; 10^8 &lt; 2^{27}$ → $\lfloor \log_2(10^8) \rfloor + 1 = 26 + 1 =$ <b>27회</b></p>
+  </div>
+</div>

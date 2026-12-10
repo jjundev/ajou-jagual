@@ -1,0 +1,50 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p>10개 수 <code>60, 50, 20, 80, 90, 70, 55, 10, 40, 35</code>를 순서대로 삽입 → (a)는 일반 BST, (b)는 삽입마다 가장 가까운 $|\text{BF}|=2$ 조상에서 <b>LL → RR → RL → LR</b> 4가지 회전을 차례로 적용해 키 <code>35</code> 탐색 경로를 비교해요. · <a href="정리노트_1210_Search.html#s2-avl-trace">정리노트: AVL 트리 종합 삽입 예제</a></p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>종이에 적을 첫 줄</h4>
+  <p>첫 세 수 <code>60 → 50 → 20</code>은 왼쪽으로 일렬로 붙어요. 일반 BST는 그대로 두지만, AVL 트리는 <code>20</code> 삽입 직후 <code>60</code>의 균형 인수가 $+2$가 되어 즉시 <b>LL 회전</b>으로 루트가 <code>50</code>으로 바뀌어요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) 일반 BST 구축과 35 탐색 경로</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키</th><th>부착 위치</th></tr></thead>
+      <tbody>
+        <tr><td><code>60, 50, 20</code></td><td>루트 <code>60</code> → <code>60(L:50)</code> → <code>50(L:20)</code></td></tr>
+        <tr><td><code>80, 90, 70</code></td><td><code>60(R:80)</code> → <code>80(R:90)</code>, <code>80(L:70)</code></td></tr>
+        <tr><td><code>55, 10, 40, 35</code></td><td><code>50(R:55)</code>, <code>20(L:10, R:40)</code>, <code>40(L:35)</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: BST 구조 <code>60(L:50(L:20(L:10, R:40(L:35)), R:55), R:80(L:70, R:90))</code> · <code>35</code> 방문 노드(5개): <b><code>60, 50, 20, 40, 35</code></b></p>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) AVL 트리 구축과 35 탐색 경로</b>: 4가지 회전이 정확히 한 번씩 발생해요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키</th><th>불균형 조상과 회전</th><th>회전 후 구조 요약</th></tr></thead>
+      <tbody>
+        <tr><td><code>60, 50</code></td><td>균형 유지</td><td><code>60(L:50)</code></td></tr>
+        <tr><td><code>20</code></td><td><code>60</code> ($\text{BF}=+2$) → <b>LL 회전</b></td><td>루트 <code>50(L:20, R:60)</code></td></tr>
+        <tr><td><code>80</code></td><td>균형 유지</td><td><code>60(R:80)</code></td></tr>
+        <tr><td><code>90</code></td><td><code>60</code> ($\text{BF}=-2$) → <b>RR 회전</b></td><td><code>50(L:20, R:80(L:60, R:90))</code></td></tr>
+        <tr><td><code>70</code></td><td><code>50</code> ($\text{BF}=-2$) → <b>RL 회전</b></td><td><code>80</code> 우회전 → <code>50</code> 좌회전: 루트 <code>60(L:50(L:20), R:80(L:70, R:90))</code></td></tr>
+        <tr><td><code>55, 10, 40</code></td><td>균형 유지</td><td><code>50(L:20(L:10, R:40), R:55)</code></td></tr>
+        <tr><td><code>35</code></td><td><code>50</code> ($\text{BF}=+2$) → <b>LR 회전</b></td><td><code>20</code> 좌회전 → <code>50</code> 우회전: <code>40</code>이 <code>60</code>의 왼쪽 자식, <code>35</code>는 <code>20</code>의 오른쪽 자식</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: 최종 AVL 트리 레벨 순서 <b><code>60, 40, 80, 20, 50, 70, 90, 10, 35, 55</code></b> · <code>35</code> 방문 노드(4개): <b><code>60, 40, 20, 35</code></b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><code>70</code> 삽입 후 RL 회전에서 <code>60</code>의 오른쪽 자식이 된 <code>70</code>이 <code>80</code>의 왼쪽 자식으로 넘어가야 하고, <code>35</code> 삽입 후 LR 회전에서는 <code>40</code>의 왼쪽 자식이던 <code>35</code>가 <code>20</code>의 오른쪽 자식으로 재배치돼요. 이 중간 서브트리 이동을 빠뜨리면 BST 순서가 깨져요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>(a) BST: <code>35</code> 방문 <b><code>60, 50, 20, 40, 35</code></b> (5개)</p>
+    <p>(b) AVL (LL→RR→RL→LR): 레벨 순서 <code>60, 40, 80, 20, 50, 70, 90, 10, 35, 55</code> · <code>35</code> 방문 <b><code>60, 40, 20, 35</code></b> (4개)</p>
+  </div>
+</div>

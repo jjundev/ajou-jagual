@@ -1,0 +1,30 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p>AVL 트리에서 회전이 일어나는 시점(단일 선택) → 트리 높이와 균형 인수($\text{BF}$)가 실제로 변해 $|\text{BF}| = 2$가 발생하는 연산을 찾아요. · <a href="정리노트_1210_Search.html#s2-avl-bf">정리노트: AVL 트리와 균형 인수</a></p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) 소거(오답)</b>: 삽입 전에는 이미 AVL 균형 상태이므로 회전할 불균형이 아직 발생하지 않았어요.</p>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) 정답</b>: BST 규칙대로 새 노드를 <b>삽입 후</b>(또는 삭제 후) 루트까지의 조상 중 균형 인수가 $\pm 2$로 깨진 노드에서 LL·RR·RL·LR 회전을 수행해요.</p>
+  </div>
+  <div data-subpart="c">
+    <p><b>(c) 소거(오답)</b>: 탐색 연산은 일반 BST와 동일하게 읽기만 하므로 트리 구조와 높이가 변하지 않아요.</p>
+  </div>
+  <div data-subpart="d">
+    <p><b>(d) 소거(오답)</b>: 탐색 후에도 노드 추가·삭제가 없어 균형 인수가 변하지 않아요.</p>
+  </div>
+  <p><b>정답</b>: <b>(B) 삽입 후</b></p>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>AVL 트리의 탐색이 빠르다고 해서 ‘탐색 중’이나 ‘탐색 후’에 회전이 일어난다고 혼동하기 쉬워요. 회전은 구조가 바뀌는 <b>삽입·삭제 후</b>에만 일어나요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p><b>(B) 삽입 후</b> (탐색은 구조 불변, 삽입·삭제 후 $|\text{BF}|=2$ 발생 시 회전)</p>
+  </div>
+</div>

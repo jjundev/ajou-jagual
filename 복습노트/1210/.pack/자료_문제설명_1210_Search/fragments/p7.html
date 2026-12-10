@@ -1,0 +1,54 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p><code>list[high+1] = key</code>로 보초(sentinel)를 세운 <code>seq_search2</code> → 루프 종료 조건이 <code>list[i] == key</code> 하나뿐이므로 종료 시점의 <code>i</code>가 <code>high+1</code>인지 비교해 성공/실패를 갈라요. · <a href="정리노트_1210_Search.html#s0-seq-search">정리노트: 순차 탐색과 개선된 순차 탐색</a></p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>종이에 적을 첫 줄</h4>
+  <p>전역 배열 <code>list[0..4] = {9, 5, 8, 3, 7}</code>에 대해 <code>high + 1 = 5</code> 칸이 보초 자리예요. 함수 진입 첫 줄에서 <code>list[5] = key</code>를 덮어쓴 뒤 <code>i = 0</code>부터 비교를 시작해요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) <code>seq_search2(8, 0, 4)</code> 추적</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>배열/변수 상태 및 근거</th></tr></thead>
+      <tbody>
+        <tr><td>보초 설정</td><td><code>list[5] = 8</code> → <code>{9, 5, 8, 3, 7, 8}</code></td></tr>
+        <tr><td>반복 진행</td><td><code>i=0</code> (<code>9 != 8</code>) → <code>i=1</code> (<code>5 != 8</code>) → <code>i=2</code> (<code>8 == 8</code>, 루프 종료)</td></tr>
+        <tr><td>종료 판정</td><td><code>i == 5</code>는 거짓(<code>2 != 5</code>) → <code>else return 2;</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: <code>list[5] = 8</code> 저장 후 <code>i = 0 → 1 → 2</code>에서 종료, <b><code>2</code></b> 반환</p>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) <code>seq_search2(2, 0, 4)</code> 추적</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>배열/변수 상태 및 근거</th></tr></thead>
+      <tbody>
+        <tr><td>보초 설정</td><td><code>list[5] = 2</code> → <code>{9, 5, 8, 3, 7, 2}</code></td></tr>
+        <tr><td>반복 진행</td><td><code>i=0</code>(9), <code>1</code>(5), <code>2</code>(8), <code>3</code>(3), <code>4</code>(7) 모두 불일치 → <code>i=5</code> (<code>2 == 2</code>, 보초에서 종료)</td></tr>
+        <tr><td>종료 판정</td><td><code>i == 5</code>(<code>high+1</code>) 참 → <code>return -1;</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: <code>list[5] = 2</code> 저장 후 <code>i = 0..4</code>를 지나 <code>i = 5</code>에서 종료, <b><code>-1</code></b> 반환</p>
+  </div>
+  <div data-subpart="c">
+    <p><b>(c) 배열 크기 최소 <code>n+1</code> 이유와 구조적 이점</b></p>
+    <ul>
+      <li><b><code>n+1</code> 제약</b>: 실제 데이터 <code>n</code>개(<code>0..n-1</code>) 바로 다음 칸인 <code>list[high+1]</code>(=<code>list[n]</code>)에 보초 <code>key</code>를 기록해야 하므로 최소 <code>n+1</code>칸이 필요해요(크기가 <code>n</code>이면 배열 범위 초과).</li>
+      <li><b>반복문 이점</b>: 기본 <code>seq_search</code>는 매 반복마다 범위 검사(<code>i &lt;= high</code>)와 값 검사(<code>list[i] == key</code>) 두 조건을 확인하지만, <code>seq_search2</code>는 보초가 종료를 보장해 범위 검사와 내부 <code>if</code> 분기를 제거해요. 시간복잡도 차수는 $O(n)$으로 같지만 반복당 비교·분기 비용이 줄어 실제 실행이 빨라져요.</li>
+    </ul>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>(b)에서 <code>list[5] == 2</code>로 루프가 멈췄다고 인덱스 <code>5</code>를 반환한다고 쓰면 틀려요. <code>list[high+1]</code>은 직접 넣어 둔 보초이므로 <code>i == high+1</code>은 곧 탐색 실패(<code>-1</code>)예요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>(a) <code>seq_search2(8, 0, 4)</code>: <code>list[5]=8</code>, <code>i=0→1→2</code> 종료 → <b><code>2</code></b> 반환</p>
+    <p>(b) <code>seq_search2(2, 0, 4)</code>: <code>list[5]=2</code>, <code>i=0..5</code> 보초 도달 → <b><code>-1</code></b> 반환</p>
+    <p>(c) <code>list[high+1]</code> 보초 공간 때문에 최소 <code>n+1</code>칸 필요; 반복 내 범위 검사(<code>i&lt;=high</code>)와 <code>if</code> 분기를 없애 실제 비교 횟수 절감</p>
+  </div>
+</div>

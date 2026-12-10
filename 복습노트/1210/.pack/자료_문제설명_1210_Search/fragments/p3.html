@@ -1,0 +1,84 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p>균형 이진 트리 높이($n \approx 2^h - 1$), 수식 트리 중위 순회(우선순위 괄호), AVL 정의, 삽입·퀵 정렬 특징, Big-O 7항목, 해싱 클러스터링 해결법을 각각 핵심 정의와 대조해요. · <a href="정리노트_1210_Search.html#s2-avl-bf">정리노트: AVL 트리와 균형 인수</a> · <a href="정리노트_1210_Search.html#s2-bs-vs-bst">BST와 균형</a></p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>종이에 적을 첫 줄</h4>
+  <p>(a)는 높이 $h$인 포화 이진 트리의 노드 수 $n = 2^h - 1$에서 $h$를 풀어내는 식부터, (b)는 수식 트리의 가장 아래 서브트리(<code>-y</code>와 <code>6 × 3</code>)부터 올려 묶어요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) 균형 이진 트리의 시간복잡도가 $\log n$에 비례하는 이유</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>식과 근거</th></tr></thead>
+      <tbody>
+        <tr><td>노드 수와 높이 관계</td><td>높이가 $h$인 균형(포화) 이진 트리는 레벨마다 노드 수가 2배씩 늘어 $n \approx 2^h - 1$</td></tr>
+        <tr><td>$h$에 대해 정리</td><td>$2^h \approx n + 1 \implies h \approx \log_2(n + 1)$</td></tr>
+        <tr><td>탐색 시간 연결</td><td>탐색은 루트에서 리프까지 한 레벨씩 내려가므로 최대 비교 횟수가 높이 $h$, 즉 $O(\log n)$에 비례</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) 수식 트리 중위 순회와 결과값 ($y = 3, z = 3$)</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>서브트리 / 항목</th><th>식과 계산 근거</th></tr></thead>
+      <tbody>
+        <tr><td><code>—</code>(뺄셈) 서브트리</td><td>왼쪽 단항 <code>-y</code>, 오른쪽 <code>6 × 3</code> → <code>-y - 6×3</code> (곱셈이 우선이라 괄호 불필요)</td></tr>
+        <tr><td><code>÷</code>와 <code>+</code> 결합</td><td><code>÷</code>가 <code>—</code>보다 우선이므로 뺄셈을 괄호로 묶고, <code>+ 2</code>는 <code>÷</code>보다 낮아 괄호 불필요</td></tr>
+        <tr><td>(i) 중위 순회 결과</td><td><b><code>(-y - 6×3) ÷ z + 2</code></b></td></tr>
+        <tr><td>(ii) 결과값</td><td>$(-3 - 18) \div 3 + 2 = (-21) \div 3 + 2 = -7 + 2 =$ <b>$-5$</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div data-subpart="c">
+    <p><b>(c) AVL 트리 빈칸</b>: (i) <b>이진 탐색 트리</b>, (ii) <b>$O(\log n)$</b>, (iii) <b>균형 인수(balance factor)</b></p>
+  </div>
+  <div data-subpart="d">
+    <p><b>(d) 정렬 알고리즘 빈칸</b></p>
+    <ul>
+      <li>(i) 이미 정렬 시 $O(n)$, 역순 시 $O(n^2)$ 비교 → <b>삽입(Insertion)</b> 정렬</li>
+      <li>(ii) 분할 정복 + 피벗 기준 partition, 평균 최속(기수 정렬 제외) → <b>퀵(Quick)</b> 정렬</li>
+    </ul>
+  </div>
+  <div data-subpart="e">
+    <p><b>(e) 시간복잡도 Big-O 표기</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>항목</th><th>Big-O 및 근거</th></tr></thead>
+      <tbody>
+        <tr><td>(i) 해싱 최악 탐색</td><td><b>$O(n)$</b> (모든 키가 한 버킷에 충돌)</td></tr>
+        <tr><td>(ii) 최대 힙 최댓값 찾기</td><td><b>$O(1)$</b> (루트 노드 즉시 조회)</td></tr>
+        <tr><td>(iii) 트리 중위 순회</td><td><b>$O(n)$</b> (모든 노드 정확히 1회 방문)</td></tr>
+        <tr><td>(iv) 힙 정렬</td><td><b>$O(n \log n)$</b> ($n$개 원소 각각 $O(\log n)$ 재구성)</td></tr>
+        <tr><td>(v) 순차 탐색 삭제</td><td><b>$O(n)$</b> (탐색 및 뒤 원소 이동)</td></tr>
+        <tr><td>(vi) 경사 BST 삽입</td><td><b>$O(n)$</b> (트리가 일렬 사슬이 되어 높이 $n$)</td></tr>
+        <tr><td>(vii) 해싱 일반 탐색</td><td><b>$O(1)$</b> (해시 함수로 버킷 직접 계산)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div data-subpart="f">
+    <p><b>(f) 해싱 클러스터링 원인과 해결 방법</b></p>
+    <ul>
+      <li><b>원인</b>: 여러 키가 같은 해시 주소로 충돌할 때 선형 조사법 등이 인접한 빈 버킷에 연속 배치하면서 자료가 한 곳에 뭉치는 집중·결합(clustering)이 발생해 탐색 길이가 길어져요.</li>
+      <li><b>해결 방법</b>: <b>이차 조사법(quadratic probing)</b>, <b>이중 해싱(double hashing)</b>, <b>체이닝(chaining)</b> 등을 사용해요.</li>
+    </ul>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <ul>
+    <li>(b)에서 <code>÷</code> 아래의 뺄셈에 괄호를 빼먹으면 <code>-y - 6×3 ÷ z + 2</code>가 되어 연산 순서가 완전히 달라져요.</li>
+    <li>(e)(ii) 최대 힙에서 최댓값 <b>조회</b>는 $O(1)$이지만, 최댓값 <b>삭제</b>는 $O(\log n)$이므로 질문이 ‘찾기’인지 ‘삭제’인지 꼭 구분하세요.</li>
+  </ul>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>(a) $n \approx 2^h - 1 \implies h \approx \log_2(n+1)$, 탐색은 높이에 비례해 $O(\log n)$</p>
+    <p>(b) (i) <code>(-y - 6×3) ÷ z + 2</code>, (ii) <b>$-5$</b></p>
+    <p>(c) (i) 이진 탐색 트리, (ii) $O(\log n)$, (iii) 균형 인수(balance factor)</p>
+    <p>(d) (i) 삽입 정렬, (ii) 퀵 정렬</p>
+    <p>(e) (i) $O(n)$, (ii) $O(1)$, (iii) $O(n)$, (iv) $O(n \log n)$, (v) $O(n)$, (vi) $O(n)$, (vii) $O(1)$</p>
+    <p>(f) 충돌 시 인접 버킷 집중(선형 조사 등) → 이차 조사법·이중 해싱·체이닝으로 해결</p>
+  </div>
+</div>

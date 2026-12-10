@@ -1,0 +1,36 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p>정렬된 <code>1..20</code>(인덱스 <code>0..19</code>)에서 <code>target = 19</code> 찾기 → 이진 탐색은 $\text{mid} = \lfloor(\text{low}+\text{high})/2\rfloor$, 보간 탐색은 $\text{pos} = \lfloor \frac{\text{key}-\text{list}[\text{low}]}{\text{list}[\text{high}]-\text{list}[\text{low}]} \times (\text{high}-\text{low}) + \text{low} \rfloor$ 공식을 써요. · <a href="정리노트_1210_Search.html#s1-binary-search">정리노트: 이진 탐색</a> · <a href="정리노트_1210_Search.html#s1-interpolation-search">보간 탐색</a></p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) 이진 탐색(binary search)</b>: 매번 정수 나눗셈 <code>mid = (low + high) / 2</code>를 비교해요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>회차 · 구간 · <code>mid</code></th><th>비교 및 다음 구간</th></tr></thead>
+      <tbody>
+        <tr><td>1회: <code>[0..19]</code>, <code>mid = 9</code></td><td><code>list[9] = 10 &lt; 19</code> → 오른쪽 <code>[10..19]</code></td></tr>
+        <tr><td>2회: <code>[10..19]</code>, <code>mid = 14</code></td><td><code>list[14] = 15 &lt; 19</code> → 오른쪽 <code>[15..19]</code></td></tr>
+        <tr><td>3회: <code>[15..19]</code>, <code>mid = 17</code></td><td><code>list[17] = 18 &lt; 19</code> → 오른쪽 <code>[18..19]</code></td></tr>
+        <tr><td>4회: <code>[18..19]</code>, <code>mid = 18</code></td><td><code>list[18] = 19 == 19</code> → <b>탐색 성공(4회)</b></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: <b>4회</b></p>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) 보간 탐색(interpolation search)</b>: <code>low = 0</code>(값 1), <code>high = 19</code>(값 20), <code>key = 19</code>를 대입해요.</p>
+    $$\text{pos} = \left\lfloor \frac{19 - 1}{20 - 1} \times (19 - 0) + 0 \right\rfloor = \left\lfloor \frac{18}{19} \times 19 \right\rfloor = 18$$
+    <p><code>list[18] = 19 == 19</code>이므로 첫 비교에서 바로 찾아요. <b>정답</b>: <b>1회</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><code>index = 0</code> 시작을 놓치고 <code>1..20</code>을 1-based로 계산하면 <code>mid</code>가 <code>10 → 15 → 18 → 19</code>로 어긋나니 반드시 <code>low = 0, high = 19</code>로 시작하세요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>(a) 이진 탐색: <b>4회</b> (<code>mid</code>: 9 → 14 → 17 → 18)</p>
+    <p>(b) 보간 탐색: <b>1회</b> (<code>pos = 0 + (19-1)/(20-1)×19 = 18</code>)</p>
+  </div>
+</div>

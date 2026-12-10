@@ -1,0 +1,42 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p><code>55, 3, 7, 72, 9, 16</code>을 순서대로 삽입 → 일반 BST와 AVL 트리(<code>7</code>에서 <b>LR 회전</b>, <code>16</code>에서 <b>RL 회전</b>)를 만들고 키 <code>16</code>의 탐색 경로를 비교해요. · <a href="정리노트_1210_Search.html#s2-avl-rotations">정리노트: AVL 트리의 4가지 회전</a></p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) 일반 BST 구축과 16 탐색 경로</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 순서</th><th>부착 위치</th></tr></thead>
+      <tbody>
+        <tr><td><code>55, 3, 72</code></td><td>루트 <code>55</code>, 왼쪽 <code>3</code>, 오른쪽 <code>72</code></td></tr>
+        <tr><td><code>7, 9, 16</code></td><td><code>3</code>의 오른쪽으로 <code>7 → 9 → 16</code> 사슬 형성</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: BST <code>55(L:3(R:7(R:9(R:16))), R:72)</code> · <code>16</code> 방문 노드(5개): <b><code>55, 3, 7, 9, 16</code></b></p>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) AVL 트리 구축과 16 탐색 경로</b></p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키</th><th>불균형 조상 · 회전 · 결과</th></tr></thead>
+      <tbody>
+        <tr><td><code>55, 3</code></td><td>균형 유지: <code>55(L:3)</code></td></tr>
+        <tr><td><code>7</code></td><td><code>55</code> ($\text{BF}=+2$, 왼쪽-오른쪽) → <b>LR 회전</b> (<code>3</code> 좌회전 → <code>55</code> 우회전) → <code>7(L:3, R:55)</code></td></tr>
+        <tr><td><code>72, 9</code></td><td><code>55(L:9, R:72)</code>로 균형 유지</td></tr>
+        <tr><td><code>16</code></td><td><code>9(R:16)</code> 삽입으로 루트 <code>7</code> ($\text{BF}=-2$, 오른쪽-왼쪽) → <b>RL 회전</b> (<code>55</code> 우회전 → <code>7</code> 좌회전) → <code>9</code>가 루트, <code>9</code>의 오른쪽 자식이던 <code>16</code>은 <code>55</code>의 왼쪽 자식으로 이동</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: 최종 AVL 트리 레벨 순서 <b><code>9, 7, 55, 3, 16, 72</code></b> (<code>9(L:7(L:3), R:55(L:16, R:72))</code>) · <code>16</code> 방문 노드(3개): <b><code>9, 55, 16</code></b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><code>16</code> 삽입 시 RL 회전 후 <code>16</code>을 <code>7</code>의 오른쪽에 붙이면 <code>16 &gt; 9</code>라 BST 조건이 깨져요. <code>9</code>보다 크고 <code>55</code>보다 작으므로 반드시 <code>55</code>의 왼쪽 자식으로 옮겨야 해요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>(a) BST: <code>55(L:3(R:7(R:9(R:16))), R:72)</code> · <code>16</code> 방문 <b><code>55, 3, 7, 9, 16</code></b></p>
+    <p>(b) AVL (LR→RL): 레벨 순서 <code>9, 7, 55, 3, 16, 72</code> · <code>16</code> 방문 <b><code>9, 55, 16</code></b></p>
+  </div>
+</div>

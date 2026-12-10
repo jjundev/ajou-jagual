@@ -1,0 +1,40 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>문제 단서와 도구</h4>
+  <p>길이 16(인덱스 <code>0..15</code>) 정렬 배열에서 <code>key = 28</code> 찾기 → (a) 인덱스 0부터 1칸씩, (b) <code>mid = (low+high)/2</code>, (c) $\text{pos} = \lfloor \frac{\text{key}-\text{list}[\text{low}]}{\text{list}[\text{high}]-\text{list}[\text{low}]} \times (\text{high}-\text{low}) + \text{low} \rfloor$로 비교 횟수를 구해요. · <a href="정리노트_1210_Search.html#s1-binary-search">정리노트: 이진 탐색</a> · <a href="정리노트_1210_Search.html#s1-interpolation-search">보간 탐색</a></p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <p><b>(a) 순차 탐색</b>: 인덱스 <code>0</code>부터 차례로 비교해요.</p>
+    <p><code>0(8) → 1(11) → 2(12) → 3(15) → 4(16) → 5(19) → 6(20) → 7(23) → 8(25) → 9(28)</code> 일치 → <b>10회</b></p>
+  </div>
+  <div data-subpart="b">
+    <p><b>(b) 이진 탐색</b>: 정수 나눗셈 <code>mid = (low + high) / 2</code>를 사용해요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>회차 · 구간 · <code>mid</code></th><th>비교 및 다음 구간</th></tr></thead>
+      <tbody>
+        <tr><td>1회: <code>[0..15]</code>, <code>mid = 7</code></td><td><code>list[7] = 23 &lt; 28</code> → 오른쪽 <code>[8..15]</code></td></tr>
+        <tr><td>2회: <code>[8..15]</code>, <code>mid = 11</code></td><td><code>list[11] = 31 &gt; 28</code> → 왼쪽 <code>[8..10]</code></td></tr>
+        <tr><td>3회: <code>[8..10]</code>, <code>mid = 9</code></td><td><code>list[9] = 28 == 28</code> → <b>탐색 성공(3회)</b></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>정답</b>: <b>3회</b></p>
+  </div>
+  <div data-subpart="c">
+    <p><b>(c) 보간 탐색</b>: <code>low = 0</code>(값 8), <code>high = 15</code>(값 40), <code>key = 28</code>을 대입해요.</p>
+    $$\text{pos} = \left\lfloor \frac{28 - 8}{40 - 8} \times (15 - 0) + 0 \right\rfloor = \left\lfloor \frac{20}{32} \times 15 \right\rfloor = \lfloor 9.375 \rfloor = 9$$
+    <p><code>list[9] = 28 == 28</code>이므로 첫 시도에서 바로 찾아요. <b>정답</b>: <b>1회</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>순차 탐색은 인덱스 <code>9</code>에서 찾았으므로 비교 횟수가 <code>9</code>회가 아니라 0번 칸을 포함한 <b>10회</b>예요. 보간 탐색은 <code>9.375</code>를 반올림하지 않고 정수 변환(소수점 버림)으로 <code>9</code>를 써요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>핵심 답안</h4>
+    <p>(a) 순차 탐색: <code>0(8)..9(28)</code> → <b>10회</b></p>
+    <p>(b) 이진 탐색: <code>mid</code> 7(23) → 11(31) → 9(28) → <b>3회</b></p>
+    <p>(c) 보간 탐색: <code>pos = floor(9.375) = 9</code> (<code>list[9]=28</code>) → <b>1회</b></p>
+  </div>
+</div>
