@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVL 트리 회전</title>
+<!-- 생성 파일: .pack/자료_인터렉티브_04_AVL_트리_회전/Main.dc.html 기반 오프라인 빌드 -->
+<link rel="stylesheet" href="../_assets/problem-explain/v1/pretendard/pretendard.css">
+<style>
+body{margin:0}
+.app{--radius:8px;--tap:48px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--dur:220ms;--dur-exit:150ms;--ease-out:cubic-bezier(.2,.8,.2,1);--scrim:rgba(0,0,0,.4);
+  position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;box-sizing:border-box;
+  background:var(--bg);color:var(--ink);font-family:'Pretendard',system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+.app button{font-family:inherit;color:inherit}
+.app :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+
+.topbar{display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:var(--s2) var(--s3);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:700;white-space:nowrap}
+.text-btn{flex:none;min-height:44px;min-width:44px;padding:0 var(--s3);border:0;border-radius:var(--radius);background:transparent;color:var(--ink);font:600 14px/1 'Pretendard',system-ui,sans-serif;cursor:pointer}
+.panel-toggle{display:inline-flex;align-items:center;gap:var(--s1);padding:0 var(--s2)}
+.panel-toggle svg,.theme-toggle svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.panel-toggle .strip{fill:transparent;stroke:none;transition:fill 150ms ease-out}
+.panel-toggle[aria-expanded="true"]{color:var(--accent-ink)}
+.panel-toggle[aria-expanded="true"] .strip{fill:currentColor}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.seg{flex:none;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--radius)}
+.seg button{min-height:40px;padding:0 var(--s3);border:0;border-radius:6px;background:transparent;color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--btn-bg);color:var(--on-btn)}
+
+.layout{display:grid;grid-template-columns:auto minmax(320px,1fr) auto;min-height:0}
+.panel{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--bg);color:var(--ink)}
+.panel-left{grid-column:1;width:clamp(260px,21vw,330px);border-right:1px solid var(--line)}
+.panel-right{grid-column:3;width:clamp(320px,24vw,400px);border-left:1px solid var(--line)}
+.panel-inner{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--s4) var(--s4) var(--s6)}
+.panel-inner::-webkit-scrollbar{width:8px}
+.panel-inner::-webkit-scrollbar-track{background:transparent}
+.panel-inner::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:8px;border:2px solid var(--bg)}
+.panel-inner::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover)}
+@supports (scrollbar-color:auto){.panel-inner{scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}}
+.panel-head{display:flex;align-items:center;gap:var(--s2);min-height:44px;margin-bottom:var(--s2)}
+.panel-head h2{flex:1 1 0;min-width:0;margin:0;font-size:22px;line-height:1.4}
+.stage{grid-column:2;position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--bg)}
+.scrim{display:none}
+.panel-resize{display:none}
+
+.sec{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line)}
+.panel-head + .sec,.panel-head + div > .sec:first-child{margin-top:0;padding-top:0;border-top:0}
+.sec-title{display:block;margin:0 0 var(--s3);font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-0.01em}
+.sub{margin:var(--s3) 0 0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.btn{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink);background:var(--surface)}
+.btn .box{flex:none;width:12px;height:12px;border-radius:3px;border:1.5px solid currentColor}
+.btn[aria-pressed="true"] .box{background:currentColor}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.case-list{display:flex;flex-direction:column;gap:var(--s2)}
+.case-btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:var(--s2) var(--s3)}
+.case-btn b{font-size:15px;font-weight:700}
+.case-btn span{font-size:12px;font-weight:500;color:var(--ink-2)}
+.steps{display:flex;flex-direction:column;gap:var(--s2)}
+.steps .btn{padding:var(--s2) var(--s3);gap:var(--s3)}
+.step-num{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid;font-size:12px;font-weight:700;color:var(--ink)}
+.step-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.step-txt b{font-size:15px;font-weight:700}
+.step-txt span{font-size:13px;font-weight:500;color:var(--ink-2)}
+.detail{margin-top:var(--s3);padding:var(--s4);border-radius:var(--radius);background:var(--surface);font-size:15px;line-height:1.7}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{padding:var(--s3);border-radius:var(--radius);background:var(--surface)}
+.tile b{display:block;font-size:18px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:12px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+.events{display:flex;flex-direction:column;gap:var(--s2)}
+.event{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6}
+.dot{flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s3);font-size:13px;color:var(--ink-2)}
+.legend div{display:flex;align-items:center;gap:var(--s2)}
+.sw{flex:none;width:16px;height:6px;border-radius:3px}
+.sw.ball{width:12px;height:12px;border-radius:50%}
+.sec.warn{border-top:0;padding:var(--s4);border-radius:var(--radius);background:var(--surface);font-size:15px;line-height:1.7}
+.warn .sec-title{color:var(--warn);font-size:17px}
+.mistake{margin-top:var(--s3)}
+.mistake b{display:block;font-weight:700}
+.mistake span{color:var(--ink-2)}
+
+.canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.canvas.is-fixed{cursor:default}
+.view-btns{position:absolute;top:var(--s3);right:var(--s3);display:flex;gap:6px}
+.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink);cursor:pointer}
+.icon-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.float{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}
+.playbar{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3)}
+.play{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--radius);background:var(--btn-bg);color:var(--on-btn) !important;cursor:pointer}
+.play svg{width:18px;height:18px;fill:currentColor}
+.scrub{flex:1 1 200px;min-width:160px;display:flex;flex-direction:column;gap:2px}
+.scrub span{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.scrub input{width:100%;height:24px;margin:0;accent-color:var(--accent)}
+.speeds{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--radius)}
+.speeds button{min-width:48px;height:40px;padding:0 var(--s2);border:0;border-radius:6px;background:transparent;color:var(--ink-2);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.speeds button[aria-pressed="true"]{background:var(--btn-bg);color:var(--on-btn)}
+
+@media (hover:hover){.btn:hover,.icon-btn:hover{background:var(--surface)}.text-btn:hover{background:var(--surface)}}
+@media (min-width:1024px){
+  .panel-head{display:none}
+  .layout{--pl:var(--pl-user,clamp(260px,21vw,330px));--pr:var(--pr-user,clamp(320px,24vw,400px))}
+  .panel{width:0;border-width:0;visibility:hidden;transition:width var(--dur-exit) ease-in,visibility 0s linear var(--dur-exit)}
+  .panel-left.is-open{width:var(--pl)}
+  .panel-right.is-open{width:var(--pr)}
+  .panel.is-open{visibility:visible;border-width:1px;transition:width var(--dur) var(--ease-out)}
+  .panel-left .panel-inner{width:var(--pl)}
+  .panel-right .panel-inner{width:var(--pr);align-self:flex-end}
+  .layout.is-resizing .panel{transition:none}
+  .layout.is-resizing{cursor:col-resize;user-select:none}
+  .panel-resize{display:block;position:absolute;top:0;bottom:0;z-index:2;width:12px;padding:0;border:0;background:transparent;cursor:col-resize;touch-action:none}
+  .panel-left .panel-resize{right:0}
+  .panel-right .panel-resize{left:0}
+  .panel-resize::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--accent);opacity:0;transition:opacity 150ms ease-out}
+  .panel-left .panel-resize::after{right:0}
+  .panel-right .panel-resize::after{left:0}
+  .panel-resize:focus-visible{outline:none}
+  .panel-resize:focus-visible::after,.is-resizing .panel-resize:active::after{opacity:1}
+  @media (hover:hover){.panel-resize:hover::after{opacity:1}}
+}
+@media (max-width: 1023.98px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .stage{grid-column:1}
+  .panel{position:fixed;top:0;bottom:0;z-index:40;visibility:hidden;transition:transform var(--dur-exit) ease-in,visibility 0s linear var(--dur-exit)}
+  .panel-left{left:0;width:min(304px,88vw);transform:translateX(-100%)}
+  .panel-right{right:0;width:min(360px,88vw);transform:translateX(100%)}
+  .panel.is-open{visibility:visible;transform:none;transition:transform var(--dur) var(--ease-out)}
+  .panel-inner{padding-top:calc(var(--s3) + env(safe-area-inset-top));padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom))}
+  .scrim{display:block;position:fixed;inset:0;z-index:35;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity var(--dur-exit) ease-in,visibility 0s linear var(--dur-exit)}
+  .scrim.is-on{opacity:1;visibility:visible;transition:opacity var(--dur) var(--ease-out)}
+}
+@media (max-width:640px){.brand{display:none}.topbar{justify-content:space-between}}
+@media (max-width:480px){.panel-toggle span{display:none}.seg button{padding:0 var(--s2)}}
+@media (prefers-reduced-motion:reduce){.panel,.panel.is-open,.scrim,.scrim.is-on,.panel-toggle .strip,.panel-resize::after{transition:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div class="app" onKeyDown="{{onKey}}" style="--bg: {{th.bg}}; --surface: {{th.surface}}; --ink: {{th.ink}}; --ink-2: {{th.ink2}}; --line: {{th.line}}; --accent: {{th.accent}}; --accent-ink: {{th.accentInk}}; --btn-bg: {{th.btnBg}}; --on-btn: {{th.onBtn}}; --warn: {{th.warn}}; --prof: {{th.prof}}; --supp: {{th.supp}}; --danger: {{th.danger}}; --scroll: {{th.scroll}}; --scroll-hover: {{th.scrollHover}}">
+<header class="topbar">
+<button class="text-btn panel-toggle" type="button" aria-label="조작 패널" aria-expanded="{{leftExpanded}}" onClick="{{toggleLeft}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="3" y="4" width="6" height="16" rx="1"></rect><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg><span>조작</span></button>
+<strong class="brand">AVL 트리 회전</strong>
+<sc-if value="{{hasModes}}" hint-placeholder-val="{{ true }}">
+<div class="seg" role="group" aria-label="보기 선택">
+<sc-for list="{{modes}}" as="md" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{md.pressed}}" onClick="{{md.pick}}">{{md.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<button class="text-btn theme-toggle" type="button" aria-label="{{themeLabel}}" title="{{themeLabel}}" onClick="{{toggleTheme}}">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+</button>
+<button class="text-btn panel-toggle" type="button" aria-label="설명 패널" aria-expanded="{{rightExpanded}}" onClick="{{toggleRight}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="strip" x="15" y="4" width="6" height="16" rx="1"></rect><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M15 4v16"></path></svg><span>설명</span></button>
+</header>
+
+<div class="layout {{layoutCls}}" style="{{layoutStyle}}">
+<aside class="panel panel-left {{leftCls}}" aria-label="조작">
+<div class="panel-resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="왼쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 기본 너비" aria-valuemin="220" aria-valuemax="480" aria-valuenow="{{leftWNow}}" ref="{{leftHandleRef}}"></div>
+<div class="panel-inner">
+<div class="panel-head"><h2>조작</h2><button class="text-btn" type="button" onClick="{{closePanels}}">닫기</button></div>
+
+<!-- SLOT:left -->
+<sc-if value="{{is.basic}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<h3 class="sec-title">회전 종류</h3>
+<div class="case-grid" role="group" aria-label="회전 종류 선택">
+<sc-for list="{{rotChoices}}" as="rc" hint-placeholder-count="4">
+<button class="btn case-btn" type="button" aria-pressed="{{rc.pressed}}" onClick="{{rc.pick}}"><b>{{rc.code}}</b><span>{{rc.sub}}</span></button>
+</sc-for>
+</div>
+<p class="sub">{{rotSummary}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{is.trace}}" hint-placeholder-val="{{ false }}">
+<div class="sec">
+<h3 class="sec-title">1210 종합 예제 (4회 회전)</h3>
+<div class="case-list" role="group" aria-label="종합 예제 회전 사건 선택">
+<sc-for list="{{traceChoices}}" as="tc" hint-placeholder-count="4">
+<button class="btn case-btn" type="button" aria-pressed="{{tc.pressed}}" onClick="{{tc.pick}}"><b>{{tc.title}}</b><span>{{tc.sub}}</span></button>
+</sc-for>
+</div>
+<p class="sub">삽입 순서: 7, 8, 9, 2, 1, 5, 3, 6, 4 (S12 p15)</p>
+</div>
+</sc-if>
+<!-- /SLOT:left -->
+
+<sc-if value="{{hasToggles}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<h3 class="sec-title">보기 옵션</h3>
+<div class="opt">
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="4">
+<button class="btn" type="button" aria-pressed="{{t.pressed}}" onClick="{{t.toggle}}"><span class="box" aria-hidden="true"></span>{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasSteps}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<h3 class="sec-title">단계</h3>
+<div class="steps">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button class="btn" type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}"><span class="step-num num" style="border-color: {{s.c}}">{{s.num}}</span><span class="step-txt"><b>{{s.title}}</b><span>{{s.who}}</span></span></button>
+</sc-for>
+</div>
+<sc-if value="{{hasStep}}" hint-placeholder-val="{{ false }}">
+<div class="detail" aria-live="polite">{{stepDetail}}</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</aside>
+
+<section class="stage" aria-label="모형 보기">
+<canvas class="canvas {{canvasCls}}" ref="{{canvasRef}}" role="img" aria-label="{{canvasLabel}}"></canvas>
+<div class="view-btns">
+<button class="icon-btn" type="button" aria-label="확대" onClick="{{zoomIn}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button class="icon-btn" type="button" aria-label="축소" onClick="{{zoomOut}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button class="icon-btn" type="button" aria-label="시점 처음으로" onClick="{{resetView}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4v5h5"></path></svg></button>
+</div>
+
+<sc-if value="{{hasPlayback}}" hint-placeholder-val="{{ true }}">
+<div class="playbar float">
+<button class="play" type="button" aria-label="{{playLabel}}" onClick="{{togglePlay}}">
+<sc-if value="{{isPlaying}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></sc-if>
+</button>
+<label class="scrub">
+<span>{{fLabel}}</span>
+<input type="range" min="0" max="{{fMax10}}" step="1" value="{{fInt}}" onChange="{{onScrub}}">
+</label>
+<div class="speeds" role="group" aria-label="재생 속도">
+<sc-for list="{{speeds}}" as="sp" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{sp.pressed}}" onClick="{{sp.pick}}">{{sp.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+
+<aside class="panel panel-right {{rightCls}}" aria-label="설명">
+<div class="panel-resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="오른쪽 패널 너비 조절. 좌우 화살표로 조절, Home으로 기본 너비" aria-valuemin="280" aria-valuemax="720" aria-valuenow="{{rightWNow}}" ref="{{rightHandleRef}}"></div>
+<div class="panel-inner">
+<div class="panel-head"><h2>설명</h2><button class="text-btn" type="button" onClick="{{closePanels}}">닫기</button></div>
+
+<!-- SLOT:right -->
+<div>
+<div class="sec">
+<h3 class="sec-title">현재 상태</h3>
+<div class="tiles">
+<div class="tile"><b>{{tile1Val}}</b><span>{{tile1Lab}}</span></div>
+<div class="tile"><b>{{tile2Val}}</b><span>{{tile2Lab}}</span></div>
+</div>
+</div>
+
+<div class="sec" aria-live="polite">
+<h3 class="sec-title">지금 일어나는 일</h3>
+<div class="events">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="2">
+<div class="event"><span class="dot" style="background: {{e.c}}"></span><span>{{e.text}}</span></div>
+</sc-for>
+</div>
+</div>
+
+<div class="sec">
+<h3 class="sec-title">범례</h3>
+<div class="legend">
+<div><span class="sw ball" style="background: {{legend.imbal}}"></span>불균형 조상 A</div>
+<div><span class="sw ball" style="background: {{legend.pivot}}"></span>올라오는 새 루트</div>
+<div><span class="sw ball" style="background: {{legend.move}}"></span>인계되는 안쪽 서브트리</div>
+<div><span class="sw ball" style="background: {{legend.ok}}"></span>균형 완료 / 일반 노드</div>
+</div>
+</div>
+</div>
+<!-- /SLOT:right -->
+
+<div class="sec warn">
+<h3 class="sec-title">꼭 기억해요</h3>
+<sc-for list="{{mistakes}}" as="m" hint-placeholder-count="3">
+<div class="mistake"><b>{{m.title}}</b><span>{{m.text}}</span></div>
+</sc-for>
+</div>
+</div>
+</aside>
+</div>
+<div class="scrim {{scrimCls}}" aria-hidden="true" onClick="{{closePanels}}"></div>
+</div>
+</template>
+<script>
+// Minimal x-dc runtime for opening the canvas component as a plain HTML page.
+// Supports what Main.dc.html uses: {{dotted.path}} holes in text and attributes,
+// event attributes (onClick, onKeyDown, onMouseEnter, onMouseLeave, onChange),
+// callback ref, <sc-if value> and <sc-for list as>.
+const DC_EVENTS = { onclick: 'click', onkeydown: 'keydown', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onchange: 'input' };
+const DC_HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+let dcSchedule = () => {};
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(u) {
+    this.state = Object.assign({}, this.state, typeof u === 'function' ? u(this.state) : u);
+    dcSchedule();
+  }
+}
+
+function dcGet(scope, path) {
+  let o = scope;
+  for (const k of path.split('.')) { if (o == null) return undefined; o = o[k]; }
+  return o;
+}
+function dcInterp(str, scope) {
+  return str.replace(DC_HOLE, (_, p) => { const v = dcGet(scope, p); return v == null ? '' : String(v); });
+}
+function dcSingle(str) {
+  const m = str.match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);
+  return m ? m[1] : null;
+}
+
+// Compiles one node in place; pushes updaters that take the current scope.
+function dcCompile(node, ups) {
+  if (node.nodeType === 3) {
+    if (!node.data.includes('{{')) return;
+    const src = node.data;
+    let last;
+    ups.push((s) => { const v = dcInterp(src, s); if (v !== last) { node.data = v; last = v; } });
+    return;
+  }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if' || tag === 'sc-for') { dcBlock(node, tag, ups); return; }
+  for (const a of [...node.attributes]) {
+    const name = a.name, val = a.value;
+    if (name.startsWith('hint-')) { node.removeAttribute(name); continue; }
+    if (!val.includes('{{')) continue;
+    node.removeAttribute(name);
+    if (DC_EVENTS[name]) {
+      const p = dcSingle(val);
+      let cur;
+      node.addEventListener(DC_EVENTS[name], (e) => { const f = dcGet(cur, p); if (typeof f === 'function') f(e); });
+      ups.push((s) => { cur = s; });
+    } else if (name === 'ref') {
+      const p = dcSingle(val);
+      let done = false;
+      ups.push((s) => { if (!done) { done = true; const f = dcGet(s, p); if (typeof f === 'function') f(node); } });
+    } else {
+      let last;
+      ups.push((s) => {
+        const v = dcInterp(val, s);
+        if (v === last) return;
+        last = v;
+        if (name === 'value' && 'value' in node) node.value = v; else node.setAttribute(name, v);
+      });
+    }
+  }
+  for (const c of [...node.childNodes]) dcCompile(c, ups);
+}
+
+function dcBlock(el, tag, ups) {
+  const anchor = document.createComment(tag);
+  el.parentNode.replaceChild(anchor, el);
+  const tpl = document.createDocumentFragment();
+  while (el.firstChild) tpl.appendChild(el.firstChild);
+  const make = () => {
+    const frag = tpl.cloneNode(true), u = [];
+    for (const c of [...frag.childNodes]) dcCompile(c, u);
+    return { frag: frag, nodes: [...frag.childNodes], u: u };
+  };
+  if (tag === 'sc-if') {
+    const p = dcSingle(el.getAttribute('value') || '');
+    let inst = null;
+    ups.push((s) => {
+      const on = !!dcGet(s, p);
+      if (!on) { if (inst) { inst.nodes.forEach((n) => n.remove()); inst = null; } return; }
+      if (!inst) { inst = make(); anchor.parentNode.insertBefore(inst.frag, anchor); }
+      inst.u.forEach((f) => f(s));
+    });
+  } else {
+    const p = dcSingle(el.getAttribute('list') || ''), as = el.getAttribute('as');
+    const insts = [];
+    ups.push((s) => {
+      const list = dcGet(s, p) || [];
+      while (insts.length > list.length) insts.pop().nodes.forEach((n) => n.remove());
+      while (insts.length < list.length) { const i = make(); anchor.parentNode.insertBefore(i.frag, anchor); insts.push(i); }
+      list.forEach((item, k) => { const sc = Object.create(s); sc[as] = item; insts[k].u.forEach((f) => f(sc)); });
+    });
+  }
+}
+
+function mountDC(Component) {
+  const comp = new Component({});
+  const frag = document.getElementById('dc-template').content.cloneNode(true), ups = [];
+  for (const c of [...frag.childNodes]) dcCompile(c, ups);
+  const root = document.getElementById('dc-root');
+  let pending = false;
+  const render = () => { pending = false; const v = comp.renderVals(); ups.forEach((f) => f(v)); };
+  dcSchedule = () => { if (!pending) { pending = true; queueMicrotask(render); } };
+  root.appendChild(frag);
+  render();
+  window.addEventListener('pagehide', () => { if (comp.componentWillUnmount) comp.componentWillUnmount(); });
+}
+class Component extends DCLogic {
+  // ================= 주제 데이터: AVL 트리 회전 =================
+
+  basicData() {
+    return {
+      LL: {
+        code: 'LL 회전', sub: '단순 · 오른쪽 1회', count: 1,
+        summary: '왼쪽의 왼쪽에 삽입되어 A의 균형 인수가 +2예요. 오른쪽으로 1회 돌려 B를 올려요.',
+        rootBefore: 'A', rootAfter: 'B', bfA: '+2 → 0',
+        inorderSym: ['T1', 'B', 'T2', 'A', 'T3'],
+        inorderNum: ['10', '20', '25', '30', '40'],
+        symToNum: { A: '30', B: '20', T1: '10', T2: '25', T3: '40' },
+        movingIds: ['T2'],
+        nodes: {
+          A: { p0: [0.6, 2.3, 0], p1: [2.2, 0.5, 0], role: 'A', bf0: '+2', bf1: '0', arc: [0.55, 0.35] },
+          B: { p0: [-1.4, 0.5, 0], p1: [0.0, 2.3, 0], role: 'B', bf0: '+1', bf1: '0', arc: [-0.45, 0.55] }
+        },
+        subs: {
+          T1: { p0: [-3.1, -1.2, 0], p1: [-2.2, 0.5, 0], h0: 'h+1', h1: 'h+1', role: 'normal' },
+          T2: { p0: [-0.2, -1.2, 0], p1: [0.8, -1.2, 0], h0: 'h', h1: 'h', role: 'move', arc: [0, -0.55] },
+          T3: { p0: [2.4, 0.5, 0], p1: [3.6, -1.2, 0], h0: 'h', h1: 'h', role: 'normal' }
+        },
+        edges0: [['A', 'B'], ['A', 'T3'], ['B', 'T1'], ['B', 'T2']],
+        edges1: [['B', 'T1'], ['B', 'A'], ['A', 'T2'], ['A', 'T3']],
+        handoff: [{ child: 'T2', from: 'B', to: 'A' }],
+        rotArc: { cx: 0.2, cy: 1.5, r: 1.35, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '오른쪽(시계) 회전' }
+      },
+      RR: {
+        code: 'RR 회전', sub: '단순 · 왼쪽 1회', count: 1,
+        summary: '오른쪽의 오른쪽에 삽입되어 A의 균형 인수가 -2예요. 왼쪽으로 1회 돌려 B를 올려요.',
+        rootBefore: 'A', rootAfter: 'B', bfA: '-2 → 0',
+        inorderSym: ['T1', 'A', 'T2', 'B', 'T3'],
+        inorderNum: ['10', '20', '25', '30', '40'],
+        symToNum: { T1: '10', A: '20', T2: '25', B: '30', T3: '40' },
+        movingIds: ['T2'],
+        nodes: {
+          A: { p0: [-0.6, 2.3, 0], p1: [-2.2, 0.5, 0], role: 'A', bf0: '-2', bf1: '0', arc: [-0.55, 0.35] },
+          B: { p0: [1.4, 0.5, 0], p1: [0.0, 2.3, 0], role: 'B', bf0: '-1', bf1: '0', arc: [0.45, 0.55] }
+        },
+        subs: {
+          T1: { p0: [-2.4, 0.5, 0], p1: [-3.6, -1.2, 0], h0: 'h', h1: 'h', role: 'normal' },
+          T2: { p0: [0.2, -1.2, 0], p1: [-0.8, -1.2, 0], h0: 'h', h1: 'h', role: 'move', arc: [0, -0.55] },
+          T3: { p0: [3.1, -1.2, 0], p1: [2.2, 0.5, 0], h0: 'h+1', h1: 'h+1', role: 'normal' }
+        },
+        edges0: [['A', 'T1'], ['A', 'B'], ['B', 'T2'], ['B', 'T3']],
+        edges1: [['B', 'A'], ['B', 'T3'], ['A', 'T1'], ['A', 'T2']],
+        handoff: [{ child: 'T2', from: 'B', to: 'A' }],
+        rotArc: { cx: -0.2, cy: 1.5, r: 1.35, a0: 0.59, a1: 2.69, ccw: true, dirLabel: '왼쪽(반시계) 회전' }
+      },
+      LR: {
+        code: 'LR 회전', sub: '복합 · RR → LL', count: 2,
+        summary: '왼쪽의 오른쪽으로 꺾였어요. 먼저 B를 왼쪽으로 돌려(RR) 편 뒤, A를 오른쪽으로 돌려(LL) C를 올려요.',
+        rootBefore: 'A', rootAfter: 'C', bfA: '+2 → 0',
+        inorderSym: ['T1', 'B', 'T2', 'C', 'T3', 'A', 'T4'],
+        inorderNum: ['5', '10', '15', '20', '25', '30', '40'],
+        symToNum: { T1: '5', B: '10', T2: '15', C: '20', T3: '25', A: '30', T4: '40' },
+        movingIds: ['T2', 'T3'],
+        nodes: {
+          A: { p0: [1.4, 2.5, 0], p1: [1.6, 2.5, 0], p2: [2.3, 0.8, 0], role: 'A', bf0: '+2', bf1: '+2', bf2: '0', arc1: [0, 0], arc2: [0.5, 0.35] },
+          B: { p0: [-1.8, 0.9, 0], p1: [-2.4, -0.7, 0], p2: [-2.3, 0.8, 0], role: 'B', bf0: '-1', bf1: '0', bf2: '0', arc1: [-0.4, 0.2], arc2: [-0.25, 0.3] },
+          C: { p0: [0.0, -0.7, 0], p1: [-0.6, 0.9, 0], p2: [0.0, 2.5, 0], role: 'C', bf0: '0', bf1: '+1', bf2: '0', arc1: [0.35, 0.4], arc2: [-0.35, 0.45] }
+        },
+        subs: {
+          T1: { p0: [-3.4, -0.5, 0], p1: [-3.8, -1.7, 0], p2: [-3.8, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'normal' },
+          T2: { p0: [-1.0, -1.75, 0], p1: [-1.3, -1.7, 0], p2: [-1.1, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'move', arc1: [0, -0.35], arc2: [0, 0] },
+          T3: { p0: [1.0, -1.75, 0], p1: [0.6, -0.6, 0], p2: [1.1, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'move', arc1: [0, 0], arc2: [0, -0.35] },
+          T4: { p0: [3.2, 0.9, 0], p1: [3.3, 0.9, 0], p2: [3.8, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'normal' }
+        },
+        edges0: [['A', 'B'], ['A', 'T4'], ['B', 'T1'], ['B', 'C'], ['C', 'T2'], ['C', 'T3']],
+        edges1: [['A', 'C'], ['A', 'T4'], ['C', 'B'], ['C', 'T3'], ['B', 'T1'], ['B', 'T2']],
+        edges2: [['C', 'B'], ['C', 'A'], ['B', 'T1'], ['B', 'T2'], ['A', 'T3'], ['A', 'T4']],
+        handoff1: [{ child: 'T2', from: 'C', to: 'B' }],
+        handoff2: [{ child: 'T3', from: 'C', to: 'A' }],
+        rotArc1: { cx: -1.1, cy: 0.2, r: 1.15, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '1차: B 기준 왼쪽(RR)' },
+        rotArc2: { cx: 0.5, cy: 1.7, r: 1.35, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '2차: A 기준 오른쪽(LL)' }
+      },
+      RL: {
+        code: 'RL 회전', sub: '복합 · LL → RR', count: 2,
+        summary: '오른쪽의 왼쪽으로 꺾였어요. 먼저 B를 오른쪽으로 돌려(LL) 편 뒤, A를 왼쪽으로 돌려(RR) C를 올려요.',
+        rootBefore: 'A', rootAfter: 'C', bfA: '-2 → 0',
+        inorderSym: ['T1', 'A', 'T2', 'C', 'T3', 'B', 'T4'],
+        inorderNum: ['5', '10', '15', '20', '25', '30', '40'],
+        symToNum: { T1: '5', A: '10', T2: '15', C: '20', T3: '25', B: '30', T4: '40' },
+        movingIds: ['T2', 'T3'],
+        nodes: {
+          A: { p0: [-1.4, 2.5, 0], p1: [-1.6, 2.5, 0], p2: [-2.3, 0.8, 0], role: 'A', bf0: '-2', bf1: '-2', bf2: '0', arc1: [0, 0], arc2: [-0.5, 0.35] },
+          B: { p0: [1.8, 0.9, 0], p1: [2.4, -0.7, 0], p2: [2.3, 0.8, 0], role: 'B', bf0: '+1', bf1: '0', bf2: '0', arc1: [0.4, 0.2], arc2: [0.25, 0.3] },
+          C: { p0: [0.0, -0.7, 0], p1: [0.6, 0.9, 0], p2: [0.0, 2.5, 0], role: 'C', bf0: '0', bf1: '-1', bf2: '0', arc1: [-0.35, 0.4], arc2: [0.35, 0.45] }
+        },
+        subs: {
+          T1: { p0: [-3.2, 0.9, 0], p1: [-3.3, 0.9, 0], p2: [-3.8, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'normal' },
+          T2: { p0: [-1.0, -1.75, 0], p1: [-0.6, -0.6, 0], p2: [-1.1, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'move', arc1: [0, 0], arc2: [0, -0.35] },
+          T3: { p0: [1.0, -1.75, 0], p1: [1.3, -1.7, 0], p2: [1.1, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'move', arc1: [0, -0.35], arc2: [0, 0] },
+          T4: { p0: [3.4, -0.5, 0], p1: [3.8, -1.7, 0], p2: [3.8, -0.8, 0], h0: 'h', h1: 'h', h2: 'h', role: 'normal' }
+        },
+        edges0: [['A', 'T1'], ['A', 'B'], ['B', 'C'], ['B', 'T4'], ['C', 'T2'], ['C', 'T3']],
+        edges1: [['A', 'T1'], ['A', 'C'], ['C', 'T2'], ['C', 'B'], ['B', 'T3'], ['B', 'T4']],
+        edges2: [['C', 'A'], ['C', 'B'], ['A', 'T1'], ['A', 'T2'], ['B', 'T3'], ['B', 'T4']],
+        handoff1: [{ child: 'T3', from: 'C', to: 'B' }],
+        handoff2: [{ child: 'T2', from: 'C', to: 'A' }],
+        rotArc1: { cx: 1.1, cy: 0.2, r: 1.15, a0: 2.59, a1: 0.49, ccw: false, dirLabel: '1차: B 기준 오른쪽(LL)' },
+        rotArc2: { cx: -0.5, cy: 1.7, r: 1.35, a0: 0.59, a1: 2.69, ccw: true, dirLabel: '2차: A 기준 왼쪽(RR)' }
+      }
+    };
+  }
+
+  traceData() {
+    return {
+      rr9: {
+        id: 'rr9', title: '1) 9 삽입 → RR 회전', sub: '조상 7 (BF -2) · 1회', count: 1,
+        anchorA: '7', pivot: '8', upperImbal: null, rotType: 'RR 회전', bfA: '-2 → 0',
+        inorder: ['7', '8', '9'],
+        nodes: {
+          '7': { p0: [-1.2, 2.0, 0], p1: [-2.4, 0.2, 0], role: 'A', bf0: '-2', bf1: '0', arc: [-0.5, 0.3] },
+          '8': { p0: [0.6, 0.3, 0], p1: [0.0, 2.0, 0], role: 'B', bf0: '-1', bf1: '0', arc: [0.4, 0.5] },
+          '9': { p0: [2.4, -1.3, 0], p1: [2.4, 0.2, 0], role: 'new', bf0: '0', bf1: '0', arc: [0.25, 0.25] }
+        },
+        edges0: [['7', '8'], ['8', '9']],
+        edges1: [['8', '7'], ['8', '9']],
+        handoff: [],
+        rotArc: { cx: -0.3, cy: 1.2, r: 1.25, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '7 기준 왼쪽(RR) 회전' },
+        noteBefore: '7 → 8 → 9로 오른쪽에 일직선으로 쏠렸어요. 조상 7의 균형 인수가 -2예요.',
+        noteMid: '가운데 값 8이 위로 올라가고 7이 8의 왼쪽 자식으로 내려가요.',
+        noteAfter: '8이 새 루트가 되고 모든 노드의 균형 인수가 0으로 회복됐어요.'
+      },
+      ll1: {
+        id: 'll1', title: '2) 1 삽입 → LL 회전', sub: '조상 7 (BF +2) · 8도 +2!', count: 1,
+        anchorA: '7', pivot: '2', upperImbal: '8', rotType: 'LL 회전', bfA: '+2 → 0',
+        inorder: ['1', '2', '7', '8', '9'],
+        nodes: {
+          '8': { p0: [1.6, 2.4, 0], p1: [1.6, 2.4, 0], role: 'upper', bf0: '+2', bf1: '+1', arc: [0, 0] },
+          '9': { p0: [3.4, 0.9, 0], p1: [3.4, 0.9, 0], role: 'ctx', bf0: '0', bf1: '0', arc: [0, 0] },
+          '7': { p0: [-0.2, 0.9, 0], p1: [0.6, -0.7, 0], role: 'A', bf0: '+2', bf1: '0', arc: [0.45, 0.3] },
+          '2': { p0: [-1.9, -0.6, 0], p1: [-1.0, 0.9, 0], role: 'B', bf0: '+1', bf1: '0', arc: [-0.35, 0.45] },
+          '1': { p0: [-3.5, -2.0, 0], p1: [-2.6, -0.7, 0], role: 'new', bf0: '0', bf1: '0', arc: [-0.2, 0.25] }
+        },
+        edges0: [['8', '9'], ['8', '7'], ['7', '2'], ['2', '1']],
+        edges1: [['8', '9'], ['8', '2'], ['2', '1'], ['2', '7']],
+        handoff: [],
+        rotArc: { cx: -0.9, cy: 0.2, r: 1.15, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '가장 가까운 A=7 오른쪽(LL) 회전' },
+        noteBefore: '7과 8이 동시에 +2지만, 새 노드 1에서 가장 가까운 조상 7을 기준 A로 잡아요.',
+        noteMid: '7 서브트리만 오른쪽으로 돌려 2를 8의 왼쪽 자식으로 올려요.',
+        noteAfter: '2가 올라오며 서브트리 높이가 1 줄어, 위쪽 조상 8도 자동으로 +1로 회복돼요.'
+      },
+      lr5: {
+        id: 'lr5', title: '3) 5 삽입 → LR 회전', sub: '조상 8 (BF +2) · 2회 복합', count: 2,
+        anchorA: '8', pivot: '7', upperImbal: null, rotType: 'LR 회전 (RR→LL)', bfA: '+2 → 0',
+        inorder: ['1', '2', '5', '7', '8', '9'],
+        nodes: {
+          '8': { p0: [1.5, 2.4, 0], p1: [1.6, 2.4, 0], p2: [1.8, 0.8, 0], role: 'A', bf0: '+2', bf1: '+2', bf2: '-1', arc1: [0, 0], arc2: [0.45, 0.35] },
+          '9': { p0: [3.3, 0.9, 0], p1: [3.3, 0.9, 0], p2: [3.4, -0.8, 0], role: 'ctx', bf0: '0', bf1: '0', bf2: '0', arc1: [0, 0], arc2: [0.2, -0.2] },
+          '2': { p0: [-1.4, 0.9, 0], p1: [-2.2, -0.6, 0], p2: [-2.0, 0.8, 0], role: 'B', bf0: '-1', bf1: '0', bf2: '0', arc1: [-0.35, 0.2], arc2: [-0.25, 0.3] },
+          '1': { p0: [-3.1, -0.6, 0], p1: [-3.6, -2.0, 0], p2: [-3.5, -0.8, 0], role: 'ctx', bf0: '0', bf1: '0', bf2: '0', arc1: [-0.15, -0.1], arc2: [-0.15, 0.15] },
+          '7': { p0: [0.2, -0.6, 0], p1: [-0.5, 0.9, 0], p2: [0.0, 2.4, 0], role: 'C', bf0: '+1', bf1: '+2', bf2: '0', arc1: [0.35, 0.4], arc2: [-0.35, 0.45] },
+          '5': { p0: [-0.9, -2.0, 0], p1: [-0.9, -2.0, 0], p2: [-0.7, -0.8, 0], role: 'move', bf0: '0', bf1: '0', bf2: '0', arc1: [0, -0.4], arc2: [0, 0.15] }
+        },
+        edges0: [['8', '9'], ['8', '2'], ['2', '1'], ['2', '7'], ['7', '5']],
+        edges1: [['8', '9'], ['8', '7'], ['7', '2'], ['2', '1'], ['2', '5']],
+        edges2: [['7', '2'], ['7', '8'], ['2', '1'], ['2', '5'], ['8', '9']],
+        handoff1: [{ child: '5', from: '7', to: '2' }],
+        handoff2: [],
+        rotArc1: { cx: -0.9, cy: 0.2, r: 1.15, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '1차: 2 기준 왼쪽(RR)' },
+        rotArc2: { cx: 0.5, cy: 1.6, r: 1.25, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '2차: 8 기준 오른쪽(LL)' },
+        noteBefore: '8 → 2(L) → 7(R)로 꺾여 LR 불균형이 생겼어요. 5는 7의 왼쪽 자식이에요.',
+        noteMid1: '1차(RR): 2를 왼쪽으로 돌려 7을 올리고, 5가 7의 왼쪽에서 2의 오른쪽으로 인계돼요!',
+        noteMid2: '2차(LL): 일직선(8-7-2)을 오른쪽으로 돌려 7이 전체 루트로 올라가요.',
+        noteAfter: '7이 루트, 5는 2의 오른쪽 자식이 되어 모든 노드가 ±1 이내로 균형을 회복했어요.'
+      },
+      rl4: {
+        id: 'rl4', title: '4) 4 삽입 → RL 회전', sub: '조상 2 (BF -2) · 7도 +2!', count: 2,
+        anchorA: '2', pivot: '3', upperImbal: '7', rotType: 'RL 회전 (LL→RR)', bfA: '-2 → 0',
+        inorder: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
+        nodes: {
+          '7': { p0: [2.2, 2.7, 0], p1: [2.2, 2.7, 0], p2: [2.2, 2.7, 0], role: 'upper', bf0: '+2', bf1: '+2', bf2: '+1', arc1: [0, 0], arc2: [0, 0] },
+          '8': { p0: [3.4, 1.4, 0], p1: [3.4, 1.4, 0], p2: [3.4, 1.4, 0], role: 'ctx', bf0: '-1', bf1: '-1', bf2: '-1', arc1: [0, 0], arc2: [0, 0] },
+          '9': { p0: [4.3, 0.1, 0], p1: [4.3, 0.1, 0], p2: [4.3, 0.1, 0], role: 'ctx', bf0: '0', bf1: '0', bf2: '0', arc1: [0, 0], arc2: [0, 0] },
+          '2': { p0: [-1.8, 1.4, 0], p1: [-1.9, 1.4, 0], p2: [-2.6, 0.1, 0], role: 'A', bf0: '-2', bf1: '-2', bf2: '+1', arc1: [0, 0], arc2: [-0.45, 0.25] },
+          '1': { p0: [-3.4, 0.1, 0], p1: [-3.4, 0.1, 0], p2: [-3.8, -1.2, 0], role: 'ctx', bf0: '0', bf1: '0', bf2: '0', arc1: [0, 0], arc2: [-0.15, -0.1] },
+          '5': { p0: [0.4, 0.1, 0], p1: [1.0, -1.1, 0], p2: [0.8, 0.1, 0], role: 'B', bf0: '+1', bf1: '0', bf2: '0', arc1: [0.35, 0.2], arc2: [0.2, 0.3] },
+          '6': { p0: [1.8, -1.1, 0], p1: [2.1, -2.2, 0], p2: [1.9, -1.2, 0], role: 'ctx', bf0: '0', bf1: '0', bf2: '0', arc1: [0.1, -0.1], arc2: [0.1, 0.1] },
+          '3': { p0: [-1.0, -1.1, 0], p1: [-0.4, 0.1, 0], p2: [-0.9, 1.4, 0], role: 'C', bf0: '-1', bf1: '-2', bf2: '0', arc1: [-0.35, 0.35], arc2: [0.3, 0.4] },
+          '4': { p0: [-0.1, -2.2, 0], p1: [-0.1, -2.2, 0], p2: [-0.3, -1.2, 0], role: 'move', bf0: '0', bf1: '0', bf2: '0', arc1: [0, -0.35], arc2: [0, 0.1] }
+        },
+        edges0: [['7', '8'], ['8', '9'], ['7', '2'], ['2', '1'], ['2', '5'], ['5', '3'], ['5', '6'], ['3', '4']],
+        edges1: [['7', '8'], ['8', '9'], ['7', '2'], ['2', '1'], ['2', '3'], ['3', '5'], ['5', '4'], ['5', '6']],
+        edges2: [['7', '8'], ['8', '9'], ['7', '3'], ['3', '2'], ['3', '5'], ['2', '1'], ['5', '4'], ['5', '6']],
+        handoff1: [{ child: '4', from: '3', to: '5' }],
+        handoff2: [],
+        rotArc1: { cx: -0.1, cy: -0.5, r: 1.05, a0: 2.55, a1: 0.45, ccw: false, dirLabel: '1차: 5 기준 오른쪽(LL)' },
+        rotArc2: { cx: -1.1, cy: 0.8, r: 1.15, a0: 0.55, a1: 2.65, ccw: true, dirLabel: '2차: 2 기준 왼쪽(RR)' },
+        noteBefore: '2(-2)와 7(+2)이 동시에 불균형이지만 가장 가까운 조상 2에서 RL 회전을 적용해요.',
+        noteMid1: '1차(LL): 5를 오른쪽으로 돌려 3을 올리고, 4가 3의 오른쪽에서 5의 왼쪽으로 인계돼요!',
+        noteMid2: '2차(RR): 일직선(2-3-5)을 왼쪽으로 돌려 3을 7의 왼쪽 자식으로 올려요.',
+        noteAfter: '3이 올라오며 최종 AVL 트리가 완성되고, 위쪽 루트 7도 BF +1로 자동 회복돼요.'
+      }
+    };
+  }
+
+  topic() {
+    const basicPhase = (f) => {
+      if (f < 1.2) return '불균형 감지';
+      if (f < 5.0) return '1차 이동과 펴기';
+      if (f < 9.2) return '서브트리 인계와 마무리';
+      return '균형 회복 완료';
+    };
+    const tracePhase = (f) => {
+      if (f < 1.2) return '불균형 조상 A 찾기';
+      if (f < 5.0) return '1차 회전 진행';
+      if (f < 9.2) return '연결 재정렬';
+      return '전체 균형 회복';
+    };
+    return {
+      MODES: [
+        {
+          key: 'basic', label: '원리', cam: { yaw: 0, pitch: 0, zoom: 1 }, fit: [11.2, 8.6], D: 60,
+          autoSpin: false, rotatable: false,
+          playback: { fmax: 10, rate: 2.3, label: (f) => basicPhase(f) + ' · ' + f.toFixed(1) + ' / 10' },
+          canvasLabel: (f) => 'AVL 트리 ' + (this.state ? this.state.rotType : 'LL') + ' 회전 원리 애니메이션, 진행도 ' + f.toFixed(1) + ' / 10.'
+        },
+        {
+          key: 'trace', label: '종합 예제', cam: { yaw: 0, pitch: 0, zoom: 1 }, fit: [11.8, 8.6], D: 60,
+          autoSpin: false, rotatable: false,
+          playback: { fmax: 10, rate: 2.2, label: (f) => tracePhase(f) + ' · ' + f.toFixed(1) + ' / 10' },
+          canvasLabel: (f) => '1210 AVL 종합 예제 회전 추적 애니메이션, 진행도 ' + f.toFixed(1) + ' / 10.'
+        }
+      ],
+      STEPS: [
+        { mode: 'basic', f: 0.0, phase: '불균형 감지', c: '#d92d20', title: '불균형 감지 (BF = ±2)', who: '기준 조상 A', text: '새 노드가 붙어 조상 A의 균형 인수가 ±2가 됐어요. A에서 내려가는 첫 두 방향(LL·RR·LR·RL)으로 회전 종류를 결정해요.' },
+        { mode: 'basic', f: 3.5, phase: '1차 이동과 펴기', c: '#1677ff', title: '축 회전과 1차 정렬', who: '회전 시작', text: '단순 회전(LL·RR)은 B를 바로 끌어올리기 시작하고, 복합 회전(LR·RL)은 아래 서브트리(B 기준)를 먼저 돌려 꺾인 경로를 일직선으로 펴요.' },
+        { mode: 'basic', f: 7.0, phase: '서브트리 인계와 마무리', c: '#b54708', title: '안쪽 서브트리 인계', who: 'T2 · T3 이동', text: '올라오는 노드와 내려가는 노드 사이에 끼어 있던 안쪽 서브트리(T2·T3)가 기존 연결에서 떨어져 새 부모의 빈 자식 자리로 옮겨 붙어요.' },
+        { mode: 'basic', f: 10.0, phase: '균형 회복 완료', c: '#067647', title: '균형 회복과 순서 보존', who: '모든 노드 |BF| ≤ 1', text: '회전이 끝나면 모든 노드의 균형 인수가 ±1 이내로 돌아와요. 아래 중위 순서 바를 보면 왼쪽→오른쪽 대소 순서가 단 한 번도 바뀌지 않았어요.' },
+        { mode: 'trace', f: 0.0, phase: '불균형 조상 A 찾기', c: '#d92d20', title: '가장 가까운 조상 A 선택', who: 'BF = ±2 확인', text: '새 노드에서 루트로 올라가며 처음 만나는 ±2 조상이 기준 A예요. 위쪽 조상도 동시에 ±2여도 반드시 가장 가까운 A만 돌려요.' },
+        { mode: 'trace', f: 3.5, phase: '1차 회전 진행', c: '#1677ff', title: '회전 시작 (1차 회전)', who: '서브트리 회전', text: 'LL·RR은 A 기준으로 바로 한 번 돌리고, LR·RL은 아래쪽 꺾인 부분(B 기준)을 먼저 돌려 일직선으로 펴요.' },
+        { mode: 'trace', f: 7.0, phase: '연결 재정렬', c: '#b54708', title: '자식 인계 · 2차 회전', who: '포인터 재연결', text: '복합 회전(5 삽입 LR, 4 삽입 RL)에서는 중간 자식(5, 4)이 새 부모의 빈 자리로 옮겨 붙고, 이어서 2차 회전으로 새 루트가 올라가요.' },
+        { mode: 'trace', f: 10.0, phase: '전체 균형 회복', c: '#067647', title: '균형 회복 확인', who: '상위 조상도 회복', text: '기준 A의 서브트리 높이가 1 줄어들면서, 1 삽입의 8이나 4 삽입의 7처럼 위쪽 조상의 불균형도 함께 해소돼요.' }
+      ],
+      MISTAKES: {
+        basic: [
+          { title: '단순은 반대 방향 ≠ 복합은 이름 순서', text: 'LL은 오른쪽(1회), RR은 왼쪽(1회)으로 삽입 반대 방향이에요. 반대로 RL은 오른쪽(LL)→왼쪽(RR), LR은 왼쪽(RR)→오른쪽(LL)으로 이름 순서 그대로 2회 돌려요.' },
+          { title: '안쪽 서브트리 T2는 버려지지 않아요', text: 'LL에서 B의 오른쪽 자식 T2는 B보다 크고 A보다 작아요. 그래서 회전 후 A의 왼쪽 빈 자리로 자연스럽게 옮겨 붙어요.' },
+          { title: '자리가 바뀌어도 대소 순서는 그대로', text: '회전은 모양만 낮추는 연산이에요. 하단 중위 순서 바처럼 어떤 순간에도 BST의 왼쪽 < 부모 < 오른쪽 규칙이 깨지지 않아요.' }
+        ],
+        trace: [
+          { title: '±2 조상이 둘이면 가장 가까운 A만!', text: '1 삽입 때는 7과 8이, 4 삽입 때는 2와 7이 동시에 ±2예요. 새 노드와 가장 가까운 조상(7, 2)을 돌려야 전체가 한 번에 맞아요.' },
+          { title: '5 삽입(LR)과 4 삽입(RL)의 자식 이동', text: 'LR에서 5는 7의 왼쪽에서 2의 오른쪽으로, RL에서 4는 3의 오른쪽에서 5의 왼쪽으로 옮겨 붙는 장면을 스크럽으로 꼭 확인하세요.' },
+          { title: '최종 트리 루트는 7이에요', text: '7, 8, 9, 2, 1, 5, 3, 6, 4를 모두 넣으면 7(좌 3, 우 8), 3(좌 2, 우 5), 5(좌 4, 우 6)로 마무리돼요.' }
+        ]
+      },
+      TOGGLES: {
+        basic: [['showSubtrees', '서브트리'], ['showBF', '균형 인수'], ['showInorder', '중위 순서'], ['useNumbers', '숫자 예시']],
+        trace: [['showBF', '균형 인수'], ['showInorder', '중위 순서']]
+      },
+      PAL: {
+        light: {
+          bg: '#ffffff', labelBg: '#f7f8fa', ink: '#111111', ink2: '#6b7280', ring: '#d92d20',
+          imbal: '#d92d20', pivot: '#1677ff', move: '#b54708', ok: '#067647',
+          normal: '#475467', upper: '#6941c6', link: '#98a2b3', subFill: '#eef2f6',
+          barBg: '#f2f4f7', blobAlpha: 0.30
+        },
+        dark: {
+          bg: '#17171c', labelBg: '#212128', ink: '#f2f4f6', ink2: '#a3abb8', ring: '#ff6b61',
+          imbal: '#ff6b61', pivot: '#6ea4ff', move: '#f5a15c', ok: '#5fd39a',
+          normal: '#98a2b3', upper: '#b69cff', link: '#5b6370', subFill: '#242733',
+          barBg: '#21232c', blobAlpha: 0.42
+        }
+      }
+    };
+  }
+
+  extraState() {
+    return {
+      rotType: 'LL',
+      traceCase: 'rr9',
+      showSubtrees: true,
+      showBF: true,
+      showInorder: true,
+      useNumbers: false
+    };
+  }
+
+  // arc interpolation between two 3D points with an optional curved perpendicular bump
+  arcLerp(a, b, t, arc) {
+    const x = a[0] + (b[0] - a[0]) * t;
+    const y = a[1] + (b[1] - a[1]) * t;
+    const z = a[2] + (b[2] - a[2]) * t;
+    if (!arc || (!arc[0] && !arc[1])) return [x, y, z];
+    const bump = Math.sin(Math.PI * t);
+    return [x + arc[0] * bump, y + arc[1] * bump, z];
+  }
+
+  buildScene(mode, I, O) {
+    const pal = this.pal(), st = this.state, f = this.sim.f;
+    if (mode === 'basic') {
+      this.buildBasicScene(I, O, pal, st, f);
+    } else {
+      this.buildTraceScene(I, O, pal, st, f);
+    }
+  }
+
+  buildBasicScene(I, O, pal, st, f) {
+    const d = this.basicData()[st.rotType] || this.basicData().LL;
+    const isDouble = d.count === 2;
+    const pos = {};
+    let t1 = 0, t2 = 0, phaseIdx = 0;
+
+    if (!isDouble) {
+      t1 = this.sm(f / 10);
+      phaseIdx = t1 < 0.85 ? 0 : 1;
+      Object.keys(d.nodes).forEach((id) => {
+        const n = d.nodes[id];
+        pos[id] = this.arcLerp(n.p0, n.p1, t1, n.arc);
+      });
+      Object.keys(d.subs).forEach((id) => {
+        const s = d.subs[id];
+        pos[id] = this.arcLerp(s.p0, s.p1, t1, s.arc);
+      });
+    } else {
+      if (f <= 5) {
+        t1 = this.sm(f / 5);
+        phaseIdx = 0;
+        Object.keys(d.nodes).forEach((id) => {
+          const n = d.nodes[id];
+          pos[id] = this.arcLerp(n.p0, n.p1, t1, n.arc1);
+        });
+        Object.keys(d.subs).forEach((id) => {
+          const s = d.subs[id];
+          pos[id] = this.arcLerp(s.p0, s.p1, t1, s.arc1);
+        });
+      } else {
+        t2 = this.sm((f - 5) / 5);
+        phaseIdx = t2 < 0.85 ? 1 : 2;
+        Object.keys(d.nodes).forEach((id) => {
+          const n = d.nodes[id];
+          pos[id] = this.arcLerp(n.p1, n.p2, t2, n.arc2);
+        });
+        Object.keys(d.subs).forEach((id) => {
+          const s = d.subs[id];
+          pos[id] = this.arcLerp(s.p1, s.p2, t2, s.arc2);
+        });
+      }
+    }
+
+    // Rotation direction arc arrow + clean top banner
+    if (!isDouble) {
+      const arcAlpha = Math.sin(Math.PI * Math.min(1, Math.max(0.12, t1))) * 0.9;
+      if (t1 < 0.96) {
+        const ra = d.rotArc;
+        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: Math.max(0.25, arcAlpha) });
+        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+      } else {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '균형 회복 완료 (|BF| ≤ 1)', c: pal.ok });
+      }
+    } else {
+      if (f < 5.0) {
+        const ra = d.rotArc1;
+        const a = Math.max(0.3, Math.sin(Math.PI * Math.min(0.95, Math.max(0.15, t1))));
+        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
+        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+      } else if (f < 9.7) {
+        const ra = d.rotArc2;
+        const a = Math.max(0.3, Math.sin(Math.PI * Math.min(0.95, Math.max(0.15, t2))));
+        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
+        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+      } else {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '2회 복합 회전 완료 (|BF| ≤ 1)', c: pal.ok });
+      }
+    }
+
+    // Draw edges with smooth handoff for moving subtrees
+    const drawEdgeSet = (edgesFrom, edgesTo, handoffs, t) => {
+      const handoffChild = new Set(handoffs.map((h) => h.child));
+      const sameKey = (e) => e[0] + '>' + e[1];
+      const setTo = new Set(edgesTo.map(sameKey));
+      const setFrom = new Set(edgesFrom.map(sameKey));
+
+      edgesFrom.forEach((e) => {
+        if (!st.showSubtrees && (d.subs[e[1]] || d.subs[e[0]])) return;
+        const isHandoff = handoffChild.has(e[1]);
+        if (setTo.has(sameKey(e))) {
+          I.push({ k: 1, p: pos[e[0]], q: pos[e[1]], w: 0.065, c: pal.link, a: 0.9 });
+        } else {
+          const fade = isHandoff ? Math.max(0, 1 - t * 2.1) : Math.max(0, 1 - t * 1.4);
+          if (fade > 0.03) {
+            I.push({ k: 1, p: pos[e[0]], q: pos[e[1]], w: isHandoff ? 0.07 : 0.06, c: isHandoff ? pal.move : pal.link, dashed: isHandoff, a: fade });
+          }
+        }
+      });
+
+      edgesTo.forEach((e) => {
+        if (!st.showSubtrees && (d.subs[e[1]] || d.subs[e[0]])) return;
+        if (setFrom.has(sameKey(e))) return;
+        const isHandoff = handoffChild.has(e[1]);
+        const grow = isHandoff ? this.sm((t - 0.45) / 0.45) : this.sm((t - 0.25) / 0.55);
+        if (grow > 0.03) {
+          I.push({ k: 1, p: pos[e[0]], q: pos[e[1]], w: isHandoff ? 0.08 : 0.065, c: isHandoff ? pal.move : pal.pivot, dashed: isHandoff && t < 0.85, a: grow });
+        }
+      });
+    };
+
+    if (!isDouble) drawEdgeSet(d.edges0, d.edges1, d.handoff, t1);
+    else if (f <= 5) drawEdgeSet(d.edges0, d.edges1, d.handoff1, t1);
+    else drawEdgeSet(d.edges1, d.edges2, d.handoff2, t2);
+
+    // Draw subtrees
+    if (st.showSubtrees) {
+      Object.keys(d.subs).forEach((id) => {
+        const s = d.subs[id];
+        const isMove = s.role === 'move';
+        const label = st.useNumbers ? id + '(' + d.symToNum[id] + ')' : id;
+        const c = isMove ? pal.move : pal.normal;
+        I.push({ k: 6, p: pos[id], w: 1.05, h: 1.15, c: c, fill: pal.subFill, label: label, sub: s.h0, ink: pal.ink });
+      });
+    }
+
+    // Draw nodes
+    const done = (!isDouble && t1 >= 0.92) || (isDouble && f >= 9.2);
+    Object.keys(d.nodes).forEach((id) => {
+      const n = d.nodes[id];
+      const p = pos[id];
+      let c = pal.normal;
+      if (done) {
+        c = (id === d.rootAfter) ? pal.ok : pal.normal;
+      } else if (n.role === 'A') {
+        c = pal.imbal;
+      } else if ((!isDouble && n.role === 'B') || (isDouble && n.role === 'C')) {
+        c = pal.pivot;
+      }
+      const label = st.useNumbers ? d.symToNum[id] : id;
+      I.push({ k: 0, p: p, r: 0.48, c: c });
+      I.push({ k: 3, p: p, text: label, size: 0.44, c: '#ffffff', bold: true });
+      if (st.showBF) {
+        const bf = !isDouble ? (phaseIdx === 0 ? n.bf0 : n.bf1) : (phaseIdx === 0 ? n.bf0 : phaseIdx === 1 ? n.bf1 : n.bf2);
+        const bad = bf === '+2' || bf === '-2';
+        O.push({ p: p, text: 'BF ' + bf, c: bad ? pal.imbal : pal.ok, dx: 36, dy: -22, size: 11 });
+      }
+    });
+
+    // Ring on A at start
+    if (f < 1.2) {
+      O.push({ t: 'ring', p: pos.A, text: '기준 조상 A' });
+    }
+
+    // In-order invariant bar
+    if (st.showInorder) {
+      const items = st.useNumbers ? d.inorderNum : d.inorderSym;
+      const moveSet = new Set(st.useNumbers ? d.movingIds.map((id) => d.symToNum[id]) : d.movingIds);
+      I.push({ k: 8, p: [0, -3.15, 0], items: items, moveSet: moveSet, bg: pal.barBg, ink: pal.ink, move: pal.move, accent: pal.pivot, line: pal.link });
+    }
+  }
+
+  buildTraceScene(I, O, pal, st, f) {
+    const d = this.traceData()[st.traceCase] || this.traceData().rr9;
+    const isDouble = d.count === 2;
+    const pos = {};
+    let t1 = 0, t2 = 0, phaseIdx = 0;
+
+    if (!isDouble) {
+      t1 = this.sm(f / 10);
+      phaseIdx = t1 < 0.85 ? 0 : 1;
+      Object.keys(d.nodes).forEach((id) => {
+        const n = d.nodes[id];
+        pos[id] = this.arcLerp(n.p0, n.p1, t1, n.arc);
+      });
+    } else {
+      if (f <= 5) {
+        t1 = this.sm(f / 5);
+        phaseIdx = 0;
+        Object.keys(d.nodes).forEach((id) => {
+          const n = d.nodes[id];
+          pos[id] = this.arcLerp(n.p0, n.p1, t1, n.arc1);
+        });
+      } else {
+        t2 = this.sm((f - 5) / 5);
+        phaseIdx = t2 < 0.85 ? 1 : 2;
+        Object.keys(d.nodes).forEach((id) => {
+          const n = d.nodes[id];
+          pos[id] = this.arcLerp(n.p1, n.p2, t2, n.arc2);
+        });
+      }
+    }
+
+    // Rotation arc arrow + clean top banner
+    if (!isDouble) {
+      if (t1 < 0.96) {
+        const ra = d.rotArc;
+        const a = Math.max(0.28, Math.sin(Math.PI * Math.min(0.95, Math.max(0.15, t1))));
+        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
+        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+      } else {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '회전 완료 · 전체 균형 회복', c: pal.ok });
+      }
+    } else {
+      if (f < 5.0) {
+        const ra = d.rotArc1;
+        const a = Math.max(0.28, Math.sin(Math.PI * Math.min(0.95, Math.max(0.15, t1))));
+        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
+        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+      } else if (f < 9.7) {
+        const ra = d.rotArc2;
+        const a = Math.max(0.28, Math.sin(Math.PI * Math.min(0.95, Math.max(0.15, t2))));
+        I.push({ k: 7, p: [ra.cx, ra.cy, 0], r: ra.r, a0: ra.a0, a1: ra.a1, ccw: ra.ccw, c: pal.pivot, a: a });
+        O.push({ t: 'banner', p: [0, 0, 0], text: ra.dirLabel, c: pal.pivot });
+      } else {
+        O.push({ t: 'banner', p: [0, 0, 0], text: '복합 회전 완료 · 전체 균형 회복', c: pal.ok });
+      }
+    }
+
+    const drawEdgeSet = (edgesFrom, edgesTo, handoffs, t) => {
+      const handoffChild = new Set(handoffs.map((h) => h.child));
+      const sameKey = (e) => e[0] + '>' + e[1];
+      const setTo = new Set(edgesTo.map(sameKey));
+      const setFrom = new Set(edgesFrom.map(sameKey));
+
+      edgesFrom.forEach((e) => {
+        const isHandoff = handoffChild.has(e[1]);
+        if (setTo.has(sameKey(e))) {
+          I.push({ k: 1, p: pos[e[0]], q: pos[e[1]], w: 0.06, c: pal.link, a: 0.85 });
+        } else {
+          const fade = isHandoff ? Math.max(0, 1 - t * 2.1) : Math.max(0, 1 - t * 1.4);
+          if (fade > 0.03) {
+            I.push({ k: 1, p: pos[e[0]], q: pos[e[1]], w: isHandoff ? 0.07 : 0.055, c: isHandoff ? pal.move : pal.link, dashed: isHandoff, a: fade });
+          }
+        }
+      });
+
+      edgesTo.forEach((e) => {
+        if (setFrom.has(sameKey(e))) return;
+        const isHandoff = handoffChild.has(e[1]);
+        const grow = isHandoff ? this.sm((t - 0.45) / 0.45) : this.sm((t - 0.25) / 0.55);
+        if (grow > 0.03) {
+          I.push({ k: 1, p: pos[e[0]], q: pos[e[1]], w: isHandoff ? 0.075 : 0.06, c: isHandoff ? pal.move : pal.pivot, dashed: isHandoff && t < 0.85, a: grow });
+        }
+      });
+    };
+
+    if (!isDouble) drawEdgeSet(d.edges0, d.edges1, d.handoff, t1);
+    else if (f <= 5) drawEdgeSet(d.edges0, d.edges1, d.handoff1, t1);
+    else drawEdgeSet(d.edges1, d.edges2, d.handoff2, t2);
+
+    const done = (!isDouble && t1 >= 0.92) || (isDouble && f >= 9.2);
+    Object.keys(d.nodes).forEach((id) => {
+      const n = d.nodes[id];
+      const p = pos[id];
+      let c = pal.normal;
+      if (done) {
+        c = id === d.pivot ? pal.ok : (n.role === 'move' ? pal.move : pal.normal);
+      } else if (n.role === 'A') {
+        c = pal.imbal;
+      } else if (n.role === 'upper') {
+        c = pal.upper;
+      } else if (id === d.pivot) {
+        c = pal.pivot;
+      } else if (n.role === 'move') {
+        c = pal.move;
+      }
+      I.push({ k: 0, p: p, r: 0.43, c: c });
+      I.push({ k: 3, p: p, text: id, size: 0.40, c: '#ffffff', bold: true });
+      if (st.showBF) {
+        const bf = !isDouble ? (phaseIdx === 0 ? n.bf0 : n.bf1) : (phaseIdx === 0 ? n.bf0 : phaseIdx === 1 ? n.bf1 : n.bf2);
+        const bad = bf === '+2' || bf === '-2';
+        O.push({ p: p, text: bf, c: bad ? (n.role === 'upper' ? pal.upper : pal.imbal) : pal.ok, dx: 26, dy: -19, size: 11 });
+      }
+    });
+
+    if (f < 1.5) {
+      O.push({ t: 'ring', p: pos[d.anchorA], text: '가장 가까운 A=' + d.anchorA });
+      if (d.upperImbal) {
+        O.push({ p: pos[d.upperImbal], text: '위쪽 조상 (A 회전으로 자동 해소)', c: pal.upper, dx: 0, dy: -36, size: 11, lead: true });
+      }
+    }
+
+    if (st.showInorder) {
+      const moveSet = new Set(Object.keys(d.nodes).filter((id) => d.nodes[id].role === 'move'));
+      I.push({ k: 8, p: [0, -3.25, 0], items: d.inorder, moveSet: moveSet, bg: pal.barBg, ink: pal.ink, move: pal.move, accent: pal.pivot, line: pal.link });
+    }
+  }
+
+  extraVals(st) {
+    const pal = this.pal(), f = st.f;
+    const basics = this.basicData();
+    const traces = this.traceData();
+    const rotOrder = ['LL', 'RR', 'LR', 'RL'];
+    const rotChoices = rotOrder.map((code) => ({
+      code: code, sub: basics[code].sub, pressed: st.rotType === code ? 'true' : 'false',
+      pick: () => { this.sim.f = 0; this.setState({ rotType: code, f: 0, playing: false, step: -1 }); }
+    }));
+    const traceOrder = ['rr9', 'll1', 'lr5', 'rl4'];
+    const traceChoices = traceOrder.map((id) => ({
+      title: traces[id].title, sub: traces[id].sub, pressed: st.traceCase === id ? 'true' : 'false',
+      pick: () => { this.sim.f = 0; this.setState({ traceCase: id, f: 0, playing: false, step: -1 }); }
+    }));
+
+    const bd = basics[st.rotType] || basics.LL;
+    const td = traces[st.traceCase] || traces.rr9;
+    let tile1Val, tile1Lab, tile2Val, tile2Lab, events;
+
+    if (st.mode === 'basic') {
+      tile1Val = bd.bfA;
+      tile1Lab = '조상 A 균형 인수';
+      tile2Val = bd.rootBefore + ' → ' + bd.rootAfter;
+      tile2Lab = '새 루트 (' + bd.count + '회 회전)';
+      if (bd.count === 1) {
+        const dirText = st.rotType === 'LL' ? '오른쪽(시계 방향)' : '왼쪽(반시계 방향)';
+        const t2Move = st.rotType === 'LL' ? 'T2가 B의 오른쪽에서 A의 왼쪽으로 이동해요.' : 'T2가 B의 왼쪽에서 A의 오른쪽으로 이동해요.';
+        events = f < 1.2
+          ? [{ c: pal.imbal, text: '조상 A의 균형 인수가 ' + (st.rotType === 'LL' ? '+2' : '-2') + '로 기울었어요.' }, { c: pal.pivot, text: '▶ 재생을 누르거나 슬라이더를 끌어 ' + dirText + ' 회전을 확인하세요.' }]
+          : f < 9.2
+            ? [{ c: pal.pivot, text: 'B가 새 루트로 올라가고 A가 ' + (st.rotType === 'LL' ? '오른쪽' : '왼쪽') + ' 자식으로 내려가요.' }, { c: pal.move, text: t2Move }]
+            : [{ c: pal.ok, text: 'B가 루트가 되어 모든 노드의 균형 인수가 0이 됐어요.' }, { c: pal.pivot, text: '아래 중위 순서(' + (st.useNumbers ? bd.inorderNum : bd.inorderSym).join(' < ') + ')는 회전 전과 완전히 같아요.' }];
+      } else {
+        const firstText = st.rotType === 'LR'
+          ? '1차(RR): B를 왼쪽으로 돌려 C를 올리고, T2를 B의 오른쪽으로 넘겨 일직선으로 펴요.'
+          : '1차(LL): B를 오른쪽으로 돌려 C를 올리고, T3를 B의 왼쪽으로 넘겨 일직선으로 펴요.';
+        const secondText = st.rotType === 'LR'
+          ? '2차(LL): 펴진 A-C-B를 오른쪽으로 돌려 C를 루트로 올리고, T3를 A의 왼쪽으로 넘겨요.'
+          : '2차(RR): 펴진 A-C-B를 왼쪽으로 돌려 C를 루트로 올리고, T2를 A의 오른쪽으로 넘겨요.';
+        events = f < 1.2
+          ? [{ c: pal.imbal, text: 'A-B-C가 꺾여 있어 단순 1회 회전으로는 풀리지 않아요.' }, { c: pal.pivot, text: '먼저 아래쪽을 펴고(1차), 전체를 돌려(2차) C를 루트로 올려요.' }]
+          : f < 5.0
+            ? [{ c: pal.pivot, text: firstText }]
+            : f < 9.2
+              ? [{ c: pal.pivot, text: secondText }, { c: pal.move, text: 'C의 두 자식 T2·T3가 각각 B와 A의 빈 자리로 정확히 갈라져 붙어요.' }]
+              : [{ c: pal.ok, text: '2회 회전으로 C가 새 루트가 되고 균형이 완전히 회복됐어요.' }, { c: pal.pivot, text: '중위 순서(' + (st.useNumbers ? bd.inorderNum : bd.inorderSym).join(' < ') + ')가 그대로 유지돼요.' }];
+      }
+    } else {
+      tile1Val = 'A = ' + td.anchorA + ' (' + td.bfA + ')';
+      tile1Lab = '가장 가까운 불균형 조상';
+      tile2Val = td.rotType;
+      tile2Lab = '적용 회전 (새 축: ' + td.pivot + ')';
+      if (td.count === 1) {
+        events = f < 1.2
+          ? [{ c: pal.imbal, text: td.noteBefore }]
+          : f < 9.2
+            ? [{ c: pal.pivot, text: td.noteMid }]
+            : [{ c: pal.ok, text: td.noteAfter }];
+      } else {
+        events = f < 1.2
+          ? [{ c: pal.imbal, text: td.noteBefore }]
+          : f < 5.0
+            ? [{ c: pal.move, text: td.noteMid1 }]
+            : f < 9.2
+              ? [{ c: pal.pivot, text: td.noteMid2 }]
+              : [{ c: pal.ok, text: td.noteAfter }];
+      }
+    }
+
+    return {
+      rotChoices: rotChoices,
+      rotSummary: bd.summary,
+      traceChoices: traceChoices,
+      tile1Val: tile1Val,
+      tile1Lab: tile1Lab,
+      tile2Val: tile2Val,
+      tile2Lab: tile2Lab,
+      events: events,
+      legend: { imbal: pal.imbal, pivot: pal.pivot, move: pal.move, ok: pal.ok }
+    };
+  }
+
+  // ================= 공통 셸 (생명과학 template.dc.html 기반 + AVL 프리미티브 3종 확장) =================
+  constructor(...args) {
+    super(...args);
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    let narrow = false;
+    try { narrow = window.matchMedia('(max-width: 1023.98px)').matches; } catch (e) {}
+    let saved = null;
+    try { saved = window.localStorage.getItem('od-theme'); } catch (e) {}
+    const PANEL_W = { left: { min: 220, max: 480 }, right: { min: 280, max: 720 } };
+    let widths = {};
+    try { widths = JSON.parse(window.localStorage.getItem('interactive-panel-w')) || {}; } catch (e) {}
+    const okW = (side) => { const v = widths[side]; return typeof v === 'number' && v >= PANEL_W[side].min && v <= PANEL_W[side].max ? v : null; };
+    this.T = this.topic();
+    this.state = Object.assign({
+      mode: this.T.MODES[0].key, f: 0, playing: false, speed: 1, step: -1, spin: !reduce,
+      theme: (saved === 'light' || saved === 'dark') ? saved : (this.systemDark() ? 'dark' : 'light'),
+      leftOpen: true, rightOpen: true, drawer: null, narrow: narrow,
+      leftW: okW('left'), rightW: okW('right'), resizing: false
+    }, this.extraState());
+    this.reduceMotion = reduce;
+    this.K = {
+      PANEL_W: PANEL_W, PANEL_W_KEY: 'interactive-panel-w', PANEL_DEFAULT: { left: 320, right: 400 },
+      THEMES: {
+        light: { bg: '#ffffff', surface: '#f7f8fa', ink: '#111111', ink2: '#6b7280', line: '#d9dee7', accent: '#1677ff', accentInk: '#1b64da', btnBg: '#1b64da', onBtn: '#ffffff', warn: '#b54708', prof: '#6941c6', supp: '#067647', danger: '#d92d20', scroll: '#c9d0db', scrollHover: '#9aa3b2' },
+        dark: { bg: '#17171c', surface: '#212128', ink: '#f2f4f6', ink2: '#a3abb8', line: '#34353d', accent: '#3182f6', accentInk: '#6ea4ff', btnBg: '#1b64da', onBtn: '#ffffff', warn: '#f5a15c', prof: '#b69cff', supp: '#5fd39a', danger: '#ff6b61', scroll: '#3f414b', scrollHover: '#5b5e6a' }
+      }
+    };
+    this.cam = Object.assign({}, this.modeDef().cam);
+    this.sim = { f: 0, cx: 0 };
+    this.pointer = { x: -1, y: -1, inside: false, drag: false, lx: 0, ly: 0 };
+    this.colorCache = {};
+    this._tick = (t) => this.tick(t);
+    this._canvasRef = (el) => this.attachCanvas(el);
+    this.handles = {};
+    this._handleRefL = (el) => this.attachHandle('left', el);
+    this._handleRefR = (el) => this.attachHandle('right', el);
+    this._onStorage = (e) => {
+      if (e.key !== 'od-theme') return;
+      const v = e.newValue;
+      this.setState({ theme: (v === 'light' || v === 'dark') ? v : (this.systemDark() ? 'dark' : 'light') });
+    };
+    this._onScheme = () => {
+      let cur = null;
+      try { cur = window.localStorage.getItem('od-theme'); } catch (e) {}
+      if (cur !== 'light' && cur !== 'dark') this.setState({ theme: this.systemDark() ? 'dark' : 'light' });
+    };
+    try {
+      window.addEventListener('storage', this._onStorage);
+      this._schemeMq = window.matchMedia('(prefers-color-scheme: dark)');
+      this._schemeMq.addEventListener('change', this._onScheme);
+    } catch (e) {}
+  }
+
+  componentWillUnmount() {
+    this.attachCanvas(null);
+    this.attachHandle('left', null);
+    this.attachHandle('right', null);
+    try { window.removeEventListener('storage', this._onStorage); } catch (e) {}
+    try { if (this._schemeMq) this._schemeMq.removeEventListener('change', this._onScheme); } catch (e) {}
+  }
+
+  modeDef(key) {
+    const k = key || this.state.mode;
+    return this.T.MODES.find((m) => m.key === k) || this.T.MODES[0];
+  }
+  systemDark() {
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+  }
+  isNarrow() {
+    try { return window.matchMedia('(max-width: 1023.98px)').matches; } catch (e) { return false; }
+  }
+  syncBreakpoint() { this.setState({ narrow: this.isNarrow(), drawer: null }); }
+  togglePanel(side) {
+    const st = this.state;
+    if (st.narrow) this.setState({ drawer: st.drawer === side ? null : side });
+    else if (side === 'left') this.setState({ leftOpen: !st.leftOpen });
+    else this.setState({ rightOpen: !st.rightOpen });
+  }
+  panelMax(side) {
+    const lim = this.K.PANEL_W[side], other = side === 'left' ? 'right' : 'left', st = this.state;
+    const h = this.handles[other];
+    const otherOpen = other === 'left' ? st.leftOpen : st.rightOpen;
+    const otherW = !otherOpen ? 0 : h ? h.el.parentElement.getBoundingClientRect().width
+      : (st[other + 'W'] || this.K.PANEL_DEFAULT[other]);
+    return Math.max(lim.min, Math.min(lim.max, (window.innerWidth || 1440) - otherW - 400));
+  }
+  setPanelWidth(side, px, save) {
+    const v = Math.round(Math.min(Math.max(px, this.K.PANEL_W[side].min), this.panelMax(side)));
+    this.setState({ [side + 'W']: v });
+    if (save) this.savePanelWidths(side, v);
+  }
+  resetPanelWidth(side) {
+    this.setState({ [side + 'W']: null });
+    this.savePanelWidths(side, null);
+  }
+  savePanelWidths(side, v) {
+    try {
+      const key = this.K.PANEL_W_KEY;
+      let w = {};
+      try { w = JSON.parse(window.localStorage.getItem(key)) || {}; } catch (e) {}
+      if (v == null) delete w[side]; else w[side] = v;
+      window.localStorage.setItem(key, JSON.stringify(w));
+    } catch (e) {}
+  }
+  refitPanels() {
+    ['left', 'right'].forEach((side) => {
+      const w = this.state[side + 'W'];
+      if (w != null && w > this.panelMax(side)) this.setPanelWidth(side, w, false);
+    });
+  }
+  attachHandle(side, el) {
+    const old = this.handles[side];
+    if (old && old.el === el) return;
+    if (old) {
+      Object.keys(old.on).forEach((ev) => old.el.removeEventListener(ev, old.on[ev]));
+      delete this.handles[side];
+      if (!Object.keys(this.handles).length) window.removeEventListener('resize', this._refit);
+    }
+    if (!el) return;
+    const dir = side === 'left' ? 1 : -1;
+    const width = () => el.parentElement.getBoundingClientRect().width;
+    let drag = null;
+    const on = {
+      pointerdown: (e) => {
+        if (this.state.narrow || e.button !== 0) return;
+        e.preventDefault();
+        drag = { x: e.clientX, w: width() };
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        this.setState({ resizing: true });
+      },
+      pointermove: (e) => { if (drag) this.setPanelWidth(side, drag.w + dir * (e.clientX - drag.x), false); },
+      pointerup: () => {
+        if (!drag) return;
+        drag = null;
+        this.setState({ resizing: false });
+        this.setPanelWidth(side, width(), true);
+      },
+      dblclick: () => this.resetPanelWidth(side),
+      keydown: (e) => {
+        const step = e.shiftKey ? 64 : 16;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault(); e.stopPropagation();
+          this.setPanelWidth(side, width() + (e.key === 'ArrowRight' ? step : -step) * dir, true);
+        } else if (e.key === 'Home') { e.preventDefault(); e.stopPropagation(); this.resetPanelWidth(side); }
+      }
+    };
+    on.pointercancel = on.pointerup;
+    Object.keys(on).forEach((ev) => el.addEventListener(ev, on[ev]));
+    if (!Object.keys(this.handles).length) {
+      this._refit = this._refit || (() => this.refitPanels());
+      window.addEventListener('resize', this._refit);
+    }
+    this.handles[side] = { el: el, on: on };
+  }
+  textTone(hex) { return this.state.theme === 'light' ? this.mix(hex, '#000000', 0.4) : hex; }
+  pal() { return this.T.PAL[this.state.theme] || this.T.PAL.dark; }
+  setTheme(t) {
+    this.setState({ theme: t });
+    try {
+      if ((t === 'dark') === this.systemDark()) window.localStorage.removeItem('od-theme');
+      else window.localStorage.setItem('od-theme', t);
+    } catch (e) {}
+  }
+
+  attachCanvas(el) {
+    if (this.canvas === el) return;
+    if (this.canvas) {
+      const c = this.canvas;
+      c.removeEventListener('pointerdown', this._pd);
+      c.removeEventListener('pointermove', this._pm);
+      c.removeEventListener('pointerup', this._pu);
+      c.removeEventListener('pointercancel', this._pu);
+      c.removeEventListener('pointerleave', this._pl);
+      cancelAnimationFrame(this.raf);
+      try { this._mq.removeEventListener('change', this._mqH); } catch (err) {}
+    }
+    this.canvas = el || null;
+    if (!el) return;
+    this.ctx = el.getContext('2d');
+    const p = this.pointer;
+    this._pd = (e) => {
+      if (!this.modeDef().rotatable) return;
+      p.drag = true; p.lx = e.clientX; p.ly = e.clientY;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      el.style.cursor = 'grabbing';
+    };
+    this._pm = (e) => {
+      const r = el.getBoundingClientRect();
+      p.x = e.clientX - r.left; p.y = e.clientY - r.top; p.inside = true;
+      if (p.drag && this.modeDef().rotatable) {
+        this.cam.yaw += (e.clientX - p.lx) * 0.008;
+        this.cam.pitch = Math.max(-1.45, Math.min(1.45, this.cam.pitch + (e.clientY - p.ly) * 0.008));
+        p.lx = e.clientX; p.ly = e.clientY;
+      }
+    };
+    this._pu = () => { p.drag = false; el.style.cursor = ''; };
+    this._pl = () => { p.inside = false; };
+    el.addEventListener('pointerdown', this._pd);
+    el.addEventListener('pointermove', this._pm);
+    el.addEventListener('pointerup', this._pu);
+    el.addEventListener('pointercancel', this._pu);
+    el.addEventListener('pointerleave', this._pl);
+    try {
+      this._mq = window.matchMedia('(max-width: 1023.98px)');
+      this._mqH = () => this.syncBreakpoint();
+      this._mq.addEventListener('change', this._mqH);
+    } catch (err) {}
+    this.last = 0;
+    this.raf = requestAnimationFrame(this._tick);
+  }
+
+  tick(t) {
+    if (!this.canvas) return;
+    const dt = this.last ? Math.min(0.05, (t - this.last) / 1000) : 0;
+    this.last = t;
+    const st = this.state, m = this.modeDef(), pb = m.playback;
+    if (m.autoSpin && st.spin && !this.pointer.drag) this.cam.yaw += dt * 0.3;
+    if (pb && st.playing) {
+      this.sim.f = Math.min(pb.fmax, this.sim.f + dt * pb.rate * st.speed);
+      if (this.sim.f >= pb.fmax) this.setState({ playing: false, f: this.sim.f });
+      else if (t - (this.lastPush || 0) > 100) { this.lastPush = t; this.setState({ f: this.sim.f }); }
+    }
+    try { this.draw(dt, t); } catch (err) { if (!this.drawErr) { this.drawErr = true; console.error(err); } }
+    this.raf = requestAnimationFrame(this._tick);
+  }
+
+  lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  mix(hex, to, amt) {
+    const a = this.rgb(hex), b = this.rgb(to);
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * amt) + ',' + Math.round(a[1] + (b[1] - a[1]) * amt) + ',' + Math.round(a[2] + (b[2] - a[2]) * amt) + ')';
+  }
+  rgba(hex, al) { const a = this.rgb(hex); return 'rgba(' + a[0] + ',' + a[1] + ',' + a[2] + ',' + al + ')'; }
+  shades(hex) {
+    let s = this.colorCache[hex];
+    if (!s) { s = { hi: this.mix(hex, '#FFFFFF', 0.45), mid: hex, lo: this.mix(hex, '#000000', 0.38) }; this.colorCache[hex] = s; }
+    return s;
+  }
+  proj(p, V) {
+    const x = p[0] - V.cx, y = p[1], z = p[2];
+    const x1 = x * V.cy + z * V.sy, z1 = -x * V.sy + z * V.cy;
+    const y2 = y * V.cp - z1 * V.sp, z2 = y * V.sp + z1 * V.cp;
+    const s = V.F / Math.max(2, V.D - z2);
+    return [V.ox + x1 * s, V.oy - y2 * s, z2, s];
+  }
+
+  draw(dt, now) {
+    const el = this.canvas, ctx = this.ctx, st = this.state, m = this.modeDef();
+    const dpr = window.devicePixelRatio || 1;
+    const W = el.clientWidth, H = el.clientHeight;
+    if (!W || !H) return;
+    if (el.width !== Math.round(W * dpr) || el.height !== Math.round(H * dpr)) { el.width = Math.round(W * dpr); el.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pal = this.pal();
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+
+    const I = [], O = [];
+    this.buildScene(st.mode, I, O);
+    const availH = Math.max(220, H - (m.playback ? (W < 540 ? 156 : 104) : 24));
+    const scale = Math.min(W / m.fit[0], (availH - 56) / m.fit[1]), D = m.D, z = this.cam.zoom;
+    const V = {
+      cx: this.sim.cx, cy: Math.cos(this.cam.yaw), sy: Math.sin(this.cam.yaw), cp: Math.cos(this.cam.pitch), sp: Math.sin(this.cam.pitch),
+      F: scale * z * D, D: D, ox: W / 2, oy: availH / 2 + 10, W: W, availH: availH
+    };
+    let zmin = Infinity, zmax = -Infinity;
+    for (const it of I) {
+      it.A = this.proj(it.p, V);
+      if (it.q) { it.B = this.proj(it.q, V); it.z = (it.A[2] + it.B[2]) / 2; } else it.z = it.A[2];
+      if (it.z < zmin) zmin = it.z;
+      if (it.z > zmax) zmax = it.z;
+    }
+    I.sort((a, b) => a.z - b.z);
+    const span = zmax - zmin;
+    for (const it of I) {
+      const fog = span < 0.01 ? 1 : 0.42 + 0.58 * ((it.z - zmin) / span);
+      ctx.globalAlpha = Math.max(0, (it.a == null ? 1 : it.a) * fog);
+      if (ctx.globalAlpha < 0.01) continue;
+      const x = it.A[0], y = it.A[1], s = it.A[3];
+      if (it.k === 0) {
+        const R = it.r * s;
+        if (R < 0.4) continue;
+        if (it.flat) { ctx.fillStyle = it.c; ctx.beginPath(); ctx.arc(x, y, Math.max(1.3, R), 0, 6.2832); ctx.fill(); }
+        else {
+          const sh = this.shades(it.c);
+          const g = ctx.createRadialGradient(x - R * 0.32, y - R * 0.36, R * 0.1, x, y, R);
+          g.addColorStop(0, sh.hi); g.addColorStop(0.55, sh.mid); g.addColorStop(1, sh.lo);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.2832); ctx.fill();
+        }
+      } else if (it.k === 1) {
+        const lw = Math.max(1.5, it.w * (s + it.B[3]) / 2);
+        ctx.lineCap = it.flat ? 'butt' : 'round';
+        ctx.setLineDash(it.dashed ? [7, 5] : []);
+        ctx.strokeStyle = it.c; ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(it.B[0], it.B[1]); ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (it.k === 3) {
+        const fs = Math.max(11, Math.min(20, it.size * s));
+        ctx.font = (it.bold ? '700 ' : '600 ') + fs + 'px "Pretendard", system-ui, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = it.c; ctx.fillText(it.text, x, y + 0.5);
+      } else if (it.k === 4) {
+        const ang = Math.atan2(it.B[1] - y, it.B[0] - x), mx = (x + it.B[0]) / 2, my = (y + it.B[1]) / 2, r = 6;
+        ctx.fillStyle = it.c; ctx.beginPath();
+        ctx.moveTo(mx + Math.cos(ang) * r, my + Math.sin(ang) * r);
+        ctx.lineTo(mx + Math.cos(ang + 2.5) * r, my + Math.sin(ang + 2.5) * r);
+        ctx.lineTo(mx + Math.cos(ang - 2.5) * r, my + Math.sin(ang - 2.5) * r);
+        ctx.closePath(); ctx.fill();
+      } else if (it.k === 5) {
+        const R = it.r * s, ba = pal.blobAlpha == null ? 0.3 : pal.blobAlpha;
+        const g = ctx.createRadialGradient(x - R * 0.35, y - R * 0.4, R * 0.1, x, y, R);
+        g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(0.3, this.rgba(it.c, Math.min(1, ba + 0.15))); g.addColorStop(1, this.rgba(it.c, 0.18));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = it.c; ctx.lineWidth = it.focus ? 3 : 1.5; ctx.stroke();
+      } else if (it.k === 6) {
+        // Subtree triangle anchored at apex p
+        const tw = it.w * s, th = it.h * s;
+        ctx.fillStyle = it.fill;
+        ctx.strokeStyle = it.c;
+        ctx.lineWidth = 2;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - tw * 0.58, y + th);
+        ctx.lineTo(x + tw * 0.58, y + th);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        const fs = Math.max(10, Math.min(14, 0.28 * s));
+        ctx.font = '700 ' + fs + 'px "Pretendard", system-ui, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = it.c;
+        ctx.fillText(it.label, x, y + th * 0.60);
+        if (it.sub) {
+          ctx.font = '500 ' + Math.max(9, fs - 2) + 'px "Pretendard", system-ui, sans-serif';
+          ctx.fillStyle = pal.ink2;
+          ctx.fillText(it.sub, x, y + th * 0.84);
+        }
+      } else if (it.k === 7) {
+        // Curved rotation arc arrow in screen space (y-down, so negate math angles)
+        const R = it.r * s;
+        const sa = -it.a0, ea = -it.a1;
+        const anticlock = !!it.ccw;
+        ctx.strokeStyle = it.c;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.arc(x, y, R, sa, ea, anticlock);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const ex = x + Math.cos(ea) * R, ey = y + Math.sin(ea) * R;
+        const tang = ea + (anticlock ? -Math.PI / 2 : Math.PI / 2);
+        const hr = 7.5;
+        ctx.fillStyle = it.c;
+        ctx.beginPath();
+        ctx.moveTo(ex + Math.cos(tang) * hr, ey + Math.sin(tang) * hr);
+        ctx.lineTo(ex + Math.cos(tang + 2.5) * hr, ey + Math.sin(tang + 2.5) * hr);
+        ctx.lineTo(ex + Math.cos(tang - 2.5) * hr, ey + Math.sin(tang - 2.5) * hr);
+        ctx.closePath();
+        ctx.fill();
+      } else if (it.k === 8) {
+        // In-order invariant strip
+        const items = it.items || [];
+        const fs = Math.max(10, Math.min(12.5, W < 440 ? 10.5 : 12));
+        ctx.font = '600 ' + fs + 'px "Pretendard", system-ui, sans-serif';
+        const prefix = '중위 순서(불변): ';
+        const text = prefix + items.join(' < ');
+        const tw = ctx.measureText(text).width;
+        const bw = Math.min(W - 24, tw + 24), bh = 28;
+        const bx = W / 2 - bw / 2, by = availH - 22;
+        ctx.fillStyle = it.bg;
+        ctx.strokeStyle = it.line;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 14); else ctx.rect(bx, by, bw, bh);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = it.ink;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, W / 2, by + bh / 2 + 0.5, bw - 16);
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (const o of O) this.drawOverlay(o, V, now);
+  }
+
+  drawOverlay(o, V, now) {
+    const ctx = this.ctx, pal = this.pal();
+    if (o.t === 'banner') {
+      const size = V.W < 440 ? 11.5 : 12.5;
+      ctx.font = '700 ' + size + 'px "Pretendard", system-ui, sans-serif';
+      const tw = ctx.measureText(o.text).width, w = tw + 20, h = size + 12;
+      const x = V.W < 540 ? Math.max(w / 2 + 12, Math.min(V.W - 166 - w / 2, V.W / 2)) : V.W / 2;
+      const y = 34;
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = pal.labelBg;
+      ctx.strokeStyle = this.rgba(o.c, 0.7); ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x - w / 2, y - h / 2, w, h, 14); else ctx.rect(x - w / 2, y - h / 2, w, h);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = o.c; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.text, x, y + 0.5);
+      return;
+    }
+    const A = this.proj(o.p, V);
+    if (o.t === 'ring') {
+      const r = Math.max(16, 0.62 * A[3]) * (1 + (this.reduceMotion ? 0 : 0.08 * Math.sin((now || 0) / 170)));
+      ctx.globalAlpha = 1; ctx.strokeStyle = pal.ring; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(A[0], A[1], r, 0, 6.2832); ctx.stroke();
+      ctx.font = '700 11px "Pretendard", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = pal.ring; ctx.fillText(o.text, A[0], A[1] - r - 10);
+      return;
+    }
+    const size = o.size || 12, x = A[0] + (o.dx || 0), y = A[1] + (o.dy || 0);
+    ctx.font = '600 ' + size + 'px "Pretendard", system-ui, sans-serif';
+    const tw = ctx.measureText(o.text).width, w = tw + 12, h = size + 8;
+    ctx.globalAlpha = o.a == null ? 1 : o.a;
+    if (o.lead) {
+      ctx.strokeStyle = this.rgba(o.c, 0.6); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(x, y); ctx.stroke();
+    }
+    ctx.fillStyle = pal.labelBg;
+    ctx.strokeStyle = this.rgba(o.c, 0.6); ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x - w / 2, y - h / 2, w, h, 6); else ctx.rect(x - w / 2, y - h / 2, w, h);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(o.text, x, y + 0.5);
+    ctx.globalAlpha = 1;
+  }
+
+  setMode(mode) {
+    this.cam = Object.assign({}, this.modeDef(mode).cam);
+    this.sim.f = 0;
+    this.pointer.drag = false;
+    this.setState({ mode: mode, f: 0, playing: false, step: -1 });
+  }
+
+  pickStep(i) {
+    const s = (this.T.STEPS || [])[i];
+    if (!s) return;
+    if (s.mode !== this.state.mode) this.setMode(s.mode);
+    if (s.f != null) this.sim.f = s.f;
+    this.setState({ f: this.sim.f, playing: false, step: i });
+    this.revealStepDetail();
+  }
+
+  revealStepDetail() {
+    if (typeof document === 'undefined') return;
+    requestAnimationFrame(() => {
+      const box = document.querySelector('.panel-left .panel-inner'), d = box && box.querySelector('.detail');
+      if (!d) return;
+      const pad = 16, b = box.getBoundingClientRect();
+      let dy = d.getBoundingClientRect().bottom + pad - b.bottom;
+      const btn = d.parentElement.querySelector('.steps [aria-pressed="true"]');
+      if (btn) dy = Math.min(dy, btn.getBoundingClientRect().top - pad - b.top);
+      if (dy <= 0) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.scrollTo({ top: box.scrollTop + dy, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
+  renderVals() {
+    const st = this.state, T = this.T, m = this.modeDef(), pb = m.playback;
+    const tg = T.TOGGLES ? (Array.isArray(T.TOGGLES) ? T.TOGGLES : (T.TOGGLES[st.mode] || [])) : [];
+    const togDefs = tg.concat(m.autoSpin ? [['spin', '자동 회전']] : []);
+    const toggles = togDefs.map((d) => ({
+      label: d[1], pressed: st[d[0]] ? 'true' : 'false',
+      toggle: () => { const o = {}; o[d[0]] = !st[d[0]]; this.setState(o); }
+    }));
+    const STEPS = T.STEPS || [];
+    const steps = STEPS.map((s, i) => ({ s: s, i: i })).filter((x) => x.s.mode === st.mode).map((x, k) => ({
+      num: k + 1, title: x.s.title, who: x.s.who, c: x.s.c, pressed: st.step === x.i ? 'true' : 'false',
+      pick: () => this.pickStep(x.i)
+    }));
+    const speeds = [0.5, 1, 2].map((v) => ({
+      label: v + '×', pressed: st.speed === v ? 'true' : 'false',
+      pick: () => this.setState({ speed: v })
+    }));
+    const is = {};
+    T.MODES.forEach((d) => { is[d.key] = d.key === st.mode; });
+    const f = st.f;
+    const isDark = st.theme === 'dark';
+    const leftOn = st.narrow ? st.drawer === 'left' : st.leftOpen, rightOn = st.narrow ? st.drawer === 'right' : st.rightOpen;
+    return Object.assign({
+      th: this.K.THEMES[st.theme], isDark: isDark, isLight: !isDark,
+      themeLabel: isDark ? '라이트 모드로 전환' : '다크 모드로 전환',
+      toggleTheme: () => this.setTheme(isDark ? 'light' : 'dark'),
+      canvasRef: this._canvasRef, canvasCls: m.rotatable ? '' : 'is-fixed',
+      hasModes: T.MODES.length > 1, is: is,
+      modes: T.MODES.map((d) => ({ label: d.label, pressed: d.key === st.mode ? 'true' : 'false', pick: () => { if (d.key !== this.state.mode) this.setMode(d.key); } })),
+      leftCls: leftOn ? 'is-open' : '', rightCls: rightOn ? 'is-open' : '',
+      leftExpanded: leftOn ? 'true' : 'false', rightExpanded: rightOn ? 'true' : 'false',
+      scrimCls: (st.narrow && st.drawer) ? 'is-on' : '',
+      toggleLeft: () => this.togglePanel('left'),
+      toggleRight: () => this.togglePanel('right'),
+      closePanels: () => this.setState({ drawer: null }),
+      layoutStyle: ((st.leftW ? '--pl-user: ' + st.leftW + 'px; ' : '') + (st.rightW ? '--pr-user: ' + st.rightW + 'px;' : '')).trim(),
+      layoutCls: st.resizing ? 'is-resizing' : '',
+      leftWNow: st.leftW ? String(st.leftW) : '', rightWNow: st.rightW ? String(st.rightW) : '',
+      leftHandleRef: this._handleRefL, rightHandleRef: this._handleRefR,
+      onKey: (e) => { if (e.key === 'Escape' && this.state.narrow && this.state.drawer) this.setState({ drawer: null }); },
+      hasToggles: toggles.length > 0, toggles: toggles,
+      hasSteps: steps.length > 0, steps: steps,
+      hasStep: st.step >= 0 && st.step < STEPS.length, stepDetail: st.step >= 0 && STEPS[st.step] ? STEPS[st.step].text : '',
+      mistakes: (T.MISTAKES && T.MISTAKES[st.mode]) || [],
+      canvasLabel: m.canvasLabel(f),
+      zoomIn: () => { this.cam.zoom = Math.min(3, this.cam.zoom * 1.2); },
+      zoomOut: () => { this.cam.zoom = Math.max(0.5, this.cam.zoom / 1.2); },
+      resetView: () => { this.cam = Object.assign({}, m.cam); },
+      hasPlayback: !!pb, isPlaying: st.playing, notPlaying: !st.playing, playLabel: st.playing ? '일시정지' : '재생',
+      togglePlay: () => {
+        if (!pb) return;
+        if (!st.playing && this.sim.f >= pb.fmax) this.sim.f = 0;
+        this.setState({ playing: !st.playing, step: -1, f: this.sim.f });
+      },
+      fInt: Math.round(f * 10), fLabel: pb ? pb.label(f) : '', fMax10: pb ? Math.round(pb.fmax * 10) : 0,
+      onScrub: (e) => { const v = Number(e.target.value) / 10; this.sim.f = v; this.setState({ f: v, playing: false, step: -1 }); },
+      speeds: speeds
+    }, this.extraVals(st));
+  }
+}
+mountDC(Component);
+</script>
+</body>
+</html>
