@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "2ecc151d2512e5e2de4bce07345c9b7ae216be8a19eb0c83c99b774d4a769acf",
+    "evidence/browser.json": "1c7ba48bf919a2f7779096799e7c551ff16269ee427f47df769edbd1d747aa94",
+    "evidence/c-accesses.txt": "b3d7f16bf3a76f79652ecba3f74827a353140ca3ba996a55a4421853a0e4412a",
+    "evidence/content.md": "20be78797b5b97a76b2c5489b37a46d574607eb43c392f49b77bd5b4b56774dd",
+    "evidence/independent.py": "9e920eb48583762945cf1e5097d95ac66172de8021262453cf23f6f993e853c3",
+    "evidence/independent.txt": "9370c6c92429046eea72bece0f8a25dd0bd7d0f130f7ab30932bdee56f8004d6",
+    "evidence/observe.c": "64e166b3277e7e279bca7a56f15350b657f2b854a70c42928620a24ac4164f09",
+    "evidence/schema.json": "83e03377cc0bbf52f6fbdb53603b29f088486923e46273633ced43883ccaa41d",
+    "evidence/theme.json": "2360975cb4d8ab82dfe0cee71d3611b6b328c17a2da8d119f8e1222395884df6",
+    "preview.html": "559361bd50945645d2b0d770187fc49b2bcf96f68f50cf3dfe0b1b555a929781",
+    "scenario.cjs": "699d96a1e5c77259068a0d5892ca9e078adb76a3416022afa960d357599e9d0c",
+    "source.c": "f2e5eb49682d1302568dcdb281d05eb3e013c1b0965e163d01e41b192e28876f",
+    "source.json": "6948d15184b733f53ec78350d0f9462542391b16f36d34802ed448f396995d41",
+    "trace.json": "f36ffa175f58608864b43f1260a2bd20a181f828edb365b4ed17cf5cb6e54c0c"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본값(노트 예제)과 오름차순·내림차순·같은 키 포함 사례를 엔진에서 실행하고 최종 정렬 배열을 검증했다."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "S8 p10·p13–15, 정리노트 1112 s0-heapsort-code, STT Part 01을 대조해 upheap·downheap과 뒤채움 순서를 확인했다."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.txt",
+      "notes": "C11 observe.c를 clang -std=c11 -Wall -Wextra -fsanitize=undefined로 컴파일·실행해 모든 사례의 배열·힙 쓰기 순서와 최종 배열을 대조했다."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인에서 화면 너비 9종과 라이트·다크 테마, 전체 8,298개 스냅샷, 375×812 첫 화면과 테마 동기화를 검증하고 캡처를 시각 확인했다."
+    }
+  },
+  "reviewed_preview_sha256": "3a5a80e184de54033969f179c51390ed9c68caa4164491ab1040737169391560"
+}
