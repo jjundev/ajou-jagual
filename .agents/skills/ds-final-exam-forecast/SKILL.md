@@ -70,10 +70,11 @@ rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
   --repo . --target "<archive_path>" --run "<explain_run>"
 ```
    - `verify_all.py`와 실행 결과 `verify_all.txt`를 `<explain_run>/review-1029-1210-<slug>/evidence/`에 저장한다.
-2. `.agents/skills/ds-problem-explain/references/authoring.md`의 **3-Tier 슬림 모드** 규칙에 따라 `explanations/p1.html`~`p7.html`을 작성한다.
+2. `.agents/skills/ds-problem-explain/references/authoring.md`의 **3-Tier 슬림 모드**와 `.agents/skills/ds-problem-explain/references/widgets.md`의 **선언적 인터랙티브 위젯 규칙**에 따라 `explanations/p1.html`~`p7.html`과 `widgets/<id>.json`을 작성한다.
    - Tier 1(`p1`): `trigger` → `solve(data-tier="1")` → `pitfall` → `sum`
    - Tier 2(단일/2단계 추적): `trigger` → `solve(data-tier="2")` → `pitfall` → `sum`
    - Tier 3(다단계·복합 추적): `trigger` → `start` → `solve(data-tier="3")` → `pitfall` → `sum`
+   - P2~P7 중 트리(BST/AVL)·힙·허프만·그래프·정렬·해싱·탐색 단계 추적 문항에는 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 기본 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장).
    - 표 셀(`<th>`, `<td>`) 경계에서 인접 `$`가 `$$`로 합쳐지지 않도록 셀 안쪽 `$...$` 앞뒤에 공백을 둔다(`<th> $h_1(k)$ </th>`).
 3. 조립·기계 검사·Playwright 브라우저 검사:
 ```sh

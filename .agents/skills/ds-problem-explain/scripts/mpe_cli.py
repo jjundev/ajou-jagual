@@ -213,6 +213,10 @@ def main(argv=None):
                                                               'artifact_hashes': artifact_hashes(artifacts)})
                         if errors:
                             raise ExplainError(' / '.join(errors))
+                        if not widgets:
+                            corpus = '\n'.join([*(p.title + ' ' + p.conditions_html + ' ' + p.ask_html for p in item['pack'].problems), *fragments.values()])
+                            if re.search(r'(?i)\b(?:bst|avl|heap|huffman|kruskal|prim|dijkstra|floyd|radix|hash|quicksort|mergesort|heapsort)\b|이진\s*탐색\s*트리|최대\s*힙|최소\s*힙|허프만|다익스트라|위상\s*정렬|기수\s*정렬|해싱|해시\s*테이블|보간\s*탐색|이진\s*탐색|색인\s*순차', corpus):
+                                print('[ADVISORY] widgets=0 — 추적형 문항 위젯 후보를 references/widgets.md 기준으로 확인하세요', artifacts.html)
                         print('check: machine PASS (수학·화면 검토는 별도)', artifacts.html)
                     else:
                         widgets = load_widgets(item)

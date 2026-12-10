@@ -56,7 +56,7 @@
 </div>
 ```
 
-재귀는 종료 조건과 호출·반환 순서, 반복문은 변수 변화와 실행 횟수, 포인터는 변수·주소·객체를 구분해요. 자료구조 추적은 연산별 상태 표와 불변식을 보여 주고, 5단계 이상이면 `RUN/<대상>/traces/<id>.json` 을 만들어 `.agents/skills/ds-review-pack/scripts/trace_figs.py render --target explain` 그림을 붙여요. `~해요` 체와 영어 전문용어 병기를 사용해요. 기존 원문·조건·질문·그림은 조립기가 붙이므로 재작성하지 않아요. `lecture-` 카드(`lecture-code` 등)는 조건·코드 블록을 `[data-source-field="conditions"]`에, `(a)`/`(b)` 소문항 질문 목록을 `<h4>구할 것</h4><div data-source-field="ask">`에 분리해 렌더링하므로 `understand`는 문제 전문을 반복하지 않고 1~2문장으로 간결하게 요약해요. 기출 원문은 조립기가 문제 안에 '기출 원문 보기'로 접어 보존해요.
+재귀는 종료 조건과 호출·반환 순서, 반복문은 변수 변화와 실행 횟수, 포인터는 변수·주소·객체를 구분해요. 자료구조·알고리즘 단계 추적(BST/AVL·힙·허프만·그래프·정렬·탐색·해싱)은 [위젯 규칙](widgets.md)에 따라 `RUN/<대상>/widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>` 선언적 인터랙티브 위젯을 우선 편성해요(위젯 7종에 해당하지 않는 5단계 이상 일반 추적은 `RUN/<대상>/traces/<id>.json` + `.agents/skills/ds-review-pack/scripts/trace_figs.py render --target explain` 정적 그림으로 보완해요). `~해요` 체와 영어 전문용어 병기를 사용해요. 기존 원문·조건·질문·그림은 조립기가 붙이므로 재작성하지 않아요. `lecture-` 카드(`lecture-code` 등)는 조건·코드 블록을 `[data-source-field="conditions"]`에, `(a)`/`(b)` 소문항 질문 목록을 `<h4>구할 것</h4><div data-source-field="ask">`에 분리해 렌더링하므로 `understand`는 문제 전문을 반복하지 않고 1~2문장으로 간결하게 요약해요. 기출 원문은 조립기가 문제 안에 '기출 원문 보기'로 접어 보존해요.
 
 마지막에 직계 `<div class="sum" hidden>` 하나를 넣어 시작·핵심 판단·검산을 요약해요. 이 요약만 UI의 우측으로 이동해요. 본문 hidden/details, 인라인 style, 실행 코드와 on* 속성은 사용할 수 없어요. 수식은 `$...$`/`$$...$$`, 그림은 저장소 내부 파일 상대경로나 정적인 inline SVG를 사용해요. inline SVG의 `<text>`/`<tspan>`에는 도형 선용 클래스(`fig-ink`, `fig-accent`, `fig-danger`)나 `stroke` 속성을 쓰지 않고 글자 전용 클래스(`fig-text`, `fig-muted`, `fig-text-accent`, `fig-text-danger`)만 사용해요. 소문항 표지를 임의로 합치지 않아요.
 
@@ -98,6 +98,6 @@ recall은 원천에서 확인한 이름과 개념을 짧게 대응하고, pitfal
 | `3` | 코드 구현·다단계 소문항·논증 | `trigger`(`eli5`) → `start`(`formal`) → `solve`(`formal`, `data-tier="3"`) | `pitfall`(`warn`, 1~2줄) |
 
 - `trigger`: 개념 정의를 다시 설명하지 않고 `[단서] → [도구·공식]` 1줄과 `정리노트` 앵커 링크만 적는다.
-- `solve`: 산문 문단 대신 인라인 주석 코드(`<pre><code>`) 또는 2열 `<table class="cmp">`(단계·식 | 근거)를 우선 사용하며, 모든 소문항의 `data-subpart`와 최종 답을 포함한다.
+- `solve`: 산문 문단 대신 인라인 주석 코드(`<pre><code>`) 또는 2열 `<table class="cmp">`(단계·식 | 근거)를 우선 사용하며, 모든 소문항의 `data-subpart`와 최종 답을 포함한다. Tier 2·3의 트리·힙·그래프·정렬·탐색·해싱 추적 문항은 [위젯 규칙](widgets.md)의 선언적 인터랙티브 위젯(`widget-slot`)을 기본 포함한다.
 - `pitfall`: 시험 감점으로 직결되는 치명적 함정 1~2줄만 둔다. `verify`·`retry` 구역은 생략하고, 독립 검산 근거는 `.pack/.../evidence/`에 보관한다.
 - `<div class="sum" hidden>`: 공식·조건·최종 답 1~3줄 치트시트로 압축 유지한다. 소문항(꼬리문제)이 여러 개인 문항은 각 소문항의 답을 별도 `<p>`로 줄바꿈해 표기한다.

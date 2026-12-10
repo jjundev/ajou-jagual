@@ -49,3 +49,14 @@ def test_skill_documents_rerender_and_panel():
     assert '### 레이아웃만 바뀐 기존 발행분 재발행' in skill and 'mpe_cli.py" rerender' in skill
     assert 'od-panels:explain:v2:prob' in skill and '원문 탭' in verification and '띄우기' in verification
     assert 'content·independent도 not_run으로 되돌리고' in skill
+
+def test_skill_documents_widgets():
+    skill=(S/'SKILL.md').read_text(encoding='utf-8')
+    authoring=(S/'references/authoring.md').read_text(encoding='utf-8')
+    verification=(S/'references/verification.md').read_text(encoding='utf-8')
+    widgets_doc=(S/'references/widgets.md').read_text(encoding='utf-8')
+    assert 'references/widgets.md' in skill and 'widget-slot' in skill
+    assert 'widgets.md' in authoring and 'widget-slot' in authoring
+    assert 'widgets.md' in verification and "stroke === 'none'" in verification
+    for kind in ('heap-trace', 'huffman-trace', 'graph-trace', 'sort-trace', 'radix-trace', 'hash-trace', 'bst-trace'):
+        assert kind in widgets_doc

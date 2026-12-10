@@ -116,6 +116,7 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
                     if theme == "dark":
                         page.evaluate("document.documentElement.dataset.theme = 'dark'")
                     page.wait_for_timeout(250)
+                    total_widgets = 0
                     for pid in pids:
                         page.evaluate(f"location.hash = '#{pid}'")
                         page.wait_for_timeout(60)
@@ -124,6 +125,59 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
                         kerr = page.evaluate("document.querySelectorAll('.katex-error').length")
                         if kerr:
                             errors.append(f"{vp} {theme} {pid}: {kerr} katex errors")
+                        w_res = page.evaluate(r"""() => {
+                            const out = {count: 0, errors: []};
+                            const checkText = (w, wid, stepIdx) => {
+                                for (const t of w.querySelectorAll('svg[data-widget-svg] text, svg[data-widget-svg] tspan')) {
+                                    const cs = getComputedStyle(t);
+                                    if (cs.stroke && cs.stroke !== 'none') {
+                                        out.errors.push(`${wid}@${stepIdx}: svg text stroke=${cs.stroke}`);
+                                        break;
+                                    }
+                                    if (!cs.fill || cs.fill === 'none') {
+                                        out.errors.push(`${wid}@${stepIdx}: svg text fill=${cs.fill}`);
+                                        break;
+                                    }
+                                }
+                            };
+                            for (const w of document.querySelectorAll('.widget')) {
+                                if (!w.offsetParent) continue;
+                                out.count += 1;
+                                const wid = w.dataset.widgetId || w.id || 'widget';
+                                const cnt = w.querySelector('[data-widget-count]');
+                                const nextBtn = w.querySelector('[data-widget-next]');
+                                const resetBtn = w.querySelector('[data-widget-reset]');
+                                if (!cnt || !nextBtn || !resetBtn) {
+                                    out.errors.push(`${wid}: missing controls`);
+                                    continue;
+                                }
+                                const m = (cnt.textContent || '').trim().match(/^(\d+)\/(\d+)$/);
+                                if (!m) {
+                                    out.errors.push(`${wid}: invalid count '${cnt.textContent}'`);
+                                    continue;
+                                }
+                                const total = parseInt(m[2], 10);
+                                checkText(w, wid, 0);
+                                for (let k = 1; k <= total; k++) {
+                                    nextBtn.click();
+                                    const cur = (cnt.textContent || '').trim();
+                                    if (cur !== `${k}/${total}`) {
+                                        out.errors.push(`${wid}@${k}: expected ${k}/${total}, got ${cur}`);
+                                        break;
+                                    }
+                                    checkText(w, wid, k);
+                                }
+                                resetBtn.click();
+                                const afterReset = (cnt.textContent || '').trim();
+                                if (afterReset !== `0/${total}`) {
+                                    out.errors.push(`${wid}@reset: expected 0/${total}, got ${afterReset}`);
+                                }
+                            }
+                            return out;
+                        }""")
+                        total_widgets += w_res["count"]
+                        for we in w_res["errors"]:
+                            errors.append(f"{vp} {theme} {pid}: {we}")
                     if page_errs:
                         errors.append(f"{vp} {theme}: pageerror {page_errs}")
                     if bad_res:
@@ -140,7 +194,7 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
     if errors:
         print("BROWSER CHECK FAILED:", json.dumps(errors, ensure_ascii=False), file=sys.stderr)
         return 1
-    print(f"BROWSER CHECK PASS ({len(pids)} problems, 1280x900 & 375x812, light & dark, 0 errors)")
+    print(f"BROWSER CHECK PASS ({len(pids)} problems, {total_widgets} widgets, 1280x900 & 375x812, light & dark, 0 errors)")
     return 0
 
 

@@ -28,7 +28,7 @@ description: 자구알의 기존 복습문제 원고로 문제 단서, 떠올릴
    ```
 
 2. 대상 디렉터리의 `source.json`을 읽는다. 문항 ID·전체 문제·소문항·원문·그림·참고 풀이를 확인한다. 원 기출/문제은행(`from_the_past/기출/문제은행.json`), 강의록(`자료구조_강의록_2026/`), 관련 정리노트를 필요한 범위에서 실제로 읽고 원 페이지와 대조한다. STT는 필요한 경우 보조로 사용한다. 수업 밖 보충은 표시한다. `source.json`을 수동 수정하면 재추출 검사가 거부한다.
-3. [저작 규칙](references/authoring.md)을 읽고 `explanations/pN.html`을 작성한다. 기본은 **3-Tier 슬림 모드(`data-explanation="solve"`에 `data-tier="1"|"2"|"3"`)**이며 Tier 1·2는 `trigger → solve → [pitfall]`, Tier 3는 `trigger → start → solve → [pitfall]` 직계 구역과 모든 소문항 `solve` 표지, 펼친 답, 1~3줄 우측 요약(꼬리문제가 여러 개면 소문항별 `<p>` 줄바꿈)을 작성한다. 기존 일곱 구역(`understand → recall → start → solve → verify → pitfall → retry`)도 하위 호환으로 유지된다. CLI는 설명을 자동 저작하지 않는다.
+3. [저작 규칙](references/authoring.md)과 [위젯 규칙](references/widgets.md)을 읽고 `explanations/pN.html`을 작성한다. 기본은 **3-Tier 슬림 모드(`data-explanation="solve"`에 `data-tier="1"|"2"|"3"`)**이며 Tier 1·2는 `trigger → solve → [pitfall]`, Tier 3는 `trigger → start → solve → [pitfall]` 직계 구역과 모든 소문항 `solve` 표지, 펼친 답, 1~3줄 우측 요약(꼬리문제가 여러 개면 소문항별 `<p>` 줄바꿈)을 작성한다. 기존 일곱 구역(`understand → recall → start → solve → verify → pitfall → retry`)도 하위 호환으로 유지된다. 자료구조·알고리즘 단계 추적 문항(트리·BST/AVL·힙·허프만·그래프·정렬·탐색·해싱)은 저작 전 위젯 후보를 감사해 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 함께 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장). CLI는 설명을 자동 저작하지 않는다.
 4. 독립 추적·시뮬레이션·컴파일 실행·논증으로 답을 확인하고 `evidence/`에 근거를 보관한다. C는 정의된 동작과 입력 가정을 먼저 확인한다. 원문 오타·UB·비종료·은행 충돌은 몰래 수정하거나 정상 답으로 승인하지 않고 disputed로 남긴다.
 5. 조립과 기계 검사를 실행한다. build는 새 stage를 만들고 검토 상태를 모두 `not_run`으로 초기화한다.
 
@@ -37,7 +37,7 @@ description: 자구알의 기존 복습문제 원고로 문제 단서, 떠올릴
    python3 .agents/skills/ds-problem-explain/scripts/mpe_cli.py check --run tmp/ds-problem-explain/0917-first
    ```
 
-6. [검토 기록](references/verification.md)을 읽고 실제 source_visual/content/independent/browser 결과를 `review.json`에 기록한다. 사용한 참조 파일의 절대 path와 SHA-256을 references에 기록한다. 구조 통과를 정답 검증으로 기록하지 않는다. `python3 .agents/skills/ds-problem-explain/scripts/mpe_cli.py preview --run <RUN>`이 출력한 로컬 URL을 브라우저에서 연다. 같은 RUN의 stage를 최종 발행과 동일한 상대 경로로 제공한다. 1280×900/375×812, light/dark의 모든 문항·목차·이전/다음·요약·수식·그림·코드·상태 표를 확인한다. 콘솔·KaTeX 오류·누락 자원·외부 요청·문서 가로 넘침은 0이어야 한다. 코드 블록 내부 스크롤은 허용한다. stage의 원 문제/개념 링크는 최종 발행 디렉터리 기준이므로 실제 원 파일과 anchor도 대조한다. 문제는 넓은 화면에서 목차 오른쪽·본문 왼쪽의 문제 패널 [문제 | 원문] 탭(원문 탭은 원문이 있는 문항만)으로 기본 표시되고, 패널 머리 버튼이나 끌어서 붙이기·떼기로 오른쪽에 붙이거나 띄운 창(이동·크기 조절)으로 바꿀 수 있으며 방식·위치는 `od-panels:explain:v2:prob`에 기억된다. 요약은 오른쪽 요약 패널, 좁은 화면에서 해설 위 접힘 버튼으로 표시된다. 템플릿 결함은 근거를 보고하며 임의로 템플릿을 수정하지 않는다.
+6. [검토 기록](references/verification.md)을 읽고 실제 source_visual/content/independent/browser 결과를 `review.json`에 기록한다. 사용한 참조 파일의 절대 path와 SHA-256을 references에 기록한다. 구조 통과를 정답 검증으로 기록하지 않는다. `python3 .agents/skills/ds-problem-explain/scripts/mpe_cli.py preview --run <RUN>`이 출력한 로컬 URL을 브라우저에서 연다. 같은 RUN의 stage를 최종 발행과 동일한 상대 경로로 제공한다. 1280×900/375×812, light/dark의 모든 문항·목차·이전/다음·요약·수식·그림·코드·상태 표·인터랙티브 위젯(전 스텝 `0..max` 이동·리셋 및 SVG `<text>` `stroke === 'none'`/`fill !== 'none'`)을 확인한다. 콘솔·KaTeX 오류·누락 자원·외부 요청·문서 가로 넘침은 0이어야 한다. 코드 블록 내부 스크롤은 허용한다. stage의 원 문제/개념 링크는 최종 발행 디렉터리 기준이므로 실제 원 파일과 anchor도 대조한다. 문제는 넓은 화면에서 목차 오른쪽·본문 왼쪽의 문제 패널 [문제 | 원문] 탭(원문 탭은 원문이 있는 문항만)으로 기본 표시되고, 패널 머리 버튼이나 끌어서 붙이기·떼기로 오른쪽에 붙이거나 띄운 창(이동·크기 조절)으로 바꿀 수 있으며 방식·위치는 `od-panels:explain:v2:prob`에 기억된다. 요약은 오른쪽 요약 패널, 좁은 화면에서 해설 위 접힘 버튼으로 표시된다. 템플릿 결함은 근거를 보고하며 임의로 템플릿을 수정하지 않는다.
 7. 실제 검토가 모두 pass이고 현재 해시가 일치하면 사용자 호출 범위에서 추가 확인 없이 발행한다. 미검토·변경·실패·disputed는 해당 팩의 발행을 막는다.
 
    ```sh
