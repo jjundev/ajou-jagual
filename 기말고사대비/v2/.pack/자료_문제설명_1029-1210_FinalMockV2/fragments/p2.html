@@ -1,0 +1,68 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>글자별 빈도 + "가장 작은 두 개를 꺼내 합친다" → 허프만 코딩 트리(Huffman coding tree). 남은 값 목록을 매 단계 오름차순으로 다시 적고, 총 비트는 (빈도 × 코드 길이)의 합으로 구해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p>빈도를 오름차순으로 늘어놓아요: <code>2(A), 7(B), 10(C), 13(D), 18(E), 25(F)</code>. 맨 앞의 두 값 <code>2</code>와 <code>7</code>을 꺼내 합 <code>9</code>를 만들고, 남은 목록을 <code>9, 10, 13, 18, 25</code>로 다시 적어요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>꺼낸 두 값</th><th>새 노드</th><th>남은 값(오름차순)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>2</code>(A), <code>7</code>(B)</td><td><b><code>9</code></b></td><td><code>9, 10, 13, 18, 25</code></td></tr>
+        <tr><td>2</td><td><code>9</code>, <code>10</code>(C)</td><td><b><code>19</code></b></td><td><code>13, 18, 19, 25</code></td></tr>
+        <tr><td>3</td><td><code>13</code>(D), <code>18</code>(E)</td><td><b><code>31</code></b></td><td><code>19, 25, 31</code></td></tr>
+        <tr><td>4</td><td><code>19</code>, <code>25</code>(F)</td><td><b><code>44</code></b></td><td><code>31, 44</code></td></tr>
+        <tr><td>5</td><td><code>31</code>, <code>44</code></td><td><b><code>75</code></b></td><td><code>75</code> (루트)</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: <code>2+7=9</code> → <code>9+10=19</code> → <code>13+18=31</code> → <code>19+25=44</code> → <code>31+44=75</code></p>
+  </div>
+  <div data-subpart="b">
+    <p>완성된 트리는 <code>75(31(D:13, E:18), 44(19(9(A:2, B:7), C:10), F:25))</code>예요. 각 글자가 몇 번 합쳐졌는지가 곧 코드 길이예요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>글자</th><th>빈도</th><th>루트까지 경로</th><th>코드 길이</th><th>빈도 × 길이</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>2</td><td>9 → 19 → 44 → 75</td><td>4</td><td>8</td></tr>
+        <tr><td>B</td><td>7</td><td>9 → 19 → 44 → 75</td><td>4</td><td>28</td></tr>
+        <tr><td>C</td><td>10</td><td>19 → 44 → 75</td><td>3</td><td>30</td></tr>
+        <tr><td>D</td><td>13</td><td>31 → 75</td><td>2</td><td>26</td></tr>
+        <tr><td>E</td><td>18</td><td>31 → 75</td><td>2</td><td>36</td></tr>
+        <tr><td>F</td><td>25</td><td>44 → 75</td><td>2</td><td>50</td></tr>
+      </tbody>
+    </table></div>
+    <p>$8 + 28 + 30 + 26 + 36 + 50 = 178$이에요. 합쳐서 만든 노드 값의 합 $9 + 19 + 31 + 44 + 75 = 178$과 같아요.</p>
+    <p><b>답 (b)</b>: 코드 길이 A <code>4</code>, B <code>4</code>, C <code>3</code>, D <code>2</code>, E <code>2</code>, F <code>2</code> / 총 <code>178</code>비트</p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>글자당 3비트</td><td>2비트로는 $2^2 = 4$가지만 구분하고, 3비트면 $2^3 = 8 \ge 6$가지를 구분해요.</td></tr>
+        <tr><td>고정 길이 총 비트 $= 75 \times 3 = 225$</td><td>글자가 모두 75번 나타나요.</td></tr>
+        <tr><td>절약 $= 225 - 178 = 47$비트</td><td>빈도가 높은 D, E, F에 2비트만 주어서 줄었어요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 글자당 <code>3</code>비트, 총 <code>225</code>비트, <code>47</code>비트 절약</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>합 노드를 후보에서 빼먹기</b>: 1단계 뒤에 <code>9</code>를 목록에 넣지 않고 원래 빈도의 다음 두 개 <code>10 + 13 = 23</code>을 합치면 트리 모양이 달라져요. 새로 만든 <code>9</code>가 <code>10</code>보다 작으므로 2단계는 반드시 <code>9 + 10 = 19</code>예요.</p>
+  <p><b>4단계에서 큰 값끼리 합치기</b>: 남은 값 <code>19, 25, 31</code>에서 방금 만든 <code>31</code>을 바로 쓰려고 <code>25 + 31</code>을 하면 틀려요. 가장 작은 둘은 <code>19</code>와 <code>25</code>예요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P2 최종 답</h4>
+    <p>(a) <code>2+7=9</code>, <code>9+10=19</code>, <code>13+18=31</code>, <code>19+25=44</code>, <code>31+44=75</code></p>
+    <p>(b) 코드 길이 A 4, B 4, C 3, D 2, E 2, F 2 / 총 <code>178</code>비트</p>
+    <p>(c) 글자당 3비트, 총 <code>225</code>비트, <code>47</code>비트 절약</p>
+  </div>
+</div>

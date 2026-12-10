@@ -1,0 +1,84 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>전 범위 단답·선택 6소문항 → 높이 $h$의 노드 수 범위($h$ ~ $2^h - 1$), 우선순위 큐 구현 비교표, 완전 그래프 $n(n-1)/2$와 신장 트리 $n - 1$, 비교 없는 기수 정렬, 적재 밀도 $\alpha = n/M$, 이진 탐색 최악 $\lfloor \log_2 n \rfloor + 1$을 바로 꺼내 대입해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>최소 노드 수 $= h = 5$</td><td>레벨마다 노드가 1개뿐인 편향 이진 트리(Skewed Binary Tree)가 가장 적어요.</td></tr>
+        <tr><td>최대 노드 수 $= 2^5 - 1 = 31$</td><td>레벨 $i$에 최대 $2^{i-1}$개가 들어가므로 $1 + 2 + 4 + 8 + 16 = 31$이에요(포화 이진 트리).</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: 최소 <code>5</code>개, 최대 <code>31</code>개</p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>순서 없는 배열: $O(n)$</td><td>넣을 때는 맨 끝에 두어 $O(1)$이지만, 꺼낼 때는 우선순위가 가장 높은 원소를 찾으려고 전부 훑어요.</td></tr>
+        <tr><td>힙: $O(\log n)$</td><td>루트를 꺼내고 말단을 루트로 올린 뒤 높이 $\lfloor \log_2 n \rfloor + 1$만큼만 자식과 교환하며 내려가요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: 순서 없는 배열 $O(n)$, 힙 $O(\log n)$</p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>완전 그래프 간선 수 $= \frac{6 \times 5}{2} = 15$</td><td>정점 6개가 저마다 나머지 5개와 이어지고, 무방향이라 한 간선을 두 번 세었으므로 2로 나눠요.</td></tr>
+        <tr><td>신장 트리 간선 수 $= 6 - 1 = 5$</td><td>모든 정점을 사이클 없이 잇는 트리는 간선이 $n - 1$개예요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 완전 그래프 <code>15</code>개, 신장 트리 <code>5</code>개</p>
+  </div>
+  <div data-subpart="d">
+    <ul>
+      <li><b>기수 정렬(Radix Sort)</b>: 키의 자릿값과 같은 번호의 버킷에 넣었다가 0번 버킷부터 꺼내요. 레코드끼리 비교하지 않아요. (정답)</li>
+      <li>버블 정렬·쉘 정렬·퀵 정렬·힙 정렬: 모두 두 레코드의 키를 비교해 순서를 정하는 비교 기반 정렬이라 탈락해요.</li>
+      <li>버킷 자료구조는 <b>큐(Queue)</b>예요. 먼저 들어간 수가 먼저 나와야 앞 자릿수에서 맞춰 둔 순서가 유지돼요.</li>
+    </ul>
+    <p><b>답 (d)</b>: <b>기수 정렬(Radix Sort)</b>, 버킷은 <b>큐</b></p>
+  </div>
+  <div data-subpart="e">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>적재 밀도 $\alpha = \frac{10}{7}$</td><td>저장된 항목 수 $10$을 버킷 수 $M = 7$로 나눠요. 체이닝은 노드를 계속 이어 붙일 수 있어 1을 넘어요.</td></tr>
+        <tr><td>선형 조사법은 $\alpha \le 1$</td><td>버킷마다 키를 하나만 담으므로 7개를 넣으면 테이블이 가득 차서 8번째 키부터는 넣을 자리가 없어요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (e)</b>: $\alpha = \frac{10}{7}$, 선형 조사법은 버킷당 키 1개라 저장 항목 수가 $M$을 넘지 못해요.</p>
+  </div>
+  <div data-subpart="f">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>순차 탐색 최악 $= 1000$회</td><td>찾는 키가 맨 끝에 있거나 없으면 모든 원소와 한 번씩 비교해요.</td></tr>
+        <tr><td>이진 탐색 최악 $= \lfloor \log_2 1000 \rfloor + 1 = 9 + 1 = 10$회</td><td>$2^9 = 512 \le 1000 &lt; 1024 = 2^{10}$이에요. 비교할 때마다 구간이 절반으로 줄어 10번째 비교에서 구간이 1칸이 돼요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (f)</b>: 순차 탐색 <code>1000</code>회, 이진 탐색 <code>10</code>회</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>(a) 최소 노드 수를 완전 이진 트리로 계산</b>: 높이 5를 유지하는 가장 작은 완전 이진 트리의 $2^4 = 16$개를 쓰면 오답이에요. 문제는 그냥 이진 트리이므로 한 줄로 늘어선 <code>5</code>개가 최소예요.</p>
+  <p><b>(f) $\log_2 1000 \approx 9.97$을 9회로 버림</b>: 버린 뒤 1을 더해야 해요. 9회로는 최대 $2^9 - 1 = 511$개까지만 가려낼 수 있어요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P1 최종 답</h4>
+    <p>(a) 최소 <code>5</code>개, 최대 <code>31</code>개</p>
+    <p>(b) 순서 없는 배열 $O(n)$, 힙 $O(\log n)$</p>
+    <p>(c) 완전 그래프 <code>15</code>개, 신장 트리 <code>5</code>개</p>
+    <p>(d) 기수 정렬(Radix Sort), 버킷은 큐</p>
+    <p>(e) $\alpha = 10/7$, 선형 조사법은 버킷당 키 1개라 $\alpha \le 1$</p>
+    <p>(f) 순차 탐색 <code>1000</code>회, 이진 탐색 <code>10</code>회</p>
+  </div>
+</div>

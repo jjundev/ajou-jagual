@@ -1,0 +1,67 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p><code>mid = (left + right) / 2</code>로 나누는 합병 정렬(Merge Sort) → 8칸은 $8 \to 4 \to 2 \to 1$로 나뉘어 합병이 세 층이에요. 합병은 두 부분 배열의 맨 앞끼리만 비교하고, 한쪽이 비면 나머지는 비교 없이 복사해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p>한 칸씩 남을 때까지 경계선을 그어요: <code>[38 | 14 || 51 | 7 ||| 29 | 62 || 3 | 45]</code>. 가장 안쪽 경계(<code>|</code>)의 두 칸부터 작은 값이 앞에 오게 합쳐요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>층</th><th>합치는 쌍</th><th>합병 뒤 전체 배열</th></tr></thead>
+      <tbody>
+        <tr><td>초기</td><td>없음</td><td><code>[38, 14, 51, 7, 29, 62, 3, 45]</code></td></tr>
+        <tr><td>크기 2</td><td><code>(38,14)</code> <code>(51,7)</code> <code>(29,62)</code> <code>(3,45)</code></td><td><code>[14, 38 | 7, 51 | 29, 62 | 3, 45]</code></td></tr>
+        <tr><td>크기 4</td><td><code>[14,38]+[7,51]</code>, <code>[29,62]+[3,45]</code></td><td><code>[7, 14, 38, 51 | 3, 29, 45, 62]</code></td></tr>
+        <tr><td>크기 8</td><td><code>[7,14,38,51]+[3,29,45,62]</code></td><td><code>[3, 7, 14, 29, 38, 45, 51, 62]</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: <code>[14, 38, 7, 51, 29, 62, 3, 45]</code> → <code>[7, 14, 38, 51, 3, 29, 45, 62]</code> → <code>[3, 7, 14, 29, 38, 45, 51, 62]</code></p>
+  </div>
+  <div data-subpart="b">
+    <p>왼쪽 <code>[7, 14, 38, 51]</code>과 오른쪽 <code>[3, 29, 45, 62]</code>의 맨 앞을 비교해요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>비교</th><th>왼쪽 맨 앞</th><th>오른쪽 맨 앞</th><th>옮기는 값</th><th>임시 배열</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>7</td><td><b>3</b></td><td>3</td><td><code>[3]</code></td></tr>
+        <tr><td>2</td><td><b>7</b></td><td>29</td><td>7</td><td><code>[3, 7]</code></td></tr>
+        <tr><td>3</td><td><b>14</b></td><td>29</td><td>14</td><td><code>[3, 7, 14]</code></td></tr>
+        <tr><td>4</td><td>38</td><td><b>29</b></td><td>29</td><td><code>[3, 7, 14, 29]</code></td></tr>
+        <tr><td>5</td><td><b>38</b></td><td>45</td><td>38</td><td><code>[3, 7, 14, 29, 38]</code></td></tr>
+        <tr><td>6</td><td>51</td><td><b>45</b></td><td>45</td><td><code>[3, 7, 14, 29, 38, 45]</code></td></tr>
+        <tr><td>7</td><td><b>51</b></td><td>62</td><td>51</td><td><code>[3, 7, 14, 29, 38, 45, 51]</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>7번째 비교 뒤 왼쪽이 비었으므로 남은 <code>62</code>는 비교 없이 복사해요.</p>
+    <p><b>답 (b)</b>: <code>7</code>회 — <code>(7,3), (7,29), (14,29), (38,29), (38,45), (51,45), (51,62)</code></p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>최악 시간 복잡도 $O(n \log n)$</td><td>합병 층이 $\log_2 n$개(8칸이면 3층)이고 층마다 비교가 최대 $n$번이에요. 입력 순서와 상관없이 항상 반으로 나눠요.</td></tr>
+        <tr><td>추가 공간 $O(n)$</td><td>두 부분 배열을 합친 결과를 임시 배열(<code>sorted</code>)에 모았다가 원래 배열로 되돌려 복사하므로 원소 수만큼의 보조 배열이 필요해요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 시간 $O(n \log n)$, 추가 공간 $O(n)$ — 합병 결과를 담을 임시 배열이 필요해요.</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>(b) 비교 횟수를 원소 수 8로 쓰기</b>: 원소 8개를 옮기지만 비교는 한쪽이 빌 때까지만 해요. 마지막 <code>62</code>는 비교 없이 복사되므로 $8 - 1 = 7$회예요. 한쪽이 훨씬 일찍 비면 더 적어져요(크기 4 합병 <code>[14,38]+[7,51]</code>은 3회).</p>
+  <p><b>(a) 크기 2 단계에서 전체를 정렬해 버리기</b>: 크기 2 단계는 이웃한 두 칸끼리만 정렬해요. <code>7</code>은 아직 인덱스 2에 있고 맨 앞으로 오지 않아요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P4 최종 답</h4>
+    <p>(a) <code>[14, 38, 7, 51, 29, 62, 3, 45]</code> → <code>[7, 14, 38, 51, 3, 29, 45, 62]</code> → <code>[3, 7, 14, 29, 38, 45, 51, 62]</code></p>
+    <p>(b) <code>7</code>회 (남은 62는 비교 없이 복사)</p>
+    <p>(c) 시간 $O(n \log n)$, 추가 공간 $O(n)$ (임시 배열)</p>
+  </div>
+</div>

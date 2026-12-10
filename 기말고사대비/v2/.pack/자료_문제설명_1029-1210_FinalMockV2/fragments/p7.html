@@ -1,0 +1,62 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>AVL 트리에 연속 삽입 → 삽입 직후 새 노드에서 루트로 올라가며 $\text{BF} = h_L - h_R$을 다시 계산하고, <b>처음 만나는 $\text{BF} = \pm 2$ 조상</b>에서 새 노드로 내려가는 첫 두 방향으로 LL(우회전), RR(좌회전), LR(좌→우), RL(우→좌)을 정해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p>초기 트리의 BF부터 적어요: 단말 <code>20</code>, <code>40</code>, <code>70</code>은 0, <code>30</code>은 $1 - 1 = 0$, 루트 <code>50</code>은 $2 - 1 = +1$. 첫 키 <code>45</code>는 <code>50 → 30 → 40</code>을 따라 내려가 <code>40</code>의 오른쪽에 붙어요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키</th><th>붙는 자리</th><th>삽입 직후 경로의 BF (새 노드 → 루트)</th><th> $\pm 2$ 노드</th><th>기준 조상 · 회전</th></tr></thead>
+      <tbody>
+        <tr><td><b><code>45</code></b></td><td><code>40</code>의 오른쪽</td><td><code>40</code>: $0 - 1 = -1$ / <code>30</code>: $1 - 2 = -1$ / <code>50</code>: $3 - 1 = +2$ </td><td><code>50</code></td><td><code>50</code> · 왼쪽(30)-오른쪽(40) → <b>LR</b></td></tr>
+        <tr><td><code>80</code></td><td><code>70</code>의 오른쪽</td><td><code>70</code>: $0 - 1 = -1$ / <code>50</code>: $1 - 2 = -1$ / <code>40</code>: $2 - 3 = -1$ </td><td>없음</td><td><b>회전 없음</b></td></tr>
+        <tr><td><b><code>75</code></b></td><td><code>80</code>의 왼쪽</td><td><code>80</code>: $1 - 0 = +1$ / <code>70</code>: $0 - 2 = -2$ / <code>50</code>: $1 - 3 = -2$ / <code>40</code>: $2 - 4 = -2$ </td><td><code>70</code>, <code>50</code>, <code>40</code></td><td><code>70</code> · 오른쪽(80)-왼쪽(75) → <b>RL</b></td></tr>
+        <tr><td><b><code>90</code></b></td><td><code>80</code>의 오른쪽</td><td><code>80</code>: $0 - 1 = -1$ / <code>75</code>: $1 - 2 = -1$ / <code>50</code>: $1 - 3 = -2$ / <code>40</code>: $2 - 4 = -2$ </td><td><code>50</code>, <code>40</code></td><td><code>50</code> · 오른쪽(75)-오른쪽(80) → <b>RR</b></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: <code>45</code>: 불균형 50(+2), 기준 50, <b>LR</b> / <code>80</code>: <b>회전 없음</b> / <code>75</code>: 불균형 70, 50, 40(모두 -2), 기준 70, <b>RL</b> / <code>90</code>: 불균형 50, 40(모두 -2), 기준 50, <b>RR</b></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키</th><th>회전 수행 내용</th><th>끝난 뒤 트리 구조</th></tr></thead>
+      <tbody>
+        <tr><td><code>45</code></td><td>LR: <code>30</code> 좌회전(40이 올라오고 30이 40의 왼쪽) → <code>50</code> 우회전(40이 루트, 40의 오른쪽 자식 45는 50의 왼쪽으로)</td><td><code>40(L:30(L:20), R:50(L:45, R:70))</code></td></tr>
+        <tr><td><code>80</code></td><td>없음</td><td><code>40(L:30(L:20), R:50(L:45, R:70(R:80)))</code></td></tr>
+        <tr><td><code>75</code></td><td>RL: <code>80</code> 우회전(75가 올라옴) → <code>70</code> 좌회전(75가 70의 자리로)</td><td><code>40(L:30(L:20), R:50(L:45, R:75(L:70, R:80)))</code></td></tr>
+        <tr><td><code>90</code></td><td>RR: <code>50</code> 좌회전(75가 50의 자리로, 75의 왼쪽 자식 70은 50의 오른쪽으로)</td><td><code>40(L:30(L:20), R:75(L:50(L:45, R:70), R:80(R:90)))</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>최종 노드</th><th>왼쪽 자식</th><th>오른쪽 자식</th><th>균형 인수 (BF)</th></tr></thead>
+      <tbody>
+        <tr><td><b><code>40</code> (루트)</b></td><td><code>30</code></td><td><code>75</code></td><td> $2 - 3 = -1$ </td></tr>
+        <tr><td><code>30</code></td><td><code>20</code></td><td>없음</td><td> $1 - 0 = +1$ </td></tr>
+        <tr><td><code>75</code></td><td><code>50</code></td><td><code>80</code></td><td> $2 - 2 = 0$ </td></tr>
+        <tr><td><code>50</code></td><td><code>45</code></td><td><code>70</code></td><td> $1 - 1 = 0$ </td></tr>
+        <tr><td><code>80</code></td><td>없음</td><td><code>90</code></td><td> $0 - 1 = -1$ </td></tr>
+        <tr><td><code>20, 45, 70, 90</code> (단말)</td><td>없음</td><td>없음</td><td> $0 - 0 = 0$ </td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: 최종 트리는 <code>40(L:30(L:20), R:75(L:50(L:45, R:70), R:80(R:90)))</code>이고, BF는 <code>40</code>: -1, <code>30</code>: +1, <code>80</code>: -1, 나머지 6개 노드는 0이에요.</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b><code>75</code> 삽입 때 루트에서 회전하기</b>: <code>70</code>, <code>50</code>, <code>40</code>이 한꺼번에 -2가 되지만 회전은 새 노드와 가장 가까운 <code>70</code>에서 한 번만 해요. <code>70</code>의 서브트리 높이가 2로 돌아오면 <code>50</code>과 <code>40</code>은 저절로 -1이 돼요. 루트 <code>40</code>에서 돌리면 전혀 다른 트리가 나와요.</p>
+  <p><b><code>90</code> 삽입 때 옮겨 붙는 서브트리 빠뜨리기</b>: <code>50</code>을 좌회전하면 <code>75</code>의 왼쪽 자식이던 <code>70</code>이 갈 곳을 잃어요. <code>70</code>은 50보다 크고 75보다 작으므로 <code>50</code>의 오른쪽 자식으로 옮겨야 해요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P7 최종 답</h4>
+    <p>(a) 45: 50(+2)에서 LR / 80: 회전 없음 / 75: 70, 50, 40이 -2, 기준 70에서 RL / 90: 50, 40이 -2, 기준 50에서 RR</p>
+    <p>(b) 최종 트리: <code>40(L:30(L:20), R:75(L:50(L:45, R:70), R:80(R:90)))</code>, BF는 40: -1, 30: +1, 80: -1, 나머지 0</p>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>연결된 무방향 가중치 그래프 + MST → Kruskal은 <b>전체 간선을 가중치 오름차순</b>으로 보며 사이클이 생기면 버리고, Prim은 <b>현재 트리에 한 끝만 걸친 간선</b> 중 가장 가벼운 것을 골라요. 정점 7개이므로 간선 6개가 모이면 끝나요.</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p>간선 11개를 가중치 오름차순으로 다시 적어요: <code>(d,f)=2, (a,c)=3, (c,e)=4, (b,c)=5, (d,e)=6, (a,b)=7, (b,e)=8, (b,d)=9, (e,g)=10, (f,g)=11, (d,g)=12</code>. 처음에는 정점 7개가 각각 따로 떨어진 묶음 <code>{a} {b} {c} {d} {e} {f} {g}</code>이에요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>순서</th><th>간선</th><th>판정</th><th>판정 뒤 정점 묶음</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>(d,f)=2</code></td><td><b>채택</b></td><td><code>{d,f} {a} {b} {c} {e} {g}</code></td></tr>
+        <tr><td>2</td><td><code>(a,c)=3</code></td><td><b>채택</b></td><td><code>{d,f} {a,c} {b} {e} {g}</code></td></tr>
+        <tr><td>3</td><td><code>(c,e)=4</code></td><td><b>채택</b></td><td><code>{d,f} {a,c,e} {b} {g}</code></td></tr>
+        <tr><td>4</td><td><code>(b,c)=5</code></td><td><b>채택</b></td><td><code>{d,f} {a,b,c,e} {g}</code></td></tr>
+        <tr><td>5</td><td><code>(d,e)=6</code></td><td><b>채택</b></td><td><code>{a,b,c,d,e,f} {g}</code></td></tr>
+        <tr><td>6</td><td><code>(a,b)=7</code></td><td>기각</td><td>a와 b가 이미 같은 묶음 (a-c-b 사이클)</td></tr>
+        <tr><td>7</td><td><code>(b,e)=8</code></td><td>기각</td><td>b와 e가 이미 같은 묶음 (b-c-e 사이클)</td></tr>
+        <tr><td>8</td><td><code>(b,d)=9</code></td><td>기각</td><td>b와 d가 이미 같은 묶음 (b-c-e-d 사이클)</td></tr>
+        <tr><td>9</td><td><code>(e,g)=10</code></td><td><b>채택</b></td><td><code>{a,b,c,d,e,f,g}</code> (간선 6개, 종료)</td></tr>
+      </tbody>
+    </table></div>
+    <p>총비용은 $2 + 3 + 4 + 5 + 6 + 10 = 30$이에요. <code>(f,g)=11</code>과 <code>(d,g)=12</code>는 검사하기 전에 끝나요.</p>
+    <p><b>답 (a)</b>: 채택 <code>(d,f), (a,c), (c,e), (b,c), (d,e), (e,g)</code> / 기각 <code>(a,b), (b,e), (b,d)</code> / 총비용 <code>30</code></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>현재 트리 정점</th><th>경계 간선 후보</th><th>선택</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>a</code></td><td><code>(a,b)=7</code>, <b><code>(a,c)=3</code></b></td><td><code>(a,c)</code>, 정점 c</td></tr>
+        <tr><td>2</td><td><code>a, c</code></td><td><code>(a,b)=7</code>, <code>(c,b)=5</code>, <b><code>(c,e)=4</code></b></td><td><code>(c,e)</code>, 정점 e</td></tr>
+        <tr><td>3</td><td><code>a, c, e</code></td><td><code>(a,b)=7</code>, <b><code>(c,b)=5</code></b>, <code>(e,b)=8</code>, <code>(e,d)=6</code>, <code>(e,g)=10</code></td><td><code>(c,b)</code>, 정점 b</td></tr>
+        <tr><td>4</td><td><code>a, c, e, b</code></td><td><code>(b,d)=9</code>, <b><code>(e,d)=6</code></b>, <code>(e,g)=10</code></td><td><code>(e,d)</code>, 정점 d</td></tr>
+        <tr><td>5</td><td><code>a, c, e, b, d</code></td><td><b><code>(d,f)=2</code></b>, <code>(d,g)=12</code>, <code>(e,g)=10</code></td><td><code>(d,f)</code>, 정점 f</td></tr>
+        <tr><td>6</td><td><code>a, c, e, b, d, f</code></td><td><code>(d,g)=12</code>, <b><code>(e,g)=10</code></b>, <code>(f,g)=11</code></td><td><code>(e,g)</code>, 정점 g</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: 간선 <code>(a,c), (c,e), (c,b), (e,d), (d,f), (e,g)</code> / 정점 <code>a, c, e, b, d, f, g</code> (총비용은 Kruskal과 같은 <code>30</code>)</p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>g에 닿는 간선: <b><code>(f,g)=11</code></b>, <code>(d,g)=12</code>, <code>(e,g)=13</code></td><td>g는 이 세 간선으로만 나머지와 이어지므로 셋 중 가장 가벼운 하나가 MST에 들어가요.</td></tr>
+        <tr><td>나머지 5개 간선은 그대로</td><td><code>(d,f), (a,c), (c,e), (b,c), (d,e)</code>는 가중치 9 이하에서 이미 채택되어 바뀐 가중치의 영향을 받지 않아요.</td></tr>
+        <tr><td>총비용 $= 2 + 3 + 4 + 5 + 6 + 11 = 31$</td><td>앞의 다섯 간선 합 20에 <code>(f,g)=11</code>을 더해요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: <code>(f,g)=11</code>이 대신 들어가고, 총비용은 <code>31</code></p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>Prim에서 방금 넣은 정점의 간선만 보기</b>: 2단계에서 e를 넣은 뒤 e의 간선 <code>(e,d)=6</code>, <code>(e,b)=8</code>, <code>(e,g)=10</code>만 비교하면 <code>(e,d)</code>를 고르게 돼요. 먼저 들어온 c의 간선 <code>(c,b)=5</code>가 더 가벼우므로 3단계의 선택은 <code>(c,b)</code>예요.</p>
+  <p><b>Kruskal에서 기각 간선을 적지 않기</b>: 문제는 검사한 간선을 모두 묻고 있어요. <code>(a,b)</code>, <code>(b,e)</code>, <code>(b,d)</code>를 기각으로 적지 않으면 <code>(e,g)</code>가 9번째 검사라는 순서가 드러나지 않아요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P3 최종 답</h4>
+    <p>(a) 채택 <code>(d,f), (a,c), (c,e), (b,c), (d,e), (e,g)</code>, 기각 <code>(a,b), (b,e), (b,d)</code>, 총비용 <code>30</code></p>
+    <p>(b) <code>(a,c), (c,e), (c,b), (e,d), (d,f), (e,g)</code>, 정점 순서 <code>a, c, e, b, d, f, g</code></p>
+    <p>(c) <code>(f,g)=11</code>, 총비용 <code>31</code></p>
+  </div>
+</div>

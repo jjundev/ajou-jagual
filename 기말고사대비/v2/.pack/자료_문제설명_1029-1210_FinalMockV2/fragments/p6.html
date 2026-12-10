@@ -1,0 +1,58 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>정렬된 주 자료 테이블 + 4칸 간격 인덱스 테이블 → 색인 순차 탐색(indexed sequential search). 인덱스 테이블에서 <code>index_list[i].key &lt;= key &lt; index_list[i+1].key</code>인 구간을 고르고, <code>low = index_list[i].index</code>, <code>high = index_list[i+1].index - 1</code> 구간만 순차 탐색해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>인덱스 테이블 항목</th><th>키</th><th>주 자료 테이블 인덱스</th><th>맡는 구간</th></tr></thead>
+      <tbody>
+        <tr><td><code>index_list[0]</code></td><td>3</td><td>0</td><td><code>list[0..3]</code> = 3, 8, 14, 19</td></tr>
+        <tr><td><code>index_list[1]</code></td><td>25</td><td>4</td><td><code>list[4..7]</code> = 25, 31, 38, 44</td></tr>
+        <tr><td><code>index_list[2]</code></td><td>52</td><td>8</td><td><code>list[8..11]</code> = 52, 60, 67, 75</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: <code>(3, 0), (25, 4), (52, 8)</code></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>구간: $25 \le 44 &lt; 52$ → <code>i = 1</code></td><td><code>i = 0</code>은 $3 \le 44$이지만 $44 &lt; 25$가 거짓이라 넘어가요.</td></tr>
+        <tr><td><code>low = 4</code>, <code>high = 8 - 1 = 7</code></td><td>다음 색인의 인덱스 8 바로 앞까지가 이 구간이에요.</td></tr>
+        <tr><td><code>list[4]=25</code> → <code>list[5]=31</code> → <code>list[6]=38</code> → <code>list[7]=44</code> (일치)</td><td><code>seq_search(44, 4, 7)</code>이 <code>low</code>부터 차례로 비교해 4번째에 찾아요.</td></tr>
+        <tr><td>처음부터 순차 탐색: <code>list[0]</code>~<code>list[7]</code>의 8회</td><td>앞 구간의 3, 8, 14, 19와도 비교해야 해요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: <code>low = 4</code>, <code>high = 7</code>, 비교 <code>25, 31, 38, 44</code>의 <code>4</code>회, 반환 <code>7</code> / 순차 탐색은 <code>8</code>회라 절반으로 줄어요.</p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>범위 검사 통과: $3 \le 58 \le 75$</td><td>키가 <code>list[0]</code>보다 작거나 <code>list[11]</code>보다 크면 바로 <code>-1</code>이지만 58은 범위 안이에요.</td></tr>
+        <tr><td>구간: $52 \le 58$, 뒤에 색인 없음 → 마지막 구간</td><td>앞의 두 구간 조건은 모두 거짓이에요.</td></tr>
+        <tr><td><code>low = 8</code>, <code>high = n - 1 = 11</code></td><td>마지막 구간의 <code>high</code>는 테이블의 끝이에요.</td></tr>
+        <tr><td>52, 60, 67, 75와 비교 → 모두 불일치</td><td><code>seq_search</code>는 구간 끝까지 본 뒤 <code>-1</code>을 반환해요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: <code>low = 8</code>, <code>high = 11</code>, 비교 <code>4</code>회, 반환 <code>-1</code></p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b><code>high</code>를 다음 색인의 인덱스로 쓰기</b>: (b)에서 <code>high = 8</code>로 잡으면 구간에 다음 묶음의 첫 원소 <code>52</code>가 끼어들어요. 44를 찾을 때는 결과가 같아 보여도, 구간을 묻는 답은 <code>high = 7</code>이어야 해요.</p>
+  <p><b>(c)에서 60을 보고 멈추기</b>: 정렬된 배열이라 60 &gt; 58에서 멈출 수 있을 것 같지만, 문제의 <code>seq_search</code>는 일치 여부만 검사하므로 75까지 4회를 모두 비교해요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P6 최종 답</h4>
+    <p>(a) <code>(3, 0), (25, 4), (52, 8)</code></p>
+    <p>(b) <code>low = 4, high = 7</code>, 4회, 반환 <code>7</code> (순차 탐색은 8회)</p>
+    <p>(c) <code>low = 8, high = 11</code>, 4회, 반환 <code>-1</code></p>
+  </div>
+</div>

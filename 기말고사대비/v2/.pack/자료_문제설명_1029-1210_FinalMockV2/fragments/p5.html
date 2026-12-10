@@ -1,0 +1,54 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>$h(k) = k \bmod 11$ + 이차 조사법 → 조사 위치는 $h(k)$, $h(k)+1$, $h(k)+4$, $h(k)+9$에 매번 $\bmod 11$. 체이닝은 같은 $h(k)$끼리 들어온 순서대로 리스트 끝에 이어 붙여요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>키</th><th> $h(k)$ </th><th>조사 순서 (충돌은 ×)</th><th>저장 위치</th><th>충돌</th></tr></thead>
+      <tbody>
+        <tr><td>23</td><td>1</td><td><code>1</code></td><td><b>1</b></td><td>0</td></tr>
+        <tr><td>34</td><td>1</td><td><code>1</code>× → $(1+1) \bmod 11 = 2$ </td><td><b>2</b></td><td>1</td></tr>
+        <tr><td>45</td><td>1</td><td><code>1</code>× → <code>2</code>× → $(1+4) \bmod 11 = 5$ </td><td><b>5</b></td><td>2</td></tr>
+        <tr><td>16</td><td>5</td><td><code>5</code>× → $(5+1) \bmod 11 = 6$ </td><td><b>6</b></td><td>1</td></tr>
+        <tr><td>12</td><td>1</td><td><code>1</code>× → <code>2</code>× → <code>5</code>× → $(1+9) \bmod 11 = 10$ </td><td><b>10</b></td><td>3</td></tr>
+        <tr><td>27</td><td>5</td><td><code>5</code>× → <code>6</code>× → $(5+4) \bmod 11 = 9$ </td><td><b>9</b></td><td>2</td></tr>
+      </tbody>
+    </table></div>
+    <p>총 충돌은 $0 + 1 + 2 + 1 + 3 + 2 = 9$회예요.</p>
+    <p><b>답 (a)</b>: <code>1:23, 2:34, 5:45, 6:16, 9:27, 10:12</code> (나머지 버킷은 빈칸) / 충돌 <code>9</code>회</p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>버킷</th><th>들어온 키 ($h(k)$가 같은 키)</th><th>연결 리스트</th></tr></thead>
+      <tbody>
+        <tr><td><code>[1]</code></td><td>23, 34, 45, 12</td><td><code>23 → 34 → 45 → 12</code></td></tr>
+        <tr><td><code>[5]</code></td><td>16, 27</td><td><code>16 → 27</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>키 27 탐색</th><th>따라가는 순서</th><th>횟수</th></tr></thead>
+      <tbody>
+        <tr><td>이차 조사 테이블</td><td>버킷 <code>5</code>(45) → <code>6</code>(16) → <code>9</code>(27, 일치)</td><td>버킷 3개</td></tr>
+        <tr><td>체이닝</td><td><code>[5]</code>의 16 → 27(일치)</td><td>노드 2개</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: <code>[1]: 23 → 34 → 45 → 12</code>, <code>[5]: 16 → 27</code> / 키 27 탐색은 이차 조사 <code>3</code>개 버킷, 체이닝 <code>2</code>개 노드</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>제곱을 직전 위치에 더하기</b>: 45를 넣을 때 버킷 2에서 다시 4를 더해 $(2+4) \bmod 11 = 6$에 넣으면 틀려요. $i^2$은 항상 처음 위치 $h(k) = 1$에 더하므로 $(1+4) \bmod 11 = 5$예요. 이렇게 틀리면 뒤따르는 16, 12, 27의 자리도 모두 달라져요.</p>
+  <p><b>버킷 5의 45를 같은 해시 값으로 착각</b>: 45의 $h(k)$는 1이고 이차 조사로 밀려서 5에 있을 뿐이에요. 체이닝의 <code>[5]</code>에는 45가 없어요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P5 최종 답</h4>
+    <p>(a) <code>1:23, 2:34, 5:45, 6:16, 9:27, 10:12</code>, 충돌 <code>9</code>회</p>
+    <p>(b) <code>[1]: 23 → 34 → 45 → 12</code>, <code>[5]: 16 → 27</code> / 27 탐색: 이차 조사 버킷 3개, 체이닝 노드 2개</p>
+  </div>
+</div>
