@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "13bb1933a158b9400e32e6a10dfecfcd28ad586d97f562fce5e27911ab586a38",
+    "evidence/browser.json": "0099e8196d3ab30ba13a6942b79783d418b3e486f72a31ac26b4c8399a0d8a31",
+    "evidence/content.md": "7c703731f8b24625abd5378b4677208447b32794ad8edeed0abf923dc96edbc7",
+    "evidence/independent.json": "65b240888498995f135b625c5bc6f43d89d50827988f9aadc30ffb630ebf612d",
+    "evidence/probing_oracle.c": "1bdca1814b11e86ffc83e46e59364bafba25b3708b203878074b7417efc3aa5e",
+    "evidence/schema.json": "113fce72116ce6fb64fab0716109f1e178bc1664560ad01131a899a733c15226",
+    "evidence/theme.json": "7d8787300293ce54ed6cdb39d29d279e0f3cc8a5f5e5e1aead6fa79def4e74ea",
+    "evidence/verify_probing.py": "56c5a4dcd86df91ff4d8731ad60e1fdea0fdbf2753b1f6d5e1ab813eeab85e25",
+    "preview.html": "885474727da25bfbd2f7048e51b3154020202b681300e0b1bfe0496783b774c6",
+    "scenario.cjs": "8da939b2359c9adb1a29c643defcd44fd5d8bfad5855a672b928832f7e9cf536",
+    "source.json": "d30aadc60d2e148b491234ae88a8bafc6199ce8e03d76ce489a7160b33e613d7",
+    "trace.json": "1bf2c4a70ea1695c67406dd2f6039c26426e3eacfe7491730adfdf707ccb0f8a"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본(강의 예제 · 선형 조사)과 3개 프리셋(이중 해싱, 같은 버킷 충돌 선형/이차 조사)의 구조·최종 테이블·누적 충돌 수 확인 완료. 유효한 Trace 4개, 진단 0건."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "강의록 Software_11_Hash.pdf p14, p17–18 및 1207 정리노트(s2-linear-probing, s2-quadratic-double)와 각 키의 조사 위치, 충돌 수, 최종 테이블, 이차 조사 i>=2 분기를 대조했다."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.json",
+      "notes": "Clang C17 + UBSan 오라클(probing_oracle.c)을 실행해 4개 사례 모든 조사(probe) 36건, 저장(store) 18건, 최종 테이블과 누적 충돌 수를 trace.json과 1:1 대조했다."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인에서 화면 9종×2개 테마(18조합, 3,546스냅샷, 콘솔 오류 0, 외부 요청 0)와 테마 동기화(theme.json)를 통과했고 1440px/375px 스크린샷에서 버킷·마커·카드 배치를 직접 확인했다."
+    }
+  },
+  "reviewed_preview_sha256": "002038cb9ba7f4c7cb59a15f4243ca8c9295fc3cd0f0763cfc37468542f6b692"
+}

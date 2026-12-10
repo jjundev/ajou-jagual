@@ -846,6 +846,8 @@ return ht[index]</code></pre>
     <p><b>return은 9에서 출발해 9, 10이 차 있어 세 번째 칸 11에 들어가요.</b> function은 12가 if로 차 있어 (12+1) mod 13 = 0, 즉 테이블 처음으로 돌아가요. 최종 테이블은 [0] function, [2] for, [3] do, [9] case, [10] else, [11] return, [12] if예요.</p>
     <p><b><span style="white-space:nowrap">클러스터링(clustering)은</span> 한 구간에서 충돌이 계속 일어나 항목이 몰리는 현상이에요.</b> 문자열 예에서는 주소 9에 세 키가 몰려 9~12 칸이 연속으로 찼어요. 그 구간으로 해싱되는 다음 키는 덩어리 끝까지 조사해야 하고, 충돌할 때마다 주소를 비교하고 데이터가 있는지 확인하는 계산 비용이 들어요. 해시 함수를 골고루 분포하게 만들어도 데이터의 성질 때문에 이런 구간이 생길 수 있어요.</p>
   </div>
+<p class="interactive-note" data-ds-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_%ED%95%B4%EC%8B%9C_%EC%B6%A9%EB%8F%8C_%EC%A1%B0%EC%82%AC%EB%B2%95.html">선형 조사법에서 충돌이 생길 때 빈칸을 찾아가는 과정과 클러스터링을 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_%ED%95%B4%EC%8B%9C_%EC%B6%A9%EB%8F%8C_%EC%A1%B0%EC%82%AC%EB%B2%95.html" target="_self">해시 충돌 조사법 비교</a>에서 한 단계씩 확인해 보세요.</p>
+
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <p>코엑스 지하 주차장은 처음 닿는 지하 3층이 늘 만차인데도 사람들이 그리로 들어가요. 교수님은 고민 없이 맨 아래층으로 내려가 넉넉하게 댄대요. 지하 3층이 365일 만차라고 지하 3층을 넓히지 않고, 4층·5층으로 내려보내 고루 분배해요. 5층까지 늘 만차라 불만이 나올 때 비로소 확장을 고민해요.</p>
     <blockquote>똑같아요, 해시 테이블도.</blockquote>
@@ -924,6 +926,8 @@ return ht[index]</code></pre>
       <p><b>슬라이드 p18 그림의 1단계~5단계 열은 슬롯이 늘어난 것이 아니라 단계별 상태예요.</b> 같은 7칸 테이블이 단계마다 어떻게 채워지는지 나란히 보여 준 거예요. 노란색 칸은 충돌이 난 뒤 step 함수로 찾아 저장한 칸이에요.</p>
     </details>
   </div>
+<p class="interactive-note" data-ds-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_%ED%95%B4%EC%8B%9C_%EC%B6%A9%EB%8F%8C_%EC%A1%B0%EC%82%AC%EB%B2%95.html">이차 조사법의 제곱수 건너뛰기와 이중 해싱의 step 이동을 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_01_%ED%95%B4%EC%8B%9C_%EC%B6%A9%EB%8F%8C_%EC%A1%B0%EC%82%AC%EB%B2%95.html" target="_self">해시 충돌 조사법 비교</a>에서 한 단계씩 비교해 보세요.</p>
+
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <p>엘리베이터 앞처럼 충돌이 계속 날 수밖에 없는 곳이라면 +1, +2로 가지 말고 +10, +20처럼 한참 띄어서 가라고 하셨어요. 클러스터링이 생길 수밖에 없는 데이터라면 처음부터 이차 조사법으로 설계해요.</p>
     <blockquote>막 만드네 이런 생각이 들 거예요. 예 막 만듭니다.</blockquote>
@@ -998,6 +1002,8 @@ return ht[index]</code></pre>
     <p><b>한 버킷에서 충돌이 몇 번 나도 노드만 하나씩 늘리므로 메모리를 낭비하지 않아요.</b> 버킷 수와 상관없이 노드를 계속 할당받을 수 있어서, 체이닝은 적재 밀도 <span style="white-space:nowrap">α(저장된 항목 수 ÷ 버킷 수)가</span> 1을 넘을 수 있어요(강의록 p20). 슬라이드 표현으로는 "체이닝 방법은 α가 1을 넘어설 수 있음"이에요. 성능 비교는 <a href="#s3-load-factor">적재 밀도와 평균 버킷 접근 수</a>에서 이어져요.</p>
     <p><b>그래도 배열(슬롯) 방식이 더 나은 문제도 있어요.</b> 연결 리스트는 노드를 할당하고 해제하는 시간이 들어요. 다룰 데이터가 1,000개 이하처럼 적고 단순하면 슬롯을 미리 잡아 두는 방식이 더 직관적이에요.</p>
   </div>
+<p class="interactive-note" data-ds-interactive="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%ED%95%B4%EC%8B%9C_%EC%B2%B4%EC%9D%B4%EB%8B%9D_%EB%85%B8%EB%93%9C%EC%97%B0%EA%B2%B0.html">버킷 포인터 ht[idx]와 동적 할당 노드의 link가 충돌 시 어떻게 이어지는지 <a href="%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C_02_%ED%95%B4%EC%8B%9C_%EC%B2%B4%EC%9D%B4%EB%8B%9D_%EB%85%B8%EB%93%9C%EC%97%B0%EA%B2%B0.html" target="_self">해시 체이닝과 노드 연결</a>에서 한 단계씩 확인해 보세요.</p>
+
   <div class="layer prof"><span class="layer-title">교수님 말씀</span>
     <blockquote>체이닝은 지금까지 얘기한 거를 한 방에 무너뜨리는 일이에요.</blockquote>
     <p>체인은 사슬이고, 동적 할당으로 만든 거예요. 그럼 처음부터 연결 리스트로 해시를 배우면 되지 않느냐는 물음에는 심볼 테이블을 예로 드셨어요. 수십만 줄짜리 프로그램이라도 변수는 수십만 개가 아니고, 100개 이내의 단순한 데이터라면 굳이 연결 리스트를 안 써도 된대요.</p>

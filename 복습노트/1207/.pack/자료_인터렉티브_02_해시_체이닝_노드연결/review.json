@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "4761045fbfa8da0103e10a9f7e2e31ddc524f4401f63257f527ef3656e16ff24",
+    "evidence/browser.json": "34c0c42932a13fed497700137eb10eb5c7cc49eba87d8a91abd058efa7602a32",
+    "evidence/chaining_oracle.c": "b4cab3cb3025f491a61e6bf3e8a56da290a9bbfb502cfb7377bc030ebccd67d9",
+    "evidence/content.md": "29f15412100ded5555075dd7b610a1da82fcc0fb282121552465c7e2263c8562",
+    "evidence/independent.json": "64ce929c91f471fad841c05e9cfddcd529094d4fcb6fe4e0eeac329bc10fb97c",
+    "evidence/schema.json": "da5662bfce5dce73ab0545d04523a8d94909e067e2f75a01b6b6c39b51239367",
+    "evidence/theme.json": "0d714ed23149c0cbaa91ea533b8d89ab5122bb8b8f6b415cafcf829e7c4098a0",
+    "evidence/verify_chaining.py": "420b792e56c8acb76b6889d69d04488247474bf27113b50d0a074ec7cfb7dc36",
+    "preview.html": "c32471ad8cc3d64f189a12f60ef8d38e77411aa345bec24db0634f9631d521a7",
+    "scenario.cjs": "57205db3c5b5c8f5ecb2bf8f48257364c99bcc44ad2ecfb440381ee2ec4010cb",
+    "source.json": "6353d62ec0558e1d6bb56bfce153bcbba97ff10b336d2ae337deb83347abb26e",
+    "trace.json": "cdf6ea3530cad29c2b55539c25eeb8575788c5df2c6e15b8ef3ce9af4b0087b6"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본(강의 예제 8,1,9,6,13)과 프리셋(한 버킷 3연속 충돌 8,1,15)의 구조·최종 버킷 포인터 및 노드 link 연결 확인 완료. 유효한 Trace 2개, 진단 0건."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "강의록 Software_11_Hash.pdf p19 및 1207 정리노트(s2-chaining)와 버킷별 연결 리스트([1]:8->1, [2]:9, [6]:6->13), 3연속 충돌 시 cur->link 꼬리 순회, 함수 반환 후 힙 노드 유지 수명을 대조했다."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.json",
+      "notes": "Clang C17 + UBSan 오라클(chaining_oracle.c)을 실행해 2개 사례의 모든 노드 연결(attach 8건), 꼬리 순회(walk 1건), 최종 버킷 체인을 trace.json과 1:1 대조했다."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인에서 화면 9종×2개 테마(18조합, 1,872스냅샷, 콘솔 오류 0, 외부 요청 0)와 테마 동기화(theme.json)를 통과했고 1440px/375px 스크린샷에서 메모리 박스·포인터 화살표·현재 값 카드를 직접 확인했다."
+    }
+  },
+  "reviewed_preview_sha256": "1d00f642abf5e30b0a2a732327a8ec05beda472e3dba477941270aa13b30148f"
+}
