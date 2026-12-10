@@ -1,0 +1,94 @@
+---
+name: ds-final-exam-forecast
+description: 자구알(자료구조및알고리즘이해) 기말고사 출제 경향(1210 STT·기출·복습노트 1029~1210)에 맞춘 60분·100점 실전 예상 모의고사를 기말고사대비/v1, v2, v3... 다음 버전 폴더에 자동 생성하고 문제지 PDF와 3-Tier 문제설명 HTML을 검증·발행할 때 사용한다. /ds-final-exam-forecast [--focus <단원>] [--no-hash] [--hard]. 일일 복습팩(ds-review-pack), 기존 복습문제 해설(ds-problem-explain), 수업 직후 확인문제(ds-concept-check)에는 사용하지 않는다.
+---
+
+# 자구알 기말고사 예상 모의고사 (`ds-final-exam-forecast`)
+
+[1210 자구알.md](../../../STT/1210%20자구알.md)에서 확인된 기말고사 출제 경향과 `복습노트/1029`~`1210`·기출(`from_the_past/기출/문제은행.json`)을 바탕으로, 제한시간 **60분 · 총 100점 · 코딩 0문항** 실전 예상 모의고사 1세트를 `기말고사대비/vN/`에 생성한다. 기존 `v1`이 있으면 자동으로 `v2`, `v3`, … 다음 버전을 할당하며, 기존 회차 파일은 절대 덮어쓰지 않는다.
+
+## 역할 경계
+- 기존 복습팩(`복습노트/<MMDD>/`)·기출 문제은행·강의록을 수정하지 않는다.
+- 기존 `ds-review-pack/scripts/review_pdf.py`와 `ds-problem-explain/scripts/mpe_cli.py`를 무수정으로 호출해 문제지 PDF와 문제설명 HTML을 생성·검증·발행한다.
+- 루트 산출물은 **문제지 PDF**(`복습문제_1029-1210_FinalMockVN-문제.pdf`)와 **문제설명 HTML**(`문제설명_1029-1210_FinalMockVN.html`) 2종만 유지한다(`-답안.pdf`는 루트에 남기지 않는다).
+- **자동 커밋·푸시 금지**: 발행과 보고만 수행하고, git 커밋·푸시는 사용자가 별도로 요청할 때만 실행한다.
+
+## 인자 (모두 선택)
+- 인자 없음: 전 범위(트리·힙·그래프·정렬·해싱·탐색) 7문항 100점 표준 실전 세트 생성.
+- `--focus <단원목록>`: 예) `--focus avl,graph` — 지정 단원의 비중·소문항 깊이를 강화한다.
+- `--no-hash`: 11장 해싱 문항을 제외하고 트리·힙·그래프·정렬에 배점을 재분배한다(기본값은 해싱 포함).
+- `--hard`: 복합 회전·경계 케이스·비교 분석 비중을 높인 심화 난이도로 편성한다.
+
+## 실행 절차
+
+모든 명령은 저장소 루트에서 `.venv/bin/python`(Playwright·PyMuPDF 포함)으로 실행한다.
+
+### 1. 다음 버전(`vN`) 할당 및 이전 회차 이력 조회
+```sh
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py next-version
+```
+출력 JSON에서 다음 항목을 확인한다:
+- `version`: 예) `v2` (`기말고사대비/` 내 `^v([1-9]\d*)$` 최댓값 + 1, 없으면 `v1`)
+- `slug`: `FinalMockV2`
+- `archive_path`: `기말고사대비/v2/.pack/자료_복습팩/복습문제_1029-1210_FinalMockV2.json`
+- `pdf_run` / `explain_run`: 비어 있는 `tmp/` 스테이징 경로
+- `previous_versions`: `v1..v(N-1)`에서 이미 출제한 문항 제목·핵심 주제 요약
+
+### 2. 출제 경향 확인 및 7문항 설계 · 독립 검산
+1. [exam-trend.md](references/exam-trend.md)를 읽고 출제 경향, 배점(P1 18점 6소문항 + P2~P7 82점), 12장 탐색 2문항(AVL 트리 확정), 파이프라인 필수 마크업 제약을 확인한다.
+2. **회차별 교차 출제 전략**: `previous_versions`에 이미 나온 세부 알고리즘·수치를 피하고, 이전 회차에 나오지 않은 세부 알고리즘(예: v1이 Quick Sort·Dijkstra·BST/MaxHeap·이중해싱·보간탐색이었다면, v2는 Merge/Heap Sort·Kruskal/Prim/위상정렬·Huffman/수식트리·체이닝/이차조사·색인순차탐색+AVL 등)을 우선 편성한다. 단, **P1 단답·선택 6소문항(18점)**과 **12장 AVL 트리(1문항)**는 매 회차 필수로 유지한다.
+3. 문항을 확정하기 전에 독립 Python 검산 스크립트(`verify_all.py`)를 작성해 실행하고, 모든 수치·순회·배열 상태·회전 단계를 100% 검증한다.
+
+### 3. 원고 아카이브 JSON 작성
+`archive_path`(`기말고사대비/vN/.pack/자료_복습팩/복습문제_1029-1210_FinalMockVN.json`)를 작성한다. 다음 계약을 반드시 지켜야 한다:
+- `version`: `1`, `name`: `"복습문제_1029-1210_FinalMockVN.html"`, `html_sha256`: `""`, `scripts`: `[]`
+- 각 문항 카드: `<article class="card" id="pK" data-source="lecture-mock-final-vN-pK" data-source-kind="lecture-code">`
+- 소문항은 `<ul><li>(a) ...</li><li>(b) ...</li></ul>` 형식 사용(`<ol>` 금지, 원문자 `①-⑳` 금지)
+- 모든 카드에 `<details class="original"><summary>출제 근거 보기</summary><p>...</p></details>` 필수 포함(단, 내부에 `(a)`/`(b)` 목록을 넣지 않는다)
+- 그래프·트리 그림이 필요하면 정적 inline `<figure><svg ...>...</svg></figure>` 사용
+
+### 4. 문제지 PDF 빌드 · 시각 확인 · 발행
+```sh
+.venv/bin/python .agents/skills/ds-review-pack/scripts/review_pdf.py build \
+  --review "<archive_path>" --run "<pdf_run>"
+```
+1. `<pdf_run>/report.json`에서 `checks.status == "pass"`와 오버플로 0을 확인한다.
+2. `<pdf_run>/stage/pages/problems/*.png` 중 핵심 페이지(P1, SVG 포함 문항, 수식 포함 문항)를 직접 열어 시각 확인한다.
+3. `forecast_helper.py write-pdf-review`로 `<pdf_run>/review.json`을 `pass`로 기록한 뒤 발행하고, 루트에서 `-답안.pdf`를 제거해 `-문제.pdf`만 남긴다:
+```sh
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py write-pdf-review \
+  --pdf-run "<pdf_run>" --evidence "<시각 확인 요약>"
+.venv/bin/python .agents/skills/ds-review-pack/scripts/review_pdf.py publish \
+  --run "<pdf_run>" --repo .
+rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
+```
+
+### 5. 문제설명 HTML 저작 · 기계/브라우저 검증 · 발행
+1. 원고 추출 및 검산 근거 보관:
+```sh
+.venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py extract \
+  --repo . --target "<archive_path>" --run "<explain_run>"
+```
+   - `verify_all.py`와 실행 결과 `verify_all.txt`를 `<explain_run>/review-1029-1210-<slug>/evidence/`에 저장한다.
+2. `.agents/skills/ds-problem-explain/references/authoring.md`의 **3-Tier 슬림 모드** 규칙에 따라 `explanations/p1.html`~`p7.html`을 작성한다.
+   - Tier 1(`p1`): `trigger` → `solve(data-tier="1")` → `pitfall` → `sum`
+   - Tier 2(단일/2단계 추적): `trigger` → `solve(data-tier="2")` → `pitfall` → `sum`
+   - Tier 3(다단계·복합 추적): `trigger` → `start` → `solve(data-tier="3")` → `pitfall` → `sum`
+   - 표 셀(`<th>`, `<td>`) 경계에서 인접 `$`가 `$$`로 합쳐지지 않도록 셀 안쪽 `$...$` 앞뒤에 공백을 둔다(`<th> $h_1(k)$ </th>`).
+3. 조립·기계 검사·Playwright 브라우저 검사:
+```sh
+.venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py build --run "<explain_run>"
+.venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py check --run "<explain_run>"
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py browser-check --run "<explain_run>"
+```
+4. `review.json` 기록 및 발행:
+```sh
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py write-explain-review \
+  --run "<explain_run>" --archive "<archive_path>"
+.venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py publish --run "<explain_run>"
+```
+
+### 6. 최종 보고
+- 발행된 `기말고사대비/vN/`의 문제지 PDF·문제설명 HTML 클릭 가능한 링크
+- 문항 구성표(문항별 배점·단원·이전 회차 대비 변주 포인트)
+- 독립 검산(`verify_all.py`)·PDF 검사·Playwright 브라우저 검사 결과 요약
