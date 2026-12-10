@@ -442,6 +442,70 @@ def check_layout_v2(source: str, m: dict) -> list[Problem]:
     return out
 
 
+SVG_STROKE_CLASSES = frozenset({"fig-accent", "fig-danger", "fig-ink"})
+SVG_TEXT_CLASSES = frozenset({"fig-text", "fig-muted", "fig-text-accent", "fig-text-danger"})
+
+
+class _SvgTextStrokeScanner(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.errors: list[str] = []
+        self._stack: list[tuple[str, frozenset[str], str]] = []
+        self._in_svg = 0
+        self._in_raw = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t in ("script", "style"):
+            self._in_raw += 1
+            return
+        if self._in_raw:
+            return
+        amap = {k.lower(): (v or "") for k, v in attrs}
+        cls = frozenset(amap.get("class", "").split())
+        stroke = amap.get("stroke", "").strip().lower()
+        if t == "svg":
+            self._in_svg += 1
+        if self._in_svg and t in ("text", "tspan"):
+            bad_cls = sorted(cls & SVG_STROKE_CLASSES)
+            if bad_cls:
+                self.errors.append(f"SVG <{t}>에 선용 클래스 금지: {', '.join(bad_cls)}")
+            if stroke and stroke != "none":
+                self.errors.append(f"SVG <{t}>에 stroke 속성 금지: {stroke}")
+            elif not stroke and not (cls & SVG_TEXT_CLASSES):
+                for atag, acls, astroke in reversed(self._stack):
+                    if atag == "svg":
+                        break
+                    if (astroke and astroke != "none") or (acls & SVG_STROKE_CLASSES):
+                        self.errors.append(f"SVG <{t}>가 상위 <{atag}>의 stroke를 상속함")
+                        break
+        self._stack.append((t, cls, stroke))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in ("script", "style"):
+            self._in_raw = max(0, self._in_raw - 1)
+            return
+        if self._in_raw:
+            return
+        if t == "svg":
+            self._in_svg = max(0, self._in_svg - 1)
+        for i in range(len(self._stack) - 1, -1, -1):
+            if self._stack[i][0] == t:
+                del self._stack[i:]
+                break
+
+
+def svg_text_stroke_errors(source: str) -> list[str]:
+    scanner = _SvgTextStrokeScanner()
+    scanner.feed(source)
+    return scanner.errors
+
+
 def check_common(doc: Doc, source: str, path: Path, *, rules: frozenset[str] = frozenset(),
                  traces_dir: Path | None = None) -> list[Problem]:
     name = Path(path).name
@@ -469,6 +533,7 @@ def check_common(doc: Doc, source: str, path: Path, *, rules: frozenset[str] = f
     out += [Problem("leftover-slot", name, s) for s in sorted(set(SLOT_RE.findall(source)))]
     out += [Problem("widget-static-missing", wid, "위젯에 .widget-static 정적 대체물이 없음")
             for wid, classes in sorted(doc.widgets.items()) if "widget-static" not in classes]
+    out += [Problem("svg-text-stroke", name, e) for e in svg_text_stroke_errors(source)]
     return out
 
 

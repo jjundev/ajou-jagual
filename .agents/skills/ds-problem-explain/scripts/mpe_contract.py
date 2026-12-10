@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 from mpe_shared import Node, parse, math_delimiter_errors, prose_text
 
 KEYS = ('understand', 'recall', 'start', 'solve', 'verify', 'pitfall', 'retry')
+SVG_STROKE_CLASSES = frozenset({'fig-accent', 'fig-danger', 'fig-ink'})
+SVG_TEXT_CLASSES = frozenset({'fig-text', 'fig-muted', 'fig-text-accent', 'fig-text-danger'})
 TIER_REQUIRED = {
     '1': ('trigger', 'solve'),
     '2': ('trigger', 'solve'),
@@ -39,6 +41,21 @@ def markup_errors(root, allow_summary=False):
                 scheme = urlsplit(''.join(value.split())).scheme.lower()
                 if scheme and scheme not in ('http', 'https'):
                     errors.append(f'허용하지 않는 URL: {key}')
+        if node.tag in ('text', 'tspan'):
+            bad_cls = sorted(node.classes & SVG_STROKE_CLASSES)
+            if bad_cls:
+                errors.append(f'SVG <{node.tag}>에 선용 클래스 금지: {", ".join(bad_cls)}')
+            stroke = (node.attrs.get('stroke') or '').strip().lower()
+            if stroke and stroke != 'none':
+                errors.append(f'SVG <{node.tag}>에 stroke 속성 금지: {stroke}')
+            elif not stroke and not (node.classes & SVG_TEXT_CLASSES):
+                anc = node.parent
+                while anc is not None and anc.tag != 'svg':
+                    anc_stroke = (anc.attrs.get('stroke') or '').strip().lower()
+                    if (anc_stroke and anc_stroke != 'none') or (anc.classes & SVG_STROKE_CLASSES):
+                        errors.append(f'SVG <{node.tag}>가 상위 <{anc.tag}>의 stroke를 상속함 (텍스트 전용 클래스 또는 stroke="none" 필요)')
+                        break
+                    anc = anc.parent
     return errors
 
 def _body_text(node):

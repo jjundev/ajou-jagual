@@ -45,6 +45,8 @@
 
   let state = 'no-figure';
   const heights = [];
+  let strokedSvgTexts = 0;
+  const checkedTexts = new Set();
   const widgetMins = new Map();
   for (const widget of root.querySelectorAll('.widget[id]')) {
     if (visible(widget)) widgetMins.set(widget.id, null);
@@ -57,7 +59,13 @@
     while (labels.nextNode()) {
       const node = labels.currentNode;
       const parent = node.parentElement;
-      if (!node.data.trim() || !parent.closest('text') || parent.closest('svg') !== figure || !visible(parent)) continue;
+      const textEl = parent && parent.closest('text');
+      if (!node.data.trim() || !textEl || parent.closest('svg') !== figure || !visible(parent)) continue;
+      if (!checkedTexts.has(textEl)) {
+        checkedTexts.add(textEl);
+        const cs = getComputedStyle(textEl);
+        if (cs.stroke !== 'none' || cs.fill === 'none') strokedSvgTexts += 1;
+      }
       range.selectNodeContents(node);
       const height = range.getBoundingClientRect().height;
       if (height <= 0) {
@@ -78,5 +86,6 @@
     svg_text_count: heights.length,
     min_svg_text_height_px: heights.length ? Math.min(...heights) : null,
     widget_min_svg_text_height_px: Object.fromEntries(widgetMins),
+    stroked_svg_text_count: strokedSvgTexts,
   };
 }

@@ -348,6 +348,23 @@ class TestCardIndexing(unittest.TestCase):
             with self.subTest(bad_ol=bad_ol):
                 self.assertEqual(self._codes(self._card(problem=bad_ol)), ["subquestion-index"])
 
+    def test_svg_text_stroke_class_flagged_and_text_accent_allowed(self):
+        def common_codes(html: str) -> list[str]:
+            return [p.code for p in check_html.check_common(check_html.parse_html(html), html, Path("복습문제.html"))]
+
+        ok_html = self._card(
+            problem='<p>그림</p><svg viewBox="0 0 100 40"><text class="fig-text-accent" x="10" y="20">OK</text></svg>'
+        )
+        self.assertEqual(common_codes(ok_html), [])
+        bad_html = self._card(
+            problem='<p>그림</p><svg viewBox="0 0 100 40"><text class="fig-accent" x="10" y="20">BAD</text></svg>'
+        )
+        self.assertIn("svg-text-stroke", common_codes(bad_html))
+        bad_stroke = self._card(
+            problem='<p>그림</p><svg viewBox="0 0 100 40"><text stroke="#1677ff" x="10" y="20">BAD</text></svg>'
+        )
+        self.assertIn("svg-text-stroke", common_codes(bad_stroke))
+
 
 if __name__ == "__main__":
     unittest.main()

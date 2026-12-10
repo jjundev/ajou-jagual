@@ -136,4 +136,9 @@ def test_all_five_new_widget_kinds():
         assert f'data-widget="{spec["kind"]}"' in rendered
         assert 'class="widget-static" hidden' in rendered
         assert 'style="' not in rendered
+        for bad in ('<text class="fig-accent"', '<text class="fig-danger"', '<text class="fig-ink"'):
+            assert bad not in rendered, f'{spec["kind"]} emitted stroked text class {bad}'
+    assert '<text class="fig-text-accent"' in render_widget_html(specs[1])
+    assert '<text class="fig-text-danger"' in render_widget_html(specs[2])
+    assert '<text class="fig-text-accent"' in render_widget_html(specs[4])
 

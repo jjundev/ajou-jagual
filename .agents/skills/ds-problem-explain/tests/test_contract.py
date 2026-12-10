@@ -130,3 +130,21 @@ def test_tiered_compact_fragments_pass_and_enforce_contract():
     assert any('소문항' in e for e in validate_fragment(problem(), missing_sub))
     bad_pitfall = tiered_fragment('1').replace('class="layer warn"', 'class="layer formal"')
     assert any('warn' in e for e in validate_fragment(problem(), bad_pitfall))
+
+
+def test_svg_text_stroke_classes_rejected_and_text_classes_allowed():
+    base = tiered_fragment('1', include_start=False, include_pitfall=False)
+    ok_svg = '<svg viewBox="0 0 100 40"><text class="fig-text-accent" x="10" y="20">ok</text></svg>'
+    assert validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{ok_svg}')) == []
+
+    bad_cls_svg = '<svg viewBox="0 0 100 40"><text class="fig-accent" x="10" y="20">bold</text></svg>'
+    errs = validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{bad_cls_svg}'))
+    assert any('선용 클래스' in e for e in errs)
+
+    bad_attr_svg = '<svg viewBox="0 0 100 40"><text stroke="#1677ff" x="10" y="20">bold</text></svg>'
+    errs2 = validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{bad_attr_svg}'))
+    assert any('stroke 속성' in e for e in errs2)
+
+    bad_inherit_svg = '<svg viewBox="0 0 100 40"><g stroke="currentColor"><text x="10" y="20">bold</text></g></svg>'
+    errs3 = validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{bad_inherit_svg}'))
+    assert any('상속' in e for e in errs3)

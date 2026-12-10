@@ -152,3 +152,14 @@ def test_multiline_svg_checks_each_rendered_line(tmp_path, chrome):
     row = measured(chrome, m, review, "review/375x812/light")["p9", "solution"]
     assert 0 < row["min_svg_text_height_px"] < 9
     assert has_layout_defect(row)
+
+
+def test_stroked_svg_text_is_a_layout_defect(tmp_path, chrome):
+    diagram = (
+        '<svg width="240" viewBox="0 0 240 60">'
+        '<text x="10" y="30" font-size="14" stroke="#1677ff" stroke-width="2.5" fill="none">bold</text></svg>'
+    )
+    m, _, review = assembled(tmp_path, solutions=[(9, diagram)])
+    row = measured(chrome, m, review, "review/375x812/light")["p9", "solution"]
+    assert row["stroked_svg_text_count"] == 1
+    assert has_layout_defect(row)

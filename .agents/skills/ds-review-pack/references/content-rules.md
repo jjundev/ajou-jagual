@@ -114,8 +114,8 @@ manifest `rules` 에 `layout-v2` 가 있으면(신규 팩) 아래 형태로 쓴�
 - 개념 토픽마다 eli5 레이어에 그림 1개 이상(노드와 화살표로 된 리스트, 칸으로 된 배열·스택·큐, 트리, 재귀 호출 상자 쌓기 등).
 - 실제 예제(트리·배열·스택·리스트)의 상태는 formal 레이어에서 trace 생성기 그림으로 보여 준다. eli5 그림은 비유여도 된다.
 - `<figure class="figure"><svg id="fig-<kebab>" viewBox="…" role="img" aria-label="한국어 설명">…</svg><figcaption>…</figcaption></figure>`
-- 색은 클래스로만: `fig-ink`, `fig-accent`, `fig-danger`, `fig-dot`, `fig-text`, `fig-muted`. 하드코딩 색 금지(다크모드).
-- 채움과 윤곽: `fig-ink`, `fig-accent`, `fig-danger`는 선만 그린다(`fill:none`). 속이 칠해진 점·도형은 `fig-dot`(강조색 채움)뿐이다(`fig-text`, `fig-muted`는 글자용). 글·figcaption·`aria-label`에서 "색칠된", "채워진"은 `fig-dot` 도형에만 쓰고, 선만 있는 도형은 "테두리", "선"으로 부른다.
+- 색은 클래스로만: `fig-ink`, `fig-accent`, `fig-danger`, `fig-dot`, `fig-text`, `fig-muted`, `fig-text-accent`, `fig-text-danger`. 하드코딩 색 금지(다크모드).
+- 채움과 윤곽: `fig-ink`, `fig-accent`, `fig-danger`는 선만 그린다(`fill:none`) — **`<text>`/`<tspan>`에 절대 쓰지 않는다**(외곽선이 두껍게 뭉개짐). 글자에는 `fig-text`, `fig-muted`, 강조 글자 `fig-text-accent`, 주의/오류 글자 `fig-text-danger`만 쓴다. 속이 칠해진 점·도형은 `fig-dot`(강조색 채움)뿐이다. 글·figcaption·`aria-label`에서 "색칠된", "채워진"은 `fig-dot` 도형에만 쓰고, 선만 있는 도형은 "테두리", "선"으로 부른다.
 - 화살표 머리는 `<path>`로 직접 그린다(`marker`는 MD 변환에서 색이 사라질 수 있다).
 - 글자 12~14px, SVG `<text>`에 `$` 금지(₁, → 같은 유니코드).
 - id는 페이지 전체에서 유일해야 한다(`fig-` + 토픽 고유 단어).

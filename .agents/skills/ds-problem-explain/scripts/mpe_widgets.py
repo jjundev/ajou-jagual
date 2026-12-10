@@ -509,7 +509,7 @@ def render_graph_step_svg(spec: dict, k: int, svg_id: str, *, interactive: bool 
         if w is not None and str(w) != '':
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             nx, ny = -uy * 9, ux * 9
-            wcls = 'fig-danger' if is_danger else ('fig-accent' if (is_active or is_done) else 'fig-muted')
+            wcls = 'fig-text-danger' if is_danger else ('fig-text-accent' if (is_active or is_done) else 'fig-muted')
             parts.append(f'<text class="{wcls}" x="{_num(mx + nx)}" y="{_num(my + ny + 3)}" text-anchor="middle" font-size="11">{_esc(w)}</text>')
 
     for n in nodes:
@@ -629,7 +629,7 @@ def render_sort_step_svg(spec: dict, k: int, svg_id: str, *, interactive: bool =
     for pidx, labels in ptr_by_idx.items():
         if 0 <= pidx < n:
             cx = start_x + pidx * (cw + gap) + cw / 2
-            pcls = 'fig-danger' if pidx in danger else 'fig-accent'
+            pcls = 'fig-text-danger' if pidx in danger else 'fig-text-accent'
             parts.append(f'<text class="{pcls}" x="{_num(cx)}" y="{arr_y - 14}" text-anchor="middle" font-size="11">{_esc("/".join(labels))}</text>')
 
     parts.append(f'<text class="fig-muted" x="12" y="{arr_y + 22}">배열</text>')
@@ -750,7 +750,7 @@ def render_hash_step_svg(spec: dict, k: int, svg_id: str, *, interactive: bool =
         parts.append(f'<text class="fig-muted" x="588" y="20" text-anchor="end">{_esc(step["vars"])}</text>')
     top_y = 34
     if step.get('curKey'):
-        parts.append(f'<text class="fig-accent" x="12" y="40" font-size="12">{_esc(step["curKey"])}</text>')
+        parts.append(f'<text class="fig-text-accent" x="12" y="40" font-size="12">{_esc(step["curKey"])}</text>')
         top_y = 54
 
     if mode == 'chain':

@@ -100,6 +100,7 @@ with preview_server((art,)) as (server, paths), sync_playwright() as pw:
    assert page.locator('#p1').is_visible()
    for token in ['pre code','table','svg[aria-label="상태 그림"]','img']:
     assert page.locator(f'#p1 {token}, [data-problem-for="p1"] {token}').count()>0,token
+   assert page.evaluate("() => [...document.querySelectorAll('svg text, svg tspan')].every(e => { const cs = getComputedStyle(e); return cs.stroke === 'none' && cs.fill !== 'none'; })")
    assert page.locator('#p1 .katex').count()>0
    assert page.locator('#p1 [data-explanation="start"] .katex').first.evaluate('(e)=>getComputedStyle(e).overflowX')=='visible'
    page.locator('#toggle-right').click()

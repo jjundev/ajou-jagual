@@ -2672,6 +2672,78 @@
           "new": "- `content`: 상위 status/reviewer/evidence 및 items의 모든 `pN:a` 또는 `pN:main`. **기본 3-Tier 슬림 모드(`data-tier=\"1\"|\"2\"|\"3\"`)**에서는 `trigger`의 단서→도구 1줄 연결 및 `정리노트` 앵커(개념 장문 재서술 금지), Tier 3의 `start` 첫 줄 직시, `solve`의 인라인 주석 코드·2열 `<table class=\"cmp\">`·소문항 `data-subpart`·객관식 전 선지 소거·표 셀 `$` 공백 규칙, 선택 `pitfall`의 감점 함정 1~2줄, 우측 요약(`sum`)의 1~3줄 일치 및 다중 소문항별 `<p>` 줄바꿈, QA 로그 비노출을 확인해요. (`data-tier`가 없는 기존 7구역 팩은 `understand`/`recall`/`start`/`solve`/`verify`/`pitfall`/`retry`와 `sum` 기준을 적용해요.)"
         }
       ]
+    },
+    {
+      "destination": "assets/note-template.html",
+      "base_sha256": "93c176b878a3b19d3f73a7fc2d96551b7f3c30989e1f263b67a9708734f107f3",
+      "current_sha256": "b0bfb139877b3a48285baa2e107829d65dffc2c26a080d9a42d4f88547f668c7",
+      "reason": "User approved 2026-12-10: prevent stroked SVG text classes (.fig-accent/.fig-danger/.fig-ink) on <text>/<tspan> via dedicated .fig-text-accent/.fig-text-danger classes, CSS guards, contract checks, and regression tests",
+      "replacements": [
+        {
+          "old": "    .fig-muted { fill: var(--ink-2); font-size: var(--fs-fig); font-family: inherit; }\n",
+          "new": "    .fig-muted { fill: var(--ink-2); font-size: var(--fs-fig); font-family: inherit; }\n    .fig-text-accent { fill: var(--accent-ink); stroke: none; font-size: 13px; font-family: inherit; font-weight: 600; }\n    .fig-text-danger { fill: var(--danger); stroke: none; font-size: 13px; font-family: inherit; font-weight: 600; }\n    text.fig-accent, tspan.fig-accent { fill: var(--accent-ink); stroke: none; font-family: inherit; font-weight: 600; }\n    text.fig-danger, tspan.fig-danger { fill: var(--danger); stroke: none; font-family: inherit; font-weight: 600; }\n    text.fig-ink, tspan.fig-ink { fill: currentColor; stroke: none; font-family: inherit; }\n"
+        },
+        {
+          "old": "            const wcls = isDng ? 'fig-danger' : ((isAct || isDone) ? 'fig-accent' : 'fig-muted');",
+          "new": "            const wcls = isDng ? 'fig-text-danger' : ((isAct || isDone) ? 'fig-text-accent' : 'fig-muted');"
+        },
+        {
+          "old": "            out += '<text class=\"' + (danger.has(pi) ? 'fig-danger' : 'fig-accent') + '\" x=\"' + f(cx) + '\" y=\"' + (arrY - 14) + '\" text-anchor=\"middle\" font-size=\"11\">' + esc(labels.join('/')) + '</text>';",
+          "new": "            out += '<text class=\"' + (danger.has(pi) ? 'fig-text-danger' : 'fig-text-accent') + '\" x=\"' + f(cx) + '\" y=\"' + (arrY - 14) + '\" text-anchor=\"middle\" font-size=\"11\">' + esc(labels.join('/')) + '</text>';"
+        },
+        {
+          "old": "        if (st.curKey) { out += '<text class=\"fig-accent\" x=\"12\" y=\"40\" font-size=\"12\">' + esc(st.curKey) + '</text>'; topY = 54; }",
+          "new": "        if (st.curKey) { out += '<text class=\"fig-text-accent\" x=\"12\" y=\"40\" font-size=\"12\">' + esc(st.curKey) + '</text>'; topY = 54; }"
+        }
+      ]
+    },
+    {
+      "destination": "references/authoring.md",
+      "base_sha256": "ed031604ebd37e9572af0bc76f117cb068eece9787dc9b9b1eea5036e4403957",
+      "current_sha256": "8beca1e78f9f2e2a18f12c8f1ee4f3eaf42c9cce8ca308d969aadc8c3d31be69",
+      "reason": "User approved 2026-12-10: prevent stroked SVG text classes (.fig-accent/.fig-danger/.fig-ink) on <text>/<tspan> via dedicated .fig-text-accent/.fig-text-danger classes, CSS guards, contract checks, and regression tests",
+      "replacements": [
+        {
+          "old": "마지막에 직계 `<div class=\"sum\" hidden>` 하나를 넣어 시작·핵심 판단·검산을 요약해요. 이 요약만 UI의 우측으로 이동해요. 본문 hidden/details, 인라인 style, 실행 코드와 on* 속성은 사용할 수 없어요. 수식은 `$...$`/`$$...$$`, 그림은 저장소 내부 파일 상대경로나 정적인 inline SVG를 사용해요. 소문항 표지를 임의로 합치지 않아요.\n",
+          "new": "마지막에 직계 `<div class=\"sum\" hidden>` 하나를 넣어 시작·핵심 판단·검산을 요약해요. 이 요약만 UI의 우측으로 이동해요. 본문 hidden/details, 인라인 style, 실행 코드와 on* 속성은 사용할 수 없어요. 수식은 `$...$`/`$$...$$`, 그림은 저장소 내부 파일 상대경로나 정적인 inline SVG를 사용해요. inline SVG의 `<text>`/`<tspan>`에는 도형 선용 클래스(`fig-ink`, `fig-accent`, `fig-danger`)나 `stroke` 속성을 쓰지 않고 글자 전용 클래스(`fig-text`, `fig-muted`, `fig-text-accent`, `fig-text-danger`)만 사용해요. 소문항 표지를 임의로 합치지 않아요.\n"
+        }
+      ]
+    },
+    {
+      "destination": "scripts/mpe_contract.py",
+      "base_sha256": "22b6b675c3f75828c72e37d4f9e8b33c13f13bddc245dacc6ec66a07d37b0adc",
+      "current_sha256": "373fa9d9b8973fd5f0b2b1a6db3abb70309be1107b9e43684ab51aee63c08ba6",
+      "reason": "User approved 2026-12-10: prevent stroked SVG text classes (.fig-accent/.fig-danger/.fig-ink) on <text>/<tspan> via dedicated .fig-text-accent/.fig-text-danger classes, CSS guards, contract checks, and regression tests",
+      "replacements": [
+        {
+          "old": "TIER_REQUIRED = {\n    '1': ('trigger', 'solve'),\n    '2': ('trigger', 'solve'),\n    '3': ('trigger', 'start', 'solve'),\n}\nTIER_OPTIONAL = ('pitfall',)\n\ndef payload_hash(pack, fragments, widgets=None):\n    payload = {'source_sha256': pack.sha256, 'fragments': fragments}\n    if widgets:\n        payload['widgets'] = widgets\n    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True,\n                                    separators=(',', ':')).encode('utf-8')).hexdigest()\n\ndef markup_errors(root, allow_summary=False):\n    errors = []\n    for node in root.find_all(lambda n: True):\n        summary = allow_summary and node.parent is root and node.tag == 'div' and 'sum' in node.classes\n        widget_static = (allow_summary and node.tag == 'div' and 'widget-static' in node.classes\n                         and node.parent is not None and 'widget' in node.parent.classes)\n        if node.tag in ('details', 'script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'link', 'meta', 'base'):\n            errors.append(f'허용하지 않는 태그: {node.tag}')\n        if 'hidden' in node.attrs and not (summary or widget_static):\n            errors.append('본문 숨김 금지')\n        for key, value in node.attrs.items():\n            if key.startswith('on') or key in ('style', 'srcdoc'):\n                errors.append(f'허용하지 않는 속성: {key}')\n            if key in ('href', 'src', 'xlink:href'):\n                scheme = urlsplit(''.join(value.split())).scheme.lower()\n                if scheme and scheme not in ('http', 'https'):\n                    errors.append(f'허용하지 않는 URL: {key}')\n",
+          "new": "SVG_STROKE_CLASSES = frozenset({'fig-accent', 'fig-danger', 'fig-ink'})\nSVG_TEXT_CLASSES = frozenset({'fig-text', 'fig-muted', 'fig-text-accent', 'fig-text-danger'})\nTIER_REQUIRED = {\n    '1': ('trigger', 'solve'),\n    '2': ('trigger', 'solve'),\n    '3': ('trigger', 'start', 'solve'),\n}\nTIER_OPTIONAL = ('pitfall',)\n\ndef payload_hash(pack, fragments, widgets=None):\n    payload = {'source_sha256': pack.sha256, 'fragments': fragments}\n    if widgets:\n        payload['widgets'] = widgets\n    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True,\n                                    separators=(',', ':')).encode('utf-8')).hexdigest()\n\ndef markup_errors(root, allow_summary=False):\n    errors = []\n    for node in root.find_all(lambda n: True):\n        summary = allow_summary and node.parent is root and node.tag == 'div' and 'sum' in node.classes\n        widget_static = (allow_summary and node.tag == 'div' and 'widget-static' in node.classes\n                         and node.parent is not None and 'widget' in node.parent.classes)\n        if node.tag in ('details', 'script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'link', 'meta', 'base'):\n            errors.append(f'허용하지 않는 태그: {node.tag}')\n        if 'hidden' in node.attrs and not (summary or widget_static):\n            errors.append('본문 숨김 금지')\n        for key, value in node.attrs.items():\n            if key.startswith('on') or key in ('style', 'srcdoc'):\n                errors.append(f'허용하지 않는 속성: {key}')\n            if key in ('href', 'src', 'xlink:href'):\n                scheme = urlsplit(''.join(value.split())).scheme.lower()\n                if scheme and scheme not in ('http', 'https'):\n                    errors.append(f'허용하지 않는 URL: {key}')\n        if node.tag in ('text', 'tspan'):\n            bad_cls = sorted(node.classes & SVG_STROKE_CLASSES)\n            if bad_cls:\n                errors.append(f'SVG <{node.tag}>에 선용 클래스 금지: {\", \".join(bad_cls)}')\n            stroke = (node.attrs.get('stroke') or '').strip().lower()\n            if stroke and stroke != 'none':\n                errors.append(f'SVG <{node.tag}>에 stroke 속성 금지: {stroke}')\n            elif not stroke and not (node.classes & SVG_TEXT_CLASSES):\n                anc = node.parent\n                while anc is not None and anc.tag != 'svg':\n                    anc_stroke = (anc.attrs.get('stroke') or '').strip().lower()\n                    if (anc_stroke and anc_stroke != 'none') or (anc.classes & SVG_STROKE_CLASSES):\n                        errors.append(f'SVG <{node.tag}>가 상위 <{anc.tag}>의 stroke를 상속함 (텍스트 전용 클래스 또는 stroke=\"none\" 필요)')\n                        break\n                    anc = anc.parent\n"
+        }
+      ]
+    },
+    {
+      "destination": "tests/browser_acceptance.py",
+      "base_sha256": "6a457f1ad89e50aeb1d1473e5ed8fb68af49084daceb66dc9e0a3e2bc035f567",
+      "current_sha256": "269cf305c2bf6be2d86aba6b6ce1b233e17eea15a670e7c6fbb48e4c88a00864",
+      "reason": "User approved 2026-12-10: prevent stroked SVG text classes (.fig-accent/.fig-danger/.fig-ink) on <text>/<tspan> via dedicated .fig-text-accent/.fig-text-danger classes, CSS guards, contract checks, and regression tests",
+      "replacements": [
+        {
+          "old": "   assert page.locator('#p1 .katex').count()>0\n",
+          "new": "   assert page.evaluate(\"() => [...document.querySelectorAll('svg text, svg tspan')].every(e => { const cs = getComputedStyle(e); return cs.stroke === 'none' && cs.fill !== 'none'; })\")\n   assert page.locator('#p1 .katex').count()>0\n"
+        }
+      ]
+    },
+    {
+      "destination": "tests/test_contract.py",
+      "base_sha256": "1fd85f09f2a593be10ccccbb27a3893e1118d2a69357ca95fcf6d149fb14613b",
+      "current_sha256": "91baf18c233ac235b829511345d1e15ff00c718b3b38c42b0fe315672e575786",
+      "reason": "User approved 2026-12-10: prevent stroked SVG text classes (.fig-accent/.fig-danger/.fig-ink) on <text>/<tspan> via dedicated .fig-text-accent/.fig-text-danger classes, CSS guards, contract checks, and regression tests",
+      "replacements": [
+        {
+          "old": "",
+          "new": "\n\ndef test_svg_text_stroke_classes_rejected_and_text_classes_allowed():\n    base = tiered_fragment('1', include_start=False, include_pitfall=False)\n    ok_svg = '<svg viewBox=\"0 0 100 40\"><text class=\"fig-text-accent\" x=\"10\" y=\"20\">ok</text></svg>'\n    assert validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{ok_svg}')) == []\n\n    bad_cls_svg = '<svg viewBox=\"0 0 100 40\"><text class=\"fig-accent\" x=\"10\" y=\"20\">bold</text></svg>'\n    errs = validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{bad_cls_svg}'))\n    assert any('선용 클래스' in e for e in errs)\n\n    bad_attr_svg = '<svg viewBox=\"0 0 100 40\"><text stroke=\"#1677ff\" x=\"10\" y=\"20\">bold</text></svg>'\n    errs2 = validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{bad_attr_svg}'))\n    assert any('stroke 속성' in e for e in errs2)\n\n    bad_inherit_svg = '<svg viewBox=\"0 0 100 40\"><g stroke=\"currentColor\"><text x=\"10\" y=\"20\">bold</text></g></svg>'\n    errs3 = validate_fragment(problem(), base.replace('<p>(a) $1^2 = 1$</p>', f'<p>(a) $1^2 = 1$</p>{bad_inherit_svg}'))\n    assert any('상속' in e for e in errs3)\n"
+        }
+      ]
     }
   ],
   "common_sync": {
