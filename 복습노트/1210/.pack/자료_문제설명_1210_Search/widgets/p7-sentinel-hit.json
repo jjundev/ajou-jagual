@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "kind": "sort-trace",
+  "id": "p7-sentinel-hit",
+  "title": "7(a) 보초 순차 탐색 성공: seq_search2(8, 0, 4)",
+  "help": "다음을 눌러 list[5]에 보초 8을 세운 뒤 i = 0 → 1 → 2에서 일치해 2를 반환하는 과정을 확인해요.",
+  "indexBase": 0,
+  "legend": [
+    {
+      "cls": "fit",
+      "text": "강조색 칸·브래킷: 실제 데이터 구간 [0..4]와 현재 비교 중인 i 위치"
+    },
+    {
+      "cls": "danger",
+      "text": "붉은색 칸: list[high+1] = list[5] 보초(sentinel) 자리"
+    }
+  ],
+  "steps": [
+    {
+      "tag": "보초 설정",
+      "vars": "key = 8, list[5] = 8 (보초)",
+      "msg": "먼저 list[high+1] = list[5]에 보초 값 key = 8을 저장해 {9, 5, 8, 3, 7, 8}을 만들어요.",
+      "summary": "list[5]=8 저장 → {9, 5, 8, 3, 7, 8}",
+      "key": true,
+      "arr": [
+        9,
+        5,
+        8,
+        3,
+        7,
+        8
+      ],
+      "range": [
+        0,
+        4
+      ],
+      "pointers": [
+        {
+          "idx": 5,
+          "label": "보초"
+        }
+      ],
+      "hi": [],
+      "danger": [
+        5
+      ],
+      "done": []
+    },
+    {
+      "tag": "i = 0",
+      "vars": "i = 0: list[0] = 9 != 8",
+      "msg": "i = 0: list[0] = 9 != 8이므로 루프를 계속 진행해 i를 1로 올려요.",
+      "summary": "i=0: 9 != 8 → i++",
+      "arr": [
+        9,
+        5,
+        8,
+        3,
+        7,
+        8
+      ],
+      "range": [
+        0,
+        4
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "i"
+        },
+        {
+          "idx": 5,
+          "label": "보초"
+        }
+      ],
+      "hi": [
+        0
+      ],
+      "danger": [
+        5
+      ],
+      "done": []
+    },
+    {
+      "tag": "i = 1",
+      "vars": "i = 1: list[1] = 5 != 8",
+      "msg": "i = 1: list[1] = 5 != 8이므로 루프를 계속 진행해 i를 2로 올려요.",
+      "summary": "i=1: 5 != 8 → i++",
+      "arr": [
+        9,
+        5,
+        8,
+        3,
+        7,
+        8
+      ],
+      "range": [
+        0,
+        4
+      ],
+      "pointers": [
+        {
+          "idx": 1,
+          "label": "i"
+        },
+        {
+          "idx": 5,
+          "label": "보초"
+        }
+      ],
+      "hi": [
+        1
+      ],
+      "danger": [
+        5
+      ],
+      "done": [
+        0
+      ]
+    },
+    {
+      "tag": "i = 2 일치",
+      "vars": "i = 2: list[2] = 8 == 8 (종료)",
+      "msg": "i = 2: list[2] = 8 == 8이 되어 for 루프가 멈춰요.",
+      "summary": "i=2: 8 == 8 → 루프 종료",
+      "key": true,
+      "arr": [
+        9,
+        5,
+        8,
+        3,
+        7,
+        8
+      ],
+      "range": [
+        0,
+        4
+      ],
+      "pointers": [
+        {
+          "idx": 2,
+          "label": "i"
+        },
+        {
+          "idx": 5,
+          "label": "보초"
+        }
+      ],
+      "hi": [
+        2
+      ],
+      "danger": [
+        5
+      ],
+      "done": [
+        0,
+        1
+      ]
+    },
+    {
+      "tag": "성공 반환",
+      "vars": "i(2) != high+1(5) → return 2",
+      "msg": "종료 시점의 i = 2가 보초 위치 high+1 = 5와 다르므로 탐색 성공이에요. 인덱스 2를 반환해요.",
+      "summary": "i(2) != 5 → 인덱스 2 반환",
+      "key": true,
+      "arr": [
+        9,
+        5,
+        8,
+        3,
+        7,
+        8
+      ],
+      "range": [
+        0,
+        4
+      ],
+      "pointers": [
+        {
+          "idx": 2,
+          "label": "i=2"
+        },
+        {
+          "idx": 5,
+          "label": "보초"
+        }
+      ],
+      "hi": [
+        2
+      ],
+      "danger": [
+        5
+      ],
+      "done": [
+        0,
+        1
+      ]
+    }
+  ]
+}

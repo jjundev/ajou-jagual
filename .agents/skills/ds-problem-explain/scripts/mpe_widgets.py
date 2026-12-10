@@ -7,6 +7,7 @@ Supported kinds:
 - sort-trace: array bars/cells + pointers + active range + optional aux array
 - radix-trace: list row + 0..9 digit buckets (queue/stack)
 - hash-trace: bucket/slot table (open addressing / multi-slot / chaining)
+- bst-trace: input key queue + binary search tree comparison path & insertion
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ SUPPORTED_KINDS = frozenset({
     'sort-trace',
     'radix-trace',
     'hash-trace',
+    'bst-trace',
 })
 
 RAD = 15
@@ -117,6 +119,8 @@ def validate_widget(spec: dict, expected_id: str | None = None) -> list[str]:
         _validate_radix(spec, errors)
     elif kind == 'hash-trace':
         _validate_hash(spec, errors)
+    elif kind == 'bst-trace':
+        _validate_bst(spec, errors)
     return errors
 
 
@@ -235,6 +239,38 @@ def _validate_hash(spec: dict, errors: list[str]) -> None:
         tbl = step.get('table')
         if not isinstance(tbl, list) or len(tbl) != size:
             errors.append(f'step[{idx}].table 길이는 size({size})와 같아야 해요')
+
+
+def _validate_bst(spec: dict, errors: list[str]) -> None:
+    queue = spec.get('queue')
+    if queue is not None and not isinstance(queue, list):
+        errors.append('bst-trace의 queue는 배열이어야 해요')
+    for idx, step in enumerate(spec['steps']):
+        if not isinstance(step, dict):
+            continue
+        nodes = step.get('nodes')
+        if not isinstance(nodes, list):
+            errors.append(f'step[{idx}].nodes는 배열이어야 해요')
+            continue
+        nids = set()
+        for n in nodes:
+            if not isinstance(n, dict) or 'id' not in n or 'x' not in n or 'y' not in n:
+                errors.append(f'step[{idx}].nodes 항목에 id/x/y 필요')
+            else:
+                nids.add(str(n['id']))
+        edges = step.get('edges', [])
+        if not isinstance(edges, list):
+            errors.append(f'step[{idx}].edges는 배열이어야 해요')
+        else:
+            for e in edges:
+                if not isinstance(e, dict) or str(e.get('from')) not in nids or str(e.get('to')) not in nids:
+                    errors.append(f'step[{idx}].edges의 from/to가 nodes에 없어요')
+        qdone = step.get('queueDone')
+        if qdone is not None and (not _is_int(qdone) or qdone < 0):
+            errors.append(f'step[{idx}].queueDone은 0 이상 정수여야 해요')
+        qcur = step.get('queueCur')
+        if qcur is not None and (not _is_int(qcur) or qcur < 0):
+            errors.append(f'step[{idx}].queueCur는 0 이상 정수 또는 null이어야 해요')
 
 
 def load_widgets_dir(widgets_dir: Path) -> dict[str, dict]:
@@ -802,6 +838,103 @@ def render_hash_step_svg(spec: dict, k: int, svg_id: str, *, interactive: bool =
 
 
 # ---------------------------------------------------------------------------
+# Kind 7: bst-trace
+# ---------------------------------------------------------------------------
+
+def render_bst_step_svg(spec: dict, k: int, svg_id: str, *, interactive: bool = False) -> str:
+    step = spec['steps'][k]
+    height = int(spec.get('height') or 300)
+    r = float(spec.get('nodeRadius') or 16)
+    parts = [f'<text class="fig-muted" x="12" y="20">{_esc(_step_label(spec, k))}</text>']
+    if step.get('vars'):
+        parts.append(f'<text class="fig-muted" x="588" y="20" text-anchor="end">{_esc(step["vars"])}</text>')
+
+    queue = spec.get('queue') or []
+    if queue:
+        qdone = int(step.get('queueDone') or 0)
+        qcur = step.get('queueCur')
+        parts.append('<text class="fig-muted" x="12" y="49">입력</text>')
+        n_q = len(queue)
+        avail = 532.0
+        gap = 6.0
+        bw = min(44.0, (avail - max(0, n_q - 1) * gap) / max(1, n_q))
+        sx = 56.0
+        for i, item in enumerate(queue):
+            x = sx + i * (bw + gap)
+            is_cur = (qcur is not None and i == qcur)
+            is_done = (i < qdone and not is_cur)
+            if is_cur:
+                rcls = 'fig-accent'
+                extra = ' stroke-width="2.4"'
+                tcls = 'fig-text-accent'
+            elif is_done:
+                rcls = 'fig-ink'
+                extra = ' stroke-dasharray="3 2"'
+                tcls = 'fig-muted'
+            else:
+                rcls = 'fig-ink'
+                extra = ''
+                tcls = 'fig-text'
+            parts.append(f'<rect class="{rcls}"{extra} x="{_num(x)}" y="32" width="{_num(bw)}" height="24" rx="4"/>')
+            parts.append(f'<text class="{tcls}" x="{_num(x + bw / 2)}" y="48.5" text-anchor="middle" font-size="12">{_esc(item)}</text>')
+
+    nodes = step.get('nodes') or []
+    nmap = {str(n['id']): n for n in nodes}
+    for e in step.get('edges') or []:
+        nf = nmap[str(e['from'])]
+        nt = nmap[str(e['to'])]
+        x1, y1 = float(nf['x']), float(nf['y'])
+        x2, y2 = float(nt['x']), float(nt['y'])
+        dx, dy = x2 - x1, y2 - y1
+        dist = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / dist, dy / dist
+        is_hi = bool(e.get('hi'))
+        is_dashed = bool(e.get('dashed'))
+        is_danger = bool(e.get('danger'))
+        cls = 'fig-danger' if is_danger else ('fig-accent' if (is_hi or is_dashed) else 'fig-ink')
+        sw = ' stroke-width="2.6"' if is_hi else ''
+        dash = ' stroke-dasharray="5 3"' if is_dashed else ''
+        sx = x1 + ux * r
+        sy = y1 + uy * r
+        ex = x2 - ux * (r + (2.0 if (is_hi or is_dashed) else 0.0))
+        ey = y2 - uy * (r + (2.0 if (is_hi or is_dashed) else 0.0))
+        parts.append(f'<line class="{cls}"{sw}{dash} x1="{_num(sx)}" y1="{_num(sy)}" x2="{_num(ex)}" y2="{_num(ey)}"/>')
+        if is_hi or is_dashed:
+            parts.append(_arrow_poly(sx, sy, ex, ey, cls, 7.0))
+        cmp_lbl = e.get('cmp')
+        if cmp_lbl is not None and str(cmp_lbl) != '':
+            mx = (x1 + x2) / 2.0 + (-16.0 if x2 < x1 else 16.0)
+            my = (y1 + y2) / 2.0 - 2.0
+            ccls = 'fig-text-danger' if is_danger else ('fig-text-accent' if (is_hi or is_dashed) else 'fig-muted')
+            parts.append(f'<text class="{ccls}" x="{_num(mx)}" y="{_num(my)}" text-anchor="middle" font-size="11.5">{_esc(cmp_lbl)}</text>')
+
+    for n in nodes:
+        nx, ny = float(n['x']), float(n['y'])
+        lbl = str(n.get('label', n['id']))
+        is_ghost = bool(n.get('ghost'))
+        is_inserted = bool(n.get('inserted'))
+        is_hi = bool(n.get('hi'))
+        is_danger = bool(n.get('danger'))
+        if is_ghost:
+            parts.append(f'<circle class="fig-accent" stroke-dasharray="4 3" cx="{_num(nx)}" cy="{_num(ny)}" r="{_num(r)}"/>')
+            parts.append(f'<text class="fig-text-accent" x="{_num(nx)}" y="{_num(ny + 4.5)}" text-anchor="middle" font-size="12.5">{_esc(lbl)}</text>')
+        else:
+            cls = 'fig-danger' if is_danger else ('fig-accent' if (is_hi or is_inserted) else 'fig-ink')
+            parts.append(f'<circle class="{cls}" cx="{_num(nx)}" cy="{_num(ny)}" r="{_num(r)}"/>')
+            if is_inserted:
+                parts.append(f'<circle class="{cls}" cx="{_num(nx)}" cy="{_num(ny)}" r="{_num(r + 4.5)}"/>')
+            parts.append(f'<text class="fig-text" x="{_num(nx)}" y="{_num(ny + 4.5)}" text-anchor="middle" font-size="12.5">{_esc(lbl)}</text>')
+        sub = n.get('sub')
+        if sub is not None and str(sub) != '':
+            scls = 'fig-text-danger' if is_danger else ('fig-text-accent' if (is_hi or is_inserted) else 'fig-muted')
+            parts.append(f'<text class="{scls}" x="{_num(nx)}" y="{_num(ny - r - 4)}" text-anchor="middle" font-size="10.5">{_esc(sub)}</text>')
+
+    aria = f'{spec["title"]} {_step_label(spec, k)} 단계. {step["msg"]}'
+    attr = ' data-widget-svg=""' if interactive else ''
+    return f'<svg id="{_esc(svg_id)}"{attr} viewBox="0 0 600 {height}" role="img" aria-label="{_esc(aria)}">{"".join(parts)}</svg>'
+
+
+# ---------------------------------------------------------------------------
 # Dispatcher + Common HTML Wrapper
 # ---------------------------------------------------------------------------
 
@@ -819,6 +952,8 @@ def render_step_svg(spec: dict, k: int, svg_id: str, *, interactive: bool = Fals
         return render_radix_step_svg(spec, k, svg_id, interactive=interactive)
     if kind == 'hash-trace':
         return render_hash_step_svg(spec, k, svg_id, interactive=interactive)
+    if kind == 'bst-trace':
+        return render_bst_step_svg(spec, k, svg_id, interactive=interactive)
     raise ExplainError(f'지원하지 않는 위젯 kind: {kind}')
 
 
@@ -850,6 +985,9 @@ def _step_summary_text(spec: dict, st: dict) -> str:
             elif v not in (None, ''):
                 filled.append(f'{i}:{v}')
         return ', '.join(filled) if filled else '(비어 있음)'
+    if kind == 'bst-trace':
+        real = [str(n.get('label', n['id'])) for n in (st.get('nodes') or []) if not n.get('ghost')]
+        return '노드: ' + ', '.join(real) if real else '(빈 트리)'
     return '-'
 
 
@@ -861,6 +999,7 @@ def _state_col_header(kind: str) -> str:
         'sort-trace': '배열 상태',
         'radix-trace': '리스트 상태',
         'hash-trace': '테이블 상태',
+        'bst-trace': 'BST 노드 상태',
     }.get(kind, '상태')
 
 
@@ -892,6 +1031,11 @@ def _default_legend(kind: str) -> list[dict]:
         return [
             {'cls': 'fit', 'text': '강조색 버킷: 이번 키가 저장된 위치'},
             {'cls': 'danger', 'text': '붉은색 점선 버킷: 충돌이 일어나 지나간 조사 경로'},
+        ]
+    if kind == 'bst-trace':
+        return [
+            {'cls': 'fit', 'text': '강조색 경로·화살표: 현재 키의 대소 비교 이동 경로'},
+            {'cls': 'fit', 'text': '점선 원 / 이중 원: 배치 예정 빈 자리 / 방금 삽입된 노드'},
         ]
     return []
 

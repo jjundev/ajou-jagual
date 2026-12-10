@@ -129,6 +129,24 @@ def test_all_five_new_widget_kinds():
                 {'tag': '삽입', 'msg': '7 삽입', 'curKey': '7 mod 5 = 2', 'table': ['', '', 7, '', ''], 'hi': [2], 'probe': [1]},
             ],
         },
+        {
+            'version': 1, 'kind': 'bst-trace', 'id': 't-bst', 'title': 'BST 삽입', 'help': '안내',
+            'queue': [10, 20],
+            'steps': [
+                {'tag': '비교', 'msg': '20 > 10 오른쪽 이동', 'queueDone': 1, 'queueCur': 1,
+                 'nodes': [
+                     {'id': '10', 'label': '10', 'x': 130, 'y': 88, 'hi': True},
+                     {'id': 'g20', 'label': '20', 'x': 235, 'y': 134, 'ghost': True},
+                 ],
+                 'edges': [{'from': '10', 'to': 'g20', 'cmp': '20 > 10', 'hi': True, 'dashed': True}]},
+                {'tag': '배치', 'msg': '20을 10의 오른쪽에 삽입', 'queueDone': 2, 'queueCur': None, 'key': True,
+                 'nodes': [
+                     {'id': '10', 'label': '10', 'x': 130, 'y': 88},
+                     {'id': '20', 'label': '20', 'x': 235, 'y': 134, 'inserted': True},
+                 ],
+                 'edges': [{'from': '10', 'to': '20', 'hi': True}]},
+            ],
+        },
     ]
     for spec in specs:
         assert validate_widget(spec, expected_id=spec['id']) == []
@@ -141,4 +159,7 @@ def test_all_five_new_widget_kinds():
     assert '<text class="fig-text-accent"' in render_widget_html(specs[1])
     assert '<text class="fig-text-danger"' in render_widget_html(specs[2])
     assert '<text class="fig-text-accent"' in render_widget_html(specs[4])
+    assert '<text class="fig-text-accent"' in render_widget_html(specs[5])
+    bad_bst = {**specs[5], 'steps': [{**specs[5]['steps'][0], 'edges': [{'from': '10', 'to': 'missing'}]}, specs[5]['steps'][1]]}
+    assert validate_widget(bad_bst, expected_id='t-bst')
 

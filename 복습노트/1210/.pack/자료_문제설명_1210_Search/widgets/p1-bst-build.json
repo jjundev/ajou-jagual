@@ -1,0 +1,817 @@
+{
+  "version": 1,
+  "kind": "bst-trace",
+  "id": "p1-bst-build",
+  "title": "1(A) BST 순차 삽입 추적 (10, 20, 30, 40, 15, 35, 45)",
+  "help": "다음을 눌러 각 키가 루트 10부터 대소 비교를 거쳐 빈 자식 자리에 붙는 과정을 단계별로 확인해요.",
+  "queue": [
+    10,
+    20,
+    30,
+    40,
+    15,
+    35,
+    45
+  ],
+  "height": 308,
+  "nodeRadius": 16,
+  "steps": [
+    {
+      "tag": "시작",
+      "vars": "root = NULL",
+      "msg": "빈 이진 탐색 트리(BST)에서 시작해요. 입력 순서 10, 20, 30, 40, 15, 35, 45를 차례로 삽입해요.",
+      "summary": "(빈 트리)",
+      "key": true,
+      "queueDone": 0,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "groot",
+          "label": "?",
+          "x": 130,
+          "y": 88,
+          "ghost": true
+        }
+      ],
+      "edges": []
+    },
+    {
+      "tag": "10 비교",
+      "vars": "삽입 키 = 10 (루트)",
+      "msg": "키 10: 트리가 비어 있으므로 루트 자리에 배치할 준비를 해요.",
+      "queueDone": 0,
+      "queueCur": 0,
+      "nodes": [
+        {
+          "id": "g10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "ghost": true
+        }
+      ],
+      "edges": []
+    },
+    {
+      "tag": "10 배치",
+      "vars": "노드 수 = 1",
+      "msg": "10을 루트 노드로 삽입했어요.",
+      "key": false,
+      "queueDone": 1,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": true
+        }
+      ],
+      "edges": []
+    },
+    {
+      "tag": "20 비교",
+      "vars": "비교: 20 > 10",
+      "msg": "키 20 비교: 20 > 10 → 10의 오른쪽 빈 자리로 이동해요.",
+      "queueDone": 1,
+      "queueCur": 1,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "hi": true
+        },
+        {
+          "id": "g20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "ghost": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "g20",
+          "cmp": "20 > 10",
+          "hi": true,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "tag": "20 배치",
+      "vars": "노드 수 = 2",
+      "msg": "20을 10의 오른쪽 자식으로 배치했어요.",
+      "key": false,
+      "queueDone": 2,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": false
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "inserted": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "hi": true
+        }
+      ]
+    },
+    {
+      "tag": "30 비교",
+      "vars": "비교: 30 > 10, 30 > 20",
+      "msg": "키 30 비교: 30 > 10, 30 > 20 → 20의 오른쪽 빈 자리로 이동해요.",
+      "queueDone": 2,
+      "queueCur": 2,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "hi": true
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "hi": true
+        },
+        {
+          "id": "g30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "ghost": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "cmp": "30 > 10",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "g30",
+          "cmp": "30 > 20",
+          "hi": true,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "tag": "30 배치",
+      "vars": "노드 수 = 3",
+      "msg": "30을 20의 오른쪽 자식으로 배치했어요.",
+      "key": false,
+      "queueDone": 3,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": false
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "inserted": false
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "inserted": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "hi": true
+        }
+      ]
+    },
+    {
+      "tag": "40 비교",
+      "vars": "비교: 40 > 10, 40 > 20, 40 > 30",
+      "msg": "키 40 비교: 40 > 10, 40 > 20, 40 > 30 → 30의 오른쪽 빈 자리로 이동해요.",
+      "queueDone": 3,
+      "queueCur": 3,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "hi": true
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "hi": true
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "hi": true
+        },
+        {
+          "id": "g40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "ghost": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "cmp": "40 > 10",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "cmp": "40 > 20",
+          "hi": true
+        },
+        {
+          "from": "30",
+          "to": "g40",
+          "cmp": "40 > 30",
+          "hi": true,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "tag": "40 배치",
+      "vars": "노드 수 = 4",
+      "msg": "40을 30의 오른쪽 자식으로 배치했어요.",
+      "key": false,
+      "queueDone": 4,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": false
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "inserted": false
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "inserted": false
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "inserted": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "hi": false
+        },
+        {
+          "from": "30",
+          "to": "40",
+          "hi": true
+        }
+      ]
+    },
+    {
+      "tag": "15 비교",
+      "vars": "비교: 15 > 10, 15 < 20",
+      "msg": "키 15 비교: 15 > 10, 15 < 20 → 20의 왼쪽 빈 자리로 이동해요.",
+      "queueDone": 4,
+      "queueCur": 4,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "hi": true
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "hi": true
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "hi": false
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "hi": false
+        },
+        {
+          "id": "g15",
+          "label": "15",
+          "x": 160,
+          "y": 184,
+          "ghost": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "cmp": "15 > 10",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "30"
+        },
+        {
+          "from": "30",
+          "to": "40"
+        },
+        {
+          "from": "20",
+          "to": "g15",
+          "cmp": "15 < 20",
+          "hi": true,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "tag": "15 배치",
+      "vars": "노드 수 = 5",
+      "msg": "15을 20의 왼쪽 자식으로 배치했어요.",
+      "key": true,
+      "queueDone": 5,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": false
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "inserted": false
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "inserted": false
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "inserted": false
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "x": 160,
+          "y": 184,
+          "inserted": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "hi": false
+        },
+        {
+          "from": "30",
+          "to": "40",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "15",
+          "hi": true
+        }
+      ]
+    },
+    {
+      "tag": "35 비교",
+      "vars": "비교: 35 > 10, 35 > 20, 35 > 30, 35 < 40",
+      "msg": "키 35 비교: 35 > 10, 35 > 20, 35 > 30, 35 < 40 → 40의 왼쪽 빈 자리로 이동해요.",
+      "queueDone": 5,
+      "queueCur": 5,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "hi": true
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "hi": true
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "hi": true
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "hi": true
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "x": 160,
+          "y": 184,
+          "hi": false
+        },
+        {
+          "id": "g35",
+          "label": "35",
+          "x": 355,
+          "y": 276,
+          "ghost": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "cmp": "35 > 10",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "cmp": "35 > 20",
+          "hi": true
+        },
+        {
+          "from": "30",
+          "to": "40",
+          "cmp": "35 > 30",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "15"
+        },
+        {
+          "from": "40",
+          "to": "g35",
+          "cmp": "35 < 40",
+          "hi": true,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "tag": "35 배치",
+      "vars": "노드 수 = 6",
+      "msg": "35을 40의 왼쪽 자식으로 배치했어요.",
+      "key": false,
+      "queueDone": 6,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": false
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "inserted": false
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "inserted": false
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "inserted": false
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "x": 160,
+          "y": 184,
+          "inserted": false
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 355,
+          "y": 276,
+          "inserted": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "hi": false
+        },
+        {
+          "from": "30",
+          "to": "40",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "15",
+          "hi": false
+        },
+        {
+          "from": "40",
+          "to": "35",
+          "hi": true
+        }
+      ]
+    },
+    {
+      "tag": "45 비교",
+      "vars": "비교: 45 > 10, 45 > 20, 45 > 30, 45 > 40",
+      "msg": "키 45 비교: 45 > 10, 45 > 20, 45 > 30, 45 > 40 → 40의 오른쪽 빈 자리로 이동해요.",
+      "queueDone": 6,
+      "queueCur": 6,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "hi": true
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "hi": true
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "hi": true
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "hi": true
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "x": 160,
+          "y": 184,
+          "hi": false
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 355,
+          "y": 276,
+          "hi": false
+        },
+        {
+          "id": "g45",
+          "label": "45",
+          "x": 495,
+          "y": 276,
+          "ghost": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "cmp": "45 > 10",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "cmp": "45 > 20",
+          "hi": true
+        },
+        {
+          "from": "30",
+          "to": "40",
+          "cmp": "45 > 30",
+          "hi": true
+        },
+        {
+          "from": "20",
+          "to": "15"
+        },
+        {
+          "from": "40",
+          "to": "35"
+        },
+        {
+          "from": "40",
+          "to": "g45",
+          "cmp": "45 > 40",
+          "hi": true,
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "tag": "45 배치",
+      "vars": "노드 수 = 7",
+      "msg": "45을 40의 오른쪽 자식으로 배치했어요.",
+      "key": true,
+      "queueDone": 7,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "10",
+          "label": "10",
+          "x": 130,
+          "y": 88,
+          "inserted": false
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 235,
+          "y": 134,
+          "inserted": false
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "x": 330,
+          "y": 184,
+          "inserted": false
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 425,
+          "y": 232,
+          "inserted": false
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "x": 160,
+          "y": 184,
+          "inserted": false
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 355,
+          "y": 276,
+          "inserted": false
+        },
+        {
+          "id": "45",
+          "label": "45",
+          "x": 495,
+          "y": 276,
+          "inserted": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "10",
+          "to": "20",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "30",
+          "hi": false
+        },
+        {
+          "from": "30",
+          "to": "40",
+          "hi": false
+        },
+        {
+          "from": "20",
+          "to": "15",
+          "hi": false
+        },
+        {
+          "from": "40",
+          "to": "35",
+          "hi": false
+        },
+        {
+          "from": "40",
+          "to": "45",
+          "hi": true
+        }
+      ]
+    }
+  ]
+}

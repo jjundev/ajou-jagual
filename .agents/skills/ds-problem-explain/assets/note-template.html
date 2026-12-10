@@ -1638,6 +1638,10 @@
           });
           return filled.length ? filled.join(', ') : '(비어 있음)';
         }
+        if (spec.kind === 'bst-trace') {
+          const real = (st.nodes || []).filter((n) => !n.ghost).map((n) => String(n.label !== undefined ? n.label : n.id));
+          return real.length ? '노드: ' + real.join(', ') : '(빈 트리)';
+        }
         return '-';
       }
       function renderHeap(spec, k) {
@@ -1992,6 +1996,68 @@
           readout: st.msg + ' (' + summaryText(spec, st) + ')'
         };
       }
+      function renderBst(spec, k) {
+        const st = spec.steps[k], r = Number(spec.nodeRadius || 16);
+        let out = '<text class="fig-muted" x="12" y="20">' + esc(label(spec, k)) + '</text>';
+        if (st.vars) out += '<text class="fig-muted" x="588" y="20" text-anchor="end">' + esc(st.vars) + '</text>';
+        const queue = spec.queue || [];
+        if (queue.length) {
+          const qdone = Number(st.queueDone || 0), qcur = st.queueCur;
+          out += '<text class="fig-muted" x="12" y="49">입력</text>';
+          const avail = 532, gap = 6, bw = Math.min(44, (avail - Math.max(0, queue.length - 1) * gap) / queue.length);
+          queue.forEach((item, i) => {
+            const x = 56 + i * (bw + gap);
+            const isCur = (qcur !== null && qcur !== undefined && i === qcur);
+            const isDone = (i < qdone && !isCur);
+            const rcls = isCur ? 'fig-accent' : 'fig-ink';
+            const extra = isCur ? ' stroke-width="2.4"' : (isDone ? ' stroke-dasharray="3 2"' : '');
+            const tcls = isCur ? 'fig-text-accent' : (isDone ? 'fig-muted' : 'fig-text');
+            out += '<rect class="' + rcls + '"' + extra + ' x="' + f(x) + '" y="32" width="' + f(bw) + '" height="24" rx="4"/>';
+            out += '<text class="' + tcls + '" x="' + f(x + bw / 2) + '" y="48.5" text-anchor="middle" font-size="12">' + esc(item) + '</text>';
+          });
+        }
+        const nodes = st.nodes || [], nmap = {};
+        nodes.forEach((n) => { nmap[String(n.id)] = n; });
+        (st.edges || []).forEach((e) => {
+          const nf = nmap[String(e.from)], nt = nmap[String(e.to)];
+          if (!nf || !nt) return;
+          const dx = nt.x - nf.x, dy = nt.y - nf.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          const isHi = Boolean(e.hi), isDashed = Boolean(e.dashed), isDanger = Boolean(e.danger);
+          const cls = isDanger ? 'fig-danger' : ((isHi || isDashed) ? 'fig-accent' : 'fig-ink');
+          const sw = isHi ? ' stroke-width="2.6"' : '';
+          const dash = isDashed ? ' stroke-dasharray="5 3"' : '';
+          const sx = nf.x + ux * r, sy = nf.y + uy * r;
+          const ex = nt.x - ux * (r + ((isHi || isDashed) ? 2 : 0)), ey = nt.y - uy * (r + ((isHi || isDashed) ? 2 : 0));
+          out += '<line class="' + cls + '"' + sw + dash + ' x1="' + f(sx) + '" y1="' + f(sy) + '" x2="' + f(ex) + '" y2="' + f(ey) + '"/>';
+          if (isHi || isDashed) out += arrowPoly(sx, sy, ex, ey, cls, 7);
+          if (e.cmp !== undefined && e.cmp !== null && String(e.cmp) !== '') {
+            const mx = (nf.x + nt.x) / 2 + (nt.x < nf.x ? -16 : 16), my = (nf.y + nt.y) / 2 - 2;
+            const ccls = isDanger ? 'fig-text-danger' : ((isHi || isDashed) ? 'fig-text-accent' : 'fig-muted');
+            out += '<text class="' + ccls + '" x="' + f(mx) + '" y="' + f(my) + '" text-anchor="middle" font-size="11.5">' + esc(e.cmp) + '</text>';
+          }
+        });
+        nodes.forEach((n) => {
+          const lbl = String(n.label !== undefined ? n.label : n.id);
+          if (n.ghost) {
+            out += '<circle class="fig-accent" stroke-dasharray="4 3" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r) + '"/>';
+            out += '<text class="fig-text-accent" x="' + f(n.x) + '" y="' + f(n.y + 4.5) + '" text-anchor="middle" font-size="12.5">' + esc(lbl) + '</text>';
+          } else {
+            const cls = n.danger ? 'fig-danger' : ((n.hi || n.inserted) ? 'fig-accent' : 'fig-ink');
+            out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r) + '"/>';
+            if (n.inserted) out += '<circle class="' + cls + '" cx="' + f(n.x) + '" cy="' + f(n.y) + '" r="' + f(r + 4.5) + '"/>';
+            out += '<text class="fig-text" x="' + f(n.x) + '" y="' + f(n.y + 4.5) + '" text-anchor="middle" font-size="12.5">' + esc(lbl) + '</text>';
+          }
+          if (n.sub !== undefined && n.sub !== null && String(n.sub) !== '') {
+            const scls = n.danger ? 'fig-text-danger' : ((n.hi || n.inserted) ? 'fig-text-accent' : 'fig-muted');
+            out += '<text class="' + scls + '" x="' + f(n.x) + '" y="' + f(n.y - r - 4) + '" text-anchor="middle" font-size="10.5">' + esc(n.sub) + '</text>';
+          }
+        });
+        return {
+          inner: out,
+          aria: spec.title + ' ' + label(spec, k) + ' 단계. ' + st.msg,
+          readout: st.msg + ' (' + summaryText(spec, st) + ')'
+        };
+      }
       function renderStep(spec, k) {
         if (spec.kind === 'heap-trace') return renderHeap(spec, k);
         if (spec.kind === 'huffman-trace') return renderHuffman(spec, k);
@@ -1999,6 +2065,7 @@
         if (spec.kind === 'sort-trace') return renderSort(spec, k);
         if (spec.kind === 'radix-trace') return renderRadix(spec, k);
         if (spec.kind === 'hash-trace') return renderHash(spec, k);
+        if (spec.kind === 'bst-trace') return renderBst(spec, k);
         return null;
       }
       document.querySelectorAll('.widget[data-widget][data-widget-id]').forEach((root) => {
