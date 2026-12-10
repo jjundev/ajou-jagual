@@ -16,9 +16,11 @@
 | 구조 kind | 정의 | 단계 상태(매 단계 전체 상태) |
 |---|---|---|
 | `bintree` | `nodes:{키:{l?,r?}}`, `root` | `{cur, done[], null_at:{node,side}\|null, changed[]}` |
-| `array` | `label`, `size` | `{values[], hi[], ptr:{이름:인덱스}}` |
+| `array` | `label`, `size`, `indices?`(bool) | `{values[], hi[], ptr:{이름:인덱스}}` |
 | `stack` | `label` | `[값…]`(아래→위) |
 | `list` | `label` | `{order[], ptr:{이름:노드}, edge_changed:[[a,b]…]}` |
+| `graph` | `label?`, `nodes:{키:[x,y]}`, `edges:[{u,v,w?,lx?,ly?}]` | `{cur, done[], changed[], tree_edges:[[a,b]…], relax_edges:[[a,b]…]}` |
+| `table` | `label?`, `cols:[열이름…]`, `widths?:[숫자…]` | `{rows:[[값…]…], hi_rows?:[행…], hi_cells?:[[행,열]…], ptr?:{이름:행}}` (`graph` 뒤 폭이 맞으면 우측에 나란히 배치) |
 
 - 트리 x 는 키 크기가 아니라 구조상 중위 순위, y 는 깊이다. 수식 트리처럼 키가 숫자가 아니어도 된다.
 - `text` 는 일반 글자다. HTML 태그와 `$` 를 쓰지 않는다(`<`, `&` 는 렌더러가 escape 한다).

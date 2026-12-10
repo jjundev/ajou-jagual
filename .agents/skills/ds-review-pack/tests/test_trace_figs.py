@@ -351,5 +351,104 @@ class TestMalformed(unittest.TestCase):
             self.assertEqual(trace_figs.verify(h, d), [("trace-stale", "inorder-1105")], payload)
 
 
+class TestGraphAndIndices(unittest.TestCase):
+    def _sample(self) -> dict:
+        return {
+            "version": 1,
+            "id": "graph-demo",
+            "title": "그래프+배열 테스트",
+            "structures": [
+                {
+                    "id": "g",
+                    "kind": "graph",
+                    "label": "최단 경로 트리",
+                    "nodes": {"0": [40, 40], "1": [160, 40], "2": [100, 120]},
+                    "edges": [
+                        {"u": "0", "v": "1", "w": "7", "lx": 100, "ly": 30},
+                        {"u": "0", "v": "2", "w": "3"},
+                        {"u": "2", "v": "1", "w": "2"},
+                    ],
+                },
+                {"id": "dist", "kind": "array", "label": "distance[]", "size": 3, "indices": True},
+            ],
+            "steps": [
+                {
+                    "text": "초기화",
+                    "key": True,
+                    "state": {
+                        "g": {"cur": "0", "done": ["0"], "changed": [], "tree_edges": [], "relax_edges": [["0", "1"], ["0", "2"]]},
+                        "dist": {"values": ["0", "7", "3"], "hi": [0], "ptr": {"u": 0}},
+                    },
+                },
+                {
+                    "text": "정점 2 확정",
+                    "key": True,
+                    "state": {
+                        "g": {"cur": "2", "done": ["0", "2"], "changed": ["1"], "tree_edges": [["0", "2"]], "relax_edges": [["2", "1"]]},
+                        "dist": {"values": ["0", "5", "3"], "hi": [2, 1], "ptr": {"u": 2}},
+                    },
+                },
+            ],
+        }
+
+    def test_graph_lint_clean_and_errors(self):
+        t = self._sample()
+        self.assertEqual(trace_figs.lint(t), [])
+        bad_edge = copy.deepcopy(t)
+        bad_edge["structures"][0]["edges"].append({"u": "0", "v": "9"})
+        self.assertIn("missing-node", trace_figs.lint(bad_edge))
+        bad_tree = copy.deepcopy(t)
+        bad_tree["steps"][1]["state"]["g"]["tree_edges"] = [["0", "9"]]
+        self.assertIn("missing-node", trace_figs.lint(bad_tree))
+        bad_coord = copy.deepcopy(t)
+        bad_coord["structures"][0]["nodes"]["0"] = [40]
+        self.assertIn("bad-ref", trace_figs.lint(bad_coord))
+
+    def test_graph_render_contract_and_verify(self):
+        t = self._sample()
+        svg0 = trace_figs.step_svg(t, 0, "g-s1")
+        svg1 = trace_figs.step_svg(t, 1, "g-s2")
+        for svg in (svg0, svg1):
+            self.assertNotIn("style=", svg)
+            self.assertEqual(set(re.findall(r'class="([^"]+)"', svg)) - {"fig-ink", "fig-accent", "fig-dot", "fig-text", "fig-muted"}, set())
+            self.assertLessEqual(viewbox_width(svg), 720)
+        # viewBox is identical across steps
+        vb = lambda s: re.search(r'viewBox="([^"]+)"', s).group(1)
+        self.assertEqual(vb(svg0), vb(svg1))
+        # tree_edges uses stroke-width="3", relax_edges uses stroke-dasharray="5 3", array indices rendered
+        self.assertIn('stroke-width="3"', svg1)
+        self.assertIn('stroke-dasharray="5 3"', svg1)
+        self.assertIn('font-size="11" text-anchor="middle">0</text>', svg1)
+        # round-trip verify
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "graph-demo.json"
+            p.write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
+            html = trace_figs.render(t, "note")
+            self.assertEqual(trace_figs.verify(html, Path(tmp)), [])
+
+    def test_graph_and_table_side_by_side_layout(self):
+        t = self._sample()
+        t["structures"][1] = {"id": "tbl", "kind": "table", "label": "상태 표", "cols": ["v", "dist", "prev", "S"], "widths": [34, 54, 52, 56]}
+        t["steps"][0]["state"] = {
+            "g": t["steps"][0]["state"]["g"],
+            "tbl": {"rows": [["0", "0", "-", "확정"], ["1", "7", "0", "-"], ["2", "3", "0", "-"]], "hi_rows": [0], "hi_cells": [[1, 1], [2, 1]], "ptr": {"v": 0}},
+        }
+        t["steps"][1]["state"] = {
+            "g": t["steps"][1]["state"]["g"],
+            "tbl": {"rows": [["0", "0", "-", "확정"], ["1", "5", "2", "-"], ["2", "3", "0", "확정"]], "hi_rows": [2], "hi_cells": [[1, 1], [1, 2]], "ptr": {"u": 2}},
+        }
+        self.assertEqual(trace_figs.lint(t), [])
+        svg = trace_figs.step_svg(t, 1, "gt-s2")
+        m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+        w, h = float(m.group(1)), float(m.group(2))
+        self.assertLessEqual(w, 720)
+        self.assertGreater(w, h)  # landscape side-by-side layout
+        self.assertNotIn("style=", svg)
+        self.assertEqual(set(re.findall(r'class="([^"]+)"', svg)) - {"fig-ink", "fig-accent", "fig-dot", "fig-text", "fig-muted"}, set())
+        bad_cols = copy.deepcopy(t)
+        bad_cols["structures"][1]["widths"] = [30, 30]
+        self.assertIn("bad-ref", trace_figs.lint(bad_cols))
+
+
 if __name__ == "__main__":
     unittest.main()
