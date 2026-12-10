@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "81f2233a345d135354a4c43dbf52f660b1363a801787fdd694f18a8756778b91",
+    "evidence/browser.json": "dc85d6f76f44ad23bf8a902f10d747b9eff7fdc07a096f3b32899824a4f58c09",
+    "evidence/content.md": "393108499360dde82cbd9847ac8417ce594a0045518041ea86204e01a91bd21f",
+    "evidence/independent.json": "74fa8f4355aa3c130e16b2ed534d26653dc14649143c1b1294b5fa3afdb306b9",
+    "evidence/oracle.c": "b40985465476abb330eb85977f0ec9aa483226d3b47c07232e5529e0bb868cde",
+    "evidence/schema.json": "9beda2fb597814250abf17c6ac37adaa8cb05a93b073826254eac6aba95bbde9",
+    "evidence/theme.json": "ae701b160852b7c369ed6619b2846987310acbc739b130cc540c30ea3a1288b6",
+    "preview.html": "f770b0c34b54088908d6a6618cb40c24cc10d7a74a5d7bfd73f2a080e87eeacf",
+    "scenario.cjs": "36924e1aea3e153de8b4c972b8c9602c54ce3947667fda3a4cef43d6a4e6fe80",
+    "source.json": "4907b9cdf1fdadc2081103587ae7ea7dc0244976c3953427bcd24283d363bd10",
+    "trace.json": "3523d58e3406be5a2495cb66baed932a79839d025296fcb45a6e9d71fbec2b6e"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본 사례와 3개 프리셋(binary_uniform, binary_miss, interp_skewed)의 Trace 구조 및 최종 반환값·비교 횟수 확인, 진단 0건."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "강의록 S12 p5–6(이진 탐색)·p9–10(보간 탐색)과 1210 정리노트 3·5절 대조. 균등 분포 1회 vs 3회 비교 및 편향 배열 8회 저하 일치 확인."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.json",
+      "notes": "Clang C17 + UBSan으로 네 사례를 실행해 매 단계의 low·high·pos·list[pos]·cmp와 최종 반환값을 trace.json과 100% 대조."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인 9종 뷰포트 × 2개 테마(18조합, 1,908 스냅샷)와 테마 전환 검증 통과, 외부 요청·콘솔 오류 0건. 1440px·375px 스크린샷에서 10칸 배열·L/P/H 표식·결과·값 카드 배치 직접 확인."
+    }
+  },
+  "reviewed_preview_sha256": "09beef58f0d2dc03056ac16216b2bb5c275d16d52c279e5ccda05f076926996a"
+}

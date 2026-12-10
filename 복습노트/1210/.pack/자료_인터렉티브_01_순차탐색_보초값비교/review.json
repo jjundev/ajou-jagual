@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "3995a27effa8f989961a0ba8eaa29064d99a087ce13a84946417585019ef806f",
+    "evidence/browser.json": "dfb048a17ce89b774d928d5b24deabb08c5c872a440108203cd2225d7da1b01a",
+    "evidence/content.md": "0314bb92abe9bba9415c0e7296faec920cb384bb8c68102a0db127d016e42a73",
+    "evidence/independent.json": "39b884fdd8a481cb5f4cea788c7094af7d5727afd4f861837dcd7309f16b9f99",
+    "evidence/oracle.c": "e22c1f88ae62347ec0b94e0ae8b852c588067009bf627d71091a4e06d9a0dbd3",
+    "evidence/schema.json": "2a78f3bafb35e8bc236a913bed34172fd2ad3cf00a7cb7ed971df1f3f979bef1",
+    "evidence/theme.json": "3414b55255127cab055052904d4830029b1cce73492b61b46a9912275ff00648",
+    "preview.html": "d2b28007a1dd26355cfe057b3947cf64cf1262114b362b7b80e99c2ede61146c",
+    "scenario.cjs": "1cccd81c33b0ae8537745b19ff716722a588775909da66ed5d0472117a1f1b90",
+    "source.json": "d93dc0415c38d0e28e7bdccdc00e5e14d4526f3d3b7a6f7fed84448d300b295d",
+    "trace.json": "42c8c660a062974988758916501520010184264f77637d4390da6d5ceccc47a0"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본 사례와 3개 프리셋(not_found, found_first, found_last)의 Trace 구조 및 최종 보초값·반환값 확인, 진단 0건."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "강의록 S12 p4 seq_search2 원문 본문과 1210 정리노트 2절(#s0-seq-search) 대조. 보초 저장·빈 for 루프·i == high+1 분기 의미 일치 확인."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.json",
+      "notes": "Clang C17 + UBSan(-Wall -Wextra -Werror -fsanitize=undefined)으로 네 사례를 실행해 모든 list[] 읽기 순서, 보초값 list[5], 반환값을 trace.json과 100% 대조."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인 9종 뷰포트 × 2개 테마(18조합, 1,242 스냅샷)와 테마 전환 검증 통과, 외부 요청·콘솔 오류 0건. 1440px·375px 스크린샷에서 list[5] 분리선·결과·값 카드·설명 배치 직접 확인."
+    }
+  },
+  "reviewed_preview_sha256": "51256bae8a4d95398d9cc589686ac41fe89ccce5a8f61ea8c12f91b119e2bf54"
+}

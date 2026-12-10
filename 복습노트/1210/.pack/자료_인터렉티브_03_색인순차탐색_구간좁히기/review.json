@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "ui_version": 7,
+  "theme_version": 1,
+  "hashes": {
+    "brief.md": "3ab0635c48eb87d90480127b1becdff41b23229805805f29969b861a661a5932",
+    "evidence/browser.json": "160f5a250d2b313a58e259bd66710897a51ad49ec07d14d5a739b9900304bd1a",
+    "evidence/content.md": "321dcd71d8802fda1f7bd4d706c3c917aefe32879a9e1caace9d1d15bdaa11c9",
+    "evidence/independent.json": "a7c86c86597fc4c7b1bb4e9f74a1766fd038823807508ba4add571f819810570",
+    "evidence/oracle.c": "7628b4b6645df19b88c34eb640a0b8d39f87f953d63071003438394a6f2e0079",
+    "evidence/schema.json": "e4acbae2d3b9b412db38d4333647eb86fb66815d54640198062f024218504657",
+    "evidence/theme.json": "5c10765cbc09e124e77bc6f76f05737df985a629a2fd66e37265548d007cf6fa",
+    "preview.html": "ff9ae6558a973dca5ac22b9a619e8121aa7c47a2919c7a82054dd52a789f3582",
+    "scenario.cjs": "ea4cea423aaaf51df87d6eb3a22589dee84204e7ce5fa56de70bcbe53fc8cca1",
+    "source.json": "96a9703b90baa12ba4e461198105093c8495c910834cf4d8e3bbab8332b1b880",
+    "trace.json": "84667dc9c062ec3f07a9eecca5cc29d4b5b9e5bec9b9682e3583c3c79c745f23"
+  },
+  "checks": {
+    "schema": {
+      "status": "pass",
+      "evidence": "evidence/schema.json",
+      "notes": "기본 사례와 3개 프리셋(last_block, out_of_range, in_block_miss)의 Trace 구조 및 최종 반환값 확인, 진단 0건."
+    },
+    "content": {
+      "status": "pass",
+      "evidence": "evidence/content.md",
+      "notes": "강의록 S12 p7–8(색인 순차 탐색)과 1210 정리노트 4절(#s1-indexed-search) 대조. 수업 정정값 list[3]=22 및 INDEX_SIZE-1 경계 보정 근거 명시 확인."
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": "evidence/independent.json",
+      "notes": "Clang C17 + UBSan으로 네 사례를 실행해 결정된 [low, high] 구간, 주 자료 비교 순서, 반환값을 trace.json과 100% 대조."
+    },
+    "browser": {
+      "status": "pass",
+      "evidence": "evidence/browser.json",
+      "notes": "Chromium 오프라인 9종 뷰포트 × 2개 테마(18조합, 1,260 스냅샷)와 테마 전환 검증 통과, 외부 요청·콘솔 오류 0건. 1440px·375px 스크린샷에서 2행 배열(index_list·list)·i/L/H/k 표식·값 카드 배치 직접 확인."
+    }
+  },
+  "reviewed_preview_sha256": "79d7b6baac001534bd5f504da8b0fbc90fa7b18286a6ed9ebda046ce273aa359"
+}

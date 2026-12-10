@@ -1,0 +1,94 @@
+{
+  "compiler": "clang -std=c17 -fsanitize=undefined",
+  "ok": true,
+  "cases": {
+    "default": {
+      "reads": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "sentinel": 8,
+      "ans": 2,
+      "steps": 16
+    },
+    "not_found": {
+      "reads": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "sentinel": 2,
+      "ans": -1,
+      "steps": 21
+    },
+    "found_first": {
+      "reads": [
+        [
+          0,
+          9
+        ]
+      ],
+      "sentinel": 9,
+      "ans": 0,
+      "steps": 12
+    },
+    "found_last": {
+      "reads": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "sentinel": 7,
+      "ans": 4,
+      "steps": 20
+    }
+  }
+}
