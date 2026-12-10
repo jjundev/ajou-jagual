@@ -1,0 +1,86 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>전 범위 단답·선택 6소문항 → 트리 높이($n$ vs $\lfloor \log_2 n \rfloor + 1$), 1-인덱스 힙($\lfloor i/2 \rfloor, 2i+1$), 그래프 표현 복잡도, 정렬 비교표, 적재 밀도 $\alpha = n/M$, 탐색 전제 조건을 바로 꺼내 대입해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="1">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>최대 높이 $= 15$</td><td>한쪽으로만 자란 편향 이진 트리(Skewed Binary Tree)일 때 레벨마다 노드 1개씩 놓여요.</td></tr>
+        <tr><td>최소 높이 $= \lfloor \log_2 15 \rfloor + 1 = 3 + 1 = 4$</td><td>완전 이진 트리(Complete Binary Tree)일 때 높이 $h$에 최대 $2^h - 1$개 노드가 들어가고, $2^4 - 1 = 15$예요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: 최대 높이 <code>15</code>, 최소 높이 <code>4</code></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>부모 인덱스 $= \lfloor 6 / 2 \rfloor = 3$</td><td>1-인덱스 완전 이진 트리에서 노드 $i$의 부모는 $\lfloor i/2 \rfloor$예요.</td></tr>
+        <tr><td>오른쪽 자식 $= 2 \times 6 + 1 = 13$</td><td>왼쪽 자식은 $2i = 12$, 오른쪽 자식은 $2i + 1 = 13$이에요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: 부모 <code>3</code>, 오른쪽 자식 <code>13</code></p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>인접 행렬: $O(n)$</td><td>정점 $v$의 행 전체($n$개 열)를 훑어 0이 아닌 칸의 개수를 세어야 해요.</td></tr>
+        <tr><td>인접 리스트: $O(\deg(v))$</td><td>정점 $v$의 연결 리스트에 매달린 노드 수($\deg(v)$개)만 순회하면 돼요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 인접 행렬 $O(n)$, 인접 리스트 $O(\deg(v))$</p>
+  </div>
+  <div data-subpart="d">
+    <ul>
+      <li><b>합병 정렬(Merge Sort)</b>: 안정 정렬이면서 최악·평균·최선 모두 $O(n \log n)$이에요. (정답)</li>
+      <li>삽입 정렬: 안정 정렬이지만 최악(역순)에서 $O(n^2)$이라 탈락해요.</li>
+      <li>퀵 정렬: 최악 $O(n^2)$이고 불안정 정렬이라 탈락해요.</li>
+      <li>힙 정렬: 최악 $O(n \log n)$이지만 불안정 정렬이라 탈락해요.</li>
+      <li>선택 정렬: 최악 $O(n^2)$이고 불안정 정렬이라 탈락해요.</li>
+    </ul>
+    <p><b>답 (d)</b>: <b>합병 정렬(Merge Sort)</b></p>
+  </div>
+  <div data-subpart="e">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>적재 밀도 $\alpha = \frac{8}{11} \approx 0.73$</td><td>저장 항목 수 $n=8$을 테이블 크기 $M=11$로 나눈 값이에요.</td></tr>
+        <tr><td>현상: <b>군집화(Clustering, 1차 군집화)</b></td><td>충돌 시 바로 다음 버킷을 순차 탐색해 채우므로 점유 구간이 길게 뭉쳐 탐색 길이가 급증해요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (e)</b>: $\alpha = \frac{8}{11}$, <b>군집화(Clustering, 1차 군집화)</b></p>
+  </div>
+  <div data-subpart="f">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>공통 필수 조건: <b>정렬된 상태(Sorted)</b></td><td>대소 비교로 구간을 버리거나 인덱스·비율로 위치를 예측하려면 키 순서가 보장되어야 해요.</td></tr>
+        <tr><td>보간 탐색 유리 조건: <b>균등 분포(Uniform distribution)</b></td><td>값과 인덱스가 비례한다는 가정이 성립해야 첫 추정 위치가 실제 답 근처에 떨어져요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (f)</b>: 공통 조건 <b>정렬(Sorted)</b>, 보간 탐색 추가 조건 <b>균등 분포(Uniform distribution)</b></p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>(a) 루트 레벨 기준 혼동</b>: 루트를 레벨 0으로 세면 높이가 3이 되어 오답이 돼요. 문제에 명시된 <b>루트 레벨 = 1</b> 기준이면 $\lfloor \log_2 15 \rfloor + 1 = 4$예요.</p>
+  <p><b>(d) 힙 정렬 안정성 오해</b>: 힙 정렬은 최악 $O(n \log n)$이지만 루트와 말단을 교환할 때 동일 키 순서가 뒤바뀌는 <b>불안정 정렬</b>이에요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P1 최종 답</h4>
+    <p>(a) 최대 높이 <code>15</code>, 최소 높이 <code>4</code></p>
+    <p>(b) 부모 <code>3</code>, 오른쪽 자식 <code>13</code></p>
+    <p>(c) 인접 행렬 $O(n)$, 인접 리스트 $O(\deg(v))$</p>
+    <p>(d) 합병 정렬(Merge Sort)</p>
+    <p>(e) $\alpha = 8/11$, 군집화(Clustering, 1차 군집화)</p>
+    <p>(f) 공통 조건: 정렬(Sorted) / 보간 탐색 추가 조건: 균등 분포</p>
+  </div>
+</div>

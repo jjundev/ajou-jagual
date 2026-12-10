@@ -1,0 +1,54 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>정렬 배열에서 <code>key = 52</code> 탐색 비교 → 이진 탐색은 중앙 인덱스 $\lfloor (\text{low}+\text{high})/2 \rfloor$, 보간 탐색은 비율 추정 $\lfloor \text{low} + \frac{k - \text{list}[\text{low}]}{\text{list}[\text{high}] - \text{list}[\text{low}]} (\text{high}-\text{low}) \rfloor$을 적용하고, 이미 비교한 인덱스는 다음 구간에서 제외해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th><code>(low, high)</code></th><th><code>mid</code></th><th><code>list[mid]</code></th><th>판정 및 다음 구간</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>(0, 9)</code></td><td><code>4</code></td><td><code>35</code></td><td>$52 &gt; 35$ → 오른쪽 <code>(5, 9)</code></td></tr>
+        <tr><td>2</td><td><code>(5, 9)</code></td><td><code>7</code></td><td><code>61</code></td><td>$52 &lt; 61$ → 왼쪽 <code>(5, 6)</code></td></tr>
+        <tr><td>3</td><td><code>(5, 6)</code></td><td><code>5</code></td><td><code>44</code></td><td>$52 &gt; 44$ → 오른쪽 <code>(6, 6)</code></td></tr>
+        <tr><td>4</td><td><code>(6, 6)</code></td><td><code>6</code></td><td><code>52</code></td><td><b>일치 (탐색 성공)</b></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: <code>(0,9,4,35) → (5,9,7,61) → (5,6,5,44) → (6,6,6,52)</code>, 총 <b>4회</b></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th><code>(low, high)</code></th><th>보간 계산식</th><th><code>pos</code></th><th><code>list[pos]</code></th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>(0, 9)</code></td><td> $\lfloor 0 + \frac{52-4}{84-4} \times 9 \rfloor = \lfloor 5.4 \rfloor$ </td><td><code>5</code></td><td><code>44</code></td><td>$52 &gt; 44$ → <code>(6, 9)</code></td></tr>
+        <tr><td>2</td><td><code>(6, 9)</code></td><td> $\lfloor 6 + \frac{52-52}{84-52} \times 3 \rfloor = \lfloor 6.0 \rfloor$ </td><td><code>6</code></td><td><code>52</code></td><td><b>일치 (탐색 성공)</b></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: <code>(0,9,5,44) → (6,9,6,52)</code>, 총 <b>2회</b></p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계·식</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>첫 추정 위치 $\text{pos} = \lfloor 0 + \frac{52-4}{10000-4} \times 9 \rfloor = \lfloor 0.0432 \rfloor = 0$</td><td><code>list[0] = 4</code>를 비교해 한 칸만 전진하게 돼요.</td></tr>
+        <tr><td>성능 비교: 보간 탐색 $O(n)$ 저하 vs 이진 탐색 $O(\log n)$ 유지</td><td>극단값 하나가 분모를 키워 매 단계 구간을 거의 줄이지 못하는 반면, 이진 탐색은 값의 분포와 무관하게 매번 구간을 절반씩 줄여요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 첫 추정 위치 <code>pos = 0</code> (<code>list[0]=4</code>), 보간 탐색은 최악 $O(n)$으로 저하되지만 이진 탐색은 $O(\log n)$을 보장해요.</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>구간 축소 시 <code>mid</code>·<code>pos</code>를 포함시키는 실수</b>: 1단계에서 <code>pos = 5</code>를 비교했으므로 다음 <code>low</code>는 <code>5</code>가 아니라 <b><code>6</code></b>(<code>pos + 1</code>)이에요. <code>5</code>를 남겨 두면 분모·구간이 어긋나 무한 루프나 비교 횟수 오차가 생겨요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P6 최종 답</h4>
+    <p>(a) 이진 탐색 4회: <code>(0,9,4,35) → (5,9,7,61) → (5,6,5,44) → (6,6,6,52)</code></p>
+    <p>(b) 보간 탐색 2회: <code>(0,9,5,44) → (6,9,6,52)</code></p>
+    <p>(c) <code>pos = 0</code> / 보간 탐색은 $O(n)$ 저하, 이진 탐색은 $O(\log n)$ 유지</p>
+  </div>
+</div>

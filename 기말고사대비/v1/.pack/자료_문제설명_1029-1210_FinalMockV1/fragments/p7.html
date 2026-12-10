@@ -1,0 +1,52 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>AVL 트리 순차 삽입 → 삽입 직후 새 노드에서 루트로 올라가며 $\text{BF} = h_L - h_R$을 계산하고, <b>처음 만나는 $\text{BF} = \pm 2$ 조상</b>의 삽입 방향 2글자에 따라 LL(우회전), RR(좌회전), LR(좌→우), RL(우→좌) 회전을 적용해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p><code>30</code>(루트, BF 0) → <code>40</code>(30의 오른쪽, 30의 BF $-1$)까지는 균형이 유지되므로, 세 번째 키 <code>50</code>을 <code>40</code>의 오른쪽에 붙이는 시점부터 첫 불균형 검사를 시작해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키</th><th>최인접 불균형 조상 (BF)</th><th>회전 유형과 수행 내용</th><th>회전 후 트리 구조</th></tr></thead>
+      <tbody>
+        <tr><td><code>30, 40</code></td><td>없음</td><td>균형 유지</td><td><code>30(R:40)</code></td></tr>
+        <tr><td><b><code>50</code></b></td><td><code>30</code> ($\text{BF} = 0 - 2 = -2$)</td><td><b>RR 회전</b> (<code>30</code> 기준 좌회전)</td><td><code>40(L:30, R:50)</code></td></tr>
+        <tr><td><code>20</code></td><td>없음</td><td><code>30</code>의 왼쪽 부착, 균형 유지</td><td><code>40(L:30(L:20), R:50)</code></td></tr>
+        <tr><td><b><code>10</code></b></td><td><code>30</code> ($\text{BF} = 2 - 0 = +2$)</td><td><b>LL 회전</b> (<code>30</code> 기준 우회전)</td><td><code>40(L:20(L:10, R:30), R:50)</code></td></tr>
+        <tr><td><b><code>25</code></b></td><td><code>40</code> ($\text{BF} = 3 - 1 = +2$)</td><td><b>LR 회전</b> (먼 조상 <code>40</code>의 왼쪽-오른쪽 → <code>20</code> 좌회전 후 <code>40</code> 우회전)</td><td><code>30(L:20(L:10, R:25), R:40(R:50))</code></td></tr>
+        <tr><td><b><code>45</code></b></td><td><code>40</code> ($\text{BF} = 0 - 2 = -2$)</td><td><b>RL 회전</b> (<code>40</code>의 오른쪽-왼쪽 → <code>50</code> 우회전 후 <code>40</code> 좌회전)</td><td><code>30(L:20(L:10, R:25), R:45(L:40, R:50))</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: 총 4회 발생 — (1) <code>50</code>: 조상 <code>30</code>($\text{BF}=-2$), <b>RR</b> / (2) <code>10</code>: 조상 <code>30</code>($\text{BF}=+2$), <b>LL</b> / (3) <code>25</code>: 조상 <code>40</code>($\text{BF}=+2$), <b>LR</b> / (4) <code>45</code>: 조상 <code>40</code>($\text{BF}=-2$), <b>RL</b></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>노드</th><th>왼쪽 자식</th><th>오른쪽 자식</th><th>균형 인수 (BF)</th></tr></thead>
+      <tbody>
+        <tr><td><b><code>30</code> (루트)</b></td><td><code>20</code></td><td><code>45</code></td><td> $2 - 2 = 0$ </td></tr>
+        <tr><td><code>20</code></td><td><code>10</code></td><td><code>25</code></td><td> $1 - 1 = 0$ </td></tr>
+        <tr><td><code>45</code></td><td><code>40</code></td><td><code>50</code></td><td> $1 - 1 = 0$ </td></tr>
+        <tr><td><code>10, 25, 40, 50</code> (단말)</td><td>없음</td><td>없음</td><td> $0 - 0 = 0$ </td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: 최종 트리는 <code>30(L:20(L:10, R:25), R:45(L:40, R:50))</code> (포화 이진 트리)이며, <b>모든 7개 노드의 균형 인수는 <code>0</code></b>이에요.</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b><code>25</code> 삽입 시 회전 대상 조상 오판</b>: <code>25</code>는 <code>30</code>의 왼쪽에 붙지만 <code>30</code>($\text{BF}=+1$)과 <code>20</code>($\text{BF}=-1$)은 정상이고, 더 위 조상인 <b><code>40</code>($\text{BF}=+2$)</b>에서 깨져요. <code>40</code> 기준 <code>L(20)→R(30)</code> 경로이므로 <b>LR 회전</b>이며, <code>20</code> 좌회전 시 <code>30</code>의 왼쪽 자식 <code>25</code>가 <code>20</code>의 오른쪽 자식으로 옮겨지는 점도 놓치지 마세요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P7 최종 답</h4>
+    <p>(a) 50→조상 30(BF=-2, RR) / 10→조상 30(BF=+2, LL) / 25→조상 40(BF=+2, LR) / 45→조상 40(BF=-2, RL)</p>
+    <p>(b) 최종 트리: <code>30(L:20(L:10, R:25), R:45(L:40, R:50))</code>, 모든 노드 BF $= 0$</p>
+  </div>
+</div>

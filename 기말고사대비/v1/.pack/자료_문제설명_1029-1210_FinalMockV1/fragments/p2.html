@@ -1,0 +1,63 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>동일 7개 정수 순차 삽입 → BST는 루트부터 크기 비교(좌 &lt; 부모 &lt; 우), 최대 힙은 말단 추가 후 상향 이동(up-heap), 삭제는 루트 제거 후 말단을 루트로 올려 더 큰 자식과 하향 이동(down-heap)해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="2">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 값</th><th>BST 배치 경로와 결과</th></tr></thead>
+      <tbody>
+        <tr><td><code>18</code></td><td>루트 생성: <code>18</code></td></tr>
+        <tr><td><code>25</code></td><td>$25 &gt; 18$ → <code>18</code>의 오른쪽 자식</td></tr>
+        <tr><td><code>12</code></td><td>$12 &lt; 18$ → <code>18</code>의 왼쪽 자식</td></tr>
+        <tr><td><code>30</code></td><td>$30 &gt; 18, 30 &gt; 25$ → <code>25</code>의 오른쪽 자식</td></tr>
+        <tr><td><code>15</code></td><td>$15 &lt; 18, 15 &gt; 12$ → <code>12</code>의 오른쪽 자식</td></tr>
+        <tr><td><code>22</code></td><td>$22 &gt; 18, 22 &lt; 25$ → <code>25</code>의 왼쪽 자식</td></tr>
+        <tr><td><code>28</code></td><td>$28 &gt; 18, 28 &gt; 25, 28 &lt; 30$ → <code>30</code>의 왼쪽 자식</td></tr>
+      </tbody>
+    </table></div>
+    <p>완성 구조: <code>18(L:12(R:15), R:25(L:22, R:30(L:28)))</code></p>
+    <p><b>답 (a)</b>: 중위 순회(L-V-R) <code>12, 15, 18, 22, 25, 28, 30</code> / 후위 순회(L-R-V) <code>15, 12, 22, 28, 30, 25, 18</code></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 값</th><th>상향 이동 후 힙 배열 (인덱스 1~7)</th></tr></thead>
+      <tbody>
+        <tr><td><code>18</code></td><td><code>[18]</code></td></tr>
+        <tr><td><code>25</code></td><td>인덱스 2 추가 → 부모 <code>18</code>과 교환 → <code>[25, 18]</code></td></tr>
+        <tr><td><code>12</code></td><td>인덱스 3 추가 → 부모 <code>25</code>보다 작아 유지 → <code>[25, 18, 12]</code></td></tr>
+        <tr><td><code>30</code></td><td>인덱스 4 추가 → <code>18</code>(idx 2)과 교환 → <code>25</code>(idx 1)과 교환 → <code>[30, 25, 12, 18]</code></td></tr>
+        <tr><td><code>15</code></td><td>인덱스 5 추가 → 부모 <code>25</code>보다 작아 유지 → <code>[30, 25, 12, 18, 15]</code></td></tr>
+        <tr><td><code>22</code></td><td>인덱스 6 추가 → 부모 <code>12</code>(idx 3)와 교환 → <code>[30, 25, 22, 18, 15, 12]</code></td></tr>
+        <tr><td><code>28</code></td><td>인덱스 7 추가 → 부모 <code>22</code>(idx 3)와 교환 → 부모 <code>30</code>보다 작아 정지 → <code>[30, 25, 28, 18, 15, 12, 22]</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: <code>[30, 25, 28, 18, 15, 12, 22]</code></p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삭제 회차</th><th>하향 이동 과정과 배열 상태</th></tr></thead>
+      <tbody>
+        <tr><td>1회 삭제</td><td>루트 <b><code>30</code></b> 반환, 말단 <code>22</code>를 루트로 이동 → <code>[22, 25, 28, 18, 15, 12]</code> → 더 큰 자식 <code>28</code>(idx 3)과 교환 → <code>[28, 25, 22, 18, 15, 12]</code> (자식 <code>12</code>보다 커서 정지)</td></tr>
+        <tr><td>2회 삭제</td><td>루트 <b><code>28</code></b> 반환, 말단 <code>12</code>를 루트로 이동 → <code>[12, 25, 22, 18, 15]</code> → 더 큰 자식 <code>25</code>(idx 2)와 교환 → <code>[25, 12, 22, 18, 15]</code> → 더 큰 자식 <code>18</code>(idx 4)과 교환 → <code>[25, 18, 22, 12, 15]</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 반환값 <code>30, 28</code> / 최종 힙 배열(인덱스 1~5) <code>[25, 18, 22, 12, 15]</code></p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>삭제 시 왼쪽 자식과 무조건 교환하는 실수</b>: 1회 삭제에서 루트 <code>22</code>의 두 자식은 <code>25</code>(좌)와 <code>28</code>(우)예요. 반드시 <b>둘 중 더 큰 자식(<code>28</code>)</b>과 교환해야 최대 힙 성질이 유지돼요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P2 최종 답</h4>
+    <p>(a) 중위 <code>12, 15, 18, 22, 25, 28, 30</code> / 후위 <code>15, 12, 22, 28, 30, 25, 18</code></p>
+    <p>(b) 최대 힙 배열: <code>[30, 25, 28, 18, 15, 12, 22]</code></p>
+    <p>(c) 반환값 <code>30, 28</code> / 2회 삭제 후 배열: <code>[25, 18, 22, 12, 15]</code></p>
+  </div>
+</div>

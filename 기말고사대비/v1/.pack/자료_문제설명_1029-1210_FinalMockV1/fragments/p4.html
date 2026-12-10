@@ -1,0 +1,59 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>핵심 단서와 도구</h4>
+  <p>맨 왼쪽 피벗 교재 표준 <code>partition</code> → <code>low</code>는 <code>left+1</code>부터 피벗 이상을 찾을 때까지 우측 이동, <code>high</code>는 <code>right</code>부터 피벗 이하를 찾을 때까지 좌측 이동하며, 교차 전엔 <code>list[low]↔list[high]</code>, 교차 후엔 <code>list[left]↔list[high]</code>를 교환해요.</p>
+</div>
+
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p><code>left = 0</code>, <code>right = 7</code>, <code>pivot = list[0] = 32</code>로 설정하고 초기 배열 <code>[32, 15, 48, 22, 9, 41, 27, 18]</code>에서 <code>low</code>와 <code>high</code>를 양 끝에서 출발시켜요.</p>
+</div>
+
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>핵심 풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>포인터 이동 및 교환 후 배열</th></tr></thead>
+      <tbody>
+        <tr><td>1차 정지</td><td><code>low = 2</code>(값 <code>48 &gt; 32</code>), <code>high = 7</code>(값 <code>18 &lt; 32</code>) → $low &lt; high$이므로 교환 → <code>[32, 15, 18, 22, 9, 41, 27, 48]</code></td></tr>
+        <tr><td>2차 정지</td><td><code>low = 5</code>(값 <code>41 &gt; 32</code>), <code>high = 6</code>(값 <code>27 &lt; 32</code>) → $low &lt; high$이므로 교환 → <code>[32, 15, 18, 22, 9, 27, 41, 48]</code></td></tr>
+        <tr><td>3차 정지(교차)</td><td><code>low = 6</code>(값 <code>41 &gt; 32</code>), <code>high = 5</code>(값 <code>27 &lt; 32</code>) → $low \ge high$ 교차! 반복 종료</td></tr>
+        <tr><td>피벗 배치</td><td><code>list[0](32)</code>와 <code>list[high=5](27)</code> 교환 → <code>[27, 15, 18, 22, 9, <b>32</b>, 41, 48]</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (a)</b>: 분할 완료 배열 <code>[27, 15, 18, 22, 9, 32, 41, 48]</code>, 피벗 <code>32</code> 확정 인덱스 <code>5</code></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>단계</th><th>왼쪽 부분 배열 <code>0..4</code> 분할 (<code>pivot = 27</code>)</th></tr></thead>
+      <tbody>
+        <tr><td>1차 정지(교차)</td><td>부분 배열 <code>[27, 15, 18, 22, 9]</code>에서 모든 원소가 27보다 작으므로 <code>low = 5</code>(범위 끝 초과), <code>high = 4</code>(값 <code>9 &lt; 27</code>)로 즉시 교차해요.</td></tr>
+        <tr><td>피벗 배치</td><td><code>list[0](27)</code>와 <code>list[high=4](9)</code> 교환 → 전체 배열 <code>[9, 15, 18, 22, <b>27</b>, 32, 41, 48]</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (b)</b>: <code>[9, 15, 18, 22, 27, 32, 41, 48]</code> (피벗 <code>27</code>은 인덱스 <code>4</code> 확정)</p>
+  </div>
+  <div data-subpart="c">
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>최악 $O(n^2)$ 조건</td><td>배열이 이미 오름차순 또는 내림차순으로 <b>정렬된 상태</b>일 때, 맨 왼쪽 피벗이 매번 최솟값·최댓값이 되어 $0 : (n-1)$ 불균형 분할이 $n$번 반복돼요.</td></tr>
+        <tr><td>완화/대체 방법</td><td><b>중간값 피벗 선택(median-of-three: left·mid·right 중 중앙값)</b>으로 균형 분할을 유도하거나, 최악 $O(n \log n)$을 보장하는 <b>합병 정렬·힙 정렬</b>로 대체해요.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>답 (c)</b>: 이미 정렬된 입력(불균형 분할) / 대안: median-of-three 피벗 선택(또는 합병·힙 정렬)</p>
+  </div>
+</div>
+
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><b>교차 후 <code>list[low]</code>와 피벗을 바꾸는 실수</b>: 교차 시점의 <code>list[low]</code>는 피벗보다 큰 값(<code>41</code>)이므로 피벗과 바꾸면 왼쪽 구간에 큰 값이 들어가 분할 불변식이 깨져요. 반드시 <b><code>list[high]</code></b>와 교환해야 해요.</p>
+</div>
+
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>P4 최종 답</h4>
+    <p>(a) <code>[27, 15, 18, 22, 9, 32, 41, 48]</code>, 피벗 확정 인덱스 <code>5</code></p>
+    <p>(b) <code>[9, 15, 18, 22, 27, 32, 41, 48]</code></p>
+    <p>(c) 이미 정렬된 배열(불균형 분할) / 대안: median-of-three 피벗 또는 합병·힙 정렬</p>
+  </div>
+</div>

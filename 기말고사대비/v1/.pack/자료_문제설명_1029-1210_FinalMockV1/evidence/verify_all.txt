@@ -1,0 +1,41 @@
+=== P1 ===
+(a) max_height=15, min_height=4
+(b) parent=3, right_child=13
+(c) adj_matrix=O(n), adj_list=O(deg(v))
+(d) Merge Sort (stable, worst O(n log n))
+(e) alpha=8/11 (0.7273), Primary Clustering
+(f) Sorted array; Uniform distribution for interpolation search
+
+=== P2: BST & Max Heap ===
+(a) BST: ['18(L:12,R:25)', '12(R:15)', '15', '25(L:22,R:30)', '22', '30(L:28)', '28']
+    inorder: [12, 15, 18, 22, 25, 28, 30]
+    postorder: [15, 12, 22, 28, 30, 25, 18]
+(b) MaxHeap 1..7: [30, 25, 28, 18, 15, 12, 22]
+(c) del1=30 -> [28, 25, 22, 18, 15, 12]; del2=28 -> [25, 18, 22, 12, 15]
+
+=== P3: Graph DFS/BFS & Dijkstra ===
+(a) DFS(0): [0, 1, 3, 2, 4, 5] | BFS(0): [0, 1, 2, 3, 4, 5]
+    step 1: pick 0, dist=[0, 4, 2, 1000000000, 1000000000, 1000000000]
+    step 2: pick 2, dist=[0, 4, 2, 3, 10, 1000000000]
+    step 3: pick 3, dist=[0, 4, 2, 3, 10, 9]
+    step 4: pick 1, dist=[0, 4, 2, 3, 10, 9]
+    step 5: pick 5, dist=[0, 4, 2, 3, 10, 9]
+    step 6: pick 4, dist=[0, 4, 2, 3, 10, 9]
+(b) order: [0, 2, 3, 1, 5, 4] final dist: [0, 4, 2, 3, 10, 9]
+
+=== P4: Quick Sort ===
+(a) swaps: [(2, 7, [32, 15, 18, 22, 9, 41, 27, 48]), (5, 6, [32, 15, 18, 22, 9, 27, 41, 48])] after: [27, 15, 18, 22, 9, 32, 41, 48] pivot_idx: 5
+(b) swaps: [] after: [9, 15, 18, 22, 27, 32, 41, 48] pivot_idx: 4
+
+=== P5: Hashing (M=11) ===
+(a) LP: {3: 25, 4: 14, 5: 36, 6: 47, 8: 19, 9: 30} col: 7
+(b) DH: {2: 30, 3: 25, 5: 47, 8: 19, 9: 36, 10: 14} col: 4
+
+=== P6: Binary vs Interpolation Search ===
+(a) BS: [(0, 9, 4, 35), (5, 9, 7, 61), (5, 6, 5, 44), (6, 6, 6, 52)] count: 4
+(b) IS: [(0, 9, 5, 44), (6, 9, 6, 52)] count: 2
+(c) IS skewed pos: 0 val: 4
+
+=== P7: AVL Tree ===
+(a) rotations: [(50, 30, -2, 'RR'), (10, 30, 2, 'LL'), (25, 40, 2, 'LR'), (45, 40, -2, 'RL')]
+(b) final AVL: ['30(L:20,R:45)', '20(L:10,R:25)', '10', '25', '45(L:40,R:50)', '40', '50'] all_bf_zero: True
