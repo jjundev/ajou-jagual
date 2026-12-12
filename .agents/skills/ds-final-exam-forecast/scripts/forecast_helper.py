@@ -178,6 +178,35 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
                         total_widgets += w_res["count"]
                         for we in w_res["errors"]:
                             errors.append(f"{vp} {theme} {pid}: {we}")
+                        fig_errs = page.evaluate(r"""() => {
+                            const errs = [];
+                            const figs = document.querySelectorAll('main .figure svg');
+                            figs.forEach((svg, idx) => {
+                                if (!svg.offsetParent) return;
+                                const rect = svg.getBoundingClientRect();
+                                if (rect.width <= 0 || rect.height <= 0) {
+                                    errs.push(`figure-svg[${idx}]: empty box (${rect.width}x${rect.height})`);
+                                    return;
+                                }
+                                if (rect.right > document.documentElement.clientWidth + 2) {
+                                    errs.push(`figure-svg[${idx}]: clips viewport right (${Math.round(rect.right)} > ${document.documentElement.clientWidth})`);
+                                }
+                                for (const t of svg.querySelectorAll('text, tspan')) {
+                                    const cs = getComputedStyle(t);
+                                    if (cs.stroke && cs.stroke !== 'none') {
+                                        errs.push(`figure-svg[${idx}]: svg text stroke=${cs.stroke}`);
+                                        break;
+                                    }
+                                    if (!cs.fill || cs.fill === 'none') {
+                                        errs.push(`figure-svg[${idx}]: svg text fill=${cs.fill}`);
+                                        break;
+                                    }
+                                }
+                            });
+                            return errs;
+                        }""")
+                        for fe in fig_errs:
+                            errors.append(f"{vp} {theme} {pid}: {fe}")
                     if page_errs:
                         errors.append(f"{vp} {theme}: pageerror {page_errs}")
                     if bad_res:

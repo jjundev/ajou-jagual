@@ -23,7 +23,7 @@
 
 ### P1. 핵심 이론 단답·선택 확인 (18점, 각 3점)
 
-lecture-mock-final-v1-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=1)
+lecture-mock-final-v1-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 기말고사 전 범위(트리·힙·그래프·정렬·해싱·탐색)의 핵심 개념에 대해 다음 물음에 간결히 답하시오.
 
@@ -119,7 +119,7 @@ lecture-mock-final-v1-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P2. BST와 최대 힙(Max Heap) 구축 · 순회 · 삭제 (14점)
 
-lecture-mock-final-v1-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=2)
+lecture-mock-final-v1-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 7개의 정수가 순서대로 입력된다고 가정하고 물음에 답하시오.
 
@@ -155,6 +155,10 @@ lecture-mock-final-v1-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 완성 구조: `18(L:12(R:15), R:25(L:22, R:30(L:28)))`
 
+![완성된 BST: 루트 18, 왼쪽 12(오른쪽 15), 오른쪽 25(왼쪽 22, 오른쪽 30(왼쪽 28))](figures_문제설명_1029-1210_FinalMockV1/explain-fig-1.svg)
+
+*완성된 이진 탐색 트리(BST) — 중위 순회: 12, 15, 18, 22, 25, 28, 30*
+
 **답 (a)**: 중위 순회(L-V-R) `12, 15, 18, 22, 25, 28, 30` / 후위 순회(L-R-V) `15, 12, 22, 28, 30, 25, 18`
 
 | 삽입 값 | 상향 이동 후 힙 배열 (인덱스 1~7) |
@@ -167,12 +171,20 @@ lecture-mock-final-v1-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 | `22` | 인덱스 6 추가 → 부모 `12`(idx 3)와 교환 → `[30, 25, 22, 18, 15, 12]` |
 | `28` | 인덱스 7 추가 → 부모 `22`(idx 3)와 교환 → 부모 `30`보다 작아 정지 → `[30, 25, 28, 18, 15, 12, 22]` |
 
+![완성된 최대 힙: (1)30, (2)25, (3)28, (4)18, (5)15, (6)12, (7)22](figures_문제설명_1029-1210_FinalMockV1/explain-fig-2.svg)
+
+*완성된 최대 힙(Max Heap) — 배열 [30, 25, 28, 18, 15, 12, 22]*
+
 **답 (b)**: `[30, 25, 28, 18, 15, 12, 22]`
 
 | 삭제 회차 | 하향 이동 과정과 배열 상태 |
 |---|---|
 | 1회 삭제 | 루트 **`30`** 반환, 말단 `22`를 루트로 이동 → `[22, 25, 28, 18, 15, 12]` → 더 큰 자식 `28`(idx 3)과 교환 → `[28, 25, 22, 18, 15, 12]` (자식 `12`보다 커서 정지) |
 | 2회 삭제 | 루트 **`28`** 반환, 말단 `12`를 루트로 이동 → `[12, 25, 22, 18, 15]` → 더 큰 자식 `25`(idx 2)와 교환 → `[25, 12, 22, 18, 15]` → 더 큰 자식 `18`(idx 4)과 교환 → `[25, 18, 22, 12, 15]` |
+
+![2회 삭제 후 최대 힙: (1)25, (2)18, (3)22, (4)12, (5)15](figures_문제설명_1029-1210_FinalMockV1/explain-fig-3.svg)
+
+*2회 삭제(30, 28 반환) 직후 최대 힙 — 배열 [25, 18, 22, 12, 15]*
 
 **답 (c)**: 반환값 `30, 28` / 최종 힙 배열(인덱스 1~5) `[25, 18, 22, 12, 15]`
 
@@ -196,11 +208,11 @@ lecture-mock-final-v1-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P3. 그래프 탐색(DFS·BFS)과 Dijkstra 최단경로 (14점)
 
-lecture-mock-final-v1-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=3)
+lecture-mock-final-v1-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 아래의 무방향 가중치 그래프(정점 `0`~`5`)에 대해 물음에 답하시오.
 
-![정점 0부터 5까지의 무방향 가중치 그래프](figures_문제설명_1029-1210_FinalMockV1/explain-fig-1.svg)
+![정점 0부터 5까지의 무방향 가중치 그래프](figures_문제설명_1029-1210_FinalMockV1/explain-fig-4.svg)
 
 간선 목록: `(0,1)=4, (0,2)=2, (1,3)=5, (1,4)=7, (2,3)=1, (2,4)=8, (3,5)=6, (4,5)=2`
 
@@ -264,7 +276,7 @@ lecture-mock-final-v1-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P4. 퀵 정렬(Quick Sort) 분할 추적과 최악 조건 (14점)
 
-lecture-mock-final-v1-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=4)
+lecture-mock-final-v1-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 다음 초기 배열에 대해 **맨 왼쪽 원소를 피벗(pivot)**으로 삼는 교재 표준 퀵 정렬을 수행한다.
 
@@ -335,7 +347,7 @@ lecture-mock-final-v1-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P5. 해싱(Hashing): 선형 조사 vs 이중 해싱 (12점)
 
-lecture-mock-final-v1-p5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=5)
+lecture-mock-final-v1-p5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 크기가 $M = 11$인 해시 테이블(인덱스 `0`~`10`)에서 기본 해시 함수 $h_1(k) = k \bmod 11$과 이중 해싱 보조 함수 $h_2(k) = 7 - (k \bmod 7)$을 사용한다. 다음 6개의 키를 순서대로 삽입할 때 물음에 답하시오.
 
@@ -400,7 +412,7 @@ lecture-mock-final-v1-p5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P6. 이진 탐색 vs 보간 탐색 추적과 편향 분포 (14점)
 
-lecture-mock-final-v1-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=6)
+lecture-mock-final-v1-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 정렬된 크기 10 배열 `list[0..9]`에서 탐색 키 `key = 52`를 찾으려 한다.
 
@@ -467,7 +479,7 @@ lecture-mock-final-v1-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 ### P7. AVL 트리 순차 삽입 · 밸런스 팩터 · 회전 추적 (14점)
 
-lecture-mock-final-v1-p7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf#page=7)
+lecture-mock-final-v1-p7 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%EC%A0%9C_1029-1210_FinalMockV1-%EB%AC%B8%EC%A0%9C.pdf)
 
 공백 AVL 트리에 다음 7개의 정수를 순서대로 삽입한다.
 
@@ -511,6 +523,10 @@ AVL 트리 순차 삽입 → 삽입 직후 새 노드에서 루트로 올라가�
 | `20` | `10` | `25` | $1 - 1 = 0$ |
 | `45` | `40` | `50` | $1 - 1 = 0$ |
 | `10, 25, 40, 50` (단말) | 없음 | 없음 | $0 - 0 = 0$ |
+
+![최종 AVL 트리: 루트 30, 왼쪽 20(10, 25), 오른쪽 45(40, 50), 모든 노드 BF=0](figures_문제설명_1029-1210_FinalMockV1/explain-fig-5.svg)
+
+*최종 AVL 트리 (포화 이진 트리, 모든 노드 BF=0)*
 
 **답 (b)**: 최종 트리는 `30(L:20(L:10, R:25), R:45(L:40, R:50))` (포화 이진 트리)이며, **모든 7개 노드의 균형 인수는 `0`**이에요.
 

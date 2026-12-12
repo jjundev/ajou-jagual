@@ -98,6 +98,6 @@ recall은 원천에서 확인한 이름과 개념을 짧게 대응하고, pitfal
 | `3` | 코드 구현·다단계 소문항·논증 | `trigger`(`eli5`) → `start`(`formal`) → `solve`(`formal`, `data-tier="3"`) | `pitfall`(`warn`, 1~2줄) |
 
 - `trigger`: 개념 정의를 다시 설명하지 않고 `[단서] → [도구·공식]` 1줄과 `정리노트` 앵커 링크만 적는다.
-- `solve`: 산문 문단 대신 인라인 주석 코드(`<pre><code>`) 또는 2열 `<table class="cmp">`(단계·식 | 근거)를 우선 사용하며, 모든 소문항의 `data-subpart`와 최종 답을 포함한다. Tier 2·3의 트리·힙·그래프·정렬·탐색·해싱 추적 문항은 [위젯 규칙](widgets.md)의 선언적 인터랙티브 위젯(`widget-slot`)을 기본 포함한다.
+- `solve`: 산문 문단 대신 인라인 주석 코드(`<pre><code>`) 또는 2열 `<table class="cmp">`(단계·식 | 근거)를 우선 사용하며, 모든 소문항의 `data-subpart`와 최종 답을 포함한다. Tier 2·3의 트리·힙·그래프·정렬·탐색·해싱 추적 문항은 [위젯 규칙](widgets.md)의 선언적 인터랙티브 위젯(`widget-slot`)을 기본 포함한다. 또한 **BST·AVL·힙·허프만·수식 트리·MST(신장 트리)처럼 트리를 구성·복원하는 문항**은 괄호 표기나 표만으로 끝내지 않고, 해당 `data-subpart` 최종 답 바로 위에 **최종 완성 트리의 정적 inline `<figure class="figure"><svg ...>`**를 직접 배치해 클릭 없이 즉시 답을 대조할 수 있게 한다(인라인 `style` 금지, `fig-ink`/`fig-accent`/`fig-text`/`fig-muted` 클래스 사용).
 - `pitfall`: 시험 감점으로 직결되는 치명적 함정 1~2줄만 둔다. `verify`·`retry` 구역은 생략하고, 독립 검산 근거는 `.pack/.../evidence/`에 보관한다.
 - `<div class="sum" hidden>`: 공식·조건·최종 답 1~3줄 치트시트로 압축 유지한다. 소문항(꼬리문제)이 여러 개인 문항은 각 소문항의 답을 별도 `<p>`로 줄바꿈해 표기한다.

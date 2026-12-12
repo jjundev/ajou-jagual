@@ -75,6 +75,7 @@ rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
    - Tier 2(단일/2단계 추적): `trigger` → `solve(data-tier="2")` → `pitfall` → `sum`
    - Tier 3(다단계·복합 추적): `trigger` → `start` → `solve(data-tier="3")` → `pitfall` → `sum`
    - P2~P7 중 트리(BST/AVL)·힙·허프만·그래프·정렬·해싱·탐색 단계 추적 문항에는 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 기본 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장).
+   - **트리 구성 문항 정적 완성 트리 SVG 필수**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 등 트리를 구성하거나 복원하는 문항(소문항)은 괄호 표기나 표만 두지 말고, `solve`의 해당 `data-subpart` 최종 답 바로 위에 **최종 완성 트리를 정적 inline `<figure class="figure"><svg ...>`로 직접 배치**해 클릭 없이 한눈에 답을 대조할 수 있게 한다(인라인 `style` 금지, `fig-ink`/`fig-accent`/`fig-text`/`fig-muted` 클래스와 원 반지름 절단 간선 사용, `<text>`/`<tspan>`에 `stroke` 및 선용 클래스 금지).
    - 표 셀(`<th>`, `<td>`) 경계에서 인접 `$`가 `$$`로 합쳐지지 않도록 셀 안쪽 `$...$` 앞뒤에 공백을 둔다(`<th> $h_1(k)$ </th>`).
 3. 조립·기계 검사·Playwright 브라우저 검사:
 ```sh
