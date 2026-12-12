@@ -11,25 +11,12 @@
 <div class="layer formal" data-explanation="solve" data-tier="3">
   <h4>핵심 풀이</h4>
   <div data-subpart="a">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>단계</th><th>포인터 이동 및 교환 후 배열</th></tr></thead>
-      <tbody>
-        <tr><td>1차 정지</td><td><code>low = 2</code>(값 <code>48 &gt; 32</code>), <code>high = 7</code>(값 <code>18 &lt; 32</code>) → $low &lt; high$이므로 교환 → <code>[32, 15, 18, 22, 9, 41, 27, 48]</code></td></tr>
-        <tr><td>2차 정지</td><td><code>low = 5</code>(값 <code>41 &gt; 32</code>), <code>high = 6</code>(값 <code>27 &lt; 32</code>) → $low &lt; high$이므로 교환 → <code>[32, 15, 18, 22, 9, 27, 41, 48]</code></td></tr>
-        <tr><td>3차 정지(교차)</td><td><code>low = 6</code>(값 <code>41 &gt; 32</code>), <code>high = 5</code>(값 <code>27 &lt; 32</code>) → $low \ge high$ 교차! 반복 종료</td></tr>
-        <tr><td>피벗 배치</td><td><code>list[0](32)</code>와 <code>list[high=5](27)</code> 교환 → <code>[27, 15, 18, 22, 9, <b>32</b>, 41, 48]</code></td></tr>
-      </tbody>
-    </table></div>
+    <div class="widget-slot" data-widget-id="p4-quick-partition"></div>
+    <p><code>pivot = 32</code> 기준으로 1차(<code>list[2]=48 ↔ list[7]=18</code>), 2차(<code>list[5]=41 ↔ list[6]=27</code>) 교환 후 <code>low = 6, high = 5</code>로 교차해요. 마지막으로 <code>list[0](32)</code>와 <code>list[5](27)</code>를 교환해 피벗이 인덱스 <code>5</code>에 확정돼요.</p>
     <p><b>답 (a)</b>: 분할 완료 배열 <code>[27, 15, 18, 22, 9, 32, 41, 48]</code>, 피벗 <code>32</code> 확정 인덱스 <code>5</code></p>
   </div>
   <div data-subpart="b">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>단계</th><th>왼쪽 부분 배열 <code>0..4</code> 분할 (<code>pivot = 27</code>)</th></tr></thead>
-      <tbody>
-        <tr><td>1차 정지(교차)</td><td>부분 배열 <code>[27, 15, 18, 22, 9]</code>에서 모든 원소가 27보다 작으므로 <code>low = 5</code>(범위 끝 초과), <code>high = 4</code>(값 <code>9 &lt; 27</code>)로 즉시 교차해요.</td></tr>
-        <tr><td>피벗 배치</td><td><code>list[0](27)</code>와 <code>list[high=4](9)</code> 교환 → 전체 배열 <code>[9, 15, 18, 22, <b>27</b>, 32, 41, 48]</code></td></tr>
-      </tbody>
-    </table></div>
+    <p>왼쪽 부분 배열 <code>0..4</code>(<code>[27, 15, 18, 22, 9]</code>)에서 <code>pivot = 27</code>이 최댓값이므로 <code>low = 5, high = 4</code>로 즉시 교차하며, <code>list[0](27) ↔ list[4](9)</code> 교환만으로 분할이 끝나요(위 위젯 7~8단계).</p>
     <p><b>답 (b)</b>: <code>[9, 15, 18, 22, 27, 32, 41, 48]</code> (피벗 <code>27</code>은 인덱스 <code>4</code> 확정)</p>
   </div>
   <div data-subpart="c">

@@ -31,6 +31,7 @@
 4. **금지 표기**: 원문자(`①-⑳`) 금지, 소문항에 `<ol>` 대신 `<ul><li>(a) ...</li></ul>` 사용(`duplicate indexing in PDF` 방지).
 5. **표 셀 수식 공백**: `<th> $h_1(k)$ </th>`, `<td> $x$ </td>`처럼 셀 경계 `$`가 붙어 `$$`로 오인되지 않도록 공백 유지.
 6. **루트 산출물**: `review_pdf.py publish` 직후 `-답안.pdf`를 삭제해 루트에 `-문제.pdf`와 `문제설명_*.html` 2개만 남긴다.
-7. **트리 구성 문항 해설 SVG 규격**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 구성/복원 문항은 `solve`의 해당 `data-subpart` 최종 답 바로 위에 최종 완성 트리의 정적 inline `<figure class="figure"><svg viewBox="..." role="img" aria-label="..."><...></svg><figcaption>...</figcaption></figure>`를 필수로 포함한다.
-   - 다크모드·계약 준수: 인라인 `style="..."` 금지, 도형/간선은 `fig-ink`·`fig-accent`·`fig-danger`(원 내부 `fill="none"`, 간선은 원 경계 반지름 `r`에서 절단), `<text>`/`<tspan>`은 `fig-text`·`fig-muted`·`fig-text-accent`·`fig-text-danger`만 사용.
-   - 유형별 보조 라벨: AVL은 노드별 `BF`, 힙은 1-based 인덱스(`[1]..[n]`), 허프만은 간선 `0`/`1`과 단말 `문자:빈도`, 수식 트리는 연산자·피연산자, MST는 채택 간선 강조(`fig-accent`)·비채택 간선 점선 처리와 가중치 표기.
+7. **추적형 문항 인터랙티브 위젯 편성 규격**: BST·AVL·수식 트리·힙·허프만·그래프(DFS/BFS/MST/최단경로/위상정렬)·정렬·해싱(조사/체이닝)·탐색 단계 추적 문항은 `.agents/skills/ds-problem-explain/references/widgets.md`에 따라 선언적 인터랙티브 위젯(`widgets/<id>.json` + `<div class="widget-slot" data-widget-id="<id>"></div>`)으로 편성한다.
+   - 트리 구성/복원 문항(BST·AVL·수식 트리·힙·허프만·MST)도 별도의 정적 완성 트리 `<figure><svg>`를 중복 배치하지 않고 위젯(`bst-trace`·`heap-trace`·`huffman-trace`·`graph-trace`)으로 일원화한다(`mpe_widgets.py`가 `.widget-static` 정적 스냅샷을 자동 생성하며, 마지막 스텝이 최종 완성 트리를 나타낸다).
+   - 유형별 표기 관례: AVL은 노드 `sub`에 `BF`, 힙은 1-based 배열+트리 동시 표시, 허프만은 `pool`+`0`/`1` 간선, 수식 트리는 `bst-trace`의 `queue`(후위 토큰)+연산자 결합·`sub`(중간 계산값), 그래프/MST/위상정렬은 `graph-trace`의 간선 강조·`rows` 상태 표를 사용한다.
+   - `forecast_helper.py browser-check`는 기본적으로 `--min-widgets 1`을 강제해 위젯 누락 발행을 차단한다.

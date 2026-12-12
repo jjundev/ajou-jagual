@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "id": "p5-hash-double",
+  "kind": "hash-trace",
+  "title": "이중 해싱(Double Hashing, M=11) 삽입·충돌 추적",
+  "help": "다음 버튼을 눌러 충돌 시 키별 보폭 h2(k) = 7 - (k mod 7)으로 점프해 군집화를 피하는 과정을 확인하세요.",
+  "size": 11,
+  "steps": [
+    {
+      "tag": "초기",
+      "table": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "vars": "누적 충돌: 0회",
+      "msg": "같은 6개 키를 h1(k)=k mod 11, h2(k)=7-(k mod 7) 이중 해싱으로 삽입합니다.",
+      "key": true
+    },
+    {
+      "tag": "25 삽입",
+      "curKey": "k = 25, h1 = 3 (충돌 0)",
+      "table": [
+        null,
+        null,
+        null,
+        25,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "hi": [
+        3
+      ],
+      "probe": [],
+      "vars": "누적 충돌: 0회",
+      "msg": "버킷 3이 비어 있으므로 충돌 없이 인덱스 3에 25를 저장합니다."
+    },
+    {
+      "tag": "14 삽입",
+      "curKey": "k = 14, h1 = 3, h2 = 7 → (3+7) mod 11 = 10 (충돌 1)",
+      "table": [
+        null,
+        null,
+        null,
+        25,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        14
+      ],
+      "hi": [
+        10
+      ],
+      "probe": [
+        3
+      ],
+      "vars": "누적 충돌: 1회",
+      "msg": "버킷 3에서 1회 충돌 후 보폭 h2(14)=7을 더해 인덱스 10에 14를 저장합니다."
+    },
+    {
+      "tag": "36 삽입",
+      "curKey": "k = 36, h1 = 3, h2 = 6 → (3+6) mod 11 = 9 (충돌 1)",
+      "table": [
+        null,
+        null,
+        null,
+        25,
+        null,
+        null,
+        null,
+        null,
+        null,
+        36,
+        14
+      ],
+      "hi": [
+        9
+      ],
+      "probe": [
+        3
+      ],
+      "vars": "누적 충돌: 2회",
+      "msg": "버킷 3에서 1회 충돌 후 보폭 h2(36)=6을 더해 인덱스 9에 36을 저장합니다.",
+      "key": true
+    },
+    {
+      "tag": "47 삽입",
+      "curKey": "k = 47, h1 = 3, h2 = 2 → (3+2) mod 11 = 5 (충돌 1)",
+      "table": [
+        null,
+        null,
+        null,
+        25,
+        null,
+        47,
+        null,
+        null,
+        null,
+        36,
+        14
+      ],
+      "hi": [
+        5
+      ],
+      "probe": [
+        3
+      ],
+      "vars": "누적 충돌: 3회",
+      "msg": "버킷 3에서 1회 충돌 후 보폭 h2(47)=2를 더해 인덱스 5에 47을 저장합니다."
+    },
+    {
+      "tag": "19 삽입",
+      "curKey": "k = 19, h1 = 8 (충돌 0)",
+      "table": [
+        null,
+        null,
+        null,
+        25,
+        null,
+        47,
+        null,
+        null,
+        19,
+        36,
+        14
+      ],
+      "hi": [
+        8
+      ],
+      "probe": [],
+      "vars": "누적 충돌: 3회",
+      "msg": "버킷 8이 비어 있으므로 충돌 없이 인덱스 8에 19를 저장합니다."
+    },
+    {
+      "tag": "30 삽입 · 완료",
+      "curKey": "k = 30, h1 = 8, h2 = 5 → (8+5) mod 11 = 2 (충돌 1)",
+      "table": [
+        null,
+        null,
+        30,
+        25,
+        null,
+        47,
+        null,
+        null,
+        19,
+        36,
+        14
+      ],
+      "hi": [
+        2
+      ],
+      "probe": [
+        8
+      ],
+      "vars": "총 충돌: 4회",
+      "msg": "버킷 8에서 1회 충돌 후 보폭 h2(30)=5를 더해 (8+5) mod 11 = 2에 30을 저장합니다. 총 충돌은 4회입니다.",
+      "key": true
+    }
+  ]
+}

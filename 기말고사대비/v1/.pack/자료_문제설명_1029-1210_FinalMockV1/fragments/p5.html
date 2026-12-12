@@ -6,31 +6,12 @@
 <div class="layer formal" data-explanation="solve" data-tier="2">
   <h4>핵심 풀이</h4>
   <div data-subpart="a">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>입력 키 $k$ </th><th> $h_1(k) = k \bmod 11$ </th><th>조사 경로</th><th>저장 인덱스</th><th>충돌 횟수</th></tr></thead>
-      <tbody>
-        <tr><td><code>25</code></td><td><code>3</code></td><td>3 (빈 칸)</td><td><code>3</code></td><td>0</td></tr>
-        <tr><td><code>14</code></td><td><code>3</code></td><td>3(충돌) → 4</td><td><code>4</code></td><td>1</td></tr>
-        <tr><td><code>36</code></td><td><code>3</code></td><td>3, 4(충돌) → 5</td><td><code>5</code></td><td>2</td></tr>
-        <tr><td><code>47</code></td><td><code>3</code></td><td>3, 4, 5(충돌) → 6</td><td><code>6</code></td><td>3</td></tr>
-        <tr><td><code>19</code></td><td><code>8</code></td><td>8 (빈 칸)</td><td><code>8</code></td><td>0</td></tr>
-        <tr><td><code>30</code></td><td><code>8</code></td><td>8(충돌) → 9</td><td><code>9</code></td><td>1</td></tr>
-      </tbody>
-    </table></div>
+    <div class="widget-slot" data-widget-id="p5-hash-linear"></div>
+    <p><code>25, 14, 36, 47</code>이 모두 $h_1(k)=3$에 몰리며 <code>3 → 4 → 5 → 6</code>으로 연쇄 충돌(0+1+2+3회)이 발생하고, <code>19, 30</code>이 $h_1(k)=8$에 배치되며 1회 추가 충돌해요.</p>
     <p><b>답 (a)</b>: <code>3:25, 4:14, 5:36, 6:47, 8:19, 9:30</code> (나머지 빈 칸) / 총 충돌 <code>0+1+2+3+0+1 = 7</code>회</p>
   </div>
   <div data-subpart="b">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>입력 키 $k$ </th><th> $h_1(k)$ </th><th> $h_2(k) = 7-(k \bmod 7)$ </th><th>조사 경로</th><th>저장 인덱스</th><th>충돌 횟수</th></tr></thead>
-      <tbody>
-        <tr><td><code>25</code></td><td><code>3</code></td><td>$7-4=3$</td><td>3 (빈 칸)</td><td><code>3</code></td><td>0</td></tr>
-        <tr><td><code>14</code></td><td><code>3</code></td><td>$7-0=7$</td><td>3(충돌) → $(3+7)\bmod 11 = 10$</td><td><code>10</code></td><td>1</td></tr>
-        <tr><td><code>36</code></td><td><code>3</code></td><td>$7-1=6$</td><td>3(충돌) → $(3+6)\bmod 11 = 9$</td><td><code>9</code></td><td>1</td></tr>
-        <tr><td><code>47</code></td><td><code>3</code></td><td>$7-5=2$</td><td>3(충돌) → $(3+2)\bmod 11 = 5$</td><td><code>5</code></td><td>1</td></tr>
-        <tr><td><code>19</code></td><td><code>8</code></td><td>$7-5=2$</td><td>8 (빈 칸)</td><td><code>8</code></td><td>0</td></tr>
-        <tr><td><code>30</code></td><td><code>8</code></td><td>$7-2=5$</td><td>8(충돌) → $(8+5)\bmod 11 = 2$</td><td><code>2</code></td><td>1</td></tr>
-      </tbody>
-    </table></div>
+    <div class="widget-slot" data-widget-id="p5-hash-double"></div>
     <p><b>충돌 감소 이유</b>: 같은 $h_1(k)=3$을 갖는 키 <code>14, 36, 47</code>이 선형 조사에서는 같은 보폭(+1)으로 연속 구간에 몰려 연쇄 충돌(1차 군집화)이 발생하지만, 이중 해싱에서는 키마다 서로 다른 보폭($h_2 = 7, 6, 2$)으로 흩어져 추가 충돌이 줄어들어요.</p>
     <p><b>답 (b)</b>: <code>2:30, 3:25, 5:47, 8:19, 9:36, 10:14</code> (나머지 빈 칸) / 총 충돌 <code>4</code>회</p>
   </div>

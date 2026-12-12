@@ -6,25 +6,13 @@
 <div class="layer formal" data-explanation="solve" data-tier="2">
   <h4>핵심 풀이</h4>
   <div data-subpart="a">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>단계</th><th><code>(low, high)</code></th><th><code>mid</code></th><th><code>list[mid]</code></th><th>판정 및 다음 구간</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><code>(0, 9)</code></td><td><code>4</code></td><td><code>35</code></td><td>$52 &gt; 35$ → 오른쪽 <code>(5, 9)</code></td></tr>
-        <tr><td>2</td><td><code>(5, 9)</code></td><td><code>7</code></td><td><code>61</code></td><td>$52 &lt; 61$ → 왼쪽 <code>(5, 6)</code></td></tr>
-        <tr><td>3</td><td><code>(5, 6)</code></td><td><code>5</code></td><td><code>44</code></td><td>$52 &gt; 44$ → 오른쪽 <code>(6, 6)</code></td></tr>
-        <tr><td>4</td><td><code>(6, 6)</code></td><td><code>6</code></td><td><code>52</code></td><td><b>일치 (탐색 성공)</b></td></tr>
-      </tbody>
-    </table></div>
+    <div class="widget-slot" data-widget-id="p6-binary-search"></div>
+    <p>매 단계 중앙값만 보므로 <code>mid = 4(35) → 7(61) → 5(44) → 6(52)</code> 순서로 구간을 절반씩 좁혀 4회 만에 적중해요.</p>
     <p><b>답 (a)</b>: <code>(0,9,4,35) → (5,9,7,61) → (5,6,5,44) → (6,6,6,52)</code>, 총 <b>4회</b></p>
   </div>
   <div data-subpart="b">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>단계</th><th><code>(low, high)</code></th><th>보간 계산식</th><th><code>pos</code></th><th><code>list[pos]</code></th><th>판정</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><code>(0, 9)</code></td><td> $\lfloor 0 + \frac{52-4}{84-4} \times 9 \rfloor = \lfloor 5.4 \rfloor$ </td><td><code>5</code></td><td><code>44</code></td><td>$52 &gt; 44$ → <code>(6, 9)</code></td></tr>
-        <tr><td>2</td><td><code>(6, 9)</code></td><td> $\lfloor 6 + \frac{52-52}{84-52} \times 3 \rfloor = \lfloor 6.0 \rfloor$ </td><td><code>6</code></td><td><code>52</code></td><td><b>일치 (탐색 성공)</b></td></tr>
-      </tbody>
-    </table></div>
+    <div class="widget-slot" data-widget-id="p6-interp-search"></div>
+    <p>데이터가 거의 균등하게 분포하므로 1단계 $\lfloor 0 + \frac{52-4}{84-4} \times 9 \rfloor = 5$에서 <code>44</code>를 확인한 뒤, 2단계 $\lfloor 6 + \frac{52-52}{84-52} \times 3 \rfloor = 6$에서 곧바로 <code>52</code>를 찾아요.</p>
     <p><b>답 (b)</b>: <code>(0,9,5,44) → (6,9,6,52)</code>, 총 <b>2회</b></p>
   </div>
   <div data-subpart="c">

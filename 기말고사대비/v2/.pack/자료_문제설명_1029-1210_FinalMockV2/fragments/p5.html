@@ -6,28 +6,12 @@
 <div class="layer formal" data-explanation="solve" data-tier="2">
   <h4>핵심 풀이</h4>
   <div data-subpart="a">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>키</th><th> $h(k)$ </th><th>조사 순서 (충돌은 ×)</th><th>저장 위치</th><th>충돌</th></tr></thead>
-      <tbody>
-        <tr><td>23</td><td>1</td><td><code>1</code></td><td><b>1</b></td><td>0</td></tr>
-        <tr><td>34</td><td>1</td><td><code>1</code>× → $(1+1) \bmod 11 = 2$ </td><td><b>2</b></td><td>1</td></tr>
-        <tr><td>45</td><td>1</td><td><code>1</code>× → <code>2</code>× → $(1+4) \bmod 11 = 5$ </td><td><b>5</b></td><td>2</td></tr>
-        <tr><td>16</td><td>5</td><td><code>5</code>× → $(5+1) \bmod 11 = 6$ </td><td><b>6</b></td><td>1</td></tr>
-        <tr><td>12</td><td>1</td><td><code>1</code>× → <code>2</code>× → <code>5</code>× → $(1+9) \bmod 11 = 10$ </td><td><b>10</b></td><td>3</td></tr>
-        <tr><td>27</td><td>5</td><td><code>5</code>× → <code>6</code>× → $(5+4) \bmod 11 = 9$ </td><td><b>9</b></td><td>2</td></tr>
-      </tbody>
-    </table></div>
-    <p>총 충돌은 $0 + 1 + 2 + 1 + 3 + 2 = 9$회예요.</p>
+    <div class="widget-slot" data-widget-id="p5-hash-quad"></div>
+    <p>각 키의 충돌 횟수는 23(0), 34(1), 45(2), 16(1), 12(3), 27(2)로 총 $0 + 1 + 2 + 1 + 3 + 2 = 9$회예요.</p>
     <p><b>답 (a)</b>: <code>1:23, 2:34, 5:45, 6:16, 9:27, 10:12</code> (나머지 버킷은 빈칸) / 충돌 <code>9</code>회</p>
   </div>
   <div data-subpart="b">
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>버킷</th><th>들어온 키 ($h(k)$가 같은 키)</th><th>연결 리스트</th></tr></thead>
-      <tbody>
-        <tr><td><code>[1]</code></td><td>23, 34, 45, 12</td><td><code>23 → 34 → 45 → 12</code></td></tr>
-        <tr><td><code>[5]</code></td><td>16, 27</td><td><code>16 → 27</code></td></tr>
-      </tbody>
-    </table></div>
+    <div class="widget-slot" data-widget-id="p5-hash-chain"></div>
     <div class="table-wrap"><table class="cmp">
       <thead><tr><th>키 27 탐색</th><th>따라가는 순서</th><th>횟수</th></tr></thead>
       <tbody>

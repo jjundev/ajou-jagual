@@ -11,10 +11,10 @@
 <div class="layer formal" data-explanation="solve" data-tier="3">
   <h4>핵심 풀이</h4>
   <div data-subpart="a">
+    <div class="widget-slot" data-widget-id="p4-merge-sort"></div>
     <div class="table-wrap"><table class="cmp">
       <thead><tr><th>층</th><th>합치는 쌍</th><th>합병 뒤 전체 배열</th></tr></thead>
       <tbody>
-        <tr><td>초기</td><td>없음</td><td><code>[38, 14, 51, 7, 29, 62, 3, 45]</code></td></tr>
         <tr><td>크기 2</td><td><code>(38,14)</code> <code>(51,7)</code> <code>(29,62)</code> <code>(3,45)</code></td><td><code>[14, 38 | 7, 51 | 29, 62 | 3, 45]</code></td></tr>
         <tr><td>크기 4</td><td><code>[14,38]+[7,51]</code>, <code>[29,62]+[3,45]</code></td><td><code>[7, 14, 38, 51 | 3, 29, 45, 62]</code></td></tr>
         <tr><td>크기 8</td><td><code>[7,14,38,51]+[3,29,45,62]</code></td><td><code>[3, 7, 14, 29, 38, 45, 51, 62]</code></td></tr>
@@ -23,20 +23,7 @@
     <p><b>답 (a)</b>: <code>[14, 38, 7, 51, 29, 62, 3, 45]</code> → <code>[7, 14, 38, 51, 3, 29, 45, 62]</code> → <code>[3, 7, 14, 29, 38, 45, 51, 62]</code></p>
   </div>
   <div data-subpart="b">
-    <p>왼쪽 <code>[7, 14, 38, 51]</code>과 오른쪽 <code>[3, 29, 45, 62]</code>의 맨 앞을 비교해요.</p>
-    <div class="table-wrap"><table class="cmp">
-      <thead><tr><th>비교</th><th>왼쪽 맨 앞</th><th>오른쪽 맨 앞</th><th>옮기는 값</th><th>임시 배열</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>7</td><td><b>3</b></td><td>3</td><td><code>[3]</code></td></tr>
-        <tr><td>2</td><td><b>7</b></td><td>29</td><td>7</td><td><code>[3, 7]</code></td></tr>
-        <tr><td>3</td><td><b>14</b></td><td>29</td><td>14</td><td><code>[3, 7, 14]</code></td></tr>
-        <tr><td>4</td><td>38</td><td><b>29</b></td><td>29</td><td><code>[3, 7, 14, 29]</code></td></tr>
-        <tr><td>5</td><td><b>38</b></td><td>45</td><td>38</td><td><code>[3, 7, 14, 29, 38]</code></td></tr>
-        <tr><td>6</td><td>51</td><td><b>45</b></td><td>45</td><td><code>[3, 7, 14, 29, 38, 45]</code></td></tr>
-        <tr><td>7</td><td><b>51</b></td><td>62</td><td>51</td><td><code>[3, 7, 14, 29, 38, 45, 51]</code></td></tr>
-      </tbody>
-    </table></div>
-    <p>7번째 비교 뒤 왼쪽이 비었으므로 남은 <code>62</code>는 비교 없이 복사해요.</p>
+    <p>위 위젯 3~10단계처럼 왼쪽 <code>[7, 14, 38, 51]</code>과 오른쪽 <code>[3, 29, 45, 62]</code>의 맨 앞을 차례로 비교해 작은 값을 임시 배열 <code>sorted</code>로 옮겨요. 7번째 비교 <code>(51, 62)</code>에서 <code>51</code>이 옮겨지며 왼쪽이 비므로 남은 <code>62</code>는 비교 없이 복사해요.</p>
     <p><b>답 (b)</b>: <code>7</code>회 — <code>(7,3), (7,29), (14,29), (38,29), (38,45), (51,45), (51,62)</code></p>
   </div>
   <div data-subpart="c">

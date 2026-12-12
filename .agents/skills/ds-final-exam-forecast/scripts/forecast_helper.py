@@ -207,6 +207,8 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
                         }""")
                         for fe in fig_errs:
                             errors.append(f"{vp} {theme} {pid}: {fe}")
+                    if total_widgets < args.min_widgets:
+                        errors.append(f"{vp} {theme}: expected at least {args.min_widgets} widgets, found {total_widgets}")
                     if page_errs:
                         errors.append(f"{vp} {theme}: pageerror {page_errs}")
                     if bad_res:
@@ -252,12 +254,15 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
     archive_abs = archive if archive.is_absolute() else (repo / archive)
     ref_paths = [
         repo / ".agents/skills/ds-problem-explain/references/authoring.md",
+        repo / ".agents/skills/ds-problem-explain/references/widgets.md",
         repo / ".agents/skills/ds-problem-explain/references/verification.md",
         repo / ".agents/skills/ds-final-exam-forecast/references/exam-trend.md",
         repo / "STT/1210 자구알.md",
         repo / "from_the_past/기출/문제은행.json",
         archive_abs,
     ]
+    widgets_dir = target_dir / "widgets"
+    widget_count = len(list(widgets_dir.glob("*.json"))) if widgets_dir.is_dir() else 0
     rev["references"] = [{"path": str(p), "sha256": sha256(p)} for p in ref_paths if p.is_file()]
     rev["source_visual"] = {
         "status": "pass",
@@ -267,7 +272,7 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
     rev["content"] = {
         "status": "pass",
         "reviewer": args.reviewer,
-        "evidence": "3-Tier slim mode explanations verified with zero machine check errors.",
+        "evidence": f"3-Tier slim mode explanations and {widget_count} interactive widgets verified with zero machine check errors.",
         "items": {
             k: {
                 "status": "pass",
@@ -295,7 +300,7 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
     rev["browser"] = {
         "status": "pass",
         "reviewer": args.reviewer,
-        "evidence": "forecast_helper.py browser-check passed at 1280x900 & 375x812 (light & dark), 0 errors.",
+        "evidence": f"forecast_helper.py browser-check passed ({widget_count} widgets, 1280x900 & 375x812, light & dark, 0 errors).",
     }
     rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"updated: {rev_path}")
@@ -314,6 +319,7 @@ def main() -> int:
     p_br = sub.add_parser("browser-check", help="Run Playwright checks against mpe_cli.py preview")
     p_br.add_argument("--repo", default=".")
     p_br.add_argument("--run", required=True)
+    p_br.add_argument("--min-widgets", type=int, default=1, help="Minimum interactive widgets required (default: 1)")
     p_br.set_defaults(func=cmd_browser_check)
 
     p_pdf = sub.add_parser("write-pdf-review", help="Mark PDF review.json as pass")

@@ -74,14 +74,14 @@ rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
    - Tier 1(`p1`): `trigger` → `solve(data-tier="1")` → `pitfall` → `sum`
    - Tier 2(단일/2단계 추적): `trigger` → `solve(data-tier="2")` → `pitfall` → `sum`
    - Tier 3(다단계·복합 추적): `trigger` → `start` → `solve(data-tier="3")` → `pitfall` → `sum`
-   - P2~P7 중 트리(BST/AVL)·힙·허프만·그래프·정렬·해싱·탐색 단계 추적 문항에는 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 기본 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장).
-   - **트리 구성 문항 정적 완성 트리 SVG 필수**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 등 트리를 구성하거나 복원하는 문항(소문항)은 괄호 표기나 표만 두지 말고, `solve`의 해당 `data-subpart` 최종 답 바로 위에 **최종 완성 트리를 정적 inline `<figure class="figure"><svg ...>`로 직접 배치**해 클릭 없이 한눈에 답을 대조할 수 있게 한다(인라인 `style` 금지, `fig-ink`/`fig-accent`/`fig-text`/`fig-muted` 클래스와 원 반지름 절단 간선 사용, `<text>`/`<tspan>`에 `stroke` 및 선용 클래스 금지).
+   - **저작 전 위젯 후보 감사 필수**: P2~P7 중 트리(BST/AVL)·수식 트리·힙·허프만·그래프(DFS/BFS/MST/최단경로/위상정렬)·정렬·해싱(조사/체이닝)·탐색 단계 추적 문항에는 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 기본·필수로 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장). 단순 용어·공식·1단계 판별·조사 없는 순수 해시 함수 산술 계산은 제외한다.
+   - **트리 구성 문항도 인터랙티브 위젯으로 일원화**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 구성/복원 문항은 정적 `<figure class="figure"><svg ...>` 완성 트리 그림을 중복 배치하지 않고, `bst-trace`·`heap-trace`·`huffman-trace`·`graph-trace` 위젯의 마지막 스텝이 최종 완성 트리를 보여 주도록 구성한다(`mpe_widgets.py`가 인쇄·정적용 `.widget-static`을 자동 생성한다). 정적 SVG는 위젯 7종 `kind`로 표현 불가능한 특수 도해에만 예외적으로 사용한다.
    - 표 셀(`<th>`, `<td>`) 경계에서 인접 `$`가 `$$`로 합쳐지지 않도록 셀 안쪽 `$...$` 앞뒤에 공백을 둔다(`<th> $h_1(k)$ </th>`).
 3. 조립·기계 검사·Playwright 브라우저 검사:
 ```sh
 .venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py build --run "<explain_run>"
 .venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py check --run "<explain_run>"
-.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py browser-check --run "<explain_run>"
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py browser-check --run "<explain_run>" --min-widgets 1
 ```
 4. `review.json` 기록 및 발행:
 ```sh
