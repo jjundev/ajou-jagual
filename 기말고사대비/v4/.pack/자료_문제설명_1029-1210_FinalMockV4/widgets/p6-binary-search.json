@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "id": "p6-binary-search",
+  "kind": "sort-trace",
+  "title": "이진 탐색 추적: 46 성공(2회)과 27 실패(4회)",
+  "help": "다음 버튼을 눌러 46과 27을 탐색할 때 low, high, middle 구간이 절반씩 좁혀지는 과정을 확인해 보세요.",
+  "indexBase": 0,
+  "steps": [
+    {
+      "tag": "(a-1) 46 탐색: middle=4 (31)",
+      "key": true,
+      "vars": "key=46 · low=0, high=8, mid=4",
+      "arr": [
+        5,
+        11,
+        18,
+        24,
+        31,
+        39,
+        46,
+        52,
+        60
+      ],
+      "hi": [
+        4
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "low"
+        },
+        {
+          "idx": 4,
+          "label": "mid"
+        },
+        {
+          "idx": 8,
+          "label": "high"
+        }
+      ],
+      "msg": "A[4]=31 < 46이므로 오른쪽 절반인 low=5..8로 좁힙니다."
+    },
+    {
+      "tag": "(a-2) 46 탐색 성공: middle=6",
+      "key": true,
+      "vars": "key=46 · low=5, high=8, mid=6 (2회 성공)",
+      "arr": [
+        5,
+        11,
+        18,
+        24,
+        31,
+        39,
+        46,
+        52,
+        60
+      ],
+      "done": [
+        6
+      ],
+      "range": [
+        5,
+        8
+      ],
+      "pointers": [
+        {
+          "idx": 5,
+          "label": "low"
+        },
+        {
+          "idx": 6,
+          "label": "mid"
+        },
+        {
+          "idx": 8,
+          "label": "high"
+        }
+      ],
+      "msg": "A[6]=46 == 46이므로 총 2회 비교 후 인덱스 6을 반환합니다."
+    },
+    {
+      "tag": "(b-1) 27 탐색: middle=4 (31)",
+      "vars": "key=27 · low=0, high=8, mid=4",
+      "arr": [
+        5,
+        11,
+        18,
+        24,
+        31,
+        39,
+        46,
+        52,
+        60
+      ],
+      "hi": [
+        4
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "low"
+        },
+        {
+          "idx": 4,
+          "label": "mid"
+        },
+        {
+          "idx": 8,
+          "label": "high"
+        }
+      ],
+      "msg": "A[4]=31 > 27이므로 왼쪽 절반 high=3으로 좁힙니다."
+    },
+    {
+      "tag": "(b-2) 27 탐색: middle=1 (11)",
+      "vars": "key=27 · low=0, high=3, mid=1",
+      "arr": [
+        5,
+        11,
+        18,
+        24,
+        31,
+        39,
+        46,
+        52,
+        60
+      ],
+      "hi": [
+        1
+      ],
+      "range": [
+        0,
+        3
+      ],
+      "pointers": [
+        {
+          "idx": 0,
+          "label": "low"
+        },
+        {
+          "idx": 1,
+          "label": "mid"
+        },
+        {
+          "idx": 3,
+          "label": "high"
+        }
+      ],
+      "msg": "A[1]=11 < 27이므로 low=2로 좁힙니다."
+    },
+    {
+      "tag": "(b-3) 27 탐색: middle=2 (18)",
+      "vars": "key=27 · low=2, high=3, mid=2",
+      "arr": [
+        5,
+        11,
+        18,
+        24,
+        31,
+        39,
+        46,
+        52,
+        60
+      ],
+      "hi": [
+        2
+      ],
+      "range": [
+        2,
+        3
+      ],
+      "pointers": [
+        {
+          "idx": 2,
+          "label": "low,mid"
+        },
+        {
+          "idx": 3,
+          "label": "high"
+        }
+      ],
+      "msg": "A[2]=18 < 27이므로 low=3으로 좁힙니다."
+    },
+    {
+      "tag": "(b-4) 27 실패 종료: middle=3 (24)",
+      "key": true,
+      "vars": "key=27 · 종료 low=4, high=3 (4회 실패)",
+      "arr": [
+        5,
+        11,
+        18,
+        24,
+        31,
+        39,
+        46,
+        52,
+        60
+      ],
+      "danger": [
+        3
+      ],
+      "range": [
+        3,
+        3
+      ],
+      "pointers": [
+        {
+          "idx": 3,
+          "label": "low=high=3"
+        }
+      ],
+      "msg": "A[3]=24 < 27이므로 low=4가 되어 low > high(4 > 3) 조건으로 4회 비교 후 탐색 실패(-1)합니다."
+    }
+  ]
+}

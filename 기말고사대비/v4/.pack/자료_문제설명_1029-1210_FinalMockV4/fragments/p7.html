@@ -1,0 +1,50 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>풀이 단서</h4>
+  <p>삽입 경로를 거슬러 올라가 처음 $|\text{BF}| = 2$가 되는 조상을 찾고, 그 조상에서 새 노드 쪽 두 간선 방향(R→L)으로 이중 회전을 수행해요. <a href="../../복습노트/1210/정리노트_1210_Search.html#s2-avl-rotations">정리노트</a></p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>첫 단계</h4>
+  <p><code>40 → 60 → 50 → 45</code> 순서로 비교해 <code>48</code>을 <code>45</code>의 오른쪽 빈자리에 붙인 뒤, 부모 <code>45</code>부터 루트 <code>40</code>까지 올라가며 높이와 BF를 갱신해요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>풀이</h4>
+  <div data-subpart="a">
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>조상</th><th>왼쪽 높이 − 오른쪽 높이</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td><code>45</code></td><td><code>0 − 1 = −1</code></td><td>균형 유지</td></tr>
+          <tr><td><code>50</code></td><td><code>2 − 1 = +1</code></td><td>균형 유지</td></tr>
+          <tr><td><code>60</code></td><td><code>3 − 2 = +1</code></td><td>균형 유지</td></tr>
+          <tr><td><b><code>40</code></b></td><td><code>2 − 4 = −2</code></td><td><b>가장 가까운 불균형 조상</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>(a) 45(−1), 50(+1), 60(+1), 40(−2) · 가장 가까운 불균형 조상: 40</b></p>
+  </div>
+  <div data-subpart="b">
+    <p>불균형 조상 <code>40</code>에서 <code>48</code> 쪽으로 두 간선을 내려가면 오른쪽(<code>60</code>) → 왼쪽(<code>50</code>)이므로 <b>RL 이중 회전</b>이에요.</p>
+    <ol>
+      <li><b>1차 회전 (<code>60</code> 우회전):</b> <code>50</code>이 <code>60</code> 자리로 올라가고, <code>50</code>의 오른쪽 자식 <b><code>55</code>가 <code>60</code>의 왼쪽 자식</b>으로 옮겨져요.</li>
+      <li><b>2차 회전 (<code>40</code> 좌회전):</b> <code>50</code>이 새 루트로 올라가고, <code>50</code>의 왼쪽 서브트리 <b><code>45</code>(오른쪽 자식 <code>48</code> 포함)가 <code>40</code>의 오른쪽 자식</b>으로 옮겨져요.</li>
+    </ol>
+    <p><b>(b) RL · 60 우회전, 40 좌회전 · 55는 60의 왼쪽 자식, 45(48 포함)는 40의 오른쪽 자식</b></p>
+  </div>
+  <div data-subpart="c">
+    <p>회전 후 모든 노드의 BF가 $\{-1, 0, +1\}$ 안으로 돌아오며, 레벨별 노드 배치는 <code>50 / 40, 60 / 20, 45, 55, 70 / 10, 30, 48, 65, 75</code>예요.</p>
+    <div class="widget-slot" data-widget-id="p7-avl-rl"></div>
+    <p><b>(c) 50 / 40, 60 / 20, 45, 55, 70 / 10, 30, 48, 65, 75</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p><code>48</code> 바로 위 간선(<code>50 → 45 → 48</code>, LR)만 보고 회전 유형을 정하면 틀려요. 회전 유형은 항상 <b>불균형이 처음 발생한 조상(<code>40</code>)</b>에서 내려가는 첫 두 간선(<code>40 → 60 → 50</code>, RL)으로 결정해요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>최종 답</h4>
+    <p>(a) 45(−1), 50(+1), 60(+1), 40(−2) · 불균형 조상 40</p>
+    <p>(b) RL · 60 우회전, 40 좌회전 · 55는 60의 왼쪽, 45(48 포함)는 40의 오른쪽</p>
+    <p>(c) 50 / 40, 60 / 20, 45, 55, 70 / 10, 30, 48, 65, 75</p>
+  </div>
+</div>

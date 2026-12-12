@@ -1,0 +1,48 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>풀이 단서</h4>
+  <p>버킷에 빈 슬롯이 남았으면 충돌만 일어나고 오버플로는 없어요. 두 슬롯이 모두 차야 오버플로가 일어나 다음 버킷으로 선형 조사해요. <a href="../../복습노트/1207/정리노트_1207_Hash.html#s0-bucket-collision">정리노트</a></p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>첫 단계</h4>
+  <p>여섯 키의 초기 해시 주소 $h(k) = k \bmod 5$를 먼저 계산해요: <code>12→2</code>, <code>7→2</code>, <code>22→2</code>, <code>17→2</code>, <code>13→3</code>, <code>27→2</code>.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>풀이</h4>
+  <div data-subpart="a">
+    <p><code>12</code>가 버킷 2 슬롯 1에 들어간 뒤, <code>7</code>도 같은 주소 2를 요구하므로 <b>충돌은 발생</b>하지만 슬롯 2가 비어 있어 그대로 저장되므로 <b>오버플로는 발생하지 않아요</b>. 다음 키 <code>22</code>는 버킷 2의 두 슬롯이 모두 차 있으므로 <b>충돌과 오버플로가 모두 발생</b>해 버킷 3으로 이동해요.</p>
+    <p><b>(a) 초기 주소: 2, 2, 2, 2, 3, 2 · 7: 충돌 O / 오버플로 X, 22: 충돌 O / 오버플로 O</b></p>
+  </div>
+  <div data-subpart="b">
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>버킷</th><th>슬롯 1</th><th>슬롯 2</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>(빈)</td><td>(빈)</td><td>미사용</td></tr>
+          <tr><td>1</td><td>(빈)</td><td>(빈)</td><td>미사용</td></tr>
+          <tr><td>2</td><td>12</td><td>7</td><td>초기 주소 2</td></tr>
+          <tr><td>3</td><td>22</td><td>17</td><td>버킷 2 오버플로 → 3에 저장</td></tr>
+          <tr><td>4</td><td>13</td><td>27</td><td>13(3→4), 27(2→3→4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="widget-slot" data-widget-id="p5-hash-bucket"></div>
+    <p>마지막 키 <code>27</code>은 초기 주소 버킷 <code>2</code>(만원) → <code>3</code>(만원) → <code>4</code>(슬롯 2 비어 있음) 순서로 검사해 버킷 4 슬롯 2에 저장돼요.</p>
+    <p><b>(b) 0:(빈,빈), 1:(빈,빈), 2:(12,7), 3:(22,17), 4:(13,27) · 27 검사 순서: 2 → 3 → 4</b></p>
+  </div>
+  <div data-subpart="c">
+    <p>전체 슬롯 수는 버킷 $M=5$개 × 슬롯 $2$개 $= 10$개이고 저장된 키는 $6$개이므로 적재 밀도는 $\alpha = \frac{6}{10} = \frac{3}{5}$예요.</p>
+    <p><b>(c) 3/5</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>감점 주의</h4>
+  <p>다중 슬롯 버킷에서 적재 밀도 $\alpha$의 분모를 버킷 수 $M=5$로만 두어 $6/5$라고 쓰면 오답이에요. 전체 저장 가능 공간인 <b>버킷 수 × 슬롯 수(10)</b>로 나누어야 해요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>최종 답</h4>
+    <p>(a) 2, 2, 2, 2, 3, 2 · 7: 충돌 O/오버플로 X, 22: 충돌 O/오버플로 O</p>
+    <p>(b) 0:(빈,빈), 1:(빈,빈), 2:(12,7), 3:(22,17), 4:(13,27) · 27 검사 순서: 2 → 3 → 4</p>
+    <p>(c) 3/5</p>
+  </div>
+</div>
