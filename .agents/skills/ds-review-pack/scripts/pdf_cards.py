@@ -202,13 +202,56 @@ def freeze_inline_html(raw, source, assets):
     return ''.join(markup(c) for c in builder.root.children)
 
 
+def mock_tables(raw, source):
+    """Move even list-embedded tables out of the panel for the printed mock."""
+    if '<table' not in raw and source != '2017-final2-q2':
+        return raw, ''
+    builder = Builder()
+    builder.feed(raw)
+    root = builder.root
+    sheets = []
+    for node in list(root.find_all(lambda n: n.tag in ('table', 'p'))):
+        parent = node.parent
+        if node.tag == 'p':
+            # The archived insertion-sort sheet is a transcription, not HTML.
+            if source != '2017-final2-q2' or not node.text().startswith('[그림: 칸 6개짜리 표.'):
+                continue
+            values = [7, 4, 9, 6, 3, 8]
+            swaps = sum(x < y for i, x in enumerate(values) for y in values[i+1:])
+            first = ''.join(f'<td>{x}</td>' for x in values)
+            blank = '<tr>' + '<td></td>' * len(values) + '</tr>'
+            table = f'<table><tbody><tr>{first}</tr>{blank * swaps}</tbody></table>'
+            style = 'steps'
+        else:
+            table = markup(node)
+            style = 'grid'
+            if source == '2017-final-kdh-q4':
+                style = 'matrix' if '∞' in node.text() else 'distance'
+                if style == 'distance':
+                    before = parent.children[:parent.children.index(node)]
+                    if before and isinstance(before[-1], Node) and before[-1].text() == 'distance':
+                        parent.children.remove(before[-1])
+                        table = '<strong>distance</strong>' + table
+            elif source == '2016-final-ljw-q5':
+                style = 'hash'
+            elif source == '2016-final-ljw-q6':
+                style = 'trees'
+                if len(list(node.find_all(lambda n: n.tag == 'tr'))) == 1:
+                    table = table.replace('</tr>', '</tr><tr><td></td><td></td></tr>', 1)
+            elif source == '2016-final-ljw-q2':
+                style = 'steps'
+        parent.children.remove(node)
+        sheets.append(f'<div class="mock-sheet mock-{style}">{table}</div>')
+    return ''.join(map(markup, root.children)), ''.join(sheets)
+
+
 def to_payload(pack: Pack, mode: str, pages: tuple[PageSlice,...], assets: Path) -> dict:
     if mode not in ('problems','answers'): raise PdfError('Invalid mode')
     by_id={c.id:c for c in pack.cards};problems=[]
     for page in pages:
         c=by_id[page.logical_id]
-        # Explicit source identity: only these tables are learner worksheets.
-        worksheet = c.source in ('2018-mid-c024-q9','2017-mid-c050-q6')
+        mock = mode == 'problems' and pack.slug.startswith('FinalMock')
+        worksheet = not mock and c.source in ('2018-mid-c024-q9','2017-mid-c050-q6')
         code = ''.join(b.html for b in page.problem if b.kind == 'code')
         workspace = ''.join(b.html for b in page.problem if b.kind == 'table') if worksheet and mode == 'problems' else ''
         body = ''.join(b.html for b in page.problem if b.kind != 'code' and not (workspace and b.kind == 'table'))
@@ -224,6 +267,10 @@ def to_payload(pack: Pack, mode: str, pages: tuple[PageSlice,...], assets: Path)
             # A <figure> wrapper is prose, so its SVG lands in the conditions; freeze it like any other figure.
             cond, cond_figures = figures_from(cond, pack.source, assets)
         ask,figures=figures_from(body,pack.source,assets)
+        if mock:
+            cond, given = mock_tables(cond, c.source)
+            ask, requested = mock_tables(ask, c.source)
+            workspace = given + requested
         figures=cond_figures+figures
         number=c.id[1:]+(f' (계속 {page.continuation})' if page.continuation>1 else '')
         p={'id':page.physical_id,'kind':c.kind,'number':number,'title':c.title,'section':c.source,

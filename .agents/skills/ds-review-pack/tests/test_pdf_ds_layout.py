@@ -11,6 +11,27 @@ def payload(date,pid,mode,tmp):
  c=next(c for c in pack.cards if c.id==pid)
  return to_payload(pack,mode,(PageSlice(c.id,c.id,1,c.problem,c.solution,True,True),),Path(tmp))['problems'][0]
 
+def test_mock_tables_only_in_problem_workspace(tmp_path):
+    from dataclasses import replace
+    pack = read_pack(review_paths(REPO/'기말고사대비/v5')[0])
+    pages = tuple(PageSlice(c.id, c.id, 1, c.problem, c.solution, True, True) for c in pack.cards)
+    for slug in (pack.slug, 'FinalMockV99'):
+        data = to_payload(replace(pack, slug=slug), 'problems', pages, tmp_path)
+        sheets = {p['id']: p['workspace_html'] for p in data['problems'] if p['workspace_html']}
+        assert set(sheets) == {'p3', 'p4', 'p5', 'p9', 'p10'}
+        for p in data['problems']:
+            panel = ''.join(p['html'].values())
+            assert '<table' not in panel and '칸 6개짜리 표' not in panel
+        assert sheets['p3'].count('<table') == 2 and 'distance' in sheets['p3']
+        assert sheets['p4'].count('<td></td>') == 7 * 6
+        assert sheets['p5'].count('<td></td>') == 11
+        assert sheets['p9'].count('<td></td>') == 2
+        assert sheets['p10'].count('<td></td>') == 6 * 10
+    answers = to_payload(pack, 'answers', pages, tmp_path)['problems']
+    assert all(not p['workspace_html'] for p in answers)
+    assert answers[2]['html']['ask'].count('<table') == 2
+
+
 def test_code_has_own_section_preserving_lines():
  with tempfile.TemporaryDirectory() as tmp:
   p=payload('1005','p4','problems',tmp)
