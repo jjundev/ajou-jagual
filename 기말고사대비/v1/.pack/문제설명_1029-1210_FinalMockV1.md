@@ -113,6 +113,20 @@ lecture-mock-final-v1-p1 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 (f) 공통 조건: 정렬(Sorted) / 보간 탐색 추가 조건: 균등 분포
 
+#### 관련 개념 정리
+
+(a) 이진 트리의 최대·최소 높이 공식은 [노드 수로 높이 구하기](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1029/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1029_Tree.html#s1-height)에서 다시 확인할 수 있어요.
+
+(b) 1-인덱스 배열 힙의 부모·자식 관계는 [배열로 구현한 힙의 인덱스](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1109/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1109_Heap.html#s1-array)를 참고해 보세요.
+
+(c) 인접 행렬과 인접 리스트의 차수 계산 비용 차이는 [인접 행렬](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1116/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-matrix)과 [인접 리스트](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1116/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1116_Graph.html#s3-adj-list)에 정리되어 있어요.
+
+(d) 정렬별 안정성과 최악 시간 복잡도는 [여덟 정렬의 시간 복잡도 비교](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1203/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1203_Sorting.html#s2-compare-table)에서 한눈에 볼 수 있어요.
+
+(e) 적재 밀도 정의와 1차 군집화 현상은 [적재 밀도와 평균 버킷 접근 수](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1207/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1207_Hash.html#s3-load-factor)와 [선형 조사법과 클러스터링](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1207/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1207_Hash.html#s2-linear-probing)을 함께 보면 좋아요.
+
+(f) 이진·보간 탐색의 전제 조건은 [이진 탐색](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s1-binary-search)과 [보간 탐색](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s1-interpolation-search)에서 복습해 보세요.
+
 ---
 
 <a id="p2"></a>
@@ -279,6 +293,12 @@ lecture-mock-final-v1-p2 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 (c) 반환값 `30, 28` / 2회 삭제 후 배열: `[25, 18, 22, 12, 15]`
 
+#### 관련 개념 정리
+
+이진 탐색 트리의 삽입과 중위 순회 성질은 [실패한 탐색 위치에 삽입하기](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1105/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1105_Tree.html#s1-insert)와 [중위 순회가 오름차순이 되는 이유](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1105/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1105_Tree.html#s0-inorder)에서 다시 볼 수 있어요.
+
+최대 힙의 배열 구축과 루트 삭제 과정은 [삽입과 upheap](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1109/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1109_Heap.html#s2-upheap)과 [삭제와 downheap](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1109/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1109_Heap.html#s2-downheap)에 단계별로 정리되어 있어요.
+
 ---
 
 <a id="p3"></a>
@@ -404,6 +424,12 @@ lecture-mock-final-v1-p3 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 (b) 선택 순서 `0, 2, 3, 1, 5, 4` / 최종 `distance = [0, 4, 2, 3, 10, 9]`
 
+#### 관련 개념 정리
+
+인접 정점을 번호 순으로 따라가는 DFS·BFS 흐름은 [재귀 호출 트리로 DFS 따라가기](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1119/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1119_Graph.html#s0-dfs-trace)와 [큐로 BFS 따라가기](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1119/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1119_Graph.html#s1-bfs-trace)를 참고해 보세요.
+
+다익스트라의 거리 갱신 규칙과 단계별 추적은 [Dijkstra 거리 갱신 공식과 의사코드](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1130/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1130_Sorting.html#s0-dijkstra-rule)와 [Dijkstra 단계별 동작 추적](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1130/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1130_Sorting.html#s0-dijkstra-trace)에서 확인할 수 있어요.
+
 ---
 
 <a id="p4"></a>
@@ -500,6 +526,12 @@ lecture-mock-final-v1-p4 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 (b) `[9, 15, 18, 22, 27, 32, 41, 48]`
 
 (c) 이미 정렬된 배열(불균형 분할) / 대안: median-of-three 피벗 또는 합병·힙 정렬
+
+#### 관련 개념 정리
+
+교재 기준 `low`·`high` 포인터 이동과 피벗 확정 과정은 [partition 함수의 구조와 1차 분할 추적](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1130/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1130_Sorting.html#s2-partition-code)에 자세히 나와 있어요.
+
+전체 재귀 분할 흐름과 이미 정렬된 입력에서의 최악 조건은 [퀵 정렬 전체 재귀 과정 추적](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1130/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1130_Sorting.html#s2-quick-trace)과 [퀵 정렬의 최선과 최악](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1203/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1203_Sorting.html#s0-quick-analysis)을 함께 보면 좋아요.
 
 ---
 
@@ -613,6 +645,12 @@ lecture-mock-final-v1-p5 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 (a) 선형 조사: `3:25, 4:14, 5:36, 6:47, 8:19, 9:30` (총 충돌 `7`회)
 
 (b) 이중 해싱: `2:30, 3:25, 5:47, 8:19, 9:36, 10:14` (총 충돌 `4`회, 키별 상이한 보폭으로 1차 군집화 방지)
+
+#### 관련 개념 정리
+
+선형 조사법의 순차 재시도와 군집화 원인은 [선형 조사법과 클러스터링](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1207/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1207_Hash.html#s2-linear-probing)에서 확인할 수 있어요.
+
+키마다 다른 보폭을 쓰는 이중 해싱 계산은 [이차 조사법과 이중 해싱](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1207/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1207_Hash.html#s2-quadratic-double)에서 다시 정리해 보세요.
 
 ---
 
@@ -731,6 +769,12 @@ lecture-mock-final-v1-p6 · [원 문제 보기](../%EB%B3%B5%EC%8A%B5%EB%AC%B8%E
 
 (c) `pos = 0` / 보간 탐색은 $O(n)$ 저하, 이진 탐색은 $O(\log n)$ 유지
 
+#### 관련 개념 정리
+
+중앙 인덱스로 구간을 반씩 줄이는 과정은 [이진 탐색](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s1-binary-search)에서 확인할 수 있어요.
+
+값 비율로 위치를 추정하는 공식과 편향 분포에서의 성능 저하는 [보간 탐색](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s1-interpolation-search)에 정리되어 있어요.
+
 ---
 
 <a id="p7"></a>
@@ -829,6 +873,12 @@ AVL 트리 순차 삽입 → 삽입 직후 새 노드에서 루트로 올라가�
 (a) 50→조상 30(BF=-2, RR) / 10→조상 30(BF=+2, LL) / 25→조상 40(BF=+2, LR) / 45→조상 40(BF=-2, RL)
 
 (b) 최종 트리: `30(L:20(L:10, R:25), R:45(L:40, R:50))`, 모든 노드 BF $= 0$
+
+#### 관련 개념 정리
+
+노드별 균형 인수 계산 기준은 [AVL 트리와 균형 인수](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s2-avl-bf)에서 다시 확인해 보세요.
+
+LL·RR·LR·RL 회전 판별과 연속 삽입 흐름은 [AVL 트리의 4가지 회전](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s2-avl-rotations)과 [AVL 트리 종합 삽입 예제 추적](../../../%EB%B3%B5%EC%8A%B5%EB%85%B8%ED%8A%B8/1210/%EC%A0%95%EB%A6%AC%EB%85%B8%ED%8A%B8_1210_Search.html#s2-avl-trace)을 함께 보면 명확해져요.
 
 ---
 
