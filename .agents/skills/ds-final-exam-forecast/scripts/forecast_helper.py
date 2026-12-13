@@ -40,7 +40,16 @@ def summarize_previous(root: Path) -> list[dict]:
                         problems.append(TAG_RE.sub("", tm.group(1)).strip())
                 except (OSError, ValueError):
                     pass
-        entries.append({"version": f"v{num}", "folder": str(folder), "problems": problems})
+        widgets = []
+        for wdir in sorted((folder / ".pack").glob("자료_문제설명_*/widgets")):
+            if wdir.is_dir():
+                widgets.extend(sorted(wf.stem for wf in wdir.glob("*.json")))
+        entries.append({
+            "version": f"v{num}",
+            "folder": str(folder),
+            "problems": problems,
+            "widgets": widgets,
+        })
     return entries
 
 
@@ -117,6 +126,7 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
                         page.evaluate("document.documentElement.dataset.theme = 'dark'")
                     page.wait_for_timeout(250)
                     total_widgets = 0
+                    total_concept_links = 0
                     for pid in pids:
                         page.evaluate(f"location.hash = '#{pid}'")
                         page.wait_for_timeout(60)
@@ -207,6 +217,54 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
                         }""")
                         for fe in fig_errs:
                             errors.append(f"{vp} {theme} {pid}: {fe}")
+                        link_res = page.evaluate(r"""(pid) => {
+                            const out = {count: 0, errors: []};
+                            const art = document.getElementById(pid);
+                            if (!art) {
+                                out.errors.push(`missing article#${pid}`);
+                                return out;
+                            }
+                            const isNoteLink = (a) => {
+                                const raw = a.getAttribute('href') || '';
+                                let dec = raw;
+                                try { dec = decodeURIComponent(raw); } catch (_) {}
+                                return dec.includes('정리노트_');
+                            };
+                            for (const a of art.querySelectorAll('.layer[data-explanation] a[href]')) {
+                                if (isNoteLink(a)) {
+                                    out.errors.push(`concept link forbidden in main body: ${a.getAttribute('href')}`);
+                                }
+                            }
+                            const sum = document.querySelector('#panel-right .sums > .sum:not([hidden])') || art.querySelector(':scope > .sum');
+                            if (!sum) {
+                                out.errors.push('missing active .sum container');
+                                return out;
+                            }
+                            const groups = Array.from(sum.querySelectorAll('.summary-group'));
+                            const conceptGroup = groups.find((g) => {
+                                const h4 = g.querySelector(':scope > h4');
+                                return h4 && h4.textContent.trim() === '관련 개념 정리';
+                            });
+                            if (!conceptGroup) {
+                                out.errors.push("missing '관련 개념 정리' summary-group");
+                                return out;
+                            }
+                            const noteLinks = Array.from(conceptGroup.querySelectorAll('a[href]')).filter(isNoteLink);
+                            out.count = noteLinks.length;
+                            const minLinks = pid === 'p1' ? 6 : 1;
+                            if (noteLinks.length < minLinks) {
+                                out.errors.push(`expected >=${minLinks} concept links in summary, found ${noteLinks.length}`);
+                            }
+                            for (const a of sum.querySelectorAll('a[href]')) {
+                                if (isNoteLink(a) && a.hasAttribute('target')) {
+                                    out.errors.push(`concept link must not set target attribute: ${a.getAttribute('target')}`);
+                                }
+                            }
+                            return out;
+                        }""", pid)
+                        total_concept_links += link_res["count"]
+                        for le in link_res["errors"]:
+                            errors.append(f"{vp} {theme} {pid}: {le}")
                     if total_widgets < args.min_widgets:
                         errors.append(f"{vp} {theme}: expected at least {args.min_widgets} widgets, found {total_widgets}")
                     if page_errs:
@@ -225,7 +283,7 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
     if errors:
         print("BROWSER CHECK FAILED:", json.dumps(errors, ensure_ascii=False), file=sys.stderr)
         return 1
-    print(f"BROWSER CHECK PASS ({len(pids)} problems, {total_widgets} widgets, 1280x900 & 375x812, light & dark, 0 errors)")
+    print(f"BROWSER CHECK PASS ({len(pids)} problems, {total_widgets} widgets, {total_concept_links} concept links, 1280x900 & 375x812, light & dark, 0 errors)")
     return 0
 
 
@@ -272,12 +330,12 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
     rev["content"] = {
         "status": "pass",
         "reviewer": args.reviewer,
-        "evidence": f"3-Tier slim mode explanations and {widget_count} interactive widgets verified with zero machine check errors.",
+        "evidence": f"3-Tier slim mode explanations, subpart cards, summary concept links (same-tab), and {widget_count} interactive widgets verified with zero machine check errors.",
         "items": {
             k: {
                 "status": "pass",
                 "reviewer": args.reviewer,
-                "evidence": f"{k}: 3-Tier structure, subpart labels, table $ spacing, and summary verified.",
+                "evidence": f"{k}: 3-Tier structure, subpart cards, table $ spacing, summary answer, and same-tab concept links verified.",
             }
             for k in rev["content"]["items"]
         },
@@ -300,7 +358,7 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
     rev["browser"] = {
         "status": "pass",
         "reviewer": args.reviewer,
-        "evidence": f"forecast_helper.py browser-check passed ({widget_count} widgets, 1280x900 & 375x812, light & dark, 0 errors).",
+        "evidence": f"forecast_helper.py browser-check passed ({widget_count} widgets, same-tab summary concept links, 1280x900 & 375x812, light & dark, 0 errors).",
     }
     rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"updated: {rev_path}")
@@ -319,7 +377,7 @@ def main() -> int:
     p_br = sub.add_parser("browser-check", help="Run Playwright checks against mpe_cli.py preview")
     p_br.add_argument("--repo", default=".")
     p_br.add_argument("--run", required=True)
-    p_br.add_argument("--min-widgets", type=int, default=1, help="Minimum interactive widgets required (default: 1)")
+    p_br.add_argument("--min-widgets", type=int, default=4, help="Minimum interactive widgets required (default: 4)")
     p_br.set_defaults(func=cmd_browser_check)
 
     p_pdf = sub.add_parser("write-pdf-review", help="Mark PDF review.json as pass")

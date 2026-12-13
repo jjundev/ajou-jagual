@@ -21,7 +21,7 @@ description: 자구알(자료구조및알고리즘이해) 기말고사 출제 �
 
 ## 실행 절차
 
-모든 명령은 저장소 루트에서 `.venv/bin/python`(Playwright·PyMuPDF 포함)으로 실행한다.
+모든 명령은 저장소 루트에서 Playwright·PyMuPDF가 설치된 Python(macOS/Linux는 `.venv/bin/python`, Windows PowerShell은 `.venv/Scripts/python.exe` 또는 시스템 `python`)으로 실행한다. 아래 예시는 `.venv/bin/python` 기준으로 표기한다.
 
 ### 1. 다음 버전(`vN`) 할당 및 이전 회차 이력 조회
 ```sh
@@ -32,11 +32,11 @@ description: 자구알(자료구조및알고리즘이해) 기말고사 출제 �
 - `slug`: `FinalMockV2`
 - `archive_path`: `기말고사대비/v2/.pack/자료_복습팩/복습문제_1029-1210_FinalMockV2.json`
 - `pdf_run` / `explain_run`: 비어 있는 `tmp/` 스테이징 경로
-- `previous_versions`: `v1..v(N-1)`에서 이미 출제한 문항 제목·핵심 주제 요약
+- `previous_versions`: `v1..v(N-1)`에서 이미 출제한 문항 제목 및 사용된 인터랙티브 위젯 ID 목록(`widgets`) 요약
 
 ### 2. 출제 경향 확인 및 7문항 설계 · 독립 검산
 1. [exam-trend.md](references/exam-trend.md)를 읽고 출제 경향, 배점(P1 18점 6소문항 + P2~P7 82점), 12장 탐색 2문항(AVL 트리 확정), 파이프라인 필수 마크업 제약을 확인한다.
-2. **회차별 교차 출제 전략**: `previous_versions`에 이미 나온 세부 알고리즘·수치를 피하고, 이전 회차에 나오지 않은 세부 알고리즘(예: v1이 Quick Sort·Dijkstra·BST/MaxHeap·이중해싱·보간탐색이었다면, v2는 Merge/Heap Sort·Kruskal/Prim/위상정렬·Huffman/수식트리·체이닝/이차조사·색인순차탐색+AVL 등)을 우선 편성한다. 단, **P1 단답·선택 6소문항(18점)**과 **12장 AVL 트리(1문항)**는 매 회차 필수로 유지한다.
+2. **회차별 교차 출제 전략**: `previous_versions`의 문항 제목과 `widgets` 이력을 확인해 직전 회차에 출제한 세부 알고리즘·수치를 피하고, [exam-trend.md](references/exam-trend.md)의 교차 출제 후보 풀에서 덜 출제된 세부 알고리즘을 우선 편성한다. 단, **P1 단답·선택 6소문항(18점)**과 **12장 AVL 트리(1문항)**는 매 회차 필수로 유지한다.
 3. 문항을 확정하기 전에 독립 Python 검산 스크립트(`verify_all.py`)를 작성해 실행하고, 모든 수치·순회·배열 상태·회전 단계를 100% 검증한다.
 
 ### 3. 원고 아카이브 JSON 작성
@@ -60,7 +60,7 @@ description: 자구알(자료구조및알고리즘이해) 기말고사 출제 �
   --pdf-run "<pdf_run>" --evidence "<시각 확인 요약>"
 .venv/bin/python .agents/skills/ds-review-pack/scripts/review_pdf.py publish \
   --run "<pdf_run>" --repo .
-rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
+rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf" # Windows PowerShell: Remove-Item -Force
 ```
 
 ### 5. 문제설명 HTML 저작 · 기계/브라우저 검증 · 발행
@@ -70,19 +70,21 @@ rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
   --repo . --target "<archive_path>" --run "<explain_run>"
 ```
    - `verify_all.py`와 실행 결과 `verify_all.txt`를 `<explain_run>/review-1029-1210-<slug>/evidence/`에 저장한다.
-2. `.agents/skills/ds-problem-explain/references/authoring.md`의 **3-Tier 슬림 모드**와 `.agents/skills/ds-problem-explain/references/widgets.md`의 **선언적 인터랙티브 위젯 규칙**에 따라 `explanations/p1.html`~`p7.html`과 `widgets/<id>.json`을 작성한다.
+2. `.agents/skills/ds-problem-explain/references/authoring.md`의 **3-Tier 슬림 모드**와 `.agents/skills/ds-problem-explain/references/widgets.md`의 **선언적 인터랙티브 위젯 규칙**에 따라 `explanations/p1.html`~`p7.html`과 `widgets/<id>.json`을 작성한다. 단, 아래 모의고사 전용 규칙이 `authoring.md`와 충돌할 경우 **본 스킬 규칙을 우선 적용(override)**한다.
    - Tier 1(`p1`): `trigger` → `solve(data-tier="1")` → `pitfall` → `sum`
    - Tier 2(단일/2단계 추적): `trigger` → `solve(data-tier="2")` → `pitfall` → `sum`
    - Tier 3(다단계·복합 추적): `trigger` → `start` → `solve(data-tier="3")` → `pitfall` → `sum`
+   - **소문항 라벨 카드 분리**: `note-template.html` CSS가 `solve` 내부의 비-`main` `<div data-subpart="a">...</div>`를 테두리 카드와 상단 `(a)` 뱃지로 자동 렌더하므로, 각 소문항은 반드시 별도 `data-subpart` 블록으로 나누고 본문 첫 문장에 중복 `(a)` 접두사를 붙이지 않는다(카드 하단 최종 답 `<p><b>(a) ...</b></p>`만 유지).
    - **저작 전 위젯 후보 감사 필수**: P2~P7 중 트리(BST/AVL)·수식 트리·힙·허프만·그래프(DFS/BFS/MST/최단경로/위상정렬)·정렬·해싱(조사/체이닝)·탐색 단계 추적 문항에는 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 기본·필수로 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장). 단순 용어·공식·1단계 판별·조사 없는 순수 해시 함수 산술 계산은 제외한다.
-   - **트리 구성 문항도 인터랙티브 위젯으로 일원화**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 구성/복원 문항은 정적 `<figure class="figure"><svg ...>` 완성 트리 그림을 중복 배치하지 않고, `bst-trace`·`heap-trace`·`huffman-trace`·`graph-trace` 위젯의 마지막 스텝이 최종 완성 트리를 보여 주도록 구성한다(`mpe_widgets.py`가 인쇄·정적용 `.widget-static`을 자동 생성한다). 정적 SVG는 위젯 7종 `kind`로 표현 불가능한 특수 도해에만 예외적으로 사용한다.
+   - **트리 구성 문항도 인터랙티브 위젯으로 일원화 (`authoring.md` 정적 SVG 규칙 override)**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 구성/복원 문항은 정적 `<figure class="figure"><svg ...>` 완성 트리 그림을 중복 배치하지 않고, `bst-trace`·`heap-trace`·`huffman-trace`·`graph-trace` 위젯의 마지막 스텝이 최종 완성 트리를 보여 주도록 구성한다(`mpe_widgets.py`가 인쇄·정적용 `.widget-static`을 자동 생성한다). 정적 SVG는 위젯 7종 `kind`로 표현 불가능한 특수 도해에만 예외적으로 사용한다.
+   - **알고리즘 설명 정확도 기준**: 분할정복 정렬(Quick/Merge Sort)은 실제 C 재귀 호출 순서(DFS)와 단계별 표의 층별 기록(BFS) 차이를 명시해 혼동을 막는다. AVL 회전은 삽입 노드 바로 위가 아니라 **불균형($|\text{BF}|=2$)이 처음 발생한 최인접 조상**에서 내려가는 첫 두 간선으로 LL·RR·LR·RL을 판정하고, 이중 회전 시 서브트리(가지) 이동을 단계별로 명시한다.
    - 표 셀(`<th>`, `<td>`) 경계에서 인접 `$`가 `$$`로 합쳐지지 않도록 셀 안쪽 `$...$` 앞뒤에 공백을 둔다(`<th> $h_1(k)$ </th>`).
-   - **오른쪽 요약 패널 관련 개념 링크**: 각 문항 조각의 `<div class="sum" hidden>` 안에 기존 `최종 답` `<div class="summary-group">` 아래로 `<div class="summary-group"><h4>관련 개념 정리</h4>...</div>`을 추가한다. 단순 링크 목록 대신 `~해요` 체의 자연스러운 문장 속에 `복습노트/1029`~`1210`의 실존 `정리노트_<MMDD>_<Topic>.html#<article-id>` 토픽 앵커 링크(`../../복습노트/...`, 현재 탭 이동이므로 `target` 속성 생략)를 녹여 넣는다(P1은 소문항별 핵심 개념 6개, P2~P7은 핵심 개념 1~3개). 중앙 본문(`trigger`·`solve`·`pitfall`)에는 `정리노트` 하이퍼링크를 넣지 않는다.
+   - **오른쪽 요약 패널 관련 개념 링크 (`authoring.md` `trigger` 링크 규칙 override)**: 각 문항 조각의 `<div class="sum" hidden>` 안에 기존 `최종 답` `<div class="summary-group">` 아래로 `<div class="summary-group"><h4>관련 개념 정리</h4>...</div>`을 추가한다. 단순 링크 목록 대신 `~해요` 체의 자연스러운 문장 속에 `복습노트/1029`~`1210`의 실존 `정리노트_<MMDD>_<Topic>.html#<article-id>` 토픽 앵커 링크(`../../복습노트/...`, 현재 탭 이동이므로 `target` 속성 금지)를 녹여 넣는다(P1은 소문항별 핵심 개념 6개 이상, P2~P7은 핵심 개념 1~3개). 중앙 본문(`trigger`·`start`·`solve`·`pitfall`)에는 `정리노트` 하이퍼링크를 넣지 않는다.
 3. 조립·기계 검사·Playwright 브라우저 검사:
 ```sh
 .venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py build --run "<explain_run>"
 .venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py check --run "<explain_run>"
-.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py browser-check --run "<explain_run>" --min-widgets 1
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py browser-check --run "<explain_run>" --min-widgets 4
 ```
 4. `review.json` 기록 및 발행:
 ```sh
