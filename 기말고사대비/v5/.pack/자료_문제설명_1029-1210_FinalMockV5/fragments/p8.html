@@ -1,26 +1,44 @@
 <div class="layer eli5" data-explanation="trigger">
   <h4>풀이 단서</h4>
-  <p>후위 순회의 맨 끝에서 루트를 찾고, 중위 순회에서 그 루트를 기준으로 왼쪽과 오른쪽을 나눠요.</p>
+  <p><b>중위순회(LVR)에 <code>1~12</code> 크기 번호표</b>를 매긴 뒤, <b>후위순회(LRV)를 오른쪽 끝부터 거꾸로</b> 꺼내 번호 크기만 비교하며 BST처럼 빈 자리에 삽입해요.</p>
 </div>
 <div class="layer formal" data-explanation="start">
-  <h4>H를 기준으로 두 순회열 나누기</h4>
-  <p>후위의 마지막 문자가 H이므로 루트는 H예요. 중위에서 H 왼쪽에 네 글자가 있으니 후위의 처음 네 글자도 왼쪽 서브트리에 속해요.</p>
-  <div class="table-wrap"><table class="cmp"><thead><tr><th>순회</th><th>왼쪽 4개</th><th>오른쪽 7개</th></tr></thead>
-  <tbody><tr><td>중위</td><td>D F G E</td><td>R T N S M P K</td></tr><tr><td>후위</td><td>F D E G</td><td>R T S N P M K</td></tr></tbody></table></div>
+  <h4>중위 번호표와 후위 역순 삽입열 적기</h4>
+  <p>중위순회는 어떤 노드든 왼쪽 서브트리가 더 작은 번호, 오른쪽 서브트리가 더 큰 번호가 되므로 대소 기준이 되고, 후위순회를 뒤집으면(<code>V→R→L</code>) 항상 부모가 자식보다 먼저 나와요.</p>
+  <pre><code>중위 번호표: D(1) F(2) G(3) E(4) H(5) R(6) T(7) N(8) S(9) M(10) P(11) K(12)
+후위 역순:   H(5) → K(12) → M(10) → P(11) → N(8) → S(9) → T(7) → R(6) → G(3) → E(4) → D(1) → F(2)
+첫 삽입:     H(5) = 전체 루트 확정</code></pre>
 </div>
 <div class="layer formal" data-explanation="solve" data-tier="3">
-  <h4>각 구간의 끝에서 다음 루트 찾기</h4>
+  <h4>번호 크기 비교로 하나씩 삽입하기</h4>
   <div data-subpart="main">
-    <p><b>H의 왼쪽</b>에서 후위 구간의 끝은 G예요. 중위에서 G의 왼쪽은 <code>D F</code>, 오른쪽은 E예요. 후위 <code>F D</code>의 끝인 D를 G의 왼쪽에 두고, 중위에서 D 다음에 오는 F를 D의 오른쪽에 붙여요.</p>
-    <p><b>H의 오른쪽</b>은 K가 루트예요. K의 왼쪽 구간에서 후위의 끝은 M이에요. 중위에서 M 앞의 <code>R T N S</code>와 뒤의 <code>P</code>를 분리하면 왼쪽 루트는 N, 오른쪽 자식은 P예요.</p>
-    <p>N의 왼쪽 구간은 중위와 후위 모두 <code>R T</code>라서 T 아래 왼쪽에 R이 와요. N의 오른쪽은 S 하나예요.</p>
+    <p>후위 역순에서 노드를 하나씩 꺼내 루트 <code>H(5)</code>부터 번호가 <b>작으면 왼쪽</b>, <b>크면 오른쪽</b>으로 내려가 빈 자리에 매달아요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>순서</th><th>삽입 노드(번호)</th><th>번호 비교 경로</th><th>확정 위치</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>H(5)</b></td><td>빈 트리</td><td>루트</td></tr>
+        <tr><td>2</td><td><b>K(12)</b></td><td>12 &gt; 5 (H 오른)</td><td>H의 오른쪽</td></tr>
+        <tr><td>3</td><td><b>M(10)</b></td><td>H(5) 오른 → K(12) 왼</td><td>K의 왼쪽</td></tr>
+        <tr><td>4</td><td><b>P(11)</b></td><td>H(5) 오른 → K(12) 왼 → M(10) 오른</td><td>M의 오른쪽</td></tr>
+        <tr><td>5</td><td><b>N(8)</b></td><td>H(5) 오른 → K(12) 왼 → M(10) 왼</td><td>M의 왼쪽</td></tr>
+        <tr><td>6</td><td><b>S(9)</b></td><td>… → M(10) 왼 → N(8) 오른</td><td>N의 오른쪽</td></tr>
+        <tr><td>7</td><td><b>T(7)</b></td><td>… → M(10) 왼 → N(8) 왼</td><td>N의 왼쪽</td></tr>
+        <tr><td>8</td><td><b>R(6)</b></td><td>… → N(8) 왼 → T(7) 왼</td><td>T의 왼쪽</td></tr>
+        <tr><td>9</td><td><b>G(3)</b></td><td>3 &lt; 5 (H 왼)</td><td>H의 왼쪽</td></tr>
+        <tr><td>10</td><td><b>E(4)</b></td><td>H(5) 왼 → G(3) 오른</td><td>G의 오른쪽</td></tr>
+        <tr><td>11</td><td><b>D(1)</b></td><td>H(5) 왼 → G(3) 왼</td><td>G의 왼쪽</td></tr>
+        <tr><td>12</td><td><b>F(2)</b></td><td>H(5) 왼 → G(3) 왼 → D(1) 오른</td><td>D의 오른쪽</td></tr>
+      </tbody>
+    </table></div>
+    <p><code>K(12)</code>는 가장 큰 번호라 오른쪽 자식이 비고, <code>D(1)</code>은 가장 작은 번호라 왼쪽이 비어 <code>F(2)</code>가 D의 오른쪽에 붙어요.</p>
     <div class="widget-slot" data-widget-id="p8-reconstruct"></div>
-    <p><b>루트 H의 왼쪽 자식은 G, 오른쪽 자식은 K예요. 마지막 단계에서 12개 노드의 위치를 확인해요.</b></p>
+    <p><b>완성 트리를 왼쪽부터 수직 투영하면 중위 번호표 1~12(D F G E H R T N S M P K)와 일치하고, 후위 재순회 결과도 입력 12글자와 같아요.</b></p>
   </div>
 </div>
 <div class="layer warn" data-explanation="pitfall">
-  <h4>후위에서 H 바로 앞에 있는 K는 어느 쪽일까요?</h4>
-  <p>후위를 거꾸로 읽으면 루트 다음에 오른쪽부터 나와요. K를 왼쪽에 그리면 중위에서 K가 H보다 앞에 나와 주어진 순서와 어긋나요.</p>
+  <h4>삽입 방향과 번호표 대상을 헷갈리면 답이 망가져요</h4>
+  <p><b>후위순회를 뒤집지 않고 첫 글자 <code>F(2)</code>부터 넣으면</b> <code>F</code>가 루트가 되어 후위 끝 글자가 <code>H</code>와 어긋나요. <b>후위는 뒤에서부터(역방향)</b>, <b>전위+중위 변형은 앞에서부터(정방향)</b> 삽입해요.</p>
+  <p><b>번호표를 중위가 아니라 후위에 매기면</b> 좌우 대소 기준이 깨져 <code>D, F</code> 같은 자식 방향이 뒤집혀요.</p>
 </div>
 <div class="sum" hidden>
   <div class="summary-group"><h4>최종 답</h4>
@@ -28,5 +46,5 @@
     <p>H(G, K)</p><p>G(D, E) · D(–, F)</p>
     <p>K(M, –) · M(N, P) · N(T, S) · T(R, –)</p>
   </div>
-  <div class="summary-group"><h4>관련 개념 정리</h4><p><a href="../../복습노트/1102/정리노트_1102_Tree.html#s1-traversal">중위와 후위 순회</a>에서 루트를 방문하는 시점을 비교하면 각 구간을 어디서 나눌지 알 수 있어요.</p></div>
+  <div class="summary-group"><h4>관련 개념 정리</h4><p><a href="../../복습노트/1102/정리노트_1102_Tree.html#s1-traversal">중위와 후위 순회</a>의 방문 순서를 이용하면 중위 번호표를 기준으로 후위 역순을 BST처럼 삽입해 트리를 복원할 수 있어요.</p></div>
 </div>

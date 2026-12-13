@@ -2,60 +2,80 @@
   "version": 1,
   "id": "p8-reconstruct",
   "kind": "bst-trace",
-  "title": "중위와 후위 순회로 이진트리 복원하기",
-  "help": "다음 버튼을 눌러 새로 찾은 루트가 어느 가지에 붙는지 확인해요.",
-  "height": 368,
-  "nodeRadius": 17,
+  "title": "번호표 + BST 삽입법으로 이진트리 복원하기",
+  "help": "다음 버튼을 눌러 후위 역순 노드가 중위 번호(아래 숫자) 비교를 따라 어느 자리에 매달리는지 확인해요.",
+  "height": 410,
+  "nodeRadius": 16,
+  "queue": [
+    "H(5)",
+    "K(12)",
+    "M(10)",
+    "P(11)",
+    "N(8)",
+    "S(9)",
+    "T(7)",
+    "R(6)",
+    "G(3)",
+    "E(4)",
+    "D(1)",
+    "F(2)"
+  ],
   "steps": [
     {
-      "tag": "전체 루트",
-      "msg": "후위 순회에서 마지막으로 방문하는 H를 맨 위에 놓아요.",
+      "tag": "H(5) 루트 확정",
+      "msg": "후위 역순 첫 노드 H(5)를 전체 루트에 놓아요.",
+      "cmp": "루트 = H(5)",
+      "queueDone": 1,
+      "queueCur": 0,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": true
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [],
       "key": false,
-      "summary": "전체 루트",
+      "summary": "H(5)",
       "vars": "1 / 12"
     },
     {
-      "tag": "두 구간의 루트",
-      "msg": "후위에서 왼쪽 네 글자의 마지막은 G, 오른쪽 일곱 글자의 마지막은 K예요.",
+      "tag": "K(12) 삽입",
+      "msg": "12 > 5(H) 경로를 따라 H(5)의 오른쪽에 매달아요.",
+      "cmp": "12 > 5(H)",
+      "queueDone": 2,
+      "queueCur": 1,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": true
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": true
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
-        {
-          "from": "H",
-          "to": "G",
-          "hi": true
-        },
         {
           "from": "H",
           "to": "K",
@@ -63,517 +83,866 @@
         }
       ],
       "key": false,
-      "summary": "두 구간의 루트",
+      "summary": "K(12)",
+      "vars": "2 / 12"
+    },
+    {
+      "tag": "M(10) 삽입",
+      "msg": "10 > 5(H) → 10 < 12(K) 경로를 따라 K(12)의 왼쪽에 매달아요.",
+      "cmp": "10 > 5(H) → 10 < 12(K)",
+      "queueDone": 3,
+      "queueCur": 2,
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "K",
+          "hi": true
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "M(10)",
       "vars": "3 / 12"
     },
     {
-      "tag": "G의 왼쪽",
-      "msg": "중위 D F G E에서 G 왼쪽의 두 노드 중 후위 F D의 마지막인 D가 왼쪽 자식이에요.",
+      "tag": "P(11) 삽입",
+      "msg": "11 > 5(H) → 11 < 12(K) → 11 > 10(M) 경로를 따라 M(10)의 오른쪽에 매달아요.",
+      "cmp": "11 > 5(H) → 11 < 12(K) → 11 > 10(M)",
+      "queueDone": 4,
+      "queueCur": 3,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": true
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
         {
           "from": "H",
-          "to": "G",
-          "hi": false
-        },
-        {
-          "from": "H",
           "to": "K",
-          "hi": false
+          "hi": true
         },
         {
-          "from": "G",
-          "to": "D",
+          "from": "K",
+          "to": "M",
+          "hi": true
+        },
+        {
+          "from": "M",
+          "to": "P",
           "hi": true
         }
       ],
       "key": false,
-      "summary": "G의 왼쪽",
+      "summary": "P(11)",
       "vars": "4 / 12"
     },
     {
-      "tag": "G의 오른쪽",
-      "msg": "중위 D F G E에서 G 뒤에는 E 하나만 남아요. E를 G의 오른쪽에 놓아요.",
+      "tag": "N(8) 삽입",
+      "msg": "8 > 5(H) → 8 < 12(K) → 8 < 10(M) 경로를 따라 M(10)의 왼쪽에 매달아요.",
+      "cmp": "8 > 5(H) → 8 < 12(K) → 8 < 10(M)",
+      "queueDone": 5,
+      "queueCur": 4,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": true
+          "id": "P",
+          "label": "P",
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
         {
           "from": "H",
-          "to": "G",
-          "hi": false
-        },
-        {
-          "from": "H",
           "to": "K",
+          "hi": true
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": true
+        },
+        {
+          "from": "M",
+          "to": "P",
           "hi": false
         },
         {
-          "from": "G",
-          "to": "D",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "E",
+          "from": "M",
+          "to": "N",
           "hi": true
         }
       ],
       "key": false,
-      "summary": "G의 오른쪽",
+      "summary": "N(8)",
       "vars": "5 / 12"
     },
     {
-      "tag": "D의 오른쪽",
-      "msg": "중위 D F에서 F가 D 뒤에 있으므로 오른쪽 자식이에요.",
+      "tag": "S(9) 삽입",
+      "msg": "9 > 5(H) → 9 < 12(K) → 9 < 10(M) → 9 > 8(N) 경로를 따라 N(8)의 오른쪽에 매달아요.",
+      "cmp": "9 > 5(H) → 9 < 12(K) → 9 < 10(M) → 9 > 8(N)",
+      "queueDone": 6,
+      "queueCur": 5,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": false
+          "id": "P",
+          "label": "P",
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "F",
-          "label": "F",
-          "x": 135,
-          "y": 220,
-          "hi": true
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
         {
           "from": "H",
-          "to": "G",
+          "to": "K",
+          "hi": true
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": true
+        },
+        {
+          "from": "M",
+          "to": "P",
           "hi": false
         },
+        {
+          "from": "M",
+          "to": "N",
+          "hi": true
+        },
+        {
+          "from": "N",
+          "to": "S",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "S(9)",
+      "vars": "6 / 12"
+    },
+    {
+      "tag": "T(7) 삽입",
+      "msg": "7 > 5(H) → 7 < 12(K) → 7 < 10(M) → 7 < 8(N) 경로를 따라 N(8)의 왼쪽에 매달아요.",
+      "cmp": "7 > 5(H) → 7 < 12(K) → 7 < 10(M) → 7 < 8(N)",
+      "queueDone": 7,
+      "queueCur": 6,
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
+        }
+      ],
+      "edges": [
         {
           "from": "H",
           "to": "K",
+          "hi": true
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": true
+        },
+        {
+          "from": "M",
+          "to": "P",
           "hi": false
         },
         {
-          "from": "G",
-          "to": "D",
+          "from": "M",
+          "to": "N",
+          "hi": true
+        },
+        {
+          "from": "N",
+          "to": "S",
           "hi": false
         },
         {
-          "from": "G",
-          "to": "E",
+          "from": "N",
+          "to": "T",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "T(7)",
+      "vars": "7 / 12"
+    },
+    {
+      "tag": "R(6) 삽입",
+      "msg": "6 > 5(H) → 6 < 12(K) → 6 < 10(M) → 6 < 8(N) → 6 < 7(T) 경로를 따라 T(7)의 왼쪽에 매달아요.",
+      "cmp": "6 > 5(H) → 6 < 12(K) → 6 < 10(M) → 6 < 8(N) → 6 < 7(T)",
+      "queueDone": 8,
+      "queueCur": 7,
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "sub": "6",
+          "x": 275,
+          "y": 362,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "K",
+          "hi": true
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": true
+        },
+        {
+          "from": "M",
+          "to": "P",
           "hi": false
         },
         {
-          "from": "D",
-          "to": "F",
+          "from": "M",
+          "to": "N",
+          "hi": true
+        },
+        {
+          "from": "N",
+          "to": "S",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": true
+        },
+        {
+          "from": "T",
+          "to": "R",
           "hi": true
         }
       ],
       "key": true,
-      "summary": "D의 오른쪽",
-      "vars": "6 / 12"
+      "summary": "R(6)",
+      "vars": "8 / 12"
     },
     {
-      "tag": "K의 왼쪽",
-      "msg": "중위에서 K 뒤는 비어 있어요. K 앞 여섯 노드의 후위가 R T S N P M으로 끝나요.",
+      "tag": "G(3) 삽입",
+      "msg": "3 < 5(H) 경로를 따라 H(5)의 왼쪽에 매달아요.",
+      "cmp": "3 < 5(H)",
+      "queueDone": 9,
+      "queueCur": 8,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
-        },
-        {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "F",
-          "label": "F",
-          "x": 135,
-          "y": 220,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "M",
           "label": "M",
-          "x": 435,
-          "y": 165,
-          "hi": true
-        }
-      ],
-      "edges": [
-        {
-          "from": "H",
-          "to": "G",
-          "hi": false
-        },
-        {
-          "from": "H",
-          "to": "K",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "D",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "E",
-          "hi": false
-        },
-        {
-          "from": "D",
-          "to": "F",
-          "hi": false
-        },
-        {
-          "from": "K",
-          "to": "M",
-          "hi": true
-        }
-      ],
-      "key": false,
-      "summary": "K의 왼쪽",
-      "vars": "7 / 12"
-    },
-    {
-      "tag": "M의 두 자식",
-      "msg": "중위에서 M 왼쪽은 네 노드, 오른쪽은 P예요. 후위 R T S N의 마지막 N을 왼쪽에 놓아요.",
-      "nodes": [
-        {
-          "id": "H",
-          "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
-        },
-        {
-          "id": "K",
-          "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
-        },
-        {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "F",
-          "label": "F",
-          "x": 135,
-          "y": 220,
-          "hi": false
-        },
-        {
-          "id": "M",
-          "label": "M",
-          "x": 435,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "N",
-          "label": "N",
-          "x": 355,
-          "y": 220,
-          "hi": true
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "P",
           "label": "P",
-          "x": 515,
-          "y": 220,
-          "hi": true
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "sub": "6",
+          "x": 275,
+          "y": 362,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "sub": "3",
+          "x": 137,
+          "y": 146,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
-        {
-          "from": "H",
-          "to": "G",
-          "hi": false
-        },
         {
           "from": "H",
           "to": "K",
           "hi": false
         },
         {
-          "from": "G",
-          "to": "D",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "E",
-          "hi": false
-        },
-        {
-          "from": "D",
-          "to": "F",
-          "hi": false
-        },
-        {
           "from": "K",
           "to": "M",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "P",
           "hi": false
         },
         {
           "from": "M",
           "to": "N",
-          "hi": true
+          "hi": false
         },
         {
-          "from": "M",
-          "to": "P",
+          "from": "N",
+          "to": "S",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
+          "from": "T",
+          "to": "R",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "G",
           "hi": true
         }
       ],
       "key": false,
-      "summary": "M의 두 자식",
+      "summary": "G(3)",
       "vars": "9 / 12"
     },
     {
-      "tag": "N의 두 자식",
-      "msg": "중위 R T N S에서 N의 왼쪽은 R T, 오른쪽은 S예요. 후위 R T에서 T가 왼쪽 루트예요.",
+      "tag": "E(4) 삽입",
+      "msg": "4 < 5(H) → 4 > 3(G) 경로를 따라 G(3)의 오른쪽에 매달아요.",
+      "cmp": "4 < 5(H) → 4 > 3(G)",
+      "queueDone": 10,
+      "queueCur": 9,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
-        },
-        {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "F",
-          "label": "F",
-          "x": 135,
-          "y": 220,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "M",
           "label": "M",
-          "x": 435,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "N",
-          "label": "N",
-          "x": 355,
-          "y": 220,
-          "hi": false
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "P",
           "label": "P",
-          "x": 515,
-          "y": 220,
-          "hi": false
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "T",
-          "label": "T",
-          "x": 275,
-          "y": 275,
-          "hi": true
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "S",
           "label": "S",
-          "x": 435,
-          "y": 275,
-          "hi": true
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "sub": "6",
+          "x": 275,
+          "y": 362,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "sub": "3",
+          "x": 137,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "sub": "4",
+          "x": 183,
+          "y": 200,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
         {
           "from": "H",
-          "to": "G",
-          "hi": false
-        },
-        {
-          "from": "H",
           "to": "K",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "D",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "E",
-          "hi": false
-        },
-        {
-          "from": "D",
-          "to": "F",
           "hi": false
         },
         {
@@ -583,7 +952,182 @@
         },
         {
           "from": "M",
+          "to": "P",
+          "hi": false
+        },
+        {
+          "from": "M",
           "to": "N",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "S",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
+          "from": "T",
+          "to": "R",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "G",
+          "hi": true
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "E(4)",
+      "vars": "10 / 12"
+    },
+    {
+      "tag": "D(1) 삽입",
+      "msg": "1 < 5(H) → 1 < 3(G) 경로를 따라 G(3)의 왼쪽에 매달아요.",
+      "cmp": "1 < 5(H) → 1 < 3(G)",
+      "queueDone": 11,
+      "queueCur": 10,
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "sub": "6",
+          "x": 275,
+          "y": 362,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "sub": "3",
+          "x": 137,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "sub": "4",
+          "x": 183,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "sub": "1",
+          "x": 45,
+          "y": 200,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "K",
+          "to": "M",
           "hi": false
         },
         {
@@ -592,133 +1136,189 @@
           "hi": false
         },
         {
-          "from": "N",
-          "to": "T",
-          "hi": true
+          "from": "M",
+          "to": "N",
+          "hi": false
         },
         {
           "from": "N",
           "to": "S",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
+          "from": "T",
+          "to": "R",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "G",
+          "hi": true
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
           "hi": true
         }
       ],
       "key": false,
-      "summary": "N의 두 자식",
+      "summary": "D(1)",
       "vars": "11 / 12"
     },
     {
-      "tag": "T의 왼쪽",
-      "msg": "중위에서 R이 T보다 앞서므로 왼쪽에 붙여요.",
+      "tag": "F(2) 삽입",
+      "msg": "2 < 5(H) → 2 < 3(G) → 2 > 1(D) 경로를 따라 D(1)의 오른쪽에 매달아요.",
+      "cmp": "2 < 5(H) → 2 < 3(G) → 2 > 1(D)",
+      "queueDone": 12,
+      "queueCur": 11,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
-        },
-        {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "F",
-          "label": "F",
-          "x": 135,
-          "y": 220,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "M",
           "label": "M",
-          "x": 435,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "N",
-          "label": "N",
-          "x": 355,
-          "y": 220,
-          "hi": false
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "P",
           "label": "P",
-          "x": 515,
-          "y": 220,
-          "hi": false
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "T",
-          "label": "T",
-          "x": 275,
-          "y": 275,
-          "hi": false
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "S",
           "label": "S",
-          "x": 435,
-          "y": 275,
-          "hi": false
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "R",
           "label": "R",
-          "x": 195,
-          "y": 330,
-          "hi": true
+          "sub": "6",
+          "x": 275,
+          "y": 362,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "sub": "3",
+          "x": 137,
+          "y": 146,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "sub": "4",
+          "x": 183,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "sub": "1",
+          "x": 45,
+          "y": 200,
+          "hi": true,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "sub": "2",
+          "x": 91,
+          "y": 254,
+          "hi": true,
+          "inserted": true,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
         {
           "from": "H",
-          "to": "G",
-          "hi": false
-        },
-        {
-          "from": "H",
           "to": "K",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "D",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "E",
-          "hi": false
-        },
-        {
-          "from": "D",
-          "to": "F",
           "hi": false
         },
         {
@@ -728,17 +1328,12 @@
         },
         {
           "from": "M",
-          "to": "N",
-          "hi": false
-        },
-        {
-          "from": "M",
           "to": "P",
           "hi": false
         },
         {
-          "from": "N",
-          "to": "T",
+          "from": "M",
+          "to": "N",
           "hi": false
         },
         {
@@ -747,128 +1342,183 @@
           "hi": false
         },
         {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
           "from": "T",
           "to": "R",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "G",
+          "hi": true
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": true
+        },
+        {
+          "from": "D",
+          "to": "F",
           "hi": true
         }
       ],
       "key": false,
-      "summary": "T의 왼쪽",
+      "summary": "F(2)",
       "vars": "12 / 12"
     },
     {
-      "tag": "복원 완료",
-      "msg": "후위로 읽으면 F D E G, R T S N P M K, H 순서가 돼요.",
+      "tag": "복원 완료 · 검산",
+      "msg": "노드를 왼쪽부터 수직 투영하면 중위 1~12(D F G E H R T N S M P K)와 일치하고, 후위 재순회도 입력과 같아요.",
+      "queueDone": 12,
+      "queueCur": null,
       "nodes": [
         {
           "id": "H",
           "label": "H",
-          "x": 290,
-          "y": 55,
-          "hi": false
-        },
-        {
-          "id": "G",
-          "label": "G",
-          "x": 145,
-          "y": 110,
-          "hi": false
+          "sub": "5",
+          "x": 229,
+          "y": 92,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "K",
           "label": "K",
-          "x": 515,
-          "y": 110,
-          "hi": false
-        },
-        {
-          "id": "D",
-          "label": "D",
-          "x": 55,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "E",
-          "label": "E",
-          "x": 235,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "F",
-          "label": "F",
-          "x": 135,
-          "y": 220,
-          "hi": false
+          "sub": "12",
+          "x": 551,
+          "y": 146,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "M",
           "label": "M",
-          "x": 435,
-          "y": 165,
-          "hi": false
-        },
-        {
-          "id": "N",
-          "label": "N",
-          "x": 355,
-          "y": 220,
-          "hi": false
+          "sub": "10",
+          "x": 459,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "P",
           "label": "P",
-          "x": 515,
-          "y": 220,
-          "hi": false
+          "sub": "11",
+          "x": 505,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
-          "id": "T",
-          "label": "T",
-          "x": 275,
-          "y": 275,
-          "hi": false
+          "id": "N",
+          "label": "N",
+          "sub": "8",
+          "x": 367,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "S",
           "label": "S",
-          "x": 435,
-          "y": 275,
-          "hi": false
+          "sub": "9",
+          "x": 413,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "sub": "7",
+          "x": 321,
+          "y": 308,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         },
         {
           "id": "R",
           "label": "R",
-          "x": 195,
-          "y": 330,
-          "hi": false
+          "sub": "6",
+          "x": 275,
+          "y": 362,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "sub": "3",
+          "x": 137,
+          "y": 146,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "sub": "4",
+          "x": 183,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "sub": "1",
+          "x": 45,
+          "y": 200,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "sub": "2",
+          "x": 91,
+          "y": 254,
+          "hi": false,
+          "inserted": false,
+          "ghost": false,
+          "danger": false
         }
       ],
       "edges": [
         {
           "from": "H",
-          "to": "G",
-          "hi": false
-        },
-        {
-          "from": "H",
           "to": "K",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "D",
-          "hi": false
-        },
-        {
-          "from": "G",
-          "to": "E",
-          "hi": false
-        },
-        {
-          "from": "D",
-          "to": "F",
           "hi": false
         },
         {
@@ -878,17 +1528,12 @@
         },
         {
           "from": "M",
-          "to": "N",
-          "hi": false
-        },
-        {
-          "from": "M",
           "to": "P",
           "hi": false
         },
         {
-          "from": "N",
-          "to": "T",
+          "from": "M",
+          "to": "N",
           "hi": false
         },
         {
@@ -897,8 +1542,33 @@
           "hi": false
         },
         {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
           "from": "T",
           "to": "R",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
           "hi": false
         }
       ],
