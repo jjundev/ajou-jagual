@@ -1,6 +1,6 @@
 ---
 name: ds-final-exam-forecast
-description: 자구알(자료구조및알고리즘이해) 기말고사 출제 경향(1210 STT·기출·복습노트 1029~1210)에 맞춘 60분·100점 실전 예상 모의고사를 기말고사대비/v1, v2, v3... 다음 버전 폴더에 자동 생성하고 문제지 PDF와 3-Tier 문제설명 HTML을 검증·발행할 때 사용한다. /ds-final-exam-forecast [--focus <단원>] [--no-hash] [--hard]. 일일 복습팩(ds-review-pack), 기존 복습문제 해설(ds-problem-explain), 수업 직후 확인문제(ds-concept-check)에는 사용하지 않는다.
+description: 자구알(자료구조및알고리즘이해) 기말고사 출제 경향(1210 STT·기출·복습노트 1029~1210)에 맞춘 60분·100점 실전 예상 모의고사를 기말고사대비/v1, v2, v3... 다음 버전 폴더에 자동 생성하고 문제지 PDF와 3-Tier 문제설명 HTML을 검증·발행할 때 사용한다. /ds-final-exam-forecast [--focus <단원>] [--no-hash] [--hard] [--past-only]. 기존 기출문제만으로 시험지를 요청하면 --past-only를 사용한다. 일일 복습팩(ds-review-pack), 기존 복습문제 해설(ds-problem-explain), 수업 직후 확인문제(ds-concept-check)에는 사용하지 않는다.
 ---
 
 # 자구알 기말고사 예상 모의고사 (`ds-final-exam-forecast`)
@@ -18,6 +18,7 @@ description: 자구알(자료구조및알고리즘이해) 기말고사 출제 �
 - `--focus <단원목록>`: 예) `--focus avl,graph` — 지정 단원의 비중·소문항 깊이를 강화한다.
 - `--no-hash`: 11장 해싱 문항을 제외하고 트리·힙·그래프·정렬에 배점을 재분배한다(기본값은 해싱 포함).
 - `--hard`: 복합 회전·경계 케이스·비교 분석 비중을 높인 심화 난이도로 편성한다.
+- `--past-only` (기본값 `false`): **기존 실제 기출 원문만** 선발한다. 생략하면 기존 예상 모의고사 방식 그대로 진행한다. 예) `/ds-final-exam-forecast --past-only --focus avl,graph --hard`. `--no-hash`와도 조합할 수 있다.
 
 ## 실행 절차
 
@@ -34,18 +35,36 @@ description: 자구알(자료구조및알고리즘이해) 기말고사 출제 �
 - `pdf_run` / `explain_run`: 비어 있는 `tmp/` 스테이징 경로
 - `previous_versions`: `v1..v(N-1)`에서 이미 출제한 문항 제목 및 사용된 인터랙티브 위젯 ID 목록(`widgets`) 요약
 
+기출 전용이면 위 `next-version` 명령 끝에 `--past-only`를 붙인다. `past_candidates`에 실제 기출 예비 후보와 이전 사용 내역(`used`), `previous_versions[].past_sources`에 회차별 출처가 추가된다. `--focus`·`--hard`·`--no-hash`는 2단계 선발 시 적용한다.
+
 ### 2. 출제 경향 확인 및 7문항 설계 · 독립 검산
 1. [exam-trend.md](references/exam-trend.md)를 읽고 출제 경향, 배점(P1 18점 6소문항 + P2~P7 82점), 12장 탐색 2문항(AVL 트리 확정), 파이프라인 필수 마크업 제약을 확인한다.
 2. **회차별 교차 출제 전략**: `previous_versions`의 문항 제목과 `widgets` 이력을 확인해 직전 회차에 출제한 세부 알고리즘·수치를 피하고, [exam-trend.md](references/exam-trend.md)의 교차 출제 후보 풀에서 덜 출제된 세부 알고리즘을 우선 편성한다. 단, **P1 단답·선택 6소문항(18점)**과 **12장 AVL 트리(1문항)**는 매 회차 필수로 유지한다.
 3. 문항을 확정하기 전에 독립 Python 검산 스크립트(`verify_all.py`)를 작성해 실행하고, 모든 수치·순회·배열 상태·회전 단계를 100% 검증한다.
 
+**기출 전용일 때** [기출 선발 기준](references/exam-trend.md#기출-전용-선발)을 추가 적용한다. 기존 편성·교차 출제 기준에 맞는 미사용 원문을 먼저 고르고, 해당 자리에 적합한 미사용 후보가 소진되면 재사용한다. 복습노트·STT는 선발과 검산·해설에만 쓴다. 조건을 충족할 수 없으면 부족한 단원·문항 수와 이유를 보고하고 발행하지 않는다.
+
 ### 3. 원고 아카이브 JSON 작성
 `archive_path`(`기말고사대비/vN/.pack/자료_복습팩/복습문제_1029-1210_FinalMockVN.json`)를 작성한다. 다음 계약을 반드시 지켜야 한다:
 - `version`: `1`, `name`: `"복습문제_1029-1210_FinalMockVN.html"`, `html_sha256`: `""`, `scripts`: `[]`
-- 각 문항 카드: `<article class="card" id="pK" data-source="lecture-mock-final-vN-pK" data-source-kind="lecture-code">`
+- 기본 모드 문항 카드: `<article class="card" id="pK" data-source="lecture-mock-final-vN-pK" data-source-kind="lecture-code">`
 - 소문항은 `<ul><li>(a) ...</li><li>(b) ...</li></ul>` 형식 사용(`<ol>` 금지, 원문자 `①-⑳` 금지)
-- 모든 카드에 `<details class="original"><summary>출제 근거 보기</summary><p>...</p></details>` 필수 포함(단, 내부에 `(a)`/`(b)` 목록을 넣지 않는다)
+- 기본 모드 모든 카드에 `<details class="original"><summary>출제 근거 보기</summary><p>...</p></details>` 필수 포함(단, 내부에 `(a)`/`(b)` 목록을 넣지 않는다)
 - 그래프·트리 그림이 필요하면 정적 inline `<figure><svg ...>...</svg></figure>` 사용
+
+#### 기출 전용 원고 작성 및 검증
+
+1. [출처 표기 예시](references/exam-trend.md#기출-전용-선발)에 따라 선발한 출처 맵을 `tmp/` 아래 별도 JSON으로 저장한다. 다음 명령으로 문제은행에서 문항 본문과 기출 원문 블록을 생성한다. **해싱 제외 시** 아래 두 명령 끝에 모두 `--no-hash`를 붙인다.
+2. 원고 최상위 `past_sources`에 출처 맵을 그대로 저장한다. 각 카드의 `data-source-kind="past-exam"`, `data-source`는 반환된 `source`를 쓴다. `problem`과 `original`은 반환된 HTML 전체를 그대로 넣는다. 제목에는 단원과 조정한 배점을 쓰고, 힌트·풀이·정답은 별도로 작성한다. 출제 조건을 제목이나 힌트에 추가하지 않는다.
+3. `[그림…]` 전사가 있는 문항은 전사를 유지하고 필요하면 `problem`의 직계 자식으로 `<figure><svg ...>...</svg></figure>`를 추가한다. `check-past`는 보조 SVG 내부를 대조하지 않으므로 정점·간선·가중치·배치를 원본과 직접 대조한다.
+4. `check-past` 통과 후에만 PDF를 빌드한다. 선택한 발췌가 독립적으로 풀리는지, 공통 지문·그림 정보·지시 대상이 빠지지 않았는지 원본과 직접 대조한다. 원고를 수정하면 재검사한다.
+
+```sh
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py past-cards --selection "<출처 맵.json>"
+.venv/bin/python .agents/skills/ds-final-exam-forecast/scripts/forecast_helper.py check-past --archive "<archive_path>"
+```
+
+기출 전용이면 아래 4·5단계의 **`write-pdf-review`와 `write-explain-review` 두 명령 모두** 끝에 `--past-only`를 붙이고, 해싱 제외 시 `--no-hash`도 붙인다. 두 명령은 빌드·추출 당시의 원고 해시와 기출 원문을 다시 검사한다. 실패하면 발행하지 않는다. 기존 PDF·해설 도구에는 두 플래그를 전달하지 않는다.
 
 ### 4. 문제지 PDF 빌드 · 시각 확인 · 발행
 ```sh
@@ -96,4 +115,5 @@ rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf" # 
 ### 6. 최종 보고
 - 발행된 `기말고사대비/vN/`의 문제지 PDF·문제설명 HTML 클릭 가능한 링크
 - 문항 구성표(문항별 배점·단원·이전 회차 대비 변주 포인트)
+- 기출 전용이면 변주 포인트 대신 문항별 기출 ID와 발췌 행(P1은 소문항별), 재사용 사유, `check-past` 결과를 보고한다.
 - 독립 검산(`verify_all.py`)·PDF 검사·Playwright 브라우저 검사 결과 요약

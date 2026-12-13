@@ -9,6 +9,8 @@ import sys
 import time
 from pathlib import Path
 
+import past_exam
+
 VERSION_RE = re.compile(r"^v([1-9]\d*)$")
 TITLE_RE = re.compile(r"<h3[^>]*>(.*?)</h3>", re.S)
 TAG_RE = re.compile(r"<[^>]+>")
@@ -18,7 +20,7 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def summarize_previous(root: Path) -> list[dict]:
+def summarize_previous(root: Path, past_only: bool = False) -> list[dict]:
     entries = []
     if not root.is_dir():
         return entries
@@ -31,10 +33,13 @@ def summarize_previous(root: Path) -> list[dict]:
     for num, folder in sorted(versions):
         pack_dir = folder / ".pack" / "자료_복습팩"
         problems = []
+        past_sources = {}
         if pack_dir.is_dir():
             for jf in sorted(pack_dir.glob("복습문제_*.json")):
                 try:
                     data = json.loads(jf.read_text(encoding="utf-8"))
+                    if past_only:
+                        past_sources.update(data.get("past_sources", {}))
                     markup = "\n".join(data.get("sections", []))
                     for tm in TITLE_RE.finditer(markup):
                         problems.append(TAG_RE.sub("", tm.group(1)).strip())
@@ -49,6 +54,7 @@ def summarize_previous(root: Path) -> list[dict]:
             "folder": str(folder),
             "problems": problems,
             "widgets": widgets,
+            **({"past_sources": past_sources} if past_only else {}),
         })
     return entries
 
@@ -56,7 +62,7 @@ def summarize_previous(root: Path) -> list[dict]:
 def cmd_next_version(args: argparse.Namespace) -> int:
     repo = Path(args.repo).resolve()
     root = repo / args.root
-    prev = summarize_previous(root)
+    prev = summarize_previous(root, args.past_only)
     next_num = max((int(item["version"][1:]) for item in prev), default=0) + 1
     version = f"v{next_num}"
     slug = f"FinalMockV{next_num}"
@@ -73,7 +79,26 @@ def cmd_next_version(args: argparse.Namespace) -> int:
         "explain_run": f"tmp/ds-problem-explain/final-mock-{version}-{ts}",
         "previous_versions": prev,
     }
+    if args.past_only:
+        payload["past_candidates"] = past_exam.inventory(repo, prev)
+        if not payload["past_candidates"]:
+            raise ValueError("사용 가능한 기출이 없습니다.")
     print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_past_cards(args: argparse.Namespace) -> int:
+    repo = Path(args.repo).resolve()
+    selection = json.loads((repo / args.selection).read_text(encoding="utf-8-sig"))
+    fields = past_exam.card_fields(repo, selection, args.no_hash)
+    print(json.dumps(fields, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_check_past(args: argparse.Namespace) -> int:
+    repo = Path(args.repo).resolve()
+    count = past_exam.check_archive(repo, repo / args.archive, args.no_hash)
+    print(f"PAST CHECK PASS ({count} cards, 6 short questions)")
     return 0
 
 
@@ -289,6 +314,13 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
 
 def cmd_write_pdf_review(args: argparse.Namespace) -> int:
     pdf_run = Path(args.pdf_run).resolve()
+    if args.past_only:
+        report = json.loads((pdf_run / "report.json").read_text(encoding="utf-8"))
+        source = Path(report["source"])
+        archive = source.parent / ".pack" / "자료_복습팩" / source.with_suffix(".json").name
+        if sha256(archive) != report["source_sha256"]:
+            raise ValueError("PDF 빌드 이후 원고가 변경되었습니다.")
+        past_exam.check_archive(Path(args.repo).resolve(), archive, args.no_hash)
     rev_path = pdf_run / "review.json"
     rev = json.loads(rev_path.read_text(encoding="utf-8"))
     rev["status"] = "pass"
@@ -310,6 +342,11 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
 
     archive = Path(args.archive)
     archive_abs = archive if archive.is_absolute() else (repo / archive)
+    if args.past_only:
+        source = json.loads((target_dir / "source.json").read_text(encoding="utf-8"))
+        if sha256(archive_abs) != source["sha256"]:
+            raise ValueError("해설 추출 이후 원고가 변경되었습니다.")
+        past_exam.check_archive(repo, archive_abs, args.no_hash)
     ref_paths = [
         repo / ".agents/skills/ds-problem-explain/references/authoring.md",
         repo / ".agents/skills/ds-problem-explain/references/widgets.md",
@@ -372,7 +409,16 @@ def main() -> int:
     p_next = sub.add_parser("next-version", help="Find next vN folder and summarize previous versions")
     p_next.add_argument("--repo", default=".")
     p_next.add_argument("--root", default="기말고사대비")
+    p_next.add_argument("--past-only", action="store_true", help="Include real exam candidates and usage history")
     p_next.set_defaults(func=cmd_next_version)
+
+    p_cards = sub.add_parser("past-cards", help="Typeset selected bank questions without rewriting them")
+    p_cards.add_argument("--selection", required=True, help="JSON file containing the past_sources map")
+    p_cards.set_defaults(func=cmd_past_cards)
+
+    p_check = sub.add_parser("check-past", help="Compare every question with its bank source")
+    p_check.add_argument("--archive", required=True)
+    p_check.set_defaults(func=cmd_check_past)
 
     p_br = sub.add_parser("browser-check", help="Run Playwright checks against mpe_cli.py preview")
     p_br.add_argument("--repo", default=".")
@@ -394,8 +440,18 @@ def main() -> int:
     p_exp.add_argument("--source-evidence", default="Verified against 1210 STT exam trend, past exam bank, and rendered PDF PNGs.")
     p_exp.set_defaults(func=cmd_write_explain_review)
 
+    for command in (p_cards, p_check, p_pdf):
+        command.add_argument("--repo", default=".")
+    for command in (p_pdf, p_exp):
+        command.add_argument("--past-only", action="store_true", help="Require bank match before passing review")
+    for command in (p_cards, p_check, p_pdf, p_exp):
+        command.add_argument("--no-hash", action="store_true", help="Check the six-question version without hashing")
+
     args = parser.parse_args()
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (ValueError, OSError, KeyError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
