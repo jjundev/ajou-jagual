@@ -2844,6 +2844,13 @@
           "new": "- `solve`: 산문 문단 대신 인라인 주석 코드(`<pre><code>`) 또는 2열 `<table class=\"cmp\">`(단계·식 | 근거)를 우선 사용하며, 모든 소문항의 `data-subpart`와 최종 답을 포함한다. Tier 2·3의 트리·힙·그래프·정렬·탐색·해싱 추적 문항은 [위젯 규칙](widgets.md)의 선언적 인터랙티브 위젯(`widget-slot`)을 기본 포함한다. 또한 **BST·AVL·힙·허프만·수식 트리·MST(신장 트리)처럼 트리를 구성·복원하는 문항**은 괄호 표기나 표만으로 끝내지 않고, 해당 `data-subpart` 최종 답 바로 위에 **최종 완성 트리의 정적 inline `<figure class=\"figure\"><svg ...>`**를 직접 배치해 클릭 없이 즉시 답을 대조할 수 있게 한다(인라인 `style` 금지, `fig-ink`/`fig-accent`/`fig-text`/`fig-muted` 클래스 사용).\n"
         }
       ]
+    },
+    {
+      "destination": "assets/note-template.html",
+      "base_sha256": "254cac8bd506f2c34c751ab2fca38c7651d50127eef2539f2963611a0b1cbf43",
+      "current_sha256": "788f51036c704f632097aed90a45ad974fc5de9c041e436cd2cf6399b8f60790",
+      "reason": "User approved 2026-12-13: visually separate each non-main subpart (a)/(b)/... into a bordered card section with top subpart badge",
+      "inserted_text": "\n    .layer [data-subpart]:not([data-subpart=\"main\"]) { position: relative; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }\n    .layer [data-subpart]:not([data-subpart=\"main\"])::before { content: \"(\" attr(data-subpart) \")\"; display: block; width: fit-content; margin-bottom: var(--s3); padding: 2px var(--s2); border-radius: 6px; background: var(--surface); color: var(--accent-ink); font-size: var(--fs-small); font-weight: 700; line-height: 1.4; }\n    .layer [data-subpart]:not([data-subpart=\"main\"]) > :first-child { margin-top: 0; }\n    .layer [data-subpart]:not([data-subpart=\"main\"]) > :last-child { margin-bottom: 0; }"
     }
   ],
   "common_sync": {

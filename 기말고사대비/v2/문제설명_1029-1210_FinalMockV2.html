@@ -82,6 +82,10 @@
     .layer p { margin: var(--s3) 0; }
     .verdict-card { padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .layer .part, .layer [data-subpart] + [data-subpart] { margin-top: var(--s4); }
+    .layer [data-subpart]:not([data-subpart="main"]) { position: relative; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+    .layer [data-subpart]:not([data-subpart="main"])::before { content: "(" attr(data-subpart) ")"; display: block; width: fit-content; margin-bottom: var(--s3); padding: 2px var(--s2); border-radius: 6px; background: var(--surface); color: var(--accent-ink); font-size: var(--fs-small); font-weight: 700; line-height: 1.4; }
+    .layer [data-subpart]:not([data-subpart="main"]) > :first-child { margin-top: 0; }
+    .layer [data-subpart]:not([data-subpart="main"]) > :last-child { margin-bottom: 0; }
     .layer li + li { margin-top: var(--s3); }
     .sum > p + p, .sum > .summary-group + .summary-group { margin-top: var(--s5); }
     .sum h4 { margin: 0 0 var(--s3); font-size: inherit; line-height: 1.5; }
