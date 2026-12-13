@@ -78,6 +78,7 @@ def cmd_next_version(args: argparse.Namespace) -> int:
         "pdf_run": f"tmp/ds-review-pdf/final-mock-{version}-{ts}",
         "explain_run": f"tmp/ds-problem-explain/final-mock-{version}-{ts}",
         "previous_versions": prev,
+        "final_profiles": past_exam.final_profiles(repo),
     }
     if args.past_only:
         payload["past_candidates"] = past_exam.inventory(repo, prev)
@@ -99,6 +100,71 @@ def cmd_check_past(args: argparse.Namespace) -> int:
     repo = Path(args.repo).resolve()
     count = past_exam.check_archive(repo, repo / args.archive, args.no_hash)
     print(f"PAST CHECK PASS ({count} cards, 6 short questions)")
+    return 0
+
+
+def check_plan(repo, archive, no_hash=False):
+    scripts = str(Path(__file__).resolve().parents[2] / "ds-review-pack/scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    from html2md import Builder
+
+    data = json.loads(archive.read_text(encoding="utf-8"))
+    parser = Builder()
+    parser.feed("\n".join(data["sections"]))
+    cards = list(parser.root.find_all(lambda n: n.tag == "article" and "card" in n.classes))
+    plan = data.get("exam_plan")
+    if not cards or not isinstance(plan, list) or len(plan) != len(cards):
+        raise ValueError("exam_plan과 대문항 수가 일치해야 합니다.")
+    pool = past_exam.candidates(repo) if "past_sources" in data else {}
+    minutes = points = search = 0
+    avl = False
+    for i, (card, row) in enumerate(zip(cards, plan), 1):
+        pid = f"p{i}"
+        if card.attrs.get("id") != pid or not isinstance(row, dict):
+            raise ValueError(f"{pid}: 카드 순서 또는 편성표 오류")
+        duration = row.get("minutes")
+        if type(duration) not in (int, float) or not 0 < duration <= 60:
+            raise ValueError(f"{pid}: 예상 풀이 시간 오류")
+        minutes += duration
+        title = next(card.find_all(lambda n: n.tag == "h3"), None)
+        match = re.search(r"\((\d+)점\)\s*$", title.text() if title else "")
+        if not match or int(match[1]) <= 0:
+            raise ValueError(f"{pid}: 제목 끝에 (배점숫자점) 필요")
+        score = int(match[1])
+        points += score
+        body = next(card.find_all(lambda n: "problem" in n.classes), None)
+        if body is None:
+            raise ValueError(f"{pid}: 문제 본문 누락")
+        text = body.text()
+        chapter = row.get("chapter")
+        if no_hash and (chapter == 11 or past_exam.HASH.search(text)):
+            raise ValueError(f"{pid}: 해싱 제외 위반")
+        if i == 1:
+            if score != 18 or len(list(body.find_all(lambda n: n.tag == "li"))) != 6:
+                raise ValueError("P1은 6소문항 총 18점이어야 합니다.")
+            continue
+        if type(chapter) is not int or chapter not in range(7, 13):
+            raise ValueError(f"{pid}: 주 단원은 7~12장이어야 합니다.")
+        if pool:
+            ref = data["past_sources"][pid].partition("#")[0]
+            if chapter not in pool[ref]["chapters"]:
+                raise ValueError(f"{pid}: 기출 단원 불일치")
+        if "AVL" in text.upper():
+            if chapter != 12:
+                raise ValueError(f"{pid}: AVL은 12장으로 분류하세요.")
+            avl = True
+        search += chapter == 12
+    if search != 2 or not avl:
+        raise ValueError("12장 대문항 2개 중 AVL 포함 필수")
+    if minutes > 60 + 1e-9:
+        raise ValueError(f"예상 풀이 시간 {minutes:g}분이 60분을 초과합니다.")
+    return f"{len(cards)}문항, {points}점, 예상 {minutes:g}분"
+
+
+def cmd_check_plan(args):
+    repo = Path(args.repo).resolve()
+    print("PLAN CHECK PASS", check_plan(repo, repo / args.archive, args.no_hash))
     return 0
 
 
@@ -314,12 +380,13 @@ def cmd_browser_check(args: argparse.Namespace) -> int:
 
 def cmd_write_pdf_review(args: argparse.Namespace) -> int:
     pdf_run = Path(args.pdf_run).resolve()
+    report = json.loads((pdf_run / "report.json").read_text(encoding="utf-8"))
+    source = Path(report["source"])
+    archive = source.parent / ".pack" / "자료_복습팩" / source.with_suffix(".json").name
+    if sha256(archive) != report["source_sha256"]:
+        raise ValueError("PDF 빌드 이후 원고가 변경되었습니다.")
+    check_plan(Path(args.repo).resolve(), archive, args.no_hash)
     if args.past_only:
-        report = json.loads((pdf_run / "report.json").read_text(encoding="utf-8"))
-        source = Path(report["source"])
-        archive = source.parent / ".pack" / "자료_복습팩" / source.with_suffix(".json").name
-        if sha256(archive) != report["source_sha256"]:
-            raise ValueError("PDF 빌드 이후 원고가 변경되었습니다.")
         past_exam.check_archive(Path(args.repo).resolve(), archive, args.no_hash)
     rev_path = pdf_run / "review.json"
     rev = json.loads(rev_path.read_text(encoding="utf-8"))
@@ -342,10 +409,11 @@ def cmd_write_explain_review(args: argparse.Namespace) -> int:
 
     archive = Path(args.archive)
     archive_abs = archive if archive.is_absolute() else (repo / archive)
+    source = json.loads((target_dir / "source.json").read_text(encoding="utf-8"))
+    if sha256(archive_abs) != source["sha256"]:
+        raise ValueError("해설 추출 이후 원고가 변경되었습니다.")
+    check_plan(Path(args.repo).resolve(), archive_abs, args.no_hash)
     if args.past_only:
-        source = json.loads((target_dir / "source.json").read_text(encoding="utf-8"))
-        if sha256(archive_abs) != source["sha256"]:
-            raise ValueError("해설 추출 이후 원고가 변경되었습니다.")
         past_exam.check_archive(repo, archive_abs, args.no_hash)
     ref_paths = [
         repo / ".agents/skills/ds-problem-explain/references/authoring.md",
@@ -420,10 +488,14 @@ def main() -> int:
     p_check.add_argument("--archive", required=True)
     p_check.set_defaults(func=cmd_check_past)
 
+    p_plan = sub.add_parser("check-plan", help="Validate timing, scores and chapter coverage")
+    p_plan.add_argument("--archive", required=True)
+    p_plan.set_defaults(func=cmd_check_plan)
+
     p_br = sub.add_parser("browser-check", help="Run Playwright checks against mpe_cli.py preview")
     p_br.add_argument("--repo", default=".")
     p_br.add_argument("--run", required=True)
-    p_br.add_argument("--min-widgets", type=int, default=4, help="Minimum interactive widgets required (default: 4)")
+    p_br.add_argument("--min-widgets", type=int, default=1, help="Minimum interactive widgets from the authoring audit")
     p_br.set_defaults(func=cmd_browser_check)
 
     p_pdf = sub.add_parser("write-pdf-review", help="Mark PDF review.json as pass")
@@ -440,12 +512,12 @@ def main() -> int:
     p_exp.add_argument("--source-evidence", default="Verified against 1210 STT exam trend, past exam bank, and rendered PDF PNGs.")
     p_exp.set_defaults(func=cmd_write_explain_review)
 
-    for command in (p_cards, p_check, p_pdf):
+    for command in (p_cards, p_check, p_plan, p_pdf):
         command.add_argument("--repo", default=".")
     for command in (p_pdf, p_exp):
         command.add_argument("--past-only", action="store_true", help="Require bank match before passing review")
-    for command in (p_cards, p_check, p_pdf, p_exp):
-        command.add_argument("--no-hash", action="store_true", help="Check the six-question version without hashing")
+    for command in (p_cards, p_check, p_plan, p_pdf, p_exp):
+        command.add_argument("--no-hash", action="store_true", help="Exclude hashing from all questions")
 
     args = parser.parse_args()
     try:

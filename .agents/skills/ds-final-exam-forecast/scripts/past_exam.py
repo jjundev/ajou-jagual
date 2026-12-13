@@ -12,6 +12,26 @@ SCORE = re.compile(r"[\[(]\s*(?:총\s*)?\d+\s*(?:점|points?)\s*[\])]", re.I)
 PART = re.compile(r"^(?:\([a-zA-Z]\.?\)|\([1-9]\d*\)|\d+\))\s*")
 
 
+def final_profiles(repo):
+    """Keep each paper intact for statistics, even if another paper repeats an item."""
+    bank = json.loads((repo / BANK).read_text(encoding="utf-8"))
+    profiles = []
+    for source in bank["sources"]:
+        if not source["reviewed"] or source["exam"] != "기말":
+            continue
+        paper = [p for p in bank["problems"] if p["source"] == source["id"]]
+        scoped = [p for p in paper if p["type"] != "code-write"
+                  and set(p["chapters"]).intersection(range(7, 13))]
+        short = sum(p["type"] in {"blank", "ox", "choice"} for p in scoped)
+        profiles.append({
+            "source": source["id"], "professor": source["professor"],
+            "raw_count": len(paper), "short_count": short,
+            "grouped_count": len(scoped) - max(0, short - 1),
+            "items": [{k: p[k] for k in ("id", "chapters", "type", "points")} for p in scoped],
+        })
+    return profiles
+
+
 def candidates(repo):
     bank = json.loads((repo / BANK).read_text(encoding="utf-8"))
     sources = {s["id"] for s in bank["sources"]
@@ -137,10 +157,14 @@ def typeset(lines, short=False):
 
 def card_fields(repo, selection, no_hash=False):
     pool = candidates(repo)
-    chapters = [{7, 8}, {10}, {9}] + ([] if no_hash else [{11}]) + [{12}, {12}]
-    ids = [f"p{i}" for i in range(1, len(chapters) + 2)]
-    if not isinstance(selection, dict) or set(selection) != set(ids):
-        raise ValueError(f"필수 기출 문항: {', '.join(ids)}")
+    if not isinstance(selection, dict) or "p1" not in selection:
+        raise ValueError("p1부터 기출 출처를 지정하세요.")
+    ids = [f"p{i}" for i in range(1, len(selection) + 1)]
+    if set(selection) != set(ids):
+        raise ValueError("기출 문항 번호는 p1부터 연속이어야 합니다.")
+    possible_search = set()
+    required_search = set()
+    avl = set()
     if not isinstance(selection["p1"], list) or len(selection["p1"]) != 6:
         raise ValueError("p1: 기출 출처 6개 필요")
     seen = set()
@@ -149,11 +173,17 @@ def card_fields(repo, selection, no_hash=False):
         refs = selection[pid] if pid == "p1" else [selection[pid]]
         statements, originals = [], []
         for i, ref in enumerate(refs):
+            if not isinstance(ref, str):
+                raise ValueError(f"{pid}: 기출 ID 필요")
             lines = excerpt(pool, ref)
             text = "\n".join(lines)
             problem = pool[ref.partition("#")[0]]
-            if slot and not chapters[slot - 1].intersection(problem["chapters"]):
-                raise ValueError(f"{pid}: 단원 불일치 {ref}")
+            if slot and 12 in problem["chapters"]:
+                possible_search.add(pid)
+                if "AVL" in text.upper():
+                    avl.add(pid)
+                if pid in avl or problem["chapters"] == [12]:
+                    required_search.add(pid)
             if not slot and "#" not in ref and problem["type"] not in {"blank", "ox", "choice"}:
                 raise ValueError(f"p1: 독립 단답·선택 소문항을 지정하세요: {ref}")
             if slot and problem["type"] in {"blank", "ox"}:
@@ -177,8 +207,10 @@ def card_fields(repo, selection, no_hash=False):
             "original": '<details class="original"><summary>기출 원문 보기</summary>'
                         + "".join(originals) + "</details>",
         }
-    if "AVL" not in fields[ids[-1]]["problem"].upper():
-        raise ValueError(f"{ids[-1]}: AVL 기출 필요")
+    if not avl:
+        raise ValueError("12장 AVL 기출 필요")
+    if len(possible_search) < 2 or len(required_search) > 2:
+        raise ValueError("12장 탐색 대문항 2개 필요")
     return fields
 
 
