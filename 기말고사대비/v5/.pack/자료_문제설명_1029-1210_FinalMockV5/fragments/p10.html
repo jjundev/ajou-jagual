@@ -1,0 +1,16 @@
+<div class="layer eli5" data-explanation="trigger"><h4>풀이 단서</h4><p>괄호는 다음에 분할할 구간의 첫 값을 표시해요. 방금 자리를 확정한 피벗은 다음 구간에서 빼요.</p></div>
+<div class="layer formal" data-explanation="start"><h4>첫 단계</h4><p>27을 기준으로 왼쪽에서 큰 값 37을, 오른쪽에서 작은 값 18을 찾아 교환해요. 다음에는 62와 16을 바꿔요. 두 포인터가 교차할 때 <code>high</code>가 가리키는 12와 27을 맞바꾸면 27은 여섯 번째 칸에 고정돼요.</p></div>
+<div class="layer formal" data-explanation="solve" data-tier="3"><h4>한 층씩 답안에 옮기기</h4>
+<div data-subpart="main"><p>같은 깊이의 구간들을 한 줄에 묶는 방식(BFS)으로 적어 볼게요. 27의 양쪽에 남은 구간은 각각 12와 59로 시작해요. 두 구간에서 12와 59의 자리를 확정하면 다음 피벗은 2, 18, 49예요.</p>
+<div class="table-wrap"><table class="cmp"><thead><tr><th> 단계 </th><th> 배열과 다음 피벗 </th></tr></thead><tbody>
+<tr><td> 시작 </td><td> (27) 4 37 2 62 12 59 16 49 18 </td></tr>
+<tr><td> 1층 분할 후 </td><td> (12) 4 18 2 16 27 (59) 62 49 37 </td></tr>
+<tr><td> 2층 분할 후 </td><td> (2) 4 12 (18) 16 27 (49) 37 59 62 </td></tr>
+<tr><td> 3층 분할 후 </td><td> 2 4 12 16 18 27 37 49 59 62 </td></tr>
+</tbody></table></div>
+<p>강의의 C 함수는 왼쪽 재귀 호출을 끝내고 오른쪽으로 가요. 이 순서(DFS)로 분할 한 번마다 한 줄을 쓴다면 피벗은 27 → 12 → 2 → 18 → 59 → 49 순서예요. 아래에서 ‘확정’ 단계마다 배열을 옮기고 다음 피벗에 괄호를 치면 돼요.</p>
+<div class="widget-slot" data-widget-id="p10-quick-first"></div>
+<p><b>최종 배열은 2, 4, 12, 16, 18, 27, 37, 49, 59, 62예요.</b></p></div></div>
+<div class="layer warn" data-explanation="pitfall"><h4>놓치기 쉬운 점</h4><p>2와 4가 이미 오름차순이어도 길이가 2인 구간이므로 2를 피벗으로 잡아요. 반면 59 오른쪽의 62는 혼자라서 괄호를 치지 않아요.</p></div>
+<div class="sum" hidden><div class="summary-group"><h4>최종 답</h4><p>층별 피벗은 (27) → (12), (59) → (2), (18), (49)예요.</p><p>2, 4, 12, 16, 18, 27, 37, 49, 59, 62</p></div>
+<div class="summary-group"><h4>관련 개념 정리</h4><p><a href="../../복습노트/1126/정리노트_1126_Sorting.html#s1-partition">두 포인터가 교차하는 순간</a>을 확인하고, <a href="../../복습노트/1126/정리노트_1126_Sorting.html#s1-quick">재귀 호출 범위</a>에서 확정된 피벗을 빼는 이유를 살펴봐요.</p></div></div>

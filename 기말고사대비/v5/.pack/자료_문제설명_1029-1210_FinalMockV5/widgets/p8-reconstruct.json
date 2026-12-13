@@ -1,0 +1,910 @@
+{
+  "version": 1,
+  "id": "p8-reconstruct",
+  "kind": "bst-trace",
+  "title": "중위와 후위 순회로 이진트리 복원하기",
+  "help": "다음 버튼을 눌러 새로 찾은 루트가 어느 가지에 붙는지 확인해요.",
+  "height": 368,
+  "nodeRadius": 17,
+  "steps": [
+    {
+      "tag": "전체 루트",
+      "msg": "후위 순회에서 마지막으로 방문하는 H를 맨 위에 놓아요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": true
+        }
+      ],
+      "edges": [],
+      "key": false,
+      "summary": "전체 루트",
+      "vars": "1 / 12"
+    },
+    {
+      "tag": "두 구간의 루트",
+      "msg": "후위에서 왼쪽 네 글자의 마지막은 G, 오른쪽 일곱 글자의 마지막은 K예요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": true
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": true
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "두 구간의 루트",
+      "vars": "3 / 12"
+    },
+    {
+      "tag": "G의 왼쪽",
+      "msg": "중위 D F G E에서 G 왼쪽의 두 노드 중 후위 F D의 마지막인 D가 왼쪽 자식이에요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "G의 왼쪽",
+      "vars": "4 / 12"
+    },
+    {
+      "tag": "G의 오른쪽",
+      "msg": "중위 D F G E에서 G 뒤에는 E 하나만 남아요. E를 G의 오른쪽에 놓아요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "G의 오른쪽",
+      "vars": "5 / 12"
+    },
+    {
+      "tag": "D의 오른쪽",
+      "msg": "중위 D F에서 F가 D 뒤에 있으므로 오른쪽 자식이에요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 135,
+          "y": 220,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "hi": true
+        }
+      ],
+      "key": true,
+      "summary": "D의 오른쪽",
+      "vars": "6 / 12"
+    },
+    {
+      "tag": "K의 왼쪽",
+      "msg": "중위에서 K 뒤는 비어 있어요. K 앞 여섯 노드의 후위가 R T S N P M으로 끝나요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 135,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "x": 435,
+          "y": 165,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "hi": false
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "K의 왼쪽",
+      "vars": "7 / 12"
+    },
+    {
+      "tag": "M의 두 자식",
+      "msg": "중위에서 M 왼쪽은 네 노드, 오른쪽은 P예요. 후위 R T S N의 마지막 N을 왼쪽에 놓아요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 135,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "x": 435,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 355,
+          "y": 220,
+          "hi": true
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "x": 515,
+          "y": 220,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "hi": false
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "N",
+          "hi": true
+        },
+        {
+          "from": "M",
+          "to": "P",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "M의 두 자식",
+      "vars": "9 / 12"
+    },
+    {
+      "tag": "N의 두 자식",
+      "msg": "중위 R T N S에서 N의 왼쪽은 R T, 오른쪽은 S예요. 후위 R T에서 T가 왼쪽 루트예요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 135,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "x": 435,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 355,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "x": 515,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "x": 275,
+          "y": 275,
+          "hi": true
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "x": 435,
+          "y": 275,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "hi": false
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "N",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "P",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": true
+        },
+        {
+          "from": "N",
+          "to": "S",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "N의 두 자식",
+      "vars": "11 / 12"
+    },
+    {
+      "tag": "T의 왼쪽",
+      "msg": "중위에서 R이 T보다 앞서므로 왼쪽에 붙여요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 135,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "x": 435,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 355,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "x": 515,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "x": 275,
+          "y": 275,
+          "hi": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "x": 435,
+          "y": 275,
+          "hi": false
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "x": 195,
+          "y": 330,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "hi": false
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "N",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "P",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "S",
+          "hi": false
+        },
+        {
+          "from": "T",
+          "to": "R",
+          "hi": true
+        }
+      ],
+      "key": false,
+      "summary": "T의 왼쪽",
+      "vars": "12 / 12"
+    },
+    {
+      "tag": "복원 완료",
+      "msg": "후위로 읽으면 F D E G, R T S N P M K, H 순서가 돼요.",
+      "nodes": [
+        {
+          "id": "H",
+          "label": "H",
+          "x": 290,
+          "y": 55,
+          "hi": false
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 145,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 515,
+          "y": 110,
+          "hi": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 55,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 235,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 135,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "x": 435,
+          "y": 165,
+          "hi": false
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 355,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "x": 515,
+          "y": 220,
+          "hi": false
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "x": 275,
+          "y": 275,
+          "hi": false
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "x": 435,
+          "y": 275,
+          "hi": false
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "x": 195,
+          "y": 330,
+          "hi": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "H",
+          "to": "G",
+          "hi": false
+        },
+        {
+          "from": "H",
+          "to": "K",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "D",
+          "hi": false
+        },
+        {
+          "from": "G",
+          "to": "E",
+          "hi": false
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "hi": false
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "N",
+          "hi": false
+        },
+        {
+          "from": "M",
+          "to": "P",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "T",
+          "hi": false
+        },
+        {
+          "from": "N",
+          "to": "S",
+          "hi": false
+        },
+        {
+          "from": "T",
+          "to": "R",
+          "hi": false
+        }
+      ],
+      "key": true,
+      "summary": "복원 완료",
+      "vars": "12 / 12"
+    }
+  ]
+}

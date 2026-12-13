@@ -1,7 +1,7 @@
 """V5 독립 검산. Python 3, 표준 라이브러리만 사용."""
 from heapq import heappush, heappop
 from itertools import combinations, permutations
-assert 18+14*5+12==100
+assert sum([18,8,16,6,10,5,16,8,7,8])==102
 print('P1 후위 순회 (자식 합산 후 부모), O(1) (루트 조회), 사이클, 퀵, 해시 함수, 균형 인수 (왼쪽 높이 - 오른쪽 높이)')
 h=[]
 for x in [90,85,80,75,70,65]:
@@ -111,4 +111,54 @@ for avl in (False,True):
     print('P7',events,path)
     assert path==([60,40,20,35] if avl else [60,50,20,40,35])
 assert events==[(20,60,2,'LL'),(90,60,-2,'RR'),(70,50,-2,'RL'),(35,50,2,'LR')]
+
+
+post='FDEGRTSNPMKH'
+ino='DFGEHRTNSMPK'
+def restore(i,p):
+    if not i:return ''
+    n=i.index(p[-1])
+    return p[-1]+restore(i[:n],p[:n])+restore(i[n+1:],p[n:-1])
+pre=restore(ino,post)
+print('P8 preorder',pre)
+assert pre=='HGDFEKMNTRSP'
+adj=[set() for _ in range(8)]
+for a,b in [(0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(3,7),(4,7),(5,7),(6,7)]:
+    adj[a].add(b);adj[b].add(a)
+seen={0};dfs=[]
+def visit(x):
+    for y in sorted(adj[x]-seen):
+        if y not in seen:
+            seen.add(y);dfs.append(str(x)+str(y));visit(y)
+visit(0)
+queue=[0];bfs=[]
+for x in queue:
+    for y in sorted(adj[x]-set(queue)):
+        queue.append(y);bfs.append(str(x)+str(y))
+print('P9',dfs,bfs)
+assert dfs=='01 13 37 74 75 52 26'.split() and bfs=='01 02 13 14 25 26 37'.split()
+a=[27,4,37,2,62,12,59,16,49,18]
+piv=[];levels={}
+def quick(l,r,depth):
+    if l>=r:return
+    x=a[l];piv.append(x)
+    i=l+1;j=r
+    while True:
+        while i<=r and a[i]<x:i+=1
+        while a[j]>x:j-=1
+        if i>=j:break
+        a[i],a[j]=a[j],a[i]
+    a[l],a[j]=a[j],a[l]
+    assert all(t<x for t in a[l:j]) and all(t>x for t in a[j+1:r+1])
+    levels.setdefault(depth,[]).append((l,r,a[l:r+1]))
+    print('P10 DFS',x,a)
+    quick(l,j-1,depth+1);quick(j+1,r,depth+1)
+b=a[:];quick(0,9,0)
+assert piv==[27,12,2,18,59,49] and a==sorted(b)
+rows=[]
+for level in levels.values():
+    for l,r,vals in level:b[l:r+1]=vals
+    rows.append(b[:])
+print('P10 rows',rows)
+assert rows==[[12,4,18,2,16,27,59,62,49,37],[2,4,12,18,16,27,49,37,59,62],a]
 print('PASS')

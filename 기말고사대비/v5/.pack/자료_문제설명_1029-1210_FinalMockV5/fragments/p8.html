@@ -1,0 +1,32 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>풀이 단서</h4>
+  <p>후위 순회의 맨 끝에서 루트를 찾고, 중위 순회에서 그 루트를 기준으로 왼쪽과 오른쪽을 나눠요.</p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>H를 기준으로 두 순회열 나누기</h4>
+  <p>후위의 마지막 문자가 H이므로 루트는 H예요. 중위에서 H 왼쪽에 네 글자가 있으니 후위의 처음 네 글자도 왼쪽 서브트리에 속해요.</p>
+  <div class="table-wrap"><table class="cmp"><thead><tr><th>순회</th><th>왼쪽 4개</th><th>오른쪽 7개</th></tr></thead>
+  <tbody><tr><td>중위</td><td>D F G E</td><td>R T N S M P K</td></tr><tr><td>후위</td><td>F D E G</td><td>R T S N P M K</td></tr></tbody></table></div>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>각 구간의 끝에서 다음 루트 찾기</h4>
+  <div data-subpart="main">
+    <p><b>H의 왼쪽</b>에서 후위 구간의 끝은 G예요. 중위에서 G의 왼쪽은 <code>D F</code>, 오른쪽은 E예요. 후위 <code>F D</code>의 끝인 D를 G의 왼쪽에 두고, 중위에서 D 다음에 오는 F를 D의 오른쪽에 붙여요.</p>
+    <p><b>H의 오른쪽</b>은 K가 루트예요. K의 왼쪽 구간에서 후위의 끝은 M이에요. 중위에서 M 앞의 <code>R T N S</code>와 뒤의 <code>P</code>를 분리하면 왼쪽 루트는 N, 오른쪽 자식은 P예요.</p>
+    <p>N의 왼쪽 구간은 중위와 후위 모두 <code>R T</code>라서 T 아래 왼쪽에 R이 와요. N의 오른쪽은 S 하나예요.</p>
+    <div class="widget-slot" data-widget-id="p8-reconstruct"></div>
+    <p><b>루트 H의 왼쪽 자식은 G, 오른쪽 자식은 K예요. 마지막 단계에서 12개 노드의 위치를 확인해요.</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>후위에서 H 바로 앞에 있는 K는 어느 쪽일까요?</h4>
+  <p>후위를 거꾸로 읽으면 루트 다음에 오른쪽부터 나와요. K를 왼쪽에 그리면 중위에서 K가 H보다 앞에 나와 주어진 순서와 어긋나요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group"><h4>최종 답</h4>
+    <p>부모(왼쪽, 오른쪽)로 표기하고 빈자리는 –로 표시해요.</p>
+    <p>H(G, K)</p><p>G(D, E) · D(–, F)</p>
+    <p>K(M, –) · M(N, P) · N(T, S) · T(R, –)</p>
+  </div>
+  <div class="summary-group"><h4>관련 개념 정리</h4><p><a href="../../복습노트/1102/정리노트_1102_Tree.html#s1-traversal">중위와 후위 순회</a>에서 루트를 방문하는 시점을 비교하면 각 구간을 어디서 나눌지 알 수 있어요.</p></div>
+</div>
