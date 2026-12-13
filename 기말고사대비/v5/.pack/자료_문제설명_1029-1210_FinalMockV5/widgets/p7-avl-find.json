@@ -1,0 +1,3461 @@
+{
+  "version": 1,
+  "id": "p7-avl-find",
+  "kind": "bst-trace",
+  "title": "AVL에 열 개의 키를 넣고 35 찾기",
+  "help": "다음 버튼으로 점선 원의 삽입 위치와 완성된 트리에서 35를 찾는 경로를 따라가세요.",
+  "height": 367,
+  "nodeRadius": 15,
+  "queue": [
+    60,
+    50,
+    20,
+    80,
+    90,
+    70,
+    55,
+    10,
+    40,
+    35
+  ],
+  "steps": [
+    {
+      "tag": "60의 위치 찾기",
+      "msg": "빈 트리에서는 첫 키가 루트가 돼요.",
+      "queueDone": 0,
+      "queueCur": 0,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        }
+      ],
+      "edges": [],
+      "key": false,
+      "summary": "60",
+      "vars": "삽입 키 60 · 위 숫자는 BF"
+    },
+    {
+      "tag": "60 삽입",
+      "msg": "루트에 60을 배치해요. 모든 BF가 −1에서 +1 사이에 있어요.",
+      "queueDone": 1,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [],
+      "key": false,
+      "summary": "60",
+      "vars": "삽입 키 60 · 위 숫자는 BF"
+    },
+    {
+      "tag": "50의 위치 찾기",
+      "msg": "60 순으로 비교하면 60의 왼쪽이 비어 있어요.",
+      "queueDone": 1,
+      "queueCur": 1,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": true
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50",
+      "vars": "삽입 키 50 · 위 숫자는 BF"
+    },
+    {
+      "tag": "50 삽입",
+      "msg": "60의 왼쪽에 50을 배치해요. 모든 BF가 −1에서 +1 사이에 있어요.",
+      "queueDone": 2,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50",
+      "vars": "삽입 키 50 · 위 숫자는 BF"
+    },
+    {
+      "tag": "20의 위치 찾기",
+      "msg": "60 → 50 순으로 비교하면 50의 왼쪽이 비어 있어요.",
+      "queueDone": 2,
+      "queueCur": 2,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": true
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20",
+      "vars": "삽입 키 20 · 위 숫자는 BF"
+    },
+    {
+      "tag": "20 삽입 · LL",
+      "msg": "올라가며 처음 만나는 불균형 조상은 60예요. BF가 +2이고 첫 두 간선이 60 → 50 → 20라서 LL이에요.",
+      "queueDone": 3,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": true,
+          "sub": "+2"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20",
+      "vars": "삽입 키 20 · 위 숫자는 BF"
+    },
+    {
+      "tag": "LL · 회전 완료",
+      "msg": "60을 오른쪽으로 돌려 50을 루트로 올려요. 20과 60이 두 자식이 돼요.",
+      "queueDone": 3,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "60",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "50 → 20",
+      "vars": "삽입 키 20 · 위 숫자는 BF"
+    },
+    {
+      "tag": "80의 위치 찾기",
+      "msg": "50 → 60 순으로 비교하면 60의 오른쪽이 비어 있어요.",
+      "queueDone": 3,
+      "queueCur": 3,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 216,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "60",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": true,
+          "dashed": true
+        }
+      ],
+      "key": false,
+      "summary": "50 → 60 → 80",
+      "vars": "삽입 키 80 · 위 숫자는 BF"
+    },
+    {
+      "tag": "80 삽입",
+      "msg": "60의 오른쪽에 80을 배치해요. 모든 BF가 −1에서 +1 사이에 있어요.",
+      "queueDone": 4,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "60",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "50 → 60 → 80",
+      "vars": "삽입 키 80 · 위 숫자는 BF"
+    },
+    {
+      "tag": "90의 위치 찾기",
+      "msg": "50 → 60 → 80 순으로 비교하면 80의 오른쪽이 비어 있어요.",
+      "queueDone": 4,
+      "queueCur": 4,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 276,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "60",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": true,
+          "dashed": true
+        }
+      ],
+      "key": false,
+      "summary": "50 → 60 → 80 → 90",
+      "vars": "삽입 키 90 · 위 숫자는 BF"
+    },
+    {
+      "tag": "90 삽입 · RR",
+      "msg": "올라가며 처음 만나는 불균형 조상은 60예요. BF가 -2이고 첫 두 간선이 60 → 80 → 90라서 RR이에요.",
+      "queueDone": 5,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-2"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": true,
+          "sub": "-2"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "60",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": true,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "50 → 60 → 80 → 90",
+      "vars": "삽입 키 90 · 위 숫자는 BF"
+    },
+    {
+      "tag": "RR · 회전 완료",
+      "msg": "60을 왼쪽으로 돌려 80을 50의 오른쪽 자식으로 올려요. 60과 90이 80 아래에 와요.",
+      "queueDone": 5,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "60",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": true,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "50 → 80 → 90",
+      "vars": "삽입 키 90 · 위 숫자는 BF"
+    },
+    {
+      "tag": "70의 위치 찾기",
+      "msg": "50 → 80 → 60 순으로 비교하면 60의 오른쪽이 비어 있어요.",
+      "queueDone": 5,
+      "queueCur": 5,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 276,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "60",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "70",
+          "hi": true,
+          "dashed": true
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "50 → 80 → 60 → 70",
+      "vars": "삽입 키 70 · 위 숫자는 BF"
+    },
+    {
+      "tag": "70 삽입 · RL",
+      "msg": "올라가며 처음 만나는 불균형 조상은 50예요. BF가 -2이고 첫 두 간선이 50 → 80 → 60라서 RL이에요.",
+      "queueDone": 6,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": true,
+          "sub": "-2"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "60",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "70",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "50 → 80 → 60 → 70",
+      "vars": "삽입 키 70 · 위 숫자는 BF"
+    },
+    {
+      "tag": "RL · 첫 회전",
+      "msg": "80을 오른쪽으로 돌려 60을 올려요. 60의 오른쪽에 있던 70은 80의 왼쪽으로 옮겨요.",
+      "queueDone": 6,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 96,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": true,
+          "sub": "-2"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-2"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "60",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 80 → 70",
+      "vars": "삽입 키 70 · 위 숫자는 BF"
+    },
+    {
+      "tag": "RL · 회전 완료",
+      "msg": "50을 왼쪽으로 돌려 60을 루트로 올려요. 60의 왼쪽이 비어 있었으므로 50의 오른쪽도 비어요.",
+      "queueDone": 6,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": true,
+      "summary": "60 → 80 → 70",
+      "vars": "삽입 키 70 · 위 숫자는 BF"
+    },
+    {
+      "tag": "55의 위치 찾기",
+      "msg": "60 → 50 순으로 비교하면 50의 오른쪽이 비어 있어요.",
+      "queueDone": 6,
+      "queueCur": 6,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": true,
+          "dashed": true
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 55",
+      "vars": "삽입 키 55 · 위 숫자는 BF"
+    },
+    {
+      "tag": "55 삽입",
+      "msg": "50의 오른쪽에 55를 배치해요. 모든 BF가 −1에서 +1 사이에 있어요.",
+      "queueDone": 7,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 55",
+      "vars": "삽입 키 55 · 위 숫자는 BF"
+    },
+    {
+      "tag": "10의 위치 찾기",
+      "msg": "60 → 50 → 20 순으로 비교하면 20의 왼쪽이 비어 있어요.",
+      "queueDone": 7,
+      "queueCur": 7,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": true,
+          "dashed": true
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20 → 10",
+      "vars": "삽입 키 10 · 위 숫자는 BF"
+    },
+    {
+      "tag": "10 삽입",
+      "msg": "20의 왼쪽에 10을 배치해요. 모든 BF가 −1에서 +1 사이에 있어요.",
+      "queueDone": 8,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20 → 10",
+      "vars": "삽입 키 10 · 위 숫자는 BF"
+    },
+    {
+      "tag": "40의 위치 찾기",
+      "msg": "60 → 50 → 20 순으로 비교하면 20의 오른쪽이 비어 있어요.",
+      "queueDone": 8,
+      "queueCur": 8,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 276,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "40",
+          "hi": true,
+          "dashed": true
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20 → 40",
+      "vars": "삽입 키 40 · 위 숫자는 BF"
+    },
+    {
+      "tag": "40 삽입",
+      "msg": "20의 오른쪽에 40을 배치해요. 모든 BF가 −1에서 +1 사이에 있어요.",
+      "queueDone": 9,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20 → 40",
+      "vars": "삽입 키 40 · 위 숫자는 BF"
+    },
+    {
+      "tag": "35의 위치 찾기",
+      "msg": "60 → 50 → 20 → 40 순으로 비교하면 40의 왼쪽이 비어 있어요.",
+      "queueDone": 9,
+      "queueCur": 9,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 336,
+          "hi": true,
+          "ghost": true,
+          "inserted": false,
+          "danger": false
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "35",
+          "hi": true,
+          "dashed": true
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20 → 40 → 35",
+      "vars": "삽입 키 35 · 위 숫자는 BF"
+    },
+    {
+      "tag": "35 삽입 · LR",
+      "msg": "올라가며 처음 만나는 불균형 조상은 50예요. BF가 +2이고 첫 두 간선이 50 → 20 → 40라서 LR이에요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+2"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": true,
+          "sub": "+2"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 336,
+          "hi": true,
+          "ghost": false,
+          "inserted": true,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "35",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 50 → 20 → 40 → 35",
+      "vars": "삽입 키 35 · 위 숫자는 BF"
+    },
+    {
+      "tag": "LR · 첫 회전",
+      "msg": "20을 왼쪽으로 돌려 40을 올려요. 40의 왼쪽에 있던 35는 20의 오른쪽으로 옮겨요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+2"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": true,
+          "sub": "+2"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+2"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 336,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 336,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "40",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "35",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "40 → 20 → 35",
+      "vars": "삽입 키 35 · 위 숫자는 BF"
+    },
+    {
+      "tag": "LR · 회전 완료",
+      "msg": "50을 오른쪽으로 돌려 40을 60의 왼쪽에 붙여요. 40의 오른쪽이 비어 있었으므로 50의 왼쪽도 비어요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "35",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": true,
+      "summary": "60 → 40 → 20 → 35",
+      "vars": "삽입 키 35 · 위 숫자는 BF"
+    },
+    {
+      "tag": "35 탐색 · 1번째 비교",
+      "msg": "35가 60보다 작아 왼쪽 자식으로 내려가요. 다음 키는 40이에요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "40",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "35",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60",
+      "vars": "탐색 중 · 위 숫자는 BF"
+    },
+    {
+      "tag": "35 탐색 · 2번째 비교",
+      "msg": "35가 40보다 작아 왼쪽 자식으로 내려가요. 다음 키는 20이에요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "20",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "35",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 40",
+      "vars": "탐색 중 · 위 숫자는 BF"
+    },
+    {
+      "tag": "35 탐색 · 3번째 비교",
+      "msg": "35가 20보다 커서 오른쪽 자식으로 내려가요. 다음 키는 35예요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "35",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": false,
+      "summary": "60 → 40 → 20",
+      "vars": "탐색 중 · 위 숫자는 BF"
+    },
+    {
+      "tag": "35 탐색 · 4번째 비교",
+      "msg": "35에서 35를 찾았어요. 방문한 노드는 총 4개예요.",
+      "queueDone": 10,
+      "queueCur": null,
+      "nodes": [
+        {
+          "id": "60",
+          "label": "60",
+          "x": 390,
+          "y": 96,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "+1"
+        },
+        {
+          "id": "40",
+          "label": "40",
+          "x": 210,
+          "y": 156,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "x": 90,
+          "y": 216,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "x": 30,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "35",
+          "label": "35",
+          "x": 150,
+          "y": 276,
+          "hi": true,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "50",
+          "label": "50",
+          "x": 270,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "-1"
+        },
+        {
+          "id": "55",
+          "label": "55",
+          "x": 330,
+          "y": 276,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "80",
+          "label": "80",
+          "x": 510,
+          "y": 156,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "70",
+          "label": "70",
+          "x": 450,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        },
+        {
+          "id": "90",
+          "label": "90",
+          "x": 570,
+          "y": 216,
+          "hi": false,
+          "ghost": false,
+          "inserted": false,
+          "danger": false,
+          "sub": "0"
+        }
+      ],
+      "edges": [
+        {
+          "from": "60",
+          "to": "40",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "20",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "10",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "20",
+          "to": "35",
+          "hi": true,
+          "dashed": false
+        },
+        {
+          "from": "40",
+          "to": "50",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "50",
+          "to": "55",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "60",
+          "to": "80",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "70",
+          "hi": false,
+          "dashed": false
+        },
+        {
+          "from": "80",
+          "to": "90",
+          "hi": false,
+          "dashed": false
+        }
+      ],
+      "key": true,
+      "summary": "60 → 40 → 20 → 35",
+      "vars": "탐색 중 · 위 숫자는 BF"
+    }
+  ],
+  "legend": [
+    {
+      "cls": "fit",
+      "text": "점선 원은 넣을 자리, 이중 원은 새 노드, 화살표는 비교 경로예요."
+    },
+    {
+      "cls": "danger",
+      "text": "노드 위 숫자는 균형 인수(BF)이고 붉은 원은 회전 기준인 조상이에요."
+    }
+  ]
+}

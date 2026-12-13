@@ -1,0 +1,9 @@
+<div class="layer eli5" data-explanation="trigger"><h4>풀이 단서</h4><p>두 방법 모두 목표와 비교한 위치를 한 번씩 세어요. 이진 탐색은 구간의 가운데를, 보간 탐색은 값의 비율로 예측한 위치를 봐요.</p></div>
+<div class="layer formal" data-explanation="start"><h4>첫 단계</h4><p>첫 칸은 $A[0]=1$, 마지막 칸은 $A[19]=20$이에요. 따라서 처음 탐색할 인덱스는 0부터 19까지예요.</p></div>
+<div class="layer formal" data-explanation="solve" data-tier="3"><h4>19를 만날 때까지 비교한 칸 세기</h4>
+<div data-subpart="a"><p>양 끝 인덱스의 평균에서 소수 부분을 버려요. 첫 중앙은 $\lfloor(0+19)/2\rfloor=9$예요.</p><div class="table-wrap"><table class="cmp"><thead><tr><th> 비교와 구간 </th><th> 중앙 원소 </th><th> 판정 </th></tr></thead><tbody><tr><td> 1회 · [0, 19] </td><td> A[9] = 10 </td><td> 10 < 19이므로 다음 구간은 10번부터 시작해요. </td></tr><tr><td> 2회 · [10, 19] </td><td> A[14] = 15 </td><td> 15 < 19이므로 다음 구간은 15번부터 시작해요. </td></tr><tr><td> 3회 · [15, 19] </td><td> A[17] = 18 </td><td> 18 < 19이므로 다음 구간은 18번부터 시작해요. </td></tr><tr><td> 4회 · [18, 19] </td><td> A[18] = 19 </td><td> 18번 값이 목표 19와 같아 탐색을 마쳐요. </td></tr></tbody></table></div><div class="widget-slot" data-widget-id="p6-binary-19"></div><p><b>(a) 이진 탐색은 4회예요.</b></p></div>
+<div data-subpart="b"><p>보간 탐색은 양 끝값 사이에서 19가 차지하는 비율을 인덱스 간격에 곱해요. 값이 한 칸에 1씩 늘어나므로 예측이 정확해요.</p><p>$$0+\frac{19-1}{20-1}\times(19-0)=18$$</p><div class="widget-slot" data-widget-id="p6-interpolation-19"></div><p>계산한 인덱스에서 $A[18]=19$를 확인해요.</p><p><b>(b) 보간 탐색은 1회예요.</b></p></div>
+</div>
+<div class="layer warn" data-explanation="pitfall"><h4>놓치기 쉬운 점</h4><p>목표 19를 인덱스로 쓰면 $A[19]=20$을 읽게 돼요. 보간 위치를 계산하는 단계는 목표와의 비교 횟수에 더하지 않아요.</p></div>
+<div class="sum" hidden><div class="summary-group"><h4>최종 답</h4><p>(a) 이진 탐색 4회 · 10 → 15 → 18 → 19</p><p>(b) 보간 탐색 1회 · 18번 칸에서 19 발견</p></div>
+<div class="summary-group"><h4>관련 개념 정리</h4><p><a href="../../복습노트/1210/정리노트_1210_Search.html#s1-binary-search">이진 탐색</a>은 중앙을 선택하고, <a href="../../복습노트/1210/정리노트_1210_Search.html#s1-interpolation-search">보간 탐색</a>은 양 끝값을 이용해 위치를 짐작해요.</p></div></div>

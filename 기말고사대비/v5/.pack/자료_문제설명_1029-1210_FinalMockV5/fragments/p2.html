@@ -1,0 +1,37 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>풀이 단서</h4>
+  <p>최소 힙(min heap)에서는 부모가 두 자식보다 작거나 같아야 해요. 삽입할 때는 새 키를 올리고, 루트를 지울 때는 마지막 키를 위로 옮긴 뒤 작은 자식 쪽으로 내려요.</p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>첫 세 번의 삽입</h4>
+  <p>90을 루트에 놓고 왼쪽에 85를 붙여 둘을 교환해요. 다음 키 80은 오른쪽 자리에 들어와 85와 바뀌어요. 이제 위에서 아래로, 같은 층은 왼쪽부터 읽으면 <code>[80, 90, 85]</code>예요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>교환할 부모와 자식 찾기</h4>
+  <div data-subpart="main">
+    <p>루트를 1번으로 잡으면 $i$번의 부모는 $\lfloor i/2\rfloor$번이에요. 이번 입력은 매번 새 최솟값이 들어오므로 삽입할 때마다 루트까지 올라가요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>키가 움직이는 칸</th><th>교환 후 배열</th></tr></thead>
+      <tbody>
+        <tr><td>75 삽입 · 4 → 2 → 1</td><td>75, 80, 85, 90</td></tr>
+        <tr><td>70 삽입 · 5 → 2 → 1</td><td>70, 75, 85, 90, 80</td></tr>
+        <tr><td>65 삽입 · 6 → 3 → 1</td><td>65, 75, 70, 90, 80, 85</td></tr>
+        <tr><td>65 삭제 · 85를 6 → 1로 이동</td><td>85, 75, 70, 90, 80</td></tr>
+        <tr><td>85 내리기 · 1 → 3</td><td><b>70, 75, 85, 90, 80</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>85를 루트에 올리면 자식은 왼쪽 75와 오른쪽 70이에요. 더 작은 70을 올리면 85는 3번에 도착해요. 왼쪽 자식 자리인 6번은 이미 비었으므로 교환을 마쳐요.</p>
+    <div class="widget-slot" data-widget-id="p2-min-heap"></div>
+    <p><b>최종 트리에서 루트는 70, 왼쪽과 오른쪽 자식은 각각 75와 85예요. 75의 왼쪽에 90, 오른쪽에 80을 그려요.</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>왼쪽부터 교환하면 생기는 문제</h4>
+  <p>85를 왼쪽 자식 75와 바꾸면 루트 75보다 오른쪽 자식 70이 작아져요. 두 자식을 먼저 비교해야 해요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group"><h4>최종 답</h4><p>65를 꺼낸 뒤 트리를 층별로 읽으면 <b>70 / 75, 85 / 90, 80</b>이에요.</p></div>
+  <div class="summary-group"><h4>관련 개념 정리</h4>
+    <p><a href="../../복습노트/1109/정리노트_1109_Heap.html#s1-heap-def">최소 힙의 부모 조건</a>을 기준으로 <a href="../../복습노트/1109/정리노트_1109_Heap.html#s2-upheap">삽입할 때 올라가는 경로</a>와 <a href="../../복습노트/1109/정리노트_1109_Heap.html#s2-downheap">삭제 후 내려가는 경로</a>를 비교해 보세요.</p>
+  </div>
+</div>

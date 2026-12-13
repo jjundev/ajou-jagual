@@ -1,0 +1,46 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>풀이 단서</h4>
+  <p>두 트리 모두 작은 키는 왼쪽, 큰 키는 오른쪽으로 보내요. AVL에서는 삽입할 때마다 조상의 균형을 확인하고, 회전이 끝난 뒤에 다음 키를 넣어요.</p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>첫 세 키에서 갈리는 모양</h4>
+  <p>60의 왼쪽에 50을, 50의 왼쪽에 20을 붙여요. 이때 60의 균형 인수(BF)는 왼쪽 높이에서 오른쪽 높이를 뺀 $2-0=+2$예요. 일반 BST의 루트는 그대로 60이고, AVL은 60을 오른쪽으로 돌려 50을 루트로 올려요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>완성한 트리에서 35를 다시 찾아요</h4>
+  <div data-subpart="a">
+    <p>일반 BST에서는 80 아래에 70과 90을, 50의 오른쪽에 55를 붙여요. 20의 두 자리가 10과 40으로 채워지면 35는 20보다 크고 40보다 작아서 40의 왼쪽에 들어가요.</p>
+    <p>루트에서 35를 찾으려면 60과 50에서 왼쪽으로, 20에서 오른쪽으로, 40에서 왼쪽으로 내려가요.</p>
+    <div class="widget-slot" data-widget-id="p7-bst-find"></div>
+    <p><b>(a) BST에서 60 → 50 → 20 → 40 → 35 순으로 5개 노드를 방문해요.</b></p>
+  </div>
+  <div data-subpart="b">
+    <p>새 노드에서 부모 쪽으로 올라가며 $|\mathrm{BF}|=2$가 처음 나타나는 조상을 찾아요. 그 조상에서 삽입 위치로 내려가는 <b>첫 두 간선</b>이 회전 유형을 정해요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>삽입 키와 판정 경로</th><th>회전과 가지 이동</th></tr></thead>
+      <tbody>
+        <tr><td>20 · 60 → 50 → 20</td><td><b>LL</b> · 60의 BF가 +2예요. 60을 우회전해 50 아래에 20과 60을 둬요.</td></tr>
+        <tr><td>90 · 60 → 80 → 90</td><td><b>RR</b> · 60의 BF가 −2예요. 60을 좌회전하면 80이 50의 오른쪽 자식이 돼요.</td></tr>
+        <tr><td>70 · 50 → 80 → 60</td><td><b>RL</b> · 50의 BF가 −2예요. 80을 우회전할 때 60의 오른쪽 가지 70을 80의 왼쪽으로 넘겨요. 50을 좌회전하면 60이 루트가 되고, 60의 원래 왼쪽이 비어 있어 50의 오른쪽도 비어요.</td></tr>
+        <tr><td>35 · 50 → 20 → 40</td><td><b>LR</b> · 50의 BF가 +2예요. 20을 좌회전하면서 40의 왼쪽 가지 35를 20의 오른쪽으로 넘겨요. 50을 우회전하면 40이 60의 왼쪽 자식이 되고, 40의 원래 오른쪽이 비어 있어 50의 왼쪽도 비어요.</td></tr>
+      </tbody>
+    </table></div>
+    <p>마지막 회전 뒤 20의 자식은 10과 35, 50의 자식은 오른쪽의 55예요. 중위 순회로 읽으면 두 트리 모두 <code>10, 20, 35, 40, 50, 55, 60, 70, 80, 90</code>이 돼요.</p>
+    <div class="widget-slot" data-widget-id="p7-avl-find"></div>
+    <p><b>(b) AVL에서 60 → 40 → 20 → 35 순으로 4개 노드를 방문해요.</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>삽입 경로와 탐색 경로를 구분해요</h4>
+  <p>35를 넣을 때는 40의 왼쪽에 붙지만, LR 회전 뒤에는 20의 오른쪽에 있어요. 삽입할 때 거친 50을 최종 탐색 경로에 쓰면 한 노드를 더 세게 돼요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group"><h4>최종 답</h4>
+    <p>(a) BST · 60 → 50 → 20 → 40 → 35</p>
+    <p>(b) AVL · 60 → 40 → 20 → 35</p>
+    <p>20, 90, 70, 35를 넣을 때 차례로 LL, RR, RL, LR 회전을 해요.</p>
+  </div>
+  <div class="summary-group"><h4>관련 개념 정리</h4>
+    <p><a href="../../복습노트/1210/정리노트_1210_Search.html#s2-bs-vs-bst">BST의 탐색 규칙</a>으로 내려간 뒤, <a href="../../복습노트/1210/정리노트_1210_Search.html#s2-avl-bf">균형 인수</a>를 계산해 어디서 <a href="../../복습노트/1210/정리노트_1210_Search.html#s2-avl-rotations">AVL 회전</a>을 할지 정해요.</p>
+  </div>
+</div>

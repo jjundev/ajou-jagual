@@ -1,0 +1,62 @@
+<div class="layer eli5" data-explanation="trigger">
+  <h4>무엇을 비교할까요?</h4>
+  <p>Prim은 <b>트리와 바깥 정점을 잇는 간선 하나의 비용</b>을 비교해요. Dijkstra는 <b>출발점부터 쌓인 거리</b>를 비교해요.</p>
+</div>
+<div class="layer formal" data-explanation="start">
+  <h4>첫 줄 잡기</h4>
+  <p>A행에서 B열의 4와 F열의 9를 찾아 AB와 AF를 그려요. 행렬의 위아래가 대칭이므로 B행의 4는 이미 그린 AB를 가리켜요.</p>
+</div>
+<div class="layer formal" data-explanation="solve" data-tier="3">
+  <h4>같은 그래프에서 두 순서 구하기</h4>
+  <div data-subpart="a">
+    <p>대각선 오른쪽에서 유한한 값만 읽어요. 대각선의 0은 자기 자신까지의 거리이고, ∞는 두 정점을 직접 잇는 간선이 없다는 뜻이에요.</p>
+    <div class="widget-slot" data-widget-id="p3-matrix-edges"></div>
+    <p><b>(a) 무방향 간선 8개</b>를 그려요. AB(4), AF(9), BC(8), BF(11), CD(2), DE(6), DF(7), EF(1)이에요.</p>
+  </div>
+  <div data-subpart="b">
+    <p>C에 닿는 CD(2)와 CB(8) 중 CD를 골라요. 이후에는 트리 안의 <b>모든 정점</b>에서 밖으로 나가는 간선을 살펴봐요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>트리에 들어온 정점</th><th>경계 간선과 이번 선택</th></tr></thead>
+      <tbody>
+        <tr><td>C</td><td><b>CD(2)</b>, CB(8)</td></tr>
+        <tr><td>C, D</td><td><b>DE(6)</b>, DF(7), CB(8)</td></tr>
+        <tr><td>C, D, E</td><td><b>EF(1)</b>, DF(7), CB(8)</td></tr>
+        <tr><td>C, D, E, F</td><td><b>CB(8)</b>, FA(9), FB(11)</td></tr>
+        <tr><td>C, D, E, F, B</td><td><b>BA(4)</b>, FA(9)</td></tr>
+      </tbody>
+    </table></div>
+    <p>마지막 단계에서 강조된 다섯 간선을 따라가면 최소 비용 신장 트리가 나와요. 비용은 $2+6+1+8+4=21$이에요.</p>
+    <div class="widget-slot" data-widget-id="p3-prim-c"></div>
+    <p><b>(b) 정점은 C → D → E → F → B → A, 간선은 CD → DE → EF → CB → BA 순서예요.</b></p>
+  </div>
+  <div data-subpart="c">
+    <p>A에서 다시 시작해요. 미확정 정점 중 거리가 가장 작은 정점을 골라, 그곳을 거치면 더 짧아지는 거리만 고쳐요.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th>확정 정점과 거리</th><th>이웃의 거리 계산</th></tr></thead>
+      <tbody>
+        <tr><td>A(0), B(4)</td><td>A에서 F까지는 9예요. B를 거치면 F까지 4 + 11 = 15이므로 9를 유지해요. C까지는 4 + 8 = 12예요.</td></tr>
+        <tr><td>F(9), E(10)</td><td>F를 거쳐 E까지 9 + 1 = 10, D까지 9 + 7 = 16이에요. E를 거쳐도 D까지 10 + 6 = 16이에요.</td></tr>
+        <tr><td>C(12), D(14)</td><td>C를 거치면 D까지 <b>12 + 2 = 14</b>로 줄어요. A → B → C → D의 비용을 더해도 4 + 8 + 2 = 14예요.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="widget-slot" data-widget-id="p3-dijkstra-a"></div>
+    <p><b>(c) S에 넣는 순서는 A → B → F → E → C → D예요. A부터 F까지 이름순으로 distance = [0, 4, 12, 14, 10, 9]예요.</b></p>
+  </div>
+</div>
+<div class="layer warn" data-explanation="pitfall">
+  <h4>마지막에 더한 정점만 보면 생기는 실수</h4>
+  <p>Prim에서 F를 넣은 직후 F의 이웃만 보면 FA(9)를 골라요. 처음에 남겨 둔 CB(8)도 여전히 트리 밖으로 이어지므로 B가 먼저 들어와요.</p>
+</div>
+<div class="sum" hidden>
+  <div class="summary-group">
+    <h4>최종 답</h4>
+    <p>(a) AB(4), AF(9), BC(8), BF(11), CD(2), DE(6), DF(7), EF(1)</p>
+    <p>(b) V 순서 C, D, E, F, B, A<br>E 순서 CD, DE, EF, CB, BA</p>
+    <p>(c) S 순서 A, B, F, E, C, D<br>distance[A~F] = [0, 4, 12, 14, 10, 9]</p>
+  </div>
+  <div class="summary-group">
+    <h4>관련 개념 정리</h4>
+    <p><a href="../../복습노트/1116/정리노트_1116_Graph.html#s3-adj-matrix">인접 행렬의 대칭성</a>을 이용하면 같은 간선을 두 번 그리지 않아요.</p>
+    <p><a href="../../복습노트/1123/정리노트_1123_Graph.html#s2-prim">Prim의 경계 간선</a>과 <a href="../../복습노트/1130/정리노트_1130_Sorting.html#s0-dijkstra-rule">Dijkstra의 거리 갱신식</a>에서 비교하는 값이 어떻게 다른지 확인해요.</p>
+  </div>
+</div>
