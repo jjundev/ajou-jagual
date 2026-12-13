@@ -77,7 +77,7 @@ rm -f "기말고사대비/<version>/복습문제_1029-1210_<slug>-답안.pdf"
    - **저작 전 위젯 후보 감사 필수**: P2~P7 중 트리(BST/AVL)·수식 트리·힙·허프만·그래프(DFS/BFS/MST/최단경로/위상정렬)·정렬·해싱(조사/체이닝)·탐색 단계 추적 문항에는 `widgets/<id>.json`과 `<div class="widget-slot" data-widget-id="<id>"></div>`를 기본·필수로 편성한다(위젯 4개 이상이면 문항 그룹별 병렬 저작 권장). 단순 용어·공식·1단계 판별·조사 없는 순수 해시 함수 산술 계산은 제외한다.
    - **트리 구성 문항도 인터랙티브 위젯으로 일원화**: BST·AVL·힙·허프만·수식 트리·MST(신장 트리) 구성/복원 문항은 정적 `<figure class="figure"><svg ...>` 완성 트리 그림을 중복 배치하지 않고, `bst-trace`·`heap-trace`·`huffman-trace`·`graph-trace` 위젯의 마지막 스텝이 최종 완성 트리를 보여 주도록 구성한다(`mpe_widgets.py`가 인쇄·정적용 `.widget-static`을 자동 생성한다). 정적 SVG는 위젯 7종 `kind`로 표현 불가능한 특수 도해에만 예외적으로 사용한다.
    - 표 셀(`<th>`, `<td>`) 경계에서 인접 `$`가 `$$`로 합쳐지지 않도록 셀 안쪽 `$...$` 앞뒤에 공백을 둔다(`<th> $h_1(k)$ </th>`).
-   - **오른쪽 요약 패널 관련 개념 링크**: 각 문항 조각의 `<div class="sum" hidden>` 안에 기존 `최종 답` `<div class="summary-group">` 아래로 `<div class="summary-group"><h4>관련 개념 정리</h4>...</div>`을 추가한다. 단순 링크 목록 대신 `~해요` 체의 자연스러운 문장 속에 `복습노트/1029`~`1210`의 실존 `정리노트_<MMDD>_<Topic>.html#<article-id>` 토픽 앵커 링크(`../../복습노트/...`, `target="_blank" rel="noopener"`)를 녹여 넣는다(P1은 소문항별 핵심 개념 6개, P2~P7은 핵심 개념 1~3개). 중앙 본문(`trigger`·`solve`·`pitfall`)에는 `정리노트` 하이퍼링크를 넣지 않는다.
+   - **오른쪽 요약 패널 관련 개념 링크**: 각 문항 조각의 `<div class="sum" hidden>` 안에 기존 `최종 답` `<div class="summary-group">` 아래로 `<div class="summary-group"><h4>관련 개념 정리</h4>...</div>`을 추가한다. 단순 링크 목록 대신 `~해요` 체의 자연스러운 문장 속에 `복습노트/1029`~`1210`의 실존 `정리노트_<MMDD>_<Topic>.html#<article-id>` 토픽 앵커 링크(`../../복습노트/...`, 현재 탭 이동이므로 `target` 속성 생략)를 녹여 넣는다(P1은 소문항별 핵심 개념 6개, P2~P7은 핵심 개념 1~3개). 중앙 본문(`trigger`·`solve`·`pitfall`)에는 `정리노트` 하이퍼링크를 넣지 않는다.
 3. 조립·기계 검사·Playwright 브라우저 검사:
 ```sh
 .venv/bin/python .agents/skills/ds-problem-explain/scripts/mpe_cli.py build --run "<explain_run>"
